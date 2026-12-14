@@ -17,9 +17,18 @@ class CfgDebriefing {
         pictureColor[]    = { 0.0, 0.3, 0.6, 1 };
     };
 
-    class Fail {
-        title             = "Mission Failed";
-        subtitle          = "";
+    class Fail_Task0 {
+        title             = "Миссия провалена";
+        subtitle          = "Противник удержал деревню.";
+        description       = "";
+        pictureBackground = "";
+        picture           = "";
+        pictureColor[]    = { 0.0, 0.3, 0.6, 1 };
+    };
+
+    class TankKIA {
+        title             = "Миссия провалена";
+        subtitle          = "Танк подбит.";
         description       = "";
         pictureBackground = "";
         picture           = "";
@@ -45,14 +54,14 @@ class CfgDebriefing {
 // ----- Identities -----------------------------------------------------------
 class CfgIdentities
 {
-	// class PlayerIdentity
-	// {
-	// 	face = "PersianHead_A3_02";
-	// 	glasses = "";
-	// 	pitch = 0.96;
-	// 	name = "Khairullah Siddiqi";
-	// 	speaker = "Male03PER";
-	// };
+	class PlayerIdentity
+	{
+		face = "WhiteHead_33";
+		glasses = "";
+		pitch = 1;
+		name = "Сергей Чеванцев";
+		speaker = "Male01RUS";
+	};
 };
 
 // ----- Functions -----------------------------------------------------------
@@ -65,6 +74,8 @@ class CfgFunctions {
             class collectUnits {};
             class collectVariables {};
             class comms {};
+
+            //Mission functions
         }
     };
 };

@@ -46,7 +46,7 @@ params [
 ];
 
 //Spawn missionConversations _this is just string
-waitUntil {missionNamespace getVariable ["EP_commsRunning", false]};
+waitUntil {!(missionNamespace getVariable ["EP_commsRunning", false])};
 
 //Set variable check to wait for current comms to complete
 missionNamespace setVariable ["EP_commsRunning", true];
@@ -151,13 +151,13 @@ private ["_colorValue", "_char", "_characters", "_charArray", "_subtitles"];
 			case ",": {sleep 0.3};
 			case ".": {
 				private _nextChar = _charArray select (_i + 1);
-				if (_nextChar != " ") then {sleep 0.06} else {sleep 0.5};
+				if (!isNil "_nextChar" && {_nextChar != " "}) then {sleep 0.06} else {sleep 0.5};
 			};
 
 			case "!";
 			case "?": {
 				private _nextChar = _charArray select (_i + 1);
-				if (_nextChar != " ") then {sleep 0.06} else {sleep 0.5};
+				if (!isNil "_nextChar" && {_nextChar != " "}) then {sleep 0.06} else {sleep 0.5};
 			};
 
 			default {sleep 0.06};

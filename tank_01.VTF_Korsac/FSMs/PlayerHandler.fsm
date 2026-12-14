@@ -1,0 +1,355 @@
+/*%FSM<COMPILE "D:\steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, PlayerHandler">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"start",0,250,-50.000000,-425.000000,50.000000,-375.000000,0.000000,"start"};
+item1[] = {"_",8,218,-50.000000,-325.000000,50.000000,-275.000000,0.000000,""};
+item2[] = {"LOOP",2,250,-50.000000,-225.000000,50.000000,-175.000000,0.000000,"LOOP"};
+item3[] = {"Tank_KIA",4,218,-50.000000,75.000000,50.000000,125.000000,99.000000,"Tank" \n "KIA"};
+item4[] = {"Fail__TankKIA_",1,250,-50.000000,250.000000,50.000000,300.000000,0.000000,"Fail" \n "(TankKIA)"};
+item5[] = {"",7,210,-4.000008,-104.000000,4.000008,-96.000000,0.000000,""};
+item6[] = {"Far_enough_from",4,218,-225.000000,-25.000000,-125.000000,25.000000,1.000000,"Far enough" \n "from" \n "StartFOB"};
+item7[] = {"Cleanup_StartFOB",2,250,-225.000000,75.000000,-125.000000,125.000000,0.000000,"Cleanup" \n "StartFOB"};
+item8[] = {"_",8,218,-700.000000,150.000000,-600.000000,200.000000,0.000000,""};
+item9[] = {"",7,210,-179.000000,-104.000000,-170.999985,-96.000000,0.000000,""};
+item10[] = {"Set_timer",2,250,-825.000000,150.000000,-725.000000,200.000000,0.000000,"Set timer"};
+item11[] = {"Timer_3s",4,218,-825.000000,0.000000,-725.000000,50.000000,0.000000,"Timer" \n "3s"};
+item12[] = {"Nothing",2,250,-825.000000,-175.000000,-725.000000,-125.000000,0.000000,"Nothing"};
+item13[] = {"",7,210,-4.000008,-154.000000,4.000008,-146.000000,0.000000,""};
+item14[] = {"",7,210,-654.000061,-104.000000,-645.999939,-96.000000,0.000000,""};
+item15[] = {"",7,210,-179.000000,171.000000,-171.000000,179.000000,0.000000,""};
+item16[] = {"Task0_Cleanup",4,218,-375.000000,-25.000000,-275.000000,25.000000,2.000000,"Task0" \n "Cleanup"};
+item17[] = {"Cleanup_Task0",2,250,-375.000000,75.000000,-275.000000,125.000000,0.000000,"Cleanup" \n "Task0"};
+item18[] = {"",7,210,-329.000000,-104.000000,-321.000000,-96.000000,0.000000,""};
+item19[] = {"",7,210,-329.000000,171.000000,-321.000000,179.000000,0.000000,""};
+item20[] = {"Ambient_Combat_0",4,218,-525.000000,-25.000000,-425.000000,25.000000,3.000000,"Ambient" \n "Combat 01"};
+item21[] = {"",7,210,-479.000000,-104.000000,-471.000000,-96.000000,0.000000,""};
+item22[] = {"Activate_Ambient",2,250,-525.000000,75.000000,-425.000000,125.000000,0.000000,"Activate" \n "Ambient Combat" \n "1"};
+item23[] = {"",7,210,-479.000000,171.000000,-471.000000,179.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,13};
+link3[] = {3,4};
+link4[] = {5,3};
+link5[] = {5,9};
+link6[] = {6,7};
+link7[] = {7,15};
+link8[] = {8,10};
+link9[] = {9,6};
+link10[] = {9,18};
+link11[] = {10,11};
+link12[] = {11,12};
+link13[] = {12,13};
+link14[] = {13,5};
+link15[] = {14,8};
+link16[] = {15,19};
+link17[] = {16,17};
+link18[] = {17,19};
+link19[] = {18,16};
+link20[] = {18,21};
+link21[] = {19,23};
+link22[] = {20,22};
+link23[] = {21,14};
+link24[] = {21,20};
+link25[] = {22,23};
+link26[] = {23,8};
+globals[] = {0.000000,0,0,0,0,640,480,1,154,6316128,1,-1287.498779,388.831055,1139.161499,-1091.179321,1407,1872,1};
+window[] = {2,-1,-1,-1,-1,1403,380,2960,380,3,1434};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "PlayerHandler";
+        class States
+        {
+                /*%FSM<STATE "start">*/
+                class start
+                {
+                        name = "start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"private _t = time;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="LOOP";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "LOOP">*/
+                class LOOP
+                {
+                        name = "LOOP";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"private _cleanupStartFOB = false;" \n
+                         "" \n
+                         "private _cleanupTask0 = false;" \n
+                         "" \n
+                         "private _ambientCombat01 = false;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Tank_KIA">*/
+                                class Tank_KIA
+                                {
+                                        itemno = 3;
+                                        priority = 99.000000;
+                                        to="Fail__TankKIA_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"damage EP_Tank == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Ambient_Combat_0">*/
+                                class Ambient_Combat_0
+                                {
+                                        itemno = 20;
+                                        priority = 3.000000;
+                                        to="Activate_Ambient";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!_ambientCombat01 && " \n
+                                         "{EP_Player distance2D markerPos ""AmbientCombat01"" < 600}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Task0_Cleanup">*/
+                                class Task0_Cleanup
+                                {
+                                        itemno = 16;
+                                        priority = 2.000000;
+                                        to="Cleanup_Task0";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!_cleanupTask0 &&" \n
+                                         "{" \n
+                                         "	""Task0"" call BIS_fnc_taskCompleted &&" \n
+                                         "	{(EP_Player distance2D markerPos ""mrk_Task0"") > 300}" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Far_enough_from">*/
+                                class Far_enough_from
+                                {
+                                        itemno = 6;
+                                        priority = 1.000000;
+                                        to="Cleanup_StartFOB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!_cleanupStartFOB &&" \n
+                                         "{(EP_Player distance2D markerPos ""StartFOB"") > 500}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="Set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Fail__TankKIA_">*/
+                class Fail__TankKIA_
+                {
+                        name = "Fail__TankKIA_";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"[""TankKIA"", false] call BIS_fnc_endMission;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Cleanup_StartFOB">*/
+                class Cleanup_StartFOB
+                {
+                        name = "Cleanup_StartFOB";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"_cleanupStartFOB = true;" \n
+                         "" \n
+                         "private _startFOBObjects = nearestObjects [markerPos ""StartFOB"", [], 300, true];" \n
+                         "{deleteVehicle _x} forEach _startFOBObjects;" \n
+                         "deleteMarker ""StartFOB"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="Set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Set_timer">*/
+                class Set_timer
+                {
+                        name = "Set_timer";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"_t = time"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Timer_3s">*/
+                                class Timer_3s
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="Nothing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Nothing">*/
+                class Nothing
+                {
+                        name = "Nothing";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"//Nothing..."/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Tank_KIA">*/
+                                class Tank_KIA
+                                {
+                                        itemno = 3;
+                                        priority = 99.000000;
+                                        to="Fail__TankKIA_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"damage EP_Tank == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Ambient_Combat_0">*/
+                                class Ambient_Combat_0
+                                {
+                                        itemno = 20;
+                                        priority = 3.000000;
+                                        to="Activate_Ambient";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!_ambientCombat01 && " \n
+                                         "{EP_Player distance2D markerPos ""AmbientCombat01"" < 600}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Task0_Cleanup">*/
+                                class Task0_Cleanup
+                                {
+                                        itemno = 16;
+                                        priority = 2.000000;
+                                        to="Cleanup_Task0";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!_cleanupTask0 &&" \n
+                                         "{" \n
+                                         "	""Task0"" call BIS_fnc_taskCompleted &&" \n
+                                         "	{(EP_Player distance2D markerPos ""mrk_Task0"") > 300}" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Far_enough_from">*/
+                                class Far_enough_from
+                                {
+                                        itemno = 6;
+                                        priority = 1.000000;
+                                        to="Cleanup_StartFOB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!_cleanupStartFOB &&" \n
+                                         "{(EP_Player distance2D markerPos ""StartFOB"") > 500}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="Set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Cleanup_Task0">*/
+                class Cleanup_Task0
+                {
+                        name = "Cleanup_Task0";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"_cleanupTask0 = true;" \n
+                         "" \n
+                         "{deleteVehicle _x} forEach getMissionLayerEntities ""Units_Task0"" # 0;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="Set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Activate_Ambient">*/
+                class Activate_Ambient
+                {
+                        name = "Activate_Ambient";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/"_ambientCombat01 = true;" \n
+                         "" \n
+                         "[""Ambient_Combat_1""] call EP_fnc_activateUnits;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="Set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="start";
+        finalStates[] =
+        {
+                "Fail__TankKIA_",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,4 +1,4 @@
-/*%FSM<COMPILE "D:\FSMEditor\scriptedFSM.cfg, Showcase Combined Arms Mission Flow">*/
+/*%FSM<COMPILE "D:\steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, Showcase Combined Arms Mission Flow">*/
 /*%FSM<HEAD>*/
 /*
 item0[] = {"start",0,250,-50.000000,-425.000000,50.000000,-375.000000,0.000000,"start"};
@@ -6,17 +6,90 @@ item1[] = {"_",8,218,-50.000000,-325.000000,50.000000,-275.000000,0.000000,""};
 item2[] = {"FSMs__variables",2,250,-50.000000,-225.000000,50.000000,-175.000000,0.000000,"FSMs," \n "variables, etc..."};
 item3[] = {"Intro_done",4,218,-50.000000,-125.000000,50.000000,-75.000000,0.000000,"Intro" \n "done"};
 item4[] = {"Add_task",2,250,-50.000000,-25.000000,50.000000,25.000000,0.000000,"Add task"};
-item5[] = {"In_tank",4,218,-50.000000,75.000000,50.000000,125.000000,0.000000,"In tank"};
-item6[] = {"Cleanup_StartFOB",2,250,169.308182,20.591400,269.308197,70.591400,0.000000,"Cleanup" \n "StartFOB"};
-item7[] = {"____FAKE____",9,0,0.000000,0.000000,0.000000,0.000000,0.000000,"____FAKE____"};
+item5[] = {"In_tank",4,218,-50.000000,100.000000,50.000000,150.000000,0.000000,"In tank"};
+item6[] = {"Cheat_1",4,218,425.000000,-225.000000,525.000000,-175.000000,1.000000,"Cheat 1"};
+item7[] = {"SETUP",2,250,425.000000,1425.000000,525.000000,1475.000000,0.000000,"SETUP"};
+item8[] = {"Report",2,250,-50.000000,225.000000,50.000000,275.000000,0.000000,"Report"};
+item9[] = {"Near_tank",4,218,-225.000000,-25.000000,-125.000000,25.000000,0.000000,"Near" \n "tank"};
+item10[] = {"Comms",2,250,-225.000000,100.000000,-125.000000,150.000000,0.000000,"Comms"};
+item11[] = {"Thread",4,218,-50.000000,325.000000,50.000000,375.000000,0.000000,"Thread"};
+item12[] = {"Activate_Task0_U",2,250,-50.000000,425.000000,50.000000,475.000000,0.000000,"Activate Task0" \n "Units"};
+item13[] = {"Village_CLEAR",4,218,-50.000000,525.000000,50.000000,575.000000,0.000000,"Village" \n "CLEAR"};
+item14[] = {"Report_1",2,250,-50.000000,625.000000,50.000000,675.000000,0.000000,"Report"};
+item15[] = {"_",8,218,-50.000000,725.000000,50.000000,775.000000,0.000000,""};
+item16[] = {"Set_timer",2,250,-50.000000,1325.000000,50.000000,1375.000000,0.000000,"Set timer"};
+item17[] = {"Timer_60s",4,218,-50.000000,1425.000000,50.000000,1475.000000,0.000000,"Timer" \n "60s"};
+item18[] = {"Prepare_and_set",2,250,-50.000000,1525.000000,50.000000,1575.000000,0.000000,"Prepare and set" \n "Task 2"};
+item19[] = {"Start_Tasks_1__H",2,250,-50.000000,825.000000,50.000000,875.000000,0.000000,"Start Tasks 1*" \n "Handler"};
+item20[] = {"RUS_Infantry_KIA",4,218,125.000000,425.000000,225.000000,475.000000,0.000000,"RUS Infantry" \n "KIA"};
+item21[] = {"FAIL__Fail_Task0",1,250,300.000000,425.000000,400.000000,475.000000,0.000000,"FAIL" \n "(Fail_Task0)"};
+item22[] = {"All_tasks_done",4,218,-50.000000,1200.000000,50.000000,1250.000000,0.000000,"All tasks" \n "done"};
+item23[] = {"",7,210,-4.000008,1096.000000,4.000008,1104.000000,0.000000,""};
+item24[] = {"There_are_tasks",4,218,-175.000000,1075.000000,-75.000000,1125.000000,0.000000,"There are" \n "tasks to be" \n "done"};
+item25[] = {"Set_timer_1",2,250,-325.000000,1075.000000,-225.000000,1125.000000,0.000000,"Set" \n "timer"};
+item26[] = {"Timer",4,218,-450.000000,1075.000000,-350.000000,1125.000000,0.000000,"Timer"};
+item27[] = {"Decide_task",2,250,-450.000000,975.000000,-350.000000,1025.000000,0.000000,"Decide task"};
+item28[] = {"Timer_90s",4,218,-325.000000,975.000000,-225.000000,1025.000000,0.000000,"Timer" \n "90s"};
+item29[] = {"Nothing",2,250,-175.000000,975.000000,-75.000000,1025.000000,0.000000,"Nothing"};
+item30[] = {"",7,210,-4.000008,996.000000,4.000008,1004.000000,0.000000,""};
+item31[] = {"Thread",4,218,-50.000000,1625.000000,50.000000,1675.000000,0.000000,"Thread"};
+item32[] = {"Set_timer__start",2,250,-50.000000,1725.000000,50.000000,1775.000000,0.000000,"Set timer," \n "start music"};
+item33[] = {"Player_is_near",4,218,-150.000000,1825.000000,-50.000000,1875.000000,0.000000,"Player" \n "is near"};
+item34[] = {"Timer_5m",4,218,50.000000,1825.000000,150.000000,1875.000000,0.000000,"Timer" \n "5m"};
+item35[] = {"Activate_units",2,250,-50.000000,1900.000000,50.000000,1950.000000,0.000000,"Activate units"};
+item36[] = {"",7,210,-4.000008,1796.000000,4.000008,1804.000000,0.000000,""};
+item37[] = {"",7,210,-104.000000,1796.000000,-96.000000,1804.000122,0.000000,""};
+item38[] = {"",7,210,96.000000,1796.000000,104.000000,1804.000122,0.000000,""};
+item39[] = {"",7,210,-4.000000,1846.000122,4.000000,1854.000000,0.000000,""};
+item40[] = {"Enemy_tanks_KIA",4,218,-50.000000,2000.000000,50.000000,2050.000000,0.000000,"Enemy tanks" \n "KIA"};
+item41[] = {"END",1,4346,-50.000000,2100.000000,50.000000,2150.000000,0.000000,"END"};
 link0[] = {0,1};
 link1[] = {1,2};
 link2[] = {2,3};
-link3[] = {3,4};
-link4[] = {4,5};
-link5[] = {5,7};
-globals[] = {0.000000,0,0,0,0,640,480,1,112,6316128,1,-292.156830,598.292358,278.863983,-531.587280,935,851,1};
-window[] = {0,-1,-1,-1,-1,1153,130,2710,130,1,953};
+link3[] = {2,6};
+link4[] = {3,4};
+link5[] = {4,5};
+link6[] = {4,9};
+link7[] = {5,8};
+link8[] = {6,7};
+link9[] = {7,17};
+link10[] = {8,11};
+link11[] = {9,10};
+link12[] = {10,5};
+link13[] = {11,12};
+link14[] = {12,13};
+link15[] = {12,20};
+link16[] = {13,14};
+link17[] = {14,15};
+link18[] = {15,19};
+link19[] = {16,17};
+link20[] = {17,18};
+link21[] = {18,31};
+link22[] = {19,30};
+link23[] = {20,21};
+link24[] = {22,16};
+link25[] = {23,22};
+link26[] = {23,24};
+link27[] = {24,25};
+link28[] = {25,26};
+link29[] = {26,27};
+link30[] = {27,28};
+link31[] = {28,29};
+link32[] = {29,30};
+link33[] = {30,23};
+link34[] = {31,32};
+link35[] = {32,36};
+link36[] = {33,39};
+link37[] = {34,39};
+link38[] = {35,40};
+link39[] = {36,37};
+link40[] = {36,38};
+link41[] = {37,33};
+link42[] = {38,34};
+link43[] = {39,35};
+link44[] = {40,41};
+globals[] = {0.000000,0,0,0,0,640,480,1,166,6316128,1,-444.138428,809.795837,2843.696289,1175.348877,1407,1872,1};
+window[] = {2,-1,-1,-1,-1,1403,380,2960,380,3,1434};
 *//*%FSM</HEAD>*/
 class FSM
 {
@@ -28,7 +101,7 @@ class FSM
                 {
                         name = "start";
                         itemno = 0;
-                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        init = /*%FSM<STATEINIT""">*/"//Nothing..."/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -51,10 +124,25 @@ class FSM
                 {
                         name = "FSMs__variables";
                         itemno = 2;
-                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        init = /*%FSM<STATEINIT""">*/"//Comms variables" \n
+                         "EP_commsSoundIn = [""epin4""];" \n
+                         "EP_commsSoundOut = [""noise1_1""];" \n
+                         "" \n
+                         "execFSM ""FSMs\PlayerHandler.fsm"";"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
+                                /*%FSM<LINK "Cheat_1">*/
+                                class Cheat_1
+                                {
+                                        itemno = 6;
+                                        priority = 1.000000;
+                                        to="SETUP";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_DEBUG"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
                                 /*%FSM<LINK "Intro_done">*/
                                 class Intro_done
                                 {
@@ -79,7 +167,141 @@ class FSM
                          "//******************************" \n
                          """MountTank"" call BIS_fnc_missionTasks;" \n
                          "" \n
-                         ""/*%FSM</STATEINIT""">*/;
+                         "" \n
+                         "//EH to make player as tank gunner on getin action" \n
+                         "EP_Tank addEventHandler [""GetIn"", {" \n
+                         "   private _vehicle = _this # 0;" \n
+                         "	private _unit = _this # 2;" \n
+                         "" \n
+                         "	if (_unit == EP_Player) then {" \n
+                         "		_vehicle engineOn true;" \n
+                         "		EP_Player action [""MoveToGunner"", _vehicle];" \n
+                         "" \n
+                         "		_vehicle spawn {" \n
+                         "			waitUntil {!isNull gunner _this};" \n
+                         "			{[_x, ""AnimExit""] call EF_fnc_ambientAnim; _x moveInAny _this} forEach units EP_grpCrew;" \n
+                         "		};" \n
+                         "" \n
+                         "		_vehicle removeEventHandler [_thisEvent, _thisEventHandler];" \n
+                         "	};" \n
+                         "" \n
+                         "}];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Near_tank">*/
+                                class Near_tank
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Comms";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_Player distance EP_Tank < 10"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "In_tank">*/
+                                class In_tank
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Report";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_Player in EP_Tank"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SETUP">*/
+                class SETUP
+                {
+                        name = "SETUP";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"""MountTank"" call BIS_fnc_missionTasks;" \n
+                         "private _t = time;" \n
+                         "" \n
+                         "SCRIPT = spawn {" \n
+                         "	EP_Player moveInGunner EP_Tank;" \n
+                         "	waitUntil {!isNull gunner EP_Tank};" \n
+                         "	EP_Tank engineOn true;" \n
+                         "	{[_x, ""AnimExit""] call EF_fnc_ambientAnim; _x moveInAny EP_Tank} forEach units EP_grpCrew;" \n
+                         "	(units EP_grpCrew) joinSilent EP_Player;" \n
+                         "" \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	[""MountTank"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "}"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Timer_60s">*/
+                                class Timer_60s
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="Prepare_and_set";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 60"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Report">*/
+                class Report
+                {
+                        name = "Report";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"//******************************" \n
+                         "//Adjust crew positions, make player as gunner" \n
+                         "//******************************" \n
+                         "(units EP_grpCrew) joinSilent EP_Player;" \n
+                         "" \n
+                         "SCRIPT = spawn {" \n
+                         "	//Wait for all comms to be completed" \n
+                         "	waitUntil {!(missionNamespace getVariable [""EP_commsRunning"", false])};" \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	[""MountTank"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "	//Comms" \n
+                         "	sleep 3;" \n
+                         "	""Intro03"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	//Task" \n
+                         "	sleep 2;" \n
+                         "	""Task0"" call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "	sleep 4;" \n
+                         "	savegame;" \n
+                         "	waitUntil {!isSaving};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Thread">*/
+                                class Thread
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="Activate_Task0_U";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone SCRIPT"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Comms">*/
+                class Comms
+                {
+                        name = "Comms";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"""Intro02"" spawn BIS_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -88,35 +310,369 @@ class FSM
                                 {
                                         itemno = 5;
                                         priority = 0.000000;
-                                        to="____FAKE____";
+                                        to="Report";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"vehicle EP_Player == EP_Tank"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_Player in EP_Tank"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                         };
                 };
                 /*%FSM</STATE>*/
-                /*%FSM<STATE "Cleanup_StartFOB">*/
-                class Cleanup_StartFOB
+                /*%FSM<STATE "Activate_Task0_U">*/
+                class Activate_Task0_U
                 {
-                        name = "Cleanup_StartFOB";
-                        itemno = 6;
-                        init = /*%FSM<STATEINIT""">*/"private _startFOBObjects = nearestObjects [markerPos ""cleanup_StartFOB"", [] 300, true];" \n
-                         "{deleteVehicle _x} forEach _startFOBObjects;" \n
-                         "deleteMarker ""cleanup_StartFOB"";"/*%FSM</STATEINIT""">*/;
+                        name = "Activate_Task0_U";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"""mrk_Task0"" setMarkerAlpha 1;" \n
+                         "" \n
+                         "private _units = [""Units_Task0""] call EP_fnc_activateUnits;" \n
+                         "(_units select {vehicle _x == _x}) allowGetIn false;" \n
+                         "{" \n
+                         "	_x setUnitPos ""UP"";" \n
+                         "	_x setBehaviourStrong ""COMBAT"";" \n
+                         "	_x setCombatMode ""RED"";" \n
+                         "} forEach _units;" \n
+                         "" \n
+                         "private _bluforUnits = _units select {side _x == BLUFOR};" \n
+                         "private _opforUnits = _units select {side _x == OPFOR};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "RUS_Infantry_KIA">*/
+                                class RUS_Infantry_KIA
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="FAIL__Fail_Task0";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({alive _x} count _opforUnits) < 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Village_CLEAR">*/
+                                class Village_CLEAR
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="Report_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({alive _x} count _bluforUnits) < 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Report_1">*/
+                class Report_1
+                {
+                        name = "Report_1";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"[""Task0"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         """Task0_Done"" spawn BIS_fnc_missionConversations;" \n
+                         """mrk_Task0"" setMarkerColor ""ColorGreen"";" \n
+                         "playMusic ""Track11_StageB_stealth"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Start_Tasks_1__H";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Set_timer">*/
+                class Set_timer
+                {
+                        name = "Set_timer";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"_t = time"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Timer_60s">*/
+                                class Timer_60s
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="Prepare_and_set";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 60"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Prepare_and_set">*/
+                class Prepare_and_set
+                {
+                        name = "Prepare_and_set";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/"SCRIPT = spawn {" \n
+                         "	//Wait for all comms to be completed" \n
+                         "	waitUntil {!(missionNamespace getVariable [""EP_commsRunning"", false])};" \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	""Task2_Start"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	sleep 3;" \n
+                         "	""Task2"" call BIS_fnc_missionTasks;" \n
+                         "	" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	savegame;" \n
+                         "	waitUntil {!isSaving};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Thread">*/
+                                class Thread
+                                {
+                                        itemno = 31;
+                                        priority = 0.000000;
+                                        to="Set_timer__start";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone SCRIPT"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Start_Tasks_1__H">*/
+                class Start_Tasks_1__H
+                {
+                        name = "Start_Tasks_1__H";
+                        itemno = 19;
+                        init = /*%FSM<STATEINIT""">*/"private _tasks = [""Task1A"", ""Task1B"", ""Task1C""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "There_are_tasks">*/
+                                class There_are_tasks
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="Set_timer_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count _tasks > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "All_tasks_done">*/
+                                class All_tasks_done
+                                {
+                                        itemno = 22;
+                                        priority = 0.000000;
+                                        to="Set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"[""Task1A"", ""Task1B"", ""Task1C""] findIf {!(_x call BIS_fnc_taskCompleted)} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FAIL__Fail_Task0">*/
+                class FAIL__Fail_Task0
+                {
+                        name = "FAIL__Fail_Task0";
+                        itemno = 21;
+                        init = /*%FSM<STATEINIT""">*/"spawn {" \n
+                         "	""Task0_Fail"" call BIS_fnc_missionConversations;" \n
+                         "	[""Task0"", ""FAILED""] call BIS_fnc_missionTasks;" \n
+                         "	sleep 2;" \n
+                         "	[""Fail_Task0"", false] call BIS_fnc_endMission;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
                         };
                 };
                 /*%FSM</STATE>*/
-                /*%FSM<STATE "____FAKE____">*/
-                class ____FAKE____
+                /*%FSM<STATE "Set_timer_1">*/
+                class Set_timer_1
                 {
-                        name = "____FAKE____";
-                        itemno = 7;
+                        name = "Set_timer_1";
+                        itemno = 25;
+                        init = /*%FSM<STATEINIT""">*/"_t = time"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Timer">*/
+                                class Timer
+                                {
+                                        itemno = 26;
+                                        priority = 0.000000;
+                                        to="Decide_task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + selectRandom [90, 180, 180, 360]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Decide_task">*/
+                class Decide_task
+                {
+                        name = "Decide_task";
+                        itemno = 27;
+                        init = /*%FSM<STATEINIT""">*/"private _newTaskIndex = floor random (count _tasks);" \n
+                         "if (_newTaskIndex > 0) then {" \n
+                         "	_newTaskIndex = _newTaskIndex - 1;" \n
+                         "};" \n
+                         "" \n
+                         "private _newTask = _tasks deleteAt _newTaskIndex;" \n
+                         "" \n
+                         "if (_newTask == ""Task1A"") then {" \n
+                         "	execFSM ""FSMs\Task1A.fsm"";" \n
+                         "};" \n
+                         "" \n
+                         "if (_newTask == ""Task1B"") then {" \n
+                         "	execFSM ""FSMs\Task1B.fsm"";" \n
+                         "};" \n
+                         "" \n
+                         "if (_newTask == ""Task1C"") then {" \n
+                         "	execFSM ""FSMs\Task1C.fsm"";" \n
+                         "};" \n
+                         "" \n
+                         "_t = time;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Timer_90s">*/
+                                class Timer_90s
+                                {
+                                        itemno = 28;
+                                        priority = 0.000000;
+                                        to="Nothing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 90"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Nothing">*/
+                class Nothing
+                {
+                        name = "Nothing";
+                        itemno = 29;
                         init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "There_are_tasks">*/
+                                class There_are_tasks
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="Set_timer_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count _tasks > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "All_tasks_done">*/
+                                class All_tasks_done
+                                {
+                                        itemno = 22;
+                                        priority = 0.000000;
+                                        to="Set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"[""Task1A"", ""Task1B"", ""Task1C""] findIf {!(_x call BIS_fnc_taskCompleted)} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Set_timer__start">*/
+                class Set_timer__start
+                {
+                        name = "Set_timer__start";
+                        itemno = 32;
+                        init = /*%FSM<STATEINIT""">*/"_t = time;" \n
+                         "playMusic ""LeadTrack03_F_EPA"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Timer_5m">*/
+                                class Timer_5m
+                                {
+                                        itemno = 34;
+                                        priority = 0.000000;
+                                        to="Activate_units";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 300"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Player_is_near">*/
+                                class Player_is_near
+                                {
+                                        itemno = 33;
+                                        priority = 0.000000;
+                                        to="Activate_units";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_Tank distance2D markerPos ""Task2"" < 1500"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Activate_units">*/
+                class Activate_units
+                {
+                        name = "Activate_units";
+                        itemno = 35;
+                        init = /*%FSM<STATEINIT""">*/"private _units = [""Units_Task2""] call EP_fnc_activateUnits;" \n
+                         "private _westTanks = [""EP_t2_Tank""] call EP_fnc_collectVariables;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Enemy_tanks_KIA">*/
+                                class Enemy_tanks_KIA
+                                {
+                                        itemno = 40;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_westTanks findIf {canMove _x} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 41;
+                        init = /*%FSM<STATEINIT""">*/"spawn {" \n
+                         "	[""Task2"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "	sleep 10;" \n
+                         "" \n
+                         "	""Task2_Done"" call BIS_fnc_missionConversations;" \n
+                         "	""Win"" call BIS_fnc_endMission;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -127,6 +683,8 @@ class FSM
         initState="start";
         finalStates[] =
         {
+                "FAIL__Fail_Task0",
+                "END",
         };
 };
 /*%FSM</COMPILE>*/

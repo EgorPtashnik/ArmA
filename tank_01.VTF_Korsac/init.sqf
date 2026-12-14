@@ -26,7 +26,8 @@
 
 {_x deleteGroupWhenEmpty true} forEach allGroups;
 
+EP_DEBUG = true;
+
 #include "initBriefing.sqf"
 #include "initMission.sqf"
 #include "missionIntro.sqf"
-
