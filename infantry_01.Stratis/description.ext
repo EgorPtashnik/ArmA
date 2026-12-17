@@ -1,0 +1,76 @@
+
+// ----- General mission metadata ---------------------------------------------
+author = "EP";
+onLoadName = "Операция «Тарантул»";
+briefingName = "Операция «Тарантул»";
+onLoadMission = "Спецподразделение БВС пытается спасти ценную информацию из рук бандитов.";
+overviewText = "Спецподразделение БВС пытается спасти ценную информацию из рук бандитов.";
+overviewPicture = "";
+
+// ----- Debriefing ----------------------------------------------------------
+class CfgDebriefing {
+    class Win {
+        title             = "Миссия выполнена";
+        subtitle          = "";
+        description       = "";
+        pictureBackground = "";
+        picture           = "";
+        pictureColor[]    = { 0.0, 0.3, 0.6, 1 };
+    };
+};
+
+// ----- Support menu (Comm menu) --------------------------------------------
+// To add:  [player, "CustomSupportMenuItem"] call BIS_fnc_addCommMenuItem;
+//
+// class CfgCommunicationMenu {
+//     class CustomSupportMenuItem {
+//         text                     = "Custom Support Item";
+//         submenu                  = "";
+//         expression               = "custVariable = true;";
+//         icon                     = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\artillery_ca.paa";
+//         cursor                   = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
+//         enable                   = "1";
+//         removeAfterExpressionCall = 1;
+//     };
+// };
+
+// ----- Identities -----------------------------------------------------------
+class CfgIdentities
+{
+	class PlayerIdentity
+	{
+		face = "WhiteHead_33";
+		glasses = "";
+		pitch = 1;
+		name = "Сергей Чеванцев";
+		speaker = "Male01RUS";
+	};
+};
+
+// ----- Functions -----------------------------------------------------------
+class CfgFunctions {
+    class EP {
+        class fnc {
+            file="functions";
+            class activateUnits {};
+            class addWaypoint {};
+            class deactivateUnits {};
+            class collectUnits {};
+            class collectVariables {};
+            class comms {};
+
+            //Mission functions
+        }
+    };
+};
+
+// ----- UI Resources -----------------------------------------------------------
+class RscTitles {
+    #include "rsc.hpp"
+};
+
+
+// ----- Sounds --------------------------------------------------------------
+class CfgSounds {
+    #include "sounds.hpp"
+};
