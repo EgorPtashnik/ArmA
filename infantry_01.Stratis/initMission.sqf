@@ -1,3 +1,10 @@
+// Deactivate units
+{ _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_1_EAST" # 2;
+{ _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_2_EAST" # 2;
+{ _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_2_WEST" # 2;
+
+
+
 //***********************
 // Animations
 //***********************
@@ -13,10 +20,8 @@
 
 {if (_x != EP_Player) then { [_x, "StandArmed"] call EF_fnc_ambientAnim }} forEach units group EP_Player;
 
-// Camp 1
 { [_x, selectRandom ["StandArmed", "Watch"] ] call EF_fnc_ambientAnim } forEach (units EP_Guards_1_1 + units EP_Guards_1_2);
 
-// Camp 2
 { [_x, selectRandom ["StandArmed", "Watch"] ] call EF_fnc_ambientAnim } forEach units EP_Guards_2_1;
 
 
@@ -34,5 +39,10 @@ EP_Arsenal addEventHandler ["ContainerClosed", {
     };
 }];
 
-// "Дайте сигнал группе Браво начать штурм (вызовите артиллерийский удар или откройте огонь по пехоте).",
-//                 "Дайте сигнал начать штурм"
+
+
+    // [[
+    //     [name EP_Player, "Гранит, говорит Молот-3. Танк в боевой готовности. Готовы начинать движение. Прием.", 4],
+    //     ["Гранит", "Принято, Молот-3. Вашей первой задачей будет поддержать штурм деревни к востоку от вашей позиции.", 1],
+    //     ["Гранит", "Наша пехота практически выбила противника, но им не помешает что-то потяжелее. По выполнению - доложить. Конец связи.", 2]
+    // ]] call EP_fnc_comms;

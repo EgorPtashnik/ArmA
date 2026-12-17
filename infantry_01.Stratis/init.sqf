@@ -26,12 +26,9 @@
 
 {_x deleteGroupWhenEmpty true} forEach allGroups;
 
-//Deactivate units
-{ _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_1_EAST" # 2;
-{ _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_2_EAST" # 2;
-{ _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_2_WEST" # 2;
 
 
+#include "initFunctions.sqf"
 #include "initBriefing.sqf"
 #include "initMission.sqf"
 

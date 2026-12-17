@@ -47,23 +47,6 @@ class CfgIdentities
 	};
 };
 
-// ----- Functions -----------------------------------------------------------
-class CfgFunctions {
-    class EP {
-        class fnc {
-            file="functions";
-            class activateUnits {};
-            class addWaypoint {};
-            class deactivateUnits {};
-            class collectUnits {};
-            class collectVariables {};
-            class comms {};
-
-            //Mission functions
-        }
-    };
-};
-
 // ----- UI Resources -----------------------------------------------------------
 class RscTitles {
     #include "rsc.hpp"
