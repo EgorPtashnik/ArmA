@@ -11,6 +11,8 @@ _wp setWaypointType "GETOUT";
 sleep 1;
 if !("arsenal" call BIS_fnc_taskCompleted) then {["arsenal", "CANCELED"] call BIS_fnc_taskSetState};
 
+playMusic "Track13_StageC_negative";
+
 waitUntil {sleep 1; !(EP_Player in EP_Car) };
 
 private _enemyUnits = getMissionLayerEntities "Units_Camp_1_EAST" # 0;
@@ -24,6 +26,12 @@ EP_t2_Assign = true;
 _wp = _grp addWaypoint [markerPos "camp", 0];
 _wp setWaypointType "SAD";
 _wp setWaypointCombatMode "RED";
+
+sleep 2;
+
+[[
+    [[name leader EP_Player, leader EP_Player], "Приготовиться к бою, действуем быстро и без пауз. Вперед!", 4]
+], false] call EP_fnc_comms;
 
 waitUntil {sleep 1; _enemyUnits findIf {behaviour _x == "COMBAT"} != -1 };
 

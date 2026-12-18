@@ -2,6 +2,7 @@
 { _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_1_EAST" # 2;
 { _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_2_EAST" # 2;
 { _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Camp_2_WEST" # 2;
+{ _x call EP_fnc_deactivateUnits } forEach getMissionLayerEntities "Units_Helicopters" # 2;
 
 
 
@@ -41,8 +42,27 @@ EP_Arsenal addEventHandler ["ContainerClosed", {
 
 
 
-    // [[
-    //     [name EP_Player, "Гранит, говорит Молот-3. Танк в боевой готовности. Готовы начинать движение. Прием.", 4],
-    //     ["Гранит", "Принято, Молот-3. Вашей первой задачей будет поддержать штурм деревни к востоку от вашей позиции.", 1],
-    //     ["Гранит", "Наша пехота практически выбила противника, но им не помешает что-то потяжелее. По выполнению - доложить. Конец связи.", 2]
-    // ]] call EP_fnc_comms;
+
+//***********************
+// Flags
+//***********************
+
+// Fire support
+EP_Support = false;
+
+
+
+
+
+//***********************
+// Start Scripts
+//***********************
+
+// Подогнать игрока если он задерживается
+SCRIPT = spawn {
+    sleep 180;
+
+    [[
+        [name leader EP_Player, "Эй, ты где там? Давай живо сюда, пора выдвигаться!", 4]
+    ]] call EP_fnc_comms;
+};

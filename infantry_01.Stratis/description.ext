@@ -22,17 +22,17 @@ class CfgDebriefing {
 // ----- Support menu (Comm menu) --------------------------------------------
 // To add:  [player, "CustomSupportMenuItem"] call BIS_fnc_addCommMenuItem;
 //
-// class CfgCommunicationMenu {
-//     class CustomSupportMenuItem {
-//         text                     = "Custom Support Item";
-//         submenu                  = "";
-//         expression               = "custVariable = true;";
-//         icon                     = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\artillery_ca.paa";
-//         cursor                   = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
-//         enable                   = "1";
-//         removeAfterExpressionCall = 1;
-//     };
-// };
+class CfgCommunicationMenu {
+    class CustomSupportMenuItem {
+        text                     = "Вызвать точечный удар";
+        submenu                  = "";
+        expression               = "EP_Support = true;";
+        icon                     = "\a3\ui_f\data\gui\cfg\communicationmenu\cas_ca.paa";
+        cursor                   = "\a3\ui_f\data\gui\cfg\communicationmenu\cas_ca.paa";
+        enable                   = "1";
+        removeAfterExpressionCall = 1;
+    };
+};
 
 // ----- Identities -----------------------------------------------------------
 class CfgIdentities
