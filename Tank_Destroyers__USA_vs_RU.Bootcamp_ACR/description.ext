@@ -1,0 +1,59 @@
+
+// ----- General mission metadata ---------------------------------------------
+author = "EP";
+onLoadName = "Истребители Танков";
+briefingName = "Истребители Танков";
+onLoadMission = "Спецотряд «Коготь» прибыл в зону боевых действий...";
+overviewText = "Примите командование спецотрядом «Коготь» в операции по уничтожению вражеской бронетехники.<br/>Доберитесь до позиции противника, совершите стремительный удар и скройтесь до того, как войска РФ успеют отреагировать.";
+overviewPicture = "";
+
+// ----- Debriefing ----------------------------------------------------------
+class CfgDebriefing {
+    class Win {
+        title             = "Миссия выполнена";
+        subtitle          = "";
+        description       = "";
+        pictureBackground = "";
+        picture           = "";
+        pictureColor[]    = { 0.0, 0.3, 0.6, 1 };
+    };
+};
+
+// ----- Support menu (Comm menu) --------------------------------------------
+// To add:  [player, "CustomSupportMenuItem"] call BIS_fnc_addCommMenuItem;
+//
+// class CfgCommunicationMenu {
+//     class CustomSupportMenuItem {
+//         text                     = "Вызвать точечный удар";
+//         submenu                  = "";
+//         expression               = "EP_Support = true;";
+//         icon                     = "\a3\ui_f\data\gui\cfg\communicationmenu\cas_ca.paa";
+//         cursor                   = "\a3\ui_f\data\gui\cfg\communicationmenu\cas_ca.paa";
+//         enable                   = "1";
+//         removeAfterExpressionCall = 1;
+//     };
+// };
+
+// ----- Identities -----------------------------------------------------------
+class CfgIdentities
+{
+	// class PlayerIdentity
+	// {
+	// 	face = "WhiteHead_33";
+	// 	glasses = "";
+	// 	pitch = 1;
+	// 	name = "Сергей Чеванцев";
+	// 	speaker = "Male01RUS";
+	// };
+};
+
+// ----- UI Resources -----------------------------------------------------------
+class RscTitles {
+    #include "_src\rsc.hpp"
+};
+
+
+// ----- Sounds --------------------------------------------------------------
+class CfgSounds {
+    #include "_src\sounds.hpp"
+};

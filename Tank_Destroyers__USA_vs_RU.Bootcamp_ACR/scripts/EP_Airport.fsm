@@ -1,0 +1,131 @@
+/*%FSM<COMPILE "D:\steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, EP_Nebratka">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-75.000000,-425.000000,25.000000,-375.000000,0.000000,"Start"};
+item1[] = {"_",8,218,-75.000000,-350.000000,25.000000,-300.000000,0.000000,""};
+item2[] = {"Activate",2,250,-75.000000,-275.000000,25.000000,-225.000000,0.000000,"Activate"};
+item3[] = {"__2",4,218,-200.000000,-175.000000,-100.000000,-125.000000,0.000000,""};
+item4[] = {"_",4,218,-75.000000,-150.000000,25.000000,-100.000000,0.000000,""};
+item5[] = {"__1",4,218,75.000000,-150.000000,175.000000,-100.000000,0.000000,""};
+item6[] = {"____FAKE____",9,0,0.000000,0.000000,0.000000,0.000000,0.000000,"____FAKE____"};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {2,4};
+link4[] = {2,5};
+link5[] = {3,6};
+link6[] = {4,6};
+link7[] = {5,6};
+globals[] = {0.000000,0,0,0,0,640,480,1,190,6316128,1,-372.099548,349.502380,309.906860,-544.513611,1581,1872,1};
+window[] = {2,-1,-1,-1,-1,1002,152,1592,152,3,1608};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "EP_Nebratka";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Activate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Activate">*/
+                class Activate
+                {
+                        name = "Activate";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"{_x call EP_fnc_activateUnits} forEach getMissionLayerEntities ""????????"" # 2;" \n
+                         "" \n
+                         "// Reveal infantry to vehicles" \n
+                         "private _allUnits =  getMissionLayerEntities ""????????"" # 0;" \n
+                         "private _bluforInfantry = _allUnits select {side _x == BLUFOR && {vehicle _x == _x}};" \n
+                         "private _opforInfantry = _allUnits select {side _x == BLUFOR && {vehicle _x == _x}};" \n
+                         "" \n
+                         "{EP_BTR_1 reveal [_x, 4]} forEach _bluforInfantry;" \n
+                         "{EP_ATV reveal [_x, 4]} forEach _opforInfantry;" \n
+                         "" \n
+                         "// Comms" \n
+                         "SCRIPT = execVM ""comms\EP_Nebratka_Start.sqf"";" \n
+                         "waitUntil {sleep 1; scriptDone SCRIPT };" \n
+                         "" \n
+                         "savegame;" \n
+                         "" \n
+                         "EP_Task_BTR_Cond = true;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="____FAKE____";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="____FAKE____";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__2">*/
+                                class __2
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="____FAKE____";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "____FAKE____">*/
+                class ____FAKE____
+                {
+                        name = "____FAKE____";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,239 @@
+/*%FSM<COMPILE "D:\steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, Tank_Destroyers">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-75.000000,-425.000000,25.000000,-375.000000,0.000000,"Start"};
+item1[] = {"_",8,218,-75.000000,-350.000000,25.000000,-300.000000,0.000000,""};
+item2[] = {"Mission_Setup",2,250,-200.000000,-350.000000,-100.000000,-300.000000,0.000000,"Mission" \n "Setup"};
+item3[] = {"_",8,218,-75.000000,-300.000000,25.000000,-250.000000,0.000000,""};
+item4[] = {"Variables__Scripts",2,250,-200.000000,-300.000000,-100.000000,-250.000000,0.000000,"Variables," \n "Scripts," \n "etc..."};
+item5[] = {"Mission_Started",4,218,-75.000000,-225.000000,25.000000,-175.000000,0.000000,"Mission" \n "Started"};
+item6[] = {"Insertion",2,250,-75.000000,-125.000000,25.000000,-75.000000,0.000000,"Insertion"};
+item7[] = {"Insertion_Done",4,218,-75.000000,-25.000000,25.000000,25.000000,0.000000,"Insertion" \n "Done"};
+item8[] = {"_",2,250,-75.000000,75.000000,25.000000,125.000000,0.000000,""};
+item9[] = {"Near_Nebratka",4,218,-250.000000,75.000000,-150.000000,125.000000,0.000000,"Near" \n "Nebratka"};
+item10[] = {"Near_Airport",4,218,-75.000000,200.000000,25.000000,250.000000,0.000000,"Near" \n "Airport"};
+item11[] = {"Near_Belma",4,218,100.000000,75.000000,200.000000,125.000000,0.000000,"Near" \n "Belma"};
+item12[] = {"____FAKE____",9,0,0.000000,0.000000,0.000000,0.000000,0.000000,"____FAKE____"};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {3,4};
+link4[] = {4,5};
+link5[] = {5,6};
+link6[] = {6,7};
+link7[] = {7,8};
+link8[] = {8,9};
+link9[] = {8,11};
+link10[] = {9,8};
+link11[] = {11,8};
+link12[] = {10,12};
+link13[] = {12,10};
+globals[] = {0.000000,0,0,0,0,640,480,1,190,6316128,1,-648.820679,736.102417,524.809509,-826.194092,1919,1872,1};
+window[] = {2,-1,-1,-1,-1,1344,494,1934,494,3,1946};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Tank_Destroyers";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Mission_Setup";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Mission_Setup">*/
+                class Mission_Setup
+                {
+                        name = "Mission_Setup";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"//********************" \n
+                         "// Locatios" \n
+                         "//********************" \n
+                         "// Remove default location names" \n
+                         "private _locationMarkers = [""EP_Nebratka"", ""EP_Airport"", ""EP_Belma""];" \n
+                         "private [""_loc"", ""_editableLoc""];" \n
+                         "{" \n
+                         "    _loc = nearestLocation [markerPos _x, ""NameCity""];" \n
+                         "    _editableLoc = createLocation [_loc];" \n
+                         "    _editableLoc setType ""Invisible"";" \n
+                         "} forEach _locationMarkers;" \n
+                         "" \n
+                         "//********************" \n
+                         "// Deactivate units" \n
+                         "//********************" \n
+                         "{_x call EP_fnc_deactivateUnits} forEach [""Nebratka_Units"", ""Airport_Units"", ""Belma_Units""];" \n
+                         "" \n
+                         "" \n
+                         "//********************" \n
+                         "// Damage  houses" \n
+                         "//********************" \n
+                         "{if (random 1 > 0.7) then {_x setDamage 1}} forEach nearestObjects [markerPos ""EP_Nebratka"", [""house""], 350];" \n
+                         "{if (random 1 > 0.7) then {_x setDamage 1}} forEach nearestObjects [markerPos ""EP_Airport"", [""house""], 500];" \n
+                         "{if (random 1 > 0.7) then {_x setDamage 1}} forEach nearestObjects [markerPos ""EP_Belma"", [""house""], 350];" \n
+                         "" \n
+                         "//********************" \n
+                         "// Units Setup" \n
+                         "//********************" \n
+                         "// Limit speed for vehicles" \n
+                         "{_x limitSpeed 30} forEach [EP_BTR_1, EP_BTR_2, EP_BMP_1, EP_BMP_2, EP_T90, EP_IFV, EP_ATV];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Variables__Scripts";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Variables__Scripts">*/
+                class Variables__Scripts
+                {
+                        name = "Variables__Scripts";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"// True when Nebratka is activated" \n
+                         "EP_Nebratka = false;" \n
+                         "" \n
+                         "// True when Belma is activated" \n
+                         "EP_Belma = false;" \n
+                         "" \n
+                         "// True when Airport is activated" \n
+                         "EP_Airport = false"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Mission_Started">*/
+                                class Mission_Started
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Insertion";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Insertion">*/
+                class Insertion
+                {
+                        name = "Insertion";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"EP_Start = true"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Insertion_Done">*/
+                                class Insertion_Done
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isNil ""EP_Start"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Near_Belma">*/
+                                class Near_Belma
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_Belma &&" \n
+                                         "{units group player findIf {_x distance2D markerPos ""EP_Belma"" < 800} != -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"EP_Belma = true;" \n
+                                         "" \n
+                                         "execFSM ""scripts\EP_Belma.fsm"";"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Near_Nebratka">*/
+                                class Near_Nebratka
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_Nebratka &&" \n
+                                         "{units group player findIf {_x distance2D markerPos ""EP_Nebratka"" < 800} != -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"EP_Nebratka = true;" \n
+                                         "" \n
+                                         "execFSM ""scripts\EP_Nebratka.fsm"";"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "____FAKE____">*/
+                class ____FAKE____
+                {
+                        name = "____FAKE____";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Near_Airport">*/
+                                class Near_Airport
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="____FAKE____";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_Airport &&" \n
+                                         "{units group player findIf {_x distance2D markerPos ""EP_Airport"" < 1200} != -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+        };
+};
+/*%FSM</COMPILE>*/
