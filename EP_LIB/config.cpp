@@ -14,6 +14,7 @@ class CfgFunctions {
         class AI {
             file = "\EP_LIB\functions\ai";
             class activateUnits {};
+            class addWaypoints {};
             class deactivateUnits {};
         };
 
