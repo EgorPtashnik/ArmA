@@ -3,13 +3,13 @@
 /*
 item0[] = {"Start",0,250,14.393768,-288.113403,114.393768,-238.113403,0.000000,"Start"};
 item1[] = {"_",8,218,14.393768,-213.113403,114.393768,-163.113403,0.000000,""};
-item2[] = {"Activate",2,250,14.393768,-138.113403,114.393768,-88.113403,0.000000,"Activate"};
-item3[] = {"BTR_Destroyed",4,218,-110.606232,-63.113403,-10.606232,-13.113403,0.000000,"BTR" \n "Destroyed"};
-item4[] = {"BLUFOR_Casualtie",4,218,139.393768,-63.113403,239.393768,-13.113403,0.000000,"BLUFOR" \n "Casualties"};
+item2[] = {"Activate",2,4346,14.393768,-138.113403,114.393768,-88.113403,0.000000,"Activate"};
+item3[] = {"BTR_KIA",4,218,-110.606232,-63.113403,-10.606232,-13.113403,0.000000,"BTR" \n "KIA"};
+item4[] = {"BLUFOR_APC_KIA",4,218,139.393768,-63.113403,239.393768,-13.113403,0.000000,"BLUFOR" \n "APC" \n "KIA"};
 item5[] = {"",7,210,-64.606216,-117.113403,-56.606232,-109.113403,0.000000,""};
 item6[] = {"",7,210,185.393768,-117.113403,193.393768,-109.113403,0.000000,""};
 item7[] = {"Complete_Task",1,250,-110.606232,36.886597,-10.606232,86.886597,0.000000,"Complete" \n "Task"};
-item8[] = {"Fail_Task",1,250,139.393768,36.886597,239.393768,86.886597,0.000000,"Fail" \n "Task"};
+item8[] = {"Fail_Task",1,250,139.393768,39.624207,239.393768,89.624207,0.000000,"Fail" \n "Task"};
 link0[] = {0,1};
 link1[] = {1,2};
 link2[] = {2,5};
@@ -18,8 +18,8 @@ link4[] = {3,7};
 link5[] = {4,8};
 link6[] = {5,3};
 link7[] = {6,4};
-globals[] = {0.000000,0,0,0,0,640,480,1,199,6316128,1,-232.545868,426.649628,347.347992,-433.179535,1581,1872,1};
-window[] = {2,-1,-1,-1,-1,1078,228,1668,228,3,1608};
+globals[] = {0.000000,0,0,0,0,640,480,1,199,6316128,1,-290.808197,430.550232,390.030701,-464.101471,1581,1872,1};
+window[] = {2,-1,-1,-1,-1,1154,304,1744,304,3,1608};
 *//*%FSM</HEAD>*/
 class FSM
 {
@@ -67,34 +67,38 @@ class FSM
                          "{EP_BTR_2 reveal [_x, 4]} forEach _bluforInfantry;" \n
                          "{EP_IFV reveal [_x, 4]} forEach _opforInfantry;" \n
                          "" \n
-                         "// Comms" \n
+                         "" \n
+                         "" \n
                          "spawn {" \n
+                         "	[""Task_Belma"", ""ASSIGNED""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
                          "	""Comms_Belma_Start"" call BIS_fnc_missionConversations;" \n
                          "" \n
                          "	savegame;" \n
                          "" \n
                          "	sleep 5;" \n
-                         "" \n
-                         "	""Task_Belma"" call BIS_fnc_missionTasks;" \n
                          "};" \n
                          "" \n
                          ""/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "BLUFOR_Casualtie">*/
-                                class BLUFOR_Casualtie
+                                /*%FSM<LINK "BLUFOR_APC_KIA">*/
+                                class BLUFOR_APC_KIA
                                 {
                                         itemno = 4;
                                         priority = 0.000000;
                                         to="Fail_Task";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"{alive _x} count (_allUnits select {side _x == BLUFOR}) < 7"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive EP_IFV ||" \n
+                                         "(!canMove EP_IFV && {crew EP_IFV findIf {alive _x} == -1})"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "BTR_Destroyed">*/
-                                class BTR_Destroyed
+                                /*%FSM<LINK "BTR_KIA">*/
+                                class BTR_KIA
                                 {
                                         itemno = 3;
                                         priority = 0.000000;
@@ -113,13 +117,13 @@ class FSM
                 {
                         name = "Complete_Task";
                         itemno = 7;
-                        init = /*%FSM<STATEINIT""">*/"/*spawn {" \n
+                        init = /*%FSM<STATEINIT""">*/"spawn {" \n
                          "" \n
-                         "	[""Task_Nebratka"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "	[""Task_Belma"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
                          "" \n
                          "	sleep 5;" \n
                          "" \n
-                         "	""Comms_Nebratka_Success"" call BIS_fnc_missionConversations;" \n
+                         "	""Comms_Belma_Success"" call BIS_fnc_missionConversations;" \n
                          "" \n
                          "	sleep 20;" \n
                          "" \n
@@ -127,18 +131,18 @@ class FSM
                          "	private [""_wp""];" \n
                          "	{" \n
                          "		{_x disableAI ""AUTOCOMBAT""; _x setUnitPos ""UP""; _x setBehaviourStrong ""AWARE""; _x forceSpeed (_x getSpeed ""FAST"")} forEach units _x;" \n
-                         "		_wp = _x addWaypoint [markerPos ""EP_Nebratka_RetreatPos"", 0];" \n
+                         "		_wp = _x addWaypoint [markerPos ""EP_Belma_RetreatPos"", 0];" \n
                          "		_wp setWaypointStatements [toString ({true}), toString ({{deleteVehicle _x} forEach thisList})];" \n
                          "		_x setCurrentWaypoint _wp;" \n
                          "		_x setCombatMode ""BLUE"";" \n
-                         "	} forEach ((getMissionLayerEntities ""Nebratka_Units"" # 2) select {side leader _x == opfor});" \n
+                         "	} forEach ((getMissionLayerEntities ""Belma_Units"" # 2) select {side leader _x == opfor});" \n
                          "" \n
                          "	// Update markers" \n
-                         "	""EP_Nebratka"" 	setMarkerColor ""ColorWEST"";" \n
-                         "	""EP_Area_1"" 	setMarkerColor ""ColorWEST"";" \n
+                         "	""EP_Belma"" 	setMarkerColor ""ColorWEST"";" \n
+                         "	""EP_Area_2"" 	setMarkerColor ""ColorWEST"";" \n
                          "" \n
                          "};" \n
-                         "*/"/*%FSM</STATEINIT""">*/;
+                         ""/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -150,28 +154,28 @@ class FSM
                 {
                         name = "Fail_Task";
                         itemno = 8;
-                        init = /*%FSM<STATEINIT""">*/"/*spawn {" \n
+                        init = /*%FSM<STATEINIT""">*/"spawn {" \n
                          "" \n
-                         "	""Comms_Nebratka_Fail"" call BIS_fnc_missionConversations;" \n
+                         "	""Comms_Belma_Fail"" call BIS_fnc_missionConversations;" \n
                          "" \n
                          "	sleep 3;" \n
                          "" \n
-                         "	[""Task_Nebratka"", false] call BIS_fnc_missionTasks;" \n
+                         "	[""Task_Belma"", false] call BIS_fnc_missionTasks;" \n
                          "" \n
                          "	// BLUFOR forces - RETREAT!" \n
                          "	private [""_wp""];" \n
                          "	{" \n
                          "		{_x disableAI ""AUTOCOMBAT""; _x setUnitPos ""UP""; _x setBehaviourStrong ""AWARE""; _x forceSpeed (_x getSpeed ""FAST"")} forEach units _x;" \n
-                         "		_wp = _x addWaypoint [markerPos ""EP_Nebratka_RetreatPos"", 0];" \n
+                         "		_wp = _x addWaypoint [markerPos ""EP_Belma_RetreatPos"", 0];" \n
                          "		_wp setWaypointStatements [toString ({true}), toString ({{deleteVehicle _x} forEach thisList})];" \n
                          "		_x setCurrentWaypoint _wp;" \n
                          "		_x setCombatMode ""BLUE"";" \n
-                         "	} forEach ((getMissionLayerEntities ""Nebratka_Units"" # 2) select {side leader _x == blufor});" \n
+                         "	} forEach ((getMissionLayerEntities ""Belma_Units"" # 2) select {side leader _x == blufor});" \n
                          "" \n
-                         "	""EP_Nebratka"" 	setMarkerColor ""ColorEAST"";" \n
-                         "	""EP_Area_1"" 	setMarkerColor ""ColorEAST"";" \n
+                         "	""EP_Belma"" 	setMarkerColor ""ColorEAST"";" \n
+                         "	""EP_Area_2"" 	setMarkerColor ""ColorEAST"";" \n
                          "};" \n
-                         "*/"/*%FSM</STATEINIT""">*/;
+                         ""/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
