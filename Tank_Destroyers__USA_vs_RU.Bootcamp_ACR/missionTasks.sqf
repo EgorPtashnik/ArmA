@@ -38,4 +38,32 @@ case "Task_Belma": {
     };
 };
 
-case "Task_Airport": {};
+case "Task_Airport": {
+    if (_taskState == "") then{
+
+		[_taskID, "Move"] call BIS_fnc_taskSetType;
+
+        [
+            EP_Player, _taskID, ["Немедленно отправляйтесь на позиции НАТО в районе аэропорта для поддержки обороны.", 'Вернитесь на позицию "Фокстрот"'],
+            objNull,
+            "ASSIGNED"
+        ] call BIS_fnc_taskCreate;
+    } else {
+        [_taskID, _this] call BIS_fnc_taskSetState;
+    };
+};
+
+case "Task_OldBase": {
+    if (_taskState == "") then{
+
+		[_taskID, "Scout"] call BIS_fnc_taskSetType;
+
+        [
+            EP_Player, _taskID, ["Немедленно отправляйтесь на позиции НАТО в районе аэропорта для поддержки обороны.", 'Вернитесь на позицию "Фокстрот"'],
+            objNull,
+            "CREATED"
+        ] call BIS_fnc_taskCreate;
+    } else {
+        [_taskID, _this] call BIS_fnc_taskSetState;
+    };
+};

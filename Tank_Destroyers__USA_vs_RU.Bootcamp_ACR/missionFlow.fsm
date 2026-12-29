@@ -14,8 +14,11 @@ item9[] = {"Near_Nebratka",4,218,-250.000000,75.000000,-150.000000,125.000000,0.
 item10[] = {"Both_Tasks_Done",4,218,-75.000000,175.000000,25.000000,225.000000,0.000000,"Both Tasks" \n "Done and near" \n "airport"};
 item11[] = {"Near_Belma",4,218,100.000000,75.000000,200.000000,125.000000,0.000000,"Near" \n "Belma"};
 item12[] = {"Start_Airport",2,250,-75.000000,275.000000,25.000000,325.000000,0.000000,"Start Airport"};
-item13[] = {"Enemy_armor_KIA",4,218,-75.000000,375.000000,25.000000,425.000000,0.000000,"Enemy armor" \n "KIA"};
-item14[] = {"Mission_Complete",1,250,-75.000000,475.000000,25.000000,525.000000,0.000000,"Mission" \n "Completed"};
+item13[] = {"Enemy_armor_KIA",4,218,-75.000000,725.000000,25.000000,775.000000,0.000000,"Enemy armor" \n "KIA"};
+item14[] = {"Mission_Complete",1,250,-75.000000,825.000000,25.000000,875.000000,0.000000,"Mission" \n "Completed"};
+item15[] = {"_",4,218,-75.000000,375.000000,25.000000,425.000000,0.000000,""};
+item16[] = {"__st_Wave",2,250,175.000000,275.000000,275.000000,325.000000,0.000000,"1st" \n "Wave"};
+item17[] = {"____FAKE____",9,0,0.000000,0.000000,0.000000,0.000000,0.000000,"____FAKE____"};
 link0[] = {0,1};
 link1[] = {1,2};
 link2[] = {2,3};
@@ -30,9 +33,11 @@ link10[] = {8,11};
 link11[] = {9,8};
 link12[] = {10,12};
 link13[] = {11,8};
-link14[] = {12,13};
+link14[] = {12,15};
 link15[] = {13,14};
-globals[] = {0.000000,0,0,0,0,640,480,1,193,6316128,1,-571.156189,453.615784,475.254211,-524.419495,1919,1872,1};
+link16[] = {17,13};
+link17[] = {15,17};
+globals[] = {0.000000,0,0,0,0,640,480,1,195,6316128,1,-828.440247,932.489685,1133.367065,-584.434570,1919,1872,1};
 window[] = {2,-1,-1,-1,-1,1154,304,1744,304,3,1946};
 *//*%FSM</HEAD>*/
 class FSM
@@ -80,10 +85,13 @@ class FSM
                          "    _editableLoc setType ""Invisible"";" \n
                          "} forEach _locationMarkers;" \n
                          "" \n
+                         "" \n
+                         "" \n
                          "//********************" \n
                          "// Deactivate units" \n
                          "//********************" \n
-                         "[""Nebratka_Units"", ""Airport_Units"", ""Belma_Units""] call EP_fnc_deactivateUnits;" \n
+                         "[""Nebratka_Units"", ""Airport_Units"", ""Belma_Units"", ""Specnaz_Units""] call EP_fnc_deactivateUnits;" \n
+                         "" \n
                          "" \n
                          "" \n
                          "//********************" \n
@@ -92,6 +100,8 @@ class FSM
                          "{if (random 1 > 0.7) then {_x setDamage 1}} forEach nearestObjects [markerPos ""EP_Nebratka"", [""house""], 350];" \n
                          "{if (random 1 > 0.7) then {_x setDamage 1}} forEach nearestObjects [markerPos ""EP_Airport"", [""house""], 500];" \n
                          "{if (random 1 > 0.7) then {_x setDamage 1}} forEach nearestObjects [markerPos ""EP_Belma"", [""house""], 350];" \n
+                         "" \n
+                         "" \n
                          "" \n
                          "//********************" \n
                          "// Units Setup" \n
@@ -103,7 +113,14 @@ class FSM
                          "{doStop _x} forEach units EP_AirportGuards;" \n
                          "{_x disableAI ""AUTOCOMBAT""} forEach getMissionLayerEntities ""Airport_Units"" # 0;" \n
                          "" \n
+                         "// Stop player units on start" \n
+                         "{if (_x != player) then {doStop _x}} forEach units group player;" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         "//********************" \n
                          "// Initial Tasks" \n
+                         "//********************" \n
                          "{_x call BIS_fnc_missionTasks} forEach [""Task_Belma"", ""Task_Nebratka""];" \n
                          "" \n
                          ""/*%FSM</STATEINIT""">*/;
@@ -238,24 +255,22 @@ class FSM
                 {
                         name = "Start_Airport";
                         itemno = 12;
-                        init = /*%FSM<STATEINIT""">*/"""Airport_Units"" call EP_fnc_activateUnits;" \n
-                         "" \n
-                         "private _opforVehicles = [EP_BMP_1, EP_BMP_2, EP_T90];" \n
-                         "" \n
-                         "spawn {" \n
+                        init = /*%FSM<STATEINIT""">*/"spawn {" \n
+                         "	waitUntil {sleep 1; !EP_commsRunning};" \n
+                         "	""Task_Airport"" call BIS_fnc_missionTasks;" \n
                          "	savegame;" \n
                          "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Enemy_armor_KIA">*/
-                                class Enemy_armor_KIA
+                                /*%FSM<LINK "_">*/
+                                class _
                                 {
-                                        itemno = 13;
+                                        itemno = 15;
                                         priority = 0.000000;
-                                        to="Mission_Complete";
+                                        to="____FAKE____";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"_opforVehicles findIf {alive _x || canMove _x} == -1"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
@@ -271,6 +286,48 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__st_Wave">*/
+                class __st_Wave
+                {
+                        name = "__st_Wave";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"[" \n
+                         "	2," \n
+                         "	[" \n
+                         "		""Aegis_O_R_APC_Tracked_02_30mm_lxWS"", " \n
+                         " 	 	""Aegis_O_R_APC_Tracked_02_30mm_lxWS"", " \n
+                         " 	 	""Aegis_O_R_APC_Tracked_02_30mm_lxWS""" \n
+                         "	]" \n
+                         "] execVM ""scripts\EP_SpawnWave.sqf"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "____FAKE____">*/
+                class ____FAKE____
+                {
+                        name = "____FAKE____";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Enemy_armor_KIA">*/
+                                class Enemy_armor_KIA
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="Mission_Complete";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_opforVehicles findIf {alive _x || canMove _x} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
                         };
                 };
                 /*%FSM</STATE>*/

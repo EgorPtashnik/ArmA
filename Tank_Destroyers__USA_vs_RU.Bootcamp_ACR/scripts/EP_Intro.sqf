@@ -25,11 +25,14 @@ sleep 3;
 
 ['ВПП "Фокстрот"', "Центральная Европа", 'ПТ Отряд быстрого реагирования "Коготь"'] spawn BIS_fnc_EXP_camp_SITREP;
 
-waitUntil {sleep 1; player in EP_Car };
+waitUntil {player in EP_Car };
+{_x moveInAny EP_Car} forEach units group player;
 
 sleep 2;
 
 savegame;
+
+sleep 1;
 
 playMusic "LeadTrack02a_F_EPA";
 
