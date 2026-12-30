@@ -42,7 +42,7 @@ _array = [];
 {
 	for "_i" from 1 to 128 do {
 		_mrkName = format ["%1_%2", _mrkPrefix, _i];
-		_mrkPos = _mrkName call EP_fnc_getPosition;
+		_mrkPos = markerPos _mrkName;
 
 		if ((_mrkPos # 0) == 0) exitWith {};
 

@@ -16,19 +16,29 @@ class CfgFunctions {
             class activateUnits {};
             class addWaypoints {};
             class deactivateUnits {};
+            class setInsidePosition {};
         };
 
-        class UI {
-            file = "\EP_LIB\functions\ui";
+        class Ambient {
+            file = "\EP_LIB\functions\ambient";
+            class ambientWarfare {};
+            class ambientFlyBy {};
             class comms {};
         };
 
         class Utils {
             file = "\EP_LIB\functions\utils";
+            class collectMarkers {};
             class collectUnits {};
             class collectVariables {};
+            class getBuildingPositions {};
+            class isFacingWall {};
         };
     };
+};
+
+class RscTitles {
+    #include "rsc.hpp"
 };
 
 class CfgSounds {
