@@ -1,4 +1,3 @@
-#include "_src\functions.sqf";
 #include "initBriefing.sqf";
 
 {

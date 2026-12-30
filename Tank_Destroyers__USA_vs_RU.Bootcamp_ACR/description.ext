@@ -46,14 +46,3 @@ class CfgIdentities
 	// 	speaker = "Male01RUS";
 	// };
 };
-
-// ----- UI Resources -----------------------------------------------------------
-class RscTitles {
-    #include "_src\rsc.hpp"
-};
-
-
-// ----- Sounds --------------------------------------------------------------
-class CfgSounds {
-    #include "_src\sounds.hpp"
-};
