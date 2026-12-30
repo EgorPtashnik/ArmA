@@ -1,0 +1,2 @@
+#define SCENARIO Orange_Hub
+#include "\A3\Missions_F_Orange\Campaign\description.inc"

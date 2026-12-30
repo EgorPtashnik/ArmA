@@ -1,0 +1,309 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1375.000000,-1350.000000,-1275.000000,-1300.000000,0.000000,"START"};
+item1[] = {"__1",4,218,-1375.000000,-1275.000000,-1275.000000,-1225.000000,0.000000,""};
+item2[] = {"CREATE_HELO__REAPER",2,4346,-1375.000000,-1175.000000,-1275.000000,-1125.000000,0.000000,"CREATE HELO" \n "(REAPER-2)"};
+item3[] = {"Helo_destroyed",4,218,-1375.000000,-875.000000,-1275.000000,-825.000000,0.000000,"Helo destroyed"};
+item4[] = {"_",2,250,-1150.000000,-875.000000,-1050.000000,-825.000000,0.000000,""};
+item5[] = {"",7,210,-1329.000000,-1054.000000,-1321.000000,-1046.000000,0.000000,""};
+item6[] = {"",7,210,-1104.000000,-979.000000,-1096.000000,-971.000000,0.000000,""};
+item7[] = {"NEW_DAY",4,218,-1150.000000,-1125.000000,-1050.000000,-1075.000000,0.000000,"NEW DAY"};
+item8[] = {"BUY_ONE_EXP",4,218,-1025.000000,-1125.000000,-925.000000,-1075.000000,0.000000,"BUY ONE" \n "EXP"};
+item9[] = {"",7,210,-1104.000000,-1154.000000,-1096.000000,-1146.000000,0.000000,""};
+item10[] = {"",7,210,-978.999878,-1154.000000,-971.000061,-1146.000000,0.000000,""};
+item11[] = {"",7,210,-978.999878,-979.000000,-971.000122,-971.000000,0.000000,""};
+item12[] = {"_",4,218,-1525.000000,-1350.000000,-1425.000000,-1300.000000,10.000000,""};
+item13[] = {"__1",1,250,-1525.000000,-1250.000000,-1425.000000,-1200.000000,0.000000,""};
+item14[] = {"REMOTE__CONTROL",4,218,-1500.000000,-1075.000000,-1400.000000,-1025.000000,0.000000,"REMOTE " \n "CONTROL"};
+item15[] = {"__2",2,250,-1500.000000,-975.000000,-1400.000000,-925.000000,0.000000,""};
+item16[] = {"",7,210,-1454.000000,-1154.000000,-1446.000000,-1146.000000,0.000000,""};
+item17[] = {"",7,210,-1454.000000,-854.000000,-1446.000000,-846.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,12};
+link2[] = {1,2};
+link3[] = {2,5};
+link4[] = {2,16};
+link5[] = {3,4};
+link6[] = {4,6};
+link7[] = {5,3};
+link8[] = {6,7};
+link9[] = {6,11};
+link10[] = {7,9};
+link11[] = {8,10};
+link12[] = {9,2};
+link13[] = {10,9};
+link14[] = {11,8};
+link15[] = {12,13};
+link16[] = {14,15};
+link17[] = {15,17};
+link18[] = {16,14};
+link19[] = {17,3};
+globals[] = {0.000000,0,0,0,0,640,480,1,431,6316128,1,-1599.290039,-913.422180,-664.501343,-1419.810669,597,707,1};
+window[] = {0,-1,-1,-1,-1,931,52,1446,52,1,615};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_timePenalty = 300;" \n
+                         "" \n
+                         "_helo = _this select 0;" \n
+                         "_pos = _this select 1;" \n
+                         "_dir = _this select 2;" \n
+                         "_var = _this select 3;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 12;
+                                        priority = 10.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="CREATE_HELO__REAPER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//count (missionnamespace getvariable [""RF_3DHints"",[]]) > 0" \n
+                                         "time > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "CREATE_HELO__REAPER">*/
+                class CREATE_HELO__REAPER
+                {
+                        name = "CREATE_HELO__REAPER";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_obj = nearestObjects [_pos, [""Car"", ""Tank"",""Air""], 20];" \n
+                         "if (count _obj > 0) then " \n
+                         "{" \n
+                         "	_pos = [(_obj select 0), 10, 100, 12, 0, 0.4, 0] call BIS_fnc_findSafePos;" \n
+                         "};" \n
+                         "" \n
+                         "_reaperHelo = createVehicle [ _helo, _pos, [], 0, ""NONE""];" \n
+                         "createVehicleCrew _reaperHelo;" \n
+                         "" \n
+                         "_reaperHelo setdir _dir;" \n
+                         "_reaperHelo setvariable [""Init"",[getpos _reaperHelo,_dir]];" \n
+                         "missionnamespace setvariable [_var,_reaperHelo,true];" \n
+                         "" \n
+                         "_grp = group ((crew _reaperHelo) select 0);" \n
+                         "" \n
+                         "[_grp] spawn fn_groupOrbat;" \n
+                         "" \n
+                         "_arrayOf3DHints = missionNamespace getVariable [""RF_3DHints"", []];" \n
+                         "" \n
+                         "if (""UAV"" in typeof _reaperHelo) then " \n
+                         "{" \n
+                         "	/*_reaperHelo addMPEventHandler" \n
+                         "   [" \n
+                         "   	""MPkilled""," \n
+                         "      {" \n
+                         "      	[""185_FALCON_DESTROYED""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "			_this removeMPEventHandler [""MPKilled"",_thisEventHandler];" \n
+                         "      }" \n
+                         "   ];*/" \n
+                         "" \n
+                         "	//(missionNamespace getVariable [""RF_3DHints"", []]) pushBack" \n
+                         "   /*_arrayOf3DHints pushback " \n
+                         "	[" \n
+                         "	   missionNamespace getvariable [""lxRF_Falcon"",objnull]," \n
+                         "      15," \n
+                         "      1.5," \n
+                         "      localize ""STR_LXRF_M_AC_3DH_Falcon""," \n
+                         "      localize ""STR_LXRF_M_AC_3DH_Falcon_Subtitle""" \n
+                         "   ];*/" \n
+                         "	[missionNamespace getvariable [""lxRF_Falcon"",objnull],15,1.6,""UCAV"",""""] remoteexec [""fn_add3Dhint"",lxRF_FriendlySide,true];" \n
+                         "	//missionnamespace setvariable [""RF_3DHints"",_arrayOf3DHints,true];" \n
+                         "	//(missionNamespace getvariable [""lxRF_Falcon"",objnull]) setvariable [""text2"",localize ""STR_LXRF_M_AC_3DH_Falcon_Subtitle"",true];" \n
+                         "};" \n
+                         "_arrayOf3DHints = missionNamespace getVariable [""RF_3DHints"", []];" \n
+                         "if (""Heli"" in typeof _reaperHelo) then " \n
+                         "{" \n
+                         "	_reaperHelo allowCrewInImmobile true;" \n
+                         "" \n
+                         "	{" \n
+                         "		_x setskill 1;" \n
+                         "		_x additem ""TiGoggles_RF"";_x assignitem ""TiGoggles_RF"";" \n
+                         "		_x disableAI ""RADIOPROTOCOL"";" \n
+                         "		//_x action[""TiGoggles_RF"", _x];" \n
+                         "	} foreach units _grp;" \n
+                         "	_reaperHelo addMPEventHandler [""MPHit"", " \n
+                         "	{" \n
+                         "	//params [""_unit"", ""_killer"", ""_instigator"", ""_useEffects""];" \n
+                         "	/*if ((side group _killer != west) && (isnil ""heliattacked"")) then " \n
+                         "	{" \n
+                         "		[""20_Heli_attacked""] remoteexec [""BIS_fnc_missionConversations"",west];heliattacked = true;" \n
+                         "		0= [] spawn {sleep 150; heliattacked = nil};" \n
+                         "	};*/" \n
+                         "	if (!(canmove (_this select 0)) && (isnil ""helidamagedHard"")) then " \n
+                         "	{" \n
+                         "		if ((getposatl (_this select 0))#2 < 10) exitwith {};" \n
+                         "		//[""20_Heli_emergency""] remoteexec [""BIS_fnc_missionConversations"",west];" \n
+                         "		[""175_R2_DAMAGED""] spawn BIS_fnc_missionConversations;" \n
+                         "		helidamagedHard = true;" \n
+                         "		0= [] spawn {sleep 150; helidamagedHard = nil};" \n
+                         "	};" \n
+                         "	}];" \n
+                         "" \n
+                         "	//(missionNamespace getVariable [""RF_3DHints"", []]) pushBack" \n
+                         "	/* _arrayOf3DHints pushback " \n
+                         "   [" \n
+                         "	   missionNamespace getvariable [""Reaper2"",objnull]," \n
+                         "      15," \n
+                         "      1.5," \n
+                         "      toupper localize ""STR_LXRF_M_AC_3DH_Reaper2""," \n
+                         "      localize ""STR_LXRF_M_AC_3DH_Reaper_Subtitle""" \n
+                         "   ];" \n
+                         "	(missionNamespace getvariable [""Reaper2"",objnull]) setvariable [""text2"",localize ""STR_LXRF_M_AC_3DH_Reaper_Subtitle"",true];" \n
+                         "	missionnamespace setvariable [""RF_3DHints"",_arrayOf3DHints,true];*/" \n
+                         "	[(missionNamespace getvariable [""Reaper2"",objnull]),15,1.6,""R2"",""""] remoteexec [""fn_add3Dhint"",lxRF_FriendlySide,true];" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "REMOTE__CONTROL">*/
+                                class REMOTE__CONTROL
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((UAVControl _reaperHelo) select 0) in (call bis_fnc_listPlayers)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Helo_destroyed">*/
+                                class Helo_destroyed
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _reaperHelo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_dayHeloWasDestroyed = lxRF_CurDay;" \n
+                         "_dayHeloCanBeSpawned = lxRF_CurDay + 1;" \n
+                         "" \n
+                         "missionnamespace setvariable [_var,objnull,true];" \n
+                         "" \n
+                         "//_time = time + 20;" \n
+                         "" \n
+                         "if (""UAV"" in typeof _reaperHelo) then " \n
+                         "{" \n
+                         "	_index = (missionNamespace getVariable [""RF_3DHints"", []]) findif  {_x select 0 == _reaperHelo};" \n
+                         "	(missionNamespace getVariable [""RF_3DHints"", []]) deleteAt _index;" \n
+                         "" \n
+                         "	[""185_FALCON_DESTROYED""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "};" \n
+                         "" \n
+                         "if (""Heli"" in typeof _reaperHelo) then " \n
+                         "{" \n
+                         "	_index = (missionNamespace getVariable [""RF_3DHints"", []]) findif  {_x select 0 == _reaperHelo};" \n
+                         "	(missionNamespace getVariable [""RF_3DHints"", []]) deleteAt _index;" \n
+                         "" \n
+                         "	[""180_R2_KILLED""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "};" \n
+                         "" \n
+                         "missionnamespace setvariable [""RF_3DHints"",missionNamespace getVariable [""RF_3DHints"", []],true];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "BUY_ONE_EXP">*/
+                                class BUY_ONE_EXP
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="CREATE_HELO__REAPER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"FALSE"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "NEW_DAY">*/
+                                class NEW_DAY
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="CREATE_HELO__REAPER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_CurDay == _dayHeloCanBeSpawned" \n
+                                         "//time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 13;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"_poss = ((UAVControl _reaperHelo) select 0);" \n
+                         "[""190_FALCON_REMOTE""] remoteexec [""BIS_fnc_missionConversations"",_poss];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Helo_destroyed">*/
+                                class Helo_destroyed
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _reaperHelo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "__1",
+        };
+};
+/*%FSM</COMPILE>*/

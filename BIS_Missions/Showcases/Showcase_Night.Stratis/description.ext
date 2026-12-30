@@ -1,0 +1,50 @@
+dev 			= "Nelson";
+author			= $STR_A3_Bohemia_Interactive;
+briefingName 		= $STR_A3_Showcase_Night2_Mission_Name;
+OnLoadName 		= $STR_A3_Showcase_Night2_Mission_Name;
+onLoadMission 		= $STR_A3_Showcase_Night2_Showcase_Summary_text;
+onLoadMissionTime 	= 0;
+overviewText 		= $STR_A3_Showcase_Night2_Showcase_Summary_text;
+overviewPicture 	= "\a3\Missions_F_Beta\data\img\Showcase_Night_overview_CA.paa";
+doneKeys[] 		= {"BIS_Showcase_Night.Stratis_done"};
+briefing 		= "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+debriefing 		= "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+
+class CfgFunctions {
+	class BIS {
+		class Showcase_Night {
+			class sn_chaos 			{ file = "functions\fn_chaos.sqf"; };
+			class sn_flare 			{ file = "functions\fn_flare.sqf"; };
+			class sn_initGroup		{ file = "functions\fn_initGroup.sqf"; };
+			class sn_site 			{ file = "functions\fn_site.sqf"; };
+			class sn_siteCleared		{ file = "functions\fn_siteCleared.sqf"; };
+			class sn_siteDetected		{ file = "functions\fn_siteDetected.sqf"; };
+		};
+	};
+};
+
+class CfgDebriefing {
+	class Showcase_Supports_1 {
+		title 			= $STR_A3_Showcase_Night2_Mission_Completed;
+		description 		= $STR_A3_Showcase_Night2_Debriefing_END1;
+		subtitle 		= "";
+		backgroundPicture 	= "";
+		picture 		= "";
+		pictureColor[] 		= {1,0,1,1};
+	};
+	
+	class Showcase_Supports_2 : Showcase_Supports_1 {
+		title 			= $STR_A3_Showcase_Night2_Mission_Completed;
+		description 		= $STR_A3_Showcase_Night2_Debriefing_END4;
+	};
+	
+	class Showcase_Night_1 : Showcase_Supports_1 {
+		title 			= $STR_A3_Showcase_Night2_Mission_Failed;
+		description 		= $STR_A3_Showcase_Night2_Debriefing_END2;
+	};
+	
+	class Showcase_Night_2 : Showcase_Supports_1 {
+		title 			= $STR_A3_Showcase_Night2_Mission_Failed;
+        	description 		= $STR_A3_Showcase_Night2_Debriefing_END3;
+	};
+};

@@ -1,0 +1,397 @@
+/*%FSM<COMPILE "C:\bis\FSMEditor\scriptedFSM.cfg, ambientCombat">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,4346,-175.000000,-300.000000,-75.000000,-250.000000,0.000000,"START"};
+item1[] = {"select_where_to",2,250,-350.000000,100.000000,-250.000000,150.000000,0.000000,"select where" \n "to go"};
+item2[] = {"nothing",2,250,-175.000000,-125.000000,-75.000000,-75.000000,0.000000,"nothing"};
+item3[] = {"is_on_01",4,218,-350.000000,0.000000,-250.000000,50.000000,0.000000,"is on 01"};
+item4[] = {"is_on_02",4,218,-175.000000,0.000000,-75.000000,50.000000,0.000000,"is on 02"};
+item5[] = {"is_on_03",4,218,0.000000,0.000000,100.000000,50.000000,0.000000,"is on 03"};
+item6[] = {"select_where_to_1",2,250,-175.000000,100.000000,-75.000000,150.000000,0.000000,"select where" \n "to go"};
+item7[] = {"select_where_to_2",2,250,0.000000,100.000000,100.000000,150.000000,0.000000,"select where" \n "to go"};
+item8[] = {"_",4,218,-175.000000,-225.000000,-75.000000,-175.000000,0.000000,""};
+item9[] = {"Prepare_and_fire",2,250,-175.000000,475.000000,-75.000000,525.000000,0.000000,"Prepare and fire"};
+item10[] = {"reach_position",4,218,-175.000000,250.000000,-75.000000,300.000000,0.000000,"reach position"};
+item11[] = {"fire_done",4,218,-175.000000,550.000000,-75.000000,600.000000,0.000000,"fire done"};
+item12[] = {"",7,210,-666.500000,571.000061,-658.500061,579.000000,0.000000,""};
+item13[] = {"",7,210,-666.500000,-104.000023,-658.500061,-95.999985,0.000000,""};
+item14[] = {"Jets_comming",4,218,175.000000,0.000000,275.000000,50.000000,1.000000,"Jets comming"};
+item15[] = {"truck_dead",4,218,350.000000,0.000000,450.000000,50.000000,2.000000,"truck dead"};
+item16[] = {"END",1,250,350.000000,100.000000,450.000000,150.000000,0.000000,"END"};
+item17[] = {"END_1",1,250,175.000000,100.000000,275.000000,150.000000,0.000000,"END"};
+item18[] = {"knows_about__pla",4,218,-525.000000,0.000000,-425.000000,50.000000,1.000000,"knows about " \n "player"};
+item19[] = {"retreat_to_base",1,250,-525.000000,100.000000,-425.000000,150.000000,0.000000,"retreat to base " \n "and END"};
+item20[] = {"nothing_1",2,250,-175.000000,325.000000,-75.000000,375.000000,0.000000,"nothing"};
+item21[] = {"_",4,218,-175.000000,400.000000,-75.000000,450.000000,0.000000,""};
+item22[] = {"",7,210,-391.500000,345.999969,-383.500000,354.000000,0.000000,""};
+item23[] = {"",7,210,-391.499969,21.000008,-383.500000,28.999992,0.000000,""};
+link0[] = {0,8};
+link1[] = {1,10};
+link2[] = {2,3};
+link3[] = {2,4};
+link4[] = {2,5};
+link5[] = {2,14};
+link6[] = {2,15};
+link7[] = {2,18};
+link8[] = {3,1};
+link9[] = {4,6};
+link10[] = {5,7};
+link11[] = {6,10};
+link12[] = {7,10};
+link13[] = {8,2};
+link14[] = {9,11};
+link15[] = {10,20};
+link16[] = {11,12};
+link17[] = {12,13};
+link18[] = {13,2};
+link19[] = {14,17};
+link20[] = {15,16};
+link21[] = {18,19};
+link22[] = {20,21};
+link23[] = {20,22};
+link24[] = {21,9};
+link25[] = {22,23};
+link26[] = {23,18};
+globals[] = {0.000000,0,0,0,0,640,480,1,125,6316128,1,-855.368713,281.158936,904.118713,-425.804138,858,1004,1};
+window[] = {2,-1,-1,-1,-1,1057,208,1648,208,3,876};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "ambientCombat";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"BIS_A = false;" \n
+                         "BIS_B = false;" \n
+                         "BIS_C = false;" \n
+                         "" \n
+                         "//revealing truck by pressing ""T"" key" \n
+                         "_nic = execVM ""reveal.sqf"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="nothing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "select_where_to">*/
+                class select_where_to
+                {
+                        name = "select_where_to";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"BIS_selectLocation = selectRandom [""BIS_mortar02"",""BIS_mortar03""];" \n
+                         "" \n
+                         "switch (BIS_selectLocation) do" \n
+                         "{" \n
+                         "" \n
+                         "  case ""BIS_mortar02"":" \n
+                         "  {" \n
+                         "	_nic = execVM ""TruckPaths\BIS_CSATTruck_Path01_02.sqf"";" \n
+                         "" \n
+                         "  };" \n
+                         "" \n
+                         "  case ""BIS_mortar03"":" \n
+                         "  {" \n
+                         "	_nic = execVM ""TruckPaths\BIS_CSATTruck_Path01_03.sqf"";" \n
+                         "  };" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "reach_position">*/
+                                class reach_position
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="nothing_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_CSAT_Truck01 distance getMarkerPos BIS_selectLocation < 30"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "nothing">*/
+                class nothing
+                {
+                        name = "nothing";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"BIS_mortarDone = false;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "truck_dead">*/
+                                class truck_dead
+                                {
+                                        itemno = 15;
+                                        priority = 2.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_CSAT_Truck01"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Jets_comming">*/
+                                class Jets_comming
+                                {
+                                        itemno = 14;
+                                        priority = 1.000000;
+                                        to="END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_jetComming"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "knows_about__pla">*/
+                                class knows_about__pla
+                                {
+                                        itemno = 18;
+                                        priority = 1.000000;
+                                        to="retreat_to_base";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"driver BIS_CSAT_truck01 knowsAbout player > 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "is_on_03">*/
+                                class is_on_03
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="select_where_to_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_CSAT_Truck01 distance getMarkerPos ""BIS_mortar03"" < 100;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "is_on_02">*/
+                                class is_on_02
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="select_where_to_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_CSAT_Truck01 distance getMarkerPos ""BIS_mortar02"" < 100;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "is_on_01">*/
+                                class is_on_01
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="select_where_to";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_CSAT_Truck01 distance getMarkerPos ""BIS_mortar01"" < 100;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "select_where_to_1">*/
+                class select_where_to_1
+                {
+                        name = "select_where_to_1";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"BIS_selectLocation = selectRandom [""BIS_mortar01"",""BIS_mortar03""];" \n
+                         "" \n
+                         "switch (BIS_selectLocation) do" \n
+                         "{" \n
+                         "" \n
+                         "  case ""BIS_mortar01"":" \n
+                         "  {" \n
+                         "	_nic = execVM ""TruckPaths\BIS_CSATTruck_Path02_01.sqf"";" \n
+                         "  };" \n
+                         "" \n
+                         "  case ""BIS_mortar03"":" \n
+                         "  {" \n
+                         "	_nic = execVM ""TruckPaths\BIS_CSATTruck_Path02_03.sqf"";" \n
+                         "  };" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "reach_position">*/
+                                class reach_position
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="nothing_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_CSAT_Truck01 distance getMarkerPos BIS_selectLocation < 30"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "select_where_to_2">*/
+                class select_where_to_2
+                {
+                        name = "select_where_to_2";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"BIS_selectLocation = selectRandom [""BIS_mortar01"",""BIS_mortar02""];" \n
+                         "" \n
+                         "switch (BIS_selectLocation) do" \n
+                         "{" \n
+                         "" \n
+                         "  case ""BIS_mortar01"":" \n
+                         "  {" \n
+                         "	_nic = execVM ""TruckPaths\BIS_CSATTruck_Path03_01.sqf"";" \n
+                         "  };" \n
+                         "" \n
+                         "  case ""BIS_mortar02"":" \n
+                         "  {" \n
+                         "	_nic = execVM ""TruckPaths\BIS_CSATTruck_Path03_02.sqf"";" \n
+                         "  };" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "reach_position">*/
+                                class reach_position
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="nothing_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_CSAT_Truck01 distance getMarkerPos BIS_selectLocation < 30"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Prepare_and_fire">*/
+                class Prepare_and_fire
+                {
+                        name = "Prepare_and_fire";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn " \n
+                         "{" \n
+                         "" \n
+                         "sleep (30 + random 60);" \n
+                         "[BIS_CSAT_Mortar01] execVM ""mortarFire.sqf"";" \n
+                         "" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "fire_done">*/
+                                class fire_done
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="nothing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_mortarDone"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END_1">*/
+                class END_1
+                {
+                        name = "END_1";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "retreat_to_base">*/
+                class retreat_to_base
+                {
+                        name = "retreat_to_base";
+                        itemno = 19;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn " \n
+                         "{" \n
+                         "	[""02_Spec_MortarTruckToSafe""] spawn BIS_fnc_missionConversations;" \n
+                         "	driver BIS_CSAT_Truck01 move getMarkerPos ""BIS_CSAT_Spec_RetreatTruckWP"";" \n
+                         "	waitUntil {unitReady driver BIS_CSAT_Truck01};" \n
+                         "	{_x leaveVehicle BIS_CSAT_Truck01} foreach crew BIS_CSAT_Truck01;" \n
+                         "	BIS_Mortar01Gunner leaveVehicle BIS_CSAT_Mortar01;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "nothing_1">*/
+                class nothing_1
+                {
+                        name = "nothing_1";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "knows_about__pla">*/
+                                class knows_about__pla
+                                {
+                                        itemno = 18;
+                                        priority = 1.000000;
+                                        to="retreat_to_base";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"driver BIS_CSAT_truck01 knowsAbout player > 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="Prepare_and_fire";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "END",
+                "END_1",
+                "retreat_to_base",
+        };
+};
+/*%FSM</COMPILE>*/

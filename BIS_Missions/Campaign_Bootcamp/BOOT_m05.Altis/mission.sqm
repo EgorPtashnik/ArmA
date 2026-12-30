@@ -1,0 +1,4892 @@
+version=53;
+class EditorData
+{
+	moveGridStep=1;
+	angleGridStep=0.2617994;
+	scaleGridStep=1;
+	autoGroupingDist=10;
+	toggles=1;
+	class ItemIDProvider
+	{
+		nextID=252;
+	};
+	class MarkerIDProvider
+	{
+		nextID=28;
+	};
+	class Camera
+	{
+		pos[]={11548.688,-5.774313,10495.915};
+		dir[]={0.59177864,-0.12748891,0.79596704};
+		up[]={0.076063693,0.99183977,0.10230886};
+		aside[]={0.8025139,1.5592377e-007,-0.59664661};
+	};
+};
+binarizationWanted=0;
+addons[]=
+{
+	"A3_Ui_F",
+	"A3_Air_F_EPB_Heli_Light_03",
+	"A3_Soft_F_MRAP_01",
+	"A3_Structures_F_Mil_Fortification",
+	"A3_Structures_F_Mil_Helipads",
+	"A3_Structures_F_Mil_Shelters",
+	"A3_Structures_F_Mil_BagFence",
+	"A3_Structures_F_Items_Vessels",
+	"A3_Structures_F_Civ_Camping",
+	"A3_Structures_F_EPA_Mil_Scrapyard",
+	"A3_Structures_F_Civ_Constructions",
+	"A3_Structures_F_Civ_InfoBoards",
+	"A3_Structures_F_Items_Electronics",
+	"A3_Soft_F_Beta_MRAP_03",
+	"A3_Soft_F_Beta_Truck_02",
+	"A3_Structures_F_Civ_Garbage",
+	"A3_Structures_F_Civ_Market",
+	"A3_Soft_F_Beta_Truck_01",
+	"A3_Structures_F_EPA_Civ_Constructions",
+	"A3_Air_F_Beta_Heli_Attack_02",
+	"A3_Characters_F",
+	"A3_Air_F_Heli_Light_01",
+	"A3_Modules_F_GroupModifiers",
+	"A3_Air_F_EPC_Plane_CAS_02",
+	"A3_Modules_F_Effects",
+	"A3_Modules_F"
+};
+class AddonsMetaData
+{
+	class List
+	{
+		items=12;
+		class Item0
+		{
+			className="A3_Ui_F";
+			name="Arma 3 - User Interface";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item1
+		{
+			className="A3_Air_F_EPB";
+			name="Arma 3 Adapt Episode - Aircraft";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item2
+		{
+			className="A3_Soft_F";
+			name="Arma 3 Alpha - Unarmored Land Vehicles";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item3
+		{
+			className="A3_Structures_F_Mil";
+			name="Arma 3 - Military Buildings and Structures";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item4
+		{
+			className="A3_Structures_F";
+			name="Arma 3 - Buildings and Structures";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item5
+		{
+			className="A3_Structures_F_EPA";
+			name="Arma 3 Survive Episode - Buildings and Structures";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item6
+		{
+			className="A3_Soft_F_Beta";
+			name="Arma 3 Beta - Unarmored Land Vehicles";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item7
+		{
+			className="A3_Air_F_Beta";
+			name="Arma 3 Beta - Aircraft";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item8
+		{
+			className="A3_Characters_F";
+			name="Arma 3 Alpha - Characters and Clothing";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item9
+		{
+			className="A3_Air_F";
+			name="Arma 3 Alpha - Aircraft";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item10
+		{
+			className="A3_Modules_F";
+			name="Arma 3 Alpha - Scripted Modules";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item11
+		{
+			className="A3_Air_F_EPC";
+			name="Arma 3 Win Episode - Aircraft";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+	};
+};
+randomSeed=11120539;
+class ScenarioData
+{
+	author="vaclav.kerber";
+};
+class Intro
+{
+	class Intel
+	{
+		timeOfChanges=1800.0002;
+		startWeather=0.30000001;
+		startWind=0.1;
+		startWaves=0.1;
+		forecastWeather=0.30000001;
+		forecastWind=0.1;
+		forecastWaves=0.1;
+		forecastLightnings=0.1;
+		year=2035;
+		month=7;
+		day=6;
+		hour=12;
+		minute=0;
+		startFogBase=0.001;
+		forecastFogBase=0.001;
+		startFogDecay=0.0049999999;
+		forecastFogDecay=0.0049999999;
+	};
+};
+class Mission
+{
+	class Intel
+	{
+		briefingName="@STR_A3_BOOT_m05_Mission_Name";
+		startWeather=0.75;
+		startWind=0.099999994;
+		startRain=0.25;
+		startLightnings=1;
+		startWaves=0.099999994;
+		forecastWeather=0.75;
+		forecastWind=0.099999994;
+		forecastWaves=0.099999994;
+		forecastRain=0.25;
+		forecastLightnings=1;
+		rainForced=1;
+		lightningsForced=1;
+		wavesForced=1;
+		windForced=1;
+		year=2034;
+		day=17;
+		hour=19;
+		minute=15;
+		startFogBase=0.001;
+		forecastFogBase=0.001;
+		startFogDecay=0.0049999999;
+		forecastFogDecay=0.0049999999;
+	};
+	class Entities
+	{
+		items=167;
+		class Item0
+		{
+			dataType="Marker";
+			position[]={3293.4741,2.2652965,12961.049};
+			name="BIS_investigate";
+			text="BIS_investigate";
+			type="Empty";
+			id=0;
+		};
+		class Item1
+		{
+			dataType="Marker";
+			position[]={3295.3418,2.271368,12959.333};
+			name="BIS_lacey_pos1";
+			type="Empty";
+			a=0.5;
+			b=0.5;
+			angle=314.86166;
+			id=1;
+		};
+		class Item2
+		{
+			dataType="Marker";
+			position[]={3286.0637,2.2284033,12962.047};
+			name="BIS_abusivePos";
+			type="Empty";
+			a=0.5;
+			b=0.5;
+			angle=173.98196;
+			id=2;
+		};
+		class Item3
+		{
+			dataType="Marker";
+			position[]={3297.3755,2.2795026,12957.634};
+			name="BIS_adams_pos1";
+			type="Empty";
+			a=0.5;
+			b=0.5;
+			angle=312.89255;
+			id=3;
+		};
+		class Item4
+		{
+			dataType="Marker";
+			position[]={4403.9453,95.285393,13383.573};
+			name="BIS_lacey_pos2";
+			type="Empty";
+			a=0.5;
+			b=0.5;
+			angle=229.548;
+			id=4;
+		};
+		class Item5
+		{
+			dataType="Marker";
+			position[]={4402.2339,95.263039,13383.478};
+			name="BIS_adams_pos2";
+			type="Empty";
+			a=0.5;
+			b=0.5;
+			angle=229.548;
+			id=5;
+		};
+		class Item6
+		{
+			dataType="Marker";
+			position[]={3290.0481,2.2617433,12969.307};
+			name="BIS_shadow1_pos";
+			type="Empty";
+			a=0.5;
+			b=0.5;
+			angle=182.2251;
+			id=6;
+		};
+		class Item7
+		{
+			dataType="Marker";
+			position[]={3290.9048,2.2528381,12961.008};
+			name="BIS_truckD_pos";
+			type="Empty";
+			a=0.5;
+			b=0.5;
+			angle=348.93546;
+			id=7;
+		};
+		class Item8
+		{
+			dataType="Marker";
+			position[]={3518.1311,7.5521727,13116.112};
+			name="BIS_AAF_area_1";
+			markerType="ELLIPSE";
+			type="Empty";
+			colorName="ColorGUER";
+			fillName="FDiagonal";
+			a=200;
+			b=300;
+			angle=264.7485;
+			id=8;
+		};
+		class Item9
+		{
+			dataType="Marker";
+			position[]={7374.6958,33.896324,12369.398};
+			name="BIS_AAF_size_3";
+			type="group_0";
+			id=9;
+		};
+		class Item10
+		{
+			dataType="Marker";
+			position[]={6013.9238,108.5257,12804.897};
+			name="BIS_check";
+			text="@STR_A3_BOOT_m04_Marker_BIS_check_text";
+			type="n_inf";
+			colorName="ColorGUER";
+			id=10;
+			atlOffset=7.6293945e-006;
+		};
+		class Item11
+		{
+			dataType="Marker";
+			position[]={6013.8911,108.54235,12807.945};
+			name="BIS_size_2";
+			type="group_1";
+			colorName="ColorGUER";
+			id=11;
+		};
+		class Item12
+		{
+			dataType="Marker";
+			position[]={7374.6504,33.69096,12368.41};
+			name="BIS_start";
+			type="n_motor_inf";
+			colorName="ColorGUER";
+			a=0.75;
+			b=0.75;
+			id=12;
+		};
+		class Item13
+		{
+			dataType="Marker";
+			position[]={3494.1165,2.7091651,13232.407};
+			name="BIS_AAF";
+			type="n_inf";
+			colorName="ColorGUER";
+			a=1.5;
+			b=1.5;
+			angle=0.99999964;
+			id=13;
+		};
+		class Item14
+		{
+			dataType="Marker";
+			position[]={3648.8127,10.20478,13131.021};
+			name="BIS_NATO";
+			type="b_inf";
+			a=1.5;
+			b=1.5;
+			id=14;
+		};
+		class Item15
+		{
+			dataType="Marker";
+			position[]={3494.9338,2.6226537,13237.334};
+			name="BIS_AAF_size_1";
+			type="group_3";
+			a=1.5;
+			b=1.5;
+			angle=0.99999964;
+			id=15;
+		};
+		class Item16
+		{
+			dataType="Marker";
+			position[]={3648.5945,10.182254,13134.851};
+			name="BIS_AAF_size_2";
+			type="group_1";
+			a=1.5;
+			b=1.5;
+			angle=358.99985;
+			id=16;
+		};
+		class Item17
+		{
+			dataType="Marker";
+			position[]={3270.488,2.1826038,12969.003};
+			name="BIS_meeting";
+			type="flag_Altis";
+			id=17;
+		};
+		class Item18
+		{
+			dataType="Marker";
+			position[]={3285.7681,2.2346704,12967.715};
+			name="BIS_meetingText";
+			text="@STR_A3_BOOT_m04_Marker_BIS_meeting_text";
+			type="mil_dot";
+			colorName="ColorGUER";
+			a=0;
+			b=0;
+			id=18;
+		};
+		class Item19
+		{
+			dataType="Marker";
+			position[]={3248.6907,9.8694229,12990.388};
+			name="BIS_mrk_warning";
+			type="mil_warning";
+			colorName="ColorRed";
+			a=0.5;
+			b=0.5;
+			id=19;
+		};
+		class Item20
+		{
+			dataType="Marker";
+			position[]={6001.9697,108.75558,12817.135};
+			name="BIS_mrk_warning_1";
+			type="mil_warning";
+			colorName="ColorRed";
+			a=0.5;
+			b=0.5;
+			id=20;
+		};
+		class Item21
+		{
+			dataType="Marker";
+			position[]={3782.3855,20.151493,13043.326};
+			name="BIS_cordon";
+			markerType="ELLIPSE";
+			type="Empty";
+			colorName="ColorEAST";
+			fillName="Border";
+			a=1000;
+			b=1000;
+			drawBorder=1;
+			id=21;
+		};
+		class Item22
+		{
+			dataType="Marker";
+			position[]={7389.5176,33.689526,12351.588};
+			name="BIS_briefingCenter";
+			text="BIS_briefingCenter";
+			type="Empty";
+			id=22;
+		};
+		class Item23
+		{
+			dataType="Marker";
+			position[]={6737.6411,77.489502,12705.028};
+			name="BIS_reinf";
+			type="b_inf";
+			colorName="ColorWEST";
+			angle=359.73218;
+			id=23;
+		};
+		class Item24
+		{
+			dataType="Marker";
+			position[]={6723.0942,84.33519,12654.306};
+			name="BIS_heli";
+			type="b_air";
+			colorName="ColorWEST";
+			angle=180.32237;
+			id=24;
+		};
+		class Item25
+		{
+			dataType="Marker";
+			position[]={6790.9531,75.189209,12661.492};
+			name="BIS_fly";
+			type="mil_arrow";
+			colorName="ColorWEST";
+			angle=110.5947;
+			id=25;
+		};
+		class Item26
+		{
+			dataType="Marker";
+			position[]={6737.6875,77.507187,12707.683};
+			name="BIS_AAF_size_5";
+			type="group_0";
+			a=1.5;
+			b=1.5;
+			angle=358.73224;
+			id=26;
+		};
+		class Item27
+		{
+			dataType="Marker";
+			position[]={7410.8311,34.447449,12364.03};
+			name="BIS_smoke";
+			text="BIS_smoke";
+			type="Empty";
+			id=27;
+		};
+		class Item28
+		{
+			dataType="Trigger";
+			position[]={3774.9795,14.348866,13130.926};
+			class Attributes
+			{
+				condition="BIS_sequenceStarted";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				type="SWITCH";
+			};
+			id=28;
+			type="EmptyDetector";
+			atlOffset=9.5367432e-007;
+		};
+		class Item29
+		{
+			dataType="Trigger";
+			position[]={3297.0127,2.2773559,12954.965};
+			class Attributes
+			{
+				name="BIS_incidentTrig";
+				text="BIS_incidentTrig";
+				sizeA=20;
+				sizeB=20;
+				interuptable=1;
+				repeatable=1;
+			};
+			id=29;
+			type="EmptyDetector";
+		};
+		class Item30
+		{
+			dataType="Trigger";
+			position[]={7394.0283,34.507347,12358.647};
+			class Attributes
+			{
+				condition="BIS_getIn";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				type="SWITCH";
+			};
+			id=30;
+			type="EmptyDetector";
+		};
+		class Item31
+		{
+			dataType="Trigger";
+			position[]={3980.1616,33.693943,13331.374};
+			class Attributes
+			{
+				condition="BIS_allOut";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				type="SWITCH";
+			};
+			id=31;
+			type="EmptyDetector";
+		};
+		class Item32
+		{
+			dataType="Trigger";
+			position[]={3741.4663,18.733526,13002.292};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger, ""BIS_hospital""] call BIS_fnc_saveScene";
+				interuptable=1;
+			};
+			id=32;
+			type="EmptyDetector";
+		};
+		class Item33
+		{
+			dataType="Trigger";
+			position[]={7058.3926,67.746117,12500.583};
+			angle=0.27663988;
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger, ""BIS_start"", false] call BIS_fnc_saveScene";
+				sizeA=500;
+				sizeB=250;
+				interuptable=1;
+			};
+			id=33;
+			type="EmptyDetector";
+		};
+		class Item34
+		{
+			dataType="Trigger";
+			position[]={3526.9324,9.7546997,12827.937};
+			angle=2.0798628;
+			class Attributes
+			{
+				name="BIS_testTrig";
+				condition="true";
+				onActivation="[thisTrigger, ""BIS_route""] call BIS_fnc_saveScene";
+				sizeA=150;
+				interuptable=1;
+			};
+			id=34;
+			type="EmptyDetector";
+		};
+		class Item35
+		{
+			dataType="Trigger";
+			position[]={3294.5955,2.2677906,12957.46};
+			angle=-0.19191989;
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger, ""BIS_incident""] call BIS_fnc_saveScene";
+				sizeA=100;
+				interuptable=1;
+			};
+			id=35;
+			type="EmptyDetector";
+		};
+		class Item36
+		{
+			dataType="Trigger";
+			position[]={3363.3391,3.7413881,13156.32};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger, ""BIS_heliFlyover""] call BIS_fnc_saveScene";
+				interuptable=1;
+			};
+			id=36;
+			type="EmptyDetector";
+		};
+		class Item37
+		{
+			dataType="Trigger";
+			position[]={1434.7672,0.017974854,12215.91};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger, ""BIS_planeFlyby""] call BIS_fnc_saveScene";
+				sizeA=100;
+				sizeB=100;
+				interuptable=1;
+			};
+			id=37;
+			type="EmptyDetector";
+			atlOffset=180.09906;
+		};
+		class Item38
+		{
+			dataType="Trigger";
+			position[]={7395.4717,33.861683,12351.028};
+			class Attributes
+			{
+				name="BIS_AO1";
+				text="BIS_AO1";
+				sizeA=100;
+				sizeB=100;
+				interuptable=1;
+				repeatable=1;
+				activationType="NOT PRESENT";
+			};
+			id=38;
+			type="EmptyDetector";
+		};
+		class Item39
+		{
+			dataType="Trigger";
+			position[]={3980.1294,33.291447,13316.132};
+			class Attributes
+			{
+				name="BIS_AO2";
+				text="BIS_AO2";
+				sizeA=70;
+				sizeB=70;
+				interuptable=1;
+				repeatable=1;
+				activationType="NOT PRESENT";
+			};
+			id=39;
+			type="EmptyDetector";
+		};
+		class Item40
+		{
+			dataType="Trigger";
+			position[]={6009.0674,108.63255,12812.289};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger, ""BIS_Checkpoint""] call BIS_fnc_saveScene";
+				interuptable=1;
+			};
+			id=40;
+			type="EmptyDetector";
+		};
+		class Item41
+		{
+			dataType="Trigger";
+			position[]={3975.9329,33.155369,13312.109};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger,""BIS_FUP""] call BIS_fnc_saveScene; ";
+				sizeA=15;
+				sizeB=15;
+				interuptable=1;
+			};
+			id=41;
+			type="EmptyDetector";
+		};
+		class Item42
+		{
+			dataType="Trigger";
+			position[]={3522.8804,8.7612753,12802.264};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger,""BIS_Dead02""] call BIS_fnc_saveScene; ";
+				sizeA=2;
+				sizeB=2;
+				interuptable=1;
+			};
+			id=42;
+			type="EmptyDetector";
+		};
+		class Item43
+		{
+			dataType="Trigger";
+			position[]={3492.571,7.4062467,12798.459};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger,""BIS_Dead01""] call BIS_fnc_saveScene; ";
+				sizeA=2;
+				sizeB=2;
+				interuptable=1;
+			};
+			id=43;
+			type="EmptyDetector";
+		};
+		class Item44
+		{
+			dataType="Trigger";
+			position[]={3411.7249,2.2363067,12879.214};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger,""BIS_Dead03""] call BIS_fnc_saveScene; ";
+				sizeA=2;
+				sizeB=2;
+				interuptable=1;
+			};
+			id=44;
+			type="EmptyDetector";
+		};
+		class Item45
+		{
+			dataType="Trigger";
+			position[]={3424.4224,2.8089113,12924.009};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger,""BIS_Dead04""] call BIS_fnc_saveScene; ";
+				sizeA=2;
+				sizeB=2;
+				interuptable=1;
+			};
+			id=45;
+			type="EmptyDetector";
+		};
+		class Item46
+		{
+			dataType="Trigger";
+			position[]={3418.1973,2.6454527,12931.818};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger,""BIS_Dead05""] call BIS_fnc_saveScene; ";
+				sizeA=2;
+				sizeB=2;
+				interuptable=1;
+			};
+			id=46;
+			type="EmptyDetector";
+		};
+		class Item47
+		{
+			dataType="Trigger";
+			position[]={3426.3779,2.9912257,12930.726};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger,""BIS_Dead06""] call BIS_fnc_saveScene; ";
+				sizeA=2;
+				sizeB=2;
+				interuptable=1;
+			};
+			id=47;
+			type="EmptyDetector";
+		};
+		class Item48
+		{
+			dataType="Trigger";
+			position[]={3294.9897,2.2698913,12957.458};
+			angle=1.3788834;
+			class Attributes
+			{
+				name="BIS_AO3";
+				text="BIS_AO3";
+				sizeB=100;
+				interuptable=1;
+				repeatable=1;
+				activationType="NOT PRESENT";
+			};
+			id=48;
+			type="EmptyDetector";
+		};
+		class Item49
+		{
+			dataType="Trigger";
+			position[]={3358.3496,2.1928265,12973.315};
+			class Attributes
+			{
+				condition="BIS_truckArrived";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				type="SWITCH";
+			};
+			id=49;
+			type="EmptyDetector";
+		};
+		class Item50
+		{
+			dataType="Trigger";
+			position[]={9603.4502,26.121447,12615.168};
+			class Attributes
+			{
+				condition="BIS_CSATReturn";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				type="SWITCH";
+			};
+			id=50;
+			type="EmptyDetector";
+		};
+		class Item51
+		{
+			dataType="Trigger";
+			position[]={7370,33.317436,12346.901};
+			class Attributes
+			{
+				condition="BIS_meet";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				type="SWITCH";
+			};
+			id=51;
+			type="EmptyDetector";
+		};
+		class Item52
+		{
+			dataType="Trigger";
+			position[]={7399.1509,31.832125,12336.839};
+			class Attributes
+			{
+				condition="BIS_wave1";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				type="SWITCH";
+			};
+			id=52;
+			type="EmptyDetector";
+		};
+		class Item53
+		{
+			dataType="Trigger";
+			position[]={4389.7788,92.99836,13370.341};
+			class Attributes
+			{
+				condition="true";
+				onActivation="[thisTrigger, ""BIS_ending""] call BIS_fnc_saveScene";
+				interuptable=1;
+			};
+			id=53;
+			type="EmptyDetector";
+		};
+		class Item54
+		{
+			dataType="Trigger";
+			position[]={3720.7151,23.770554,12032.671};
+			class Attributes
+			{
+				condition="BIS_tracers1";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				repeatable=1;
+			};
+			id=54;
+			type="EmptyDetector";
+		};
+		class Item55
+		{
+			dataType="Trigger";
+			position[]={3051.769,6.8537121,12403.982};
+			class Attributes
+			{
+				condition="BIS_tracers2";
+				sizeA=0;
+				sizeB=0;
+				interuptable=1;
+				repeatable=1;
+			};
+			id=55;
+			type="EmptyDetector";
+		};
+		class Item56
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3727.7014,20.410261,12981.888};
+				angles[]={-0,0.49392119,6.2826972};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="this setPosATL [3729.78,12974.7,19.4637]; this setVariable [""BIS_fnc_saveScene_exclude"", true]";
+			};
+			id=56;
+			type="I_Heli_light_03_F";
+			atlOffset=1.9073486e-006;
+		};
+		class Item57
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4001.8789,36.620564,13323.694};
+				angles[]={6.2206001,3.5632644,0.06258551};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				init="clearMagazineCargo this; clearWeaponCargo this; clearItemCargo this; clearBackpackCargo this; this engineOn true";
+				name="BIS_truck";
+			};
+			id=57;
+			type="B_MRAP_01_F";
+		};
+		class Item58
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6036.6426,109.35629,12808.442};
+				angles[]={6.2605233,1.5707964,0.019996032};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=58;
+			type="Land_HBarrier_3_F";
+			atlOffset=0.00038909912;
+		};
+		class Item59
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={5986.3037,108.82672,12808.81};
+				angles[]={6.2738566,5.497787,6.2738566};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=59;
+			type="Land_HelipadCircle_F";
+		};
+		class Item60
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6030.7534,109.28481,12801.347};
+				angles[]={6.2818484,5.497787,6.2805333};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=60;
+			type="Land_HBarrier_3_F";
+			atlOffset=2.2888184e-005;
+		};
+		class Item61
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6003.2988,109.31733,12782.752};
+				angles[]={0.015998369,0,6.2658563};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=61;
+			type="Land_HBarrier_3_F";
+			atlOffset=0.00022888184;
+		};
+		class Item62
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6009.0176,109.23981,12782.722};
+				angles[]={6.2805333,0,0.0013372133};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=62;
+			type="Land_HBarrier_5_F";
+			atlOffset=0.008102417;
+		};
+		class Item63
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6006.4326,109.63597,12790.383};
+				angles[]={0.0013372133,0,6.2765174};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=63;
+			type="CamoNet_INDP_open_F";
+			atlOffset=3.0517578e-005;
+		};
+		class Item64
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6019.2432,108.91038,12790.022};
+				angles[]={6.2805333,5.497787,6.2818484};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=64;
+			type="Land_BagFence_Round_F";
+			atlOffset=-7.6293945e-006;
+		};
+		class Item65
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6016.9092,109.28692,12787.782};
+				angles[]={6.2791886,5.497787,6.2818484};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=65;
+			type="Land_HBarrier_3_F";
+			atlOffset=0.00036621094;
+		};
+		class Item66
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6012.5215,109.27795,12783.638};
+				angles[]={6.2805333,5.497787,6.2791886};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=66;
+			type="Land_HBarrier_3_F";
+			atlOffset=-0.0015411377;
+		};
+		class Item67
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6033.1904,109.26196,12803.784};
+				angles[]={0.0039967569,5.497787,6.276526};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=67;
+			type="Land_HBarrier_3_F";
+			atlOffset=3.0517578e-005;
+		};
+		class Item68
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={5997.4795,109.45956,12785.047};
+				angles[]={0.015994642,0.87266463,6.2352238};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=68;
+			type="Land_HBarrier_3_F";
+			atlOffset=0.0010223389;
+		};
+		class Item69
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6035.2427,109.53295,12815.831};
+				angles[]={6.2551923,0.78539819,0.017332481};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=69;
+			type="Land_HBarrier_3_F";
+			atlOffset=0.00044250488;
+		};
+		class Item70
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6032.7578,109.50384,12818.248};
+				angles[]={6.249866,0.78539819,0.017329043};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=70;
+			type="Land_HBarrier_5_F";
+			atlOffset=0.00054931641;
+		};
+		class Item71
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6023.355,109.57342,12827.221};
+				angles[]={6.272521,0.78539819,0.010664274};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=71;
+			type="Land_HBarrier_5_F";
+			atlOffset=-0.0067520142;
+		};
+		class Item72
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6013.1401,109.53481,12830.181};
+				angles[]={6.2631893,5.9341192,0.0093350215};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=72;
+			type="Land_HBarrier_3_F";
+			atlOffset=0.00020599365;
+		};
+		class Item73
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6007.2632,109.35874,12826.807};
+				angles[]={0.026657995,5.497787,6.249866};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=73;
+			type="Land_HBarrier_3_F";
+			atlOffset=-0.068397522;
+		};
+		class Item74
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6019.6855,109.22538,12784.142};
+				angles[]={6.2791886,5.497787,6.2818484};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=74;
+			type="Land_Razorwire_F";
+			atlOffset=-7.6293945e-006;
+		};
+		class Item75
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6037.2441,109.20162,12800.698};
+				angles[]={0.0026520467,5.497787,6.276526};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=75;
+			type="Land_Razorwire_F";
+			atlOffset=5.3405762e-005;
+		};
+		class Item76
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6040.9653,109.50191,12812.561};
+				angles[]={6.2551947,4.712389,0.018663859};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=76;
+			type="Land_Razorwire_F";
+			atlOffset=0.00042724609;
+		};
+		class Item77
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6036.7866,109.6452,12820.956};
+				angles[]={6.2618566,0.78539819,0.0053377044};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=77;
+			type="Land_Razorwire_F";
+			atlOffset=0.00018310547;
+		};
+		class Item78
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6007.6558,109.236,12777.566};
+				angles[]={6.2805333,0,6.2658563};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=78;
+			type="Land_Razorwire_F";
+			atlOffset=-0.0021591187;
+		};
+		class Item79
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={5995.7871,109.38316,12780.397};
+				angles[]={6.2498641,0.69813168,0.0013372133};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=79;
+			type="Land_Razorwire_F";
+			atlOffset=0.00042724609;
+		};
+		class Item80
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6006.7998,109.47657,12832.431};
+				angles[]={6.2658529,5.497787,0.010664274};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=80;
+			type="Land_Razorwire_F";
+			atlOffset=0.00016021729;
+		};
+		class Item81
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6018.3154,109.61497,12834.793};
+				angles[]={6.272521,0,0.010664274};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=81;
+			type="Land_Razorwire_F";
+			atlOffset=8.392334e-005;
+		};
+		class Item82
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6029.313,109.16085,12814.866};
+				angles[]={6.2525272,0,0.022664838};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=82;
+			type="Land_WaterBarrel_F";
+		};
+		class Item83
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6032.2251,109.33894,12814.86};
+				angles[]={6.2525272,0.95993108,0.019999012};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=83;
+			type="Land_WaterTank_F";
+		};
+		class Item84
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6008.1045,108.91936,12787.936};
+				angles[]={0.0013372133,0,6.2805333};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=84;
+			type="Land_CampingTable_F";
+		};
+		class Item85
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6007.5859,109.01642,12788.258};
+				angles[]={0.0013372133,0,6.2805333};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=85;
+			type="Land_CampingChair_V1_F";
+		};
+		class Item86
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6008.7026,109.01355,12788.177};
+				angles[]={0.0013372133,0,6.2805333};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=86;
+			type="Land_CampingChair_V1_F";
+		};
+		class Item87
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6028.5239,109.31113,12817.787};
+				angles[]={6.2458687,0.95993108,0.022662206};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=87;
+			type="Land_PaperBox_closed_F";
+			atlOffset=0.00064849854;
+		};
+		class Item88
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6023.5742,108.81863,12812.26};
+				angles[]={6.2805333,4.4505897,6.2778587};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=88;
+			type="Land_Pallets_F";
+		};
+		class Item89
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6004.8745,109.48315,12788.661};
+				angles[]={6.2765174,4.0142574,0.0013372133};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=89;
+			type="MapBoard_altis_F";
+		};
+		class Item90
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6031.231,108.93645,12813.013};
+				angles[]={6.2525272,0.78539819,0.019999012};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=90;
+			type="Land_Portable_generator_F";
+		};
+		class Item91
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6026.5308,109.314,12819.074};
+				angles[]={6.2458687,0.2617994,0.022662206};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=91;
+			type="Land_PaperBox_closed_F";
+			atlOffset=0.00064086914;
+		};
+		class Item92
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={7353.895,37.37484,12363.776};
+				angles[]={6.233892,5.5173874,6.2299018};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="clearMagazineCargo this; clearWeaponCargo this; clearItemCargo this; clearBackpackCargo this; this setDamage 0.7; this setHitPointDamage [""HitRFWheel"", 1]; this setVelocity [0,0,-1]; this allowDamage false";
+			};
+			id=92;
+			type="I_MRAP_03_hmg_F";
+		};
+		class Item93
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={7364.5278,36.140347,12348.308};
+				angles[]={6.223258,5.3175001,6.2711902};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="clearMagazineCargo this; clearWeaponCargo this; clearItemCargo this; clearBackpackCargo this; this setDamage 0.7; this allowDamage false";
+			};
+			id=93;
+			type="I_Truck_02_covered_F";
+		};
+		class Item94
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={7381.9702,34.771587,12330.563};
+				angles[]={6.2259145,5.786027,6.2645216};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="clearMagazineCargo this; clearWeaponCargo this; clearItemCargo this; clearBackpackCargo this; this allowDamage false";
+			};
+			id=94;
+			type="I_Truck_02_covered_F";
+		};
+		class Item95
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={7391.2266,31.408861,12308.161};
+				angles[]={6.2818484,1.6580628,6.2392135};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=95;
+			type="Land_Garbage_square3_F";
+			atlOffset=5.3405762e-005;
+		};
+		class Item96
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={7386.9868,31.845026,12307.123};
+				angles[]={0.033321146,5.8468528,6.2113094};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=96;
+			type="Land_JunkPile_F";
+			atlOffset=0.00088119507;
+		};
+		class Item97
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={7376.1182,32.759533,12308.93};
+				angles[]={6.2046795,0.87266463,0.045303639};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=97;
+			type="Land_CratesShabby_F";
+			atlOffset=0.0031528473;
+		};
+		class Item98
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3973.2776,35.126465,13310.303};
+				angles[]={6.2152901,2.3561945,0.069222413};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				init="clearMagazineCargo this; clearWeaponCargo this; clearItemCargo this; clearBackpackCargo this; this lock true";
+				name="BIS_truck_1";
+			};
+			id=98;
+			type="B_Truck_01_covered_F";
+		};
+		class Item99
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3288.5032,3.3428102,12971.401};
+				angles[]={6.2791886,1.1696835,0.0066682254};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+			};
+			id=99;
+			type="Land_PortableLight_double_F";
+			atlOffset=-9.2506409e-005;
+		};
+		class Item100
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3288.6577,2.6233766,12972.449};
+				angles[]={6.2791886,4.2870522,0.0066682254};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=100;
+			type="Land_Portable_generator_F";
+		};
+		class Item101
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3294.2876,2.698272,12967.705};
+				angles[]={6.2791886,0,0.0026520467};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+			};
+			id=101;
+			type="MetalBarrel_burning_F";
+		};
+		class Item102
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3260.1592,5.1964073,12934.788};
+				angles[]={0.0016194459,1.4784755,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="this setDamage 0; this allowDamage false; this setPosATL [getPosATL this select 0, getPosATL this select 1, 0.00186992]; this setVariable [""BIS_fnc_saveScene_init"", {this setDamage 0; this allowDamage false; clearMagazineCargo this; clearWeaponCargo this; clearItemCargo this; clearBackpackCargo this}]";
+			};
+			id=102;
+			type="O_Heli_Attack_02_F";
+			atlOffset=-0.023946285;
+		};
+		class Item103
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4356.6436,90.643272,13355.811};
+				angles[]={6.1874781,2.2515793,0.10758356};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="this setVariable [""BIS_fnc_saveScene_init"", {clearWeaponCargo this; clearMagazineCargo this; clearItemCargo this; clearBackpackCargo this; player action [""LightOn"", this]}]";
+			};
+			id=103;
+			type="B_Truck_01_transport_F";
+		};
+		class Item104
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4384.7266,87.177895,13329.917};
+				angles[]={6.1362519,1.4364409,0.043971907};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="this setVariable [""BIS_fnc_saveScene_init"", {clearWeaponCargo this; clearMagazineCargo this; clearItemCargo this; clearBackpackCargo this; player action [""LightOn"", this]}]";
+			};
+			id=104;
+			type="B_MRAP_01_F";
+			atlOffset=0.00051879883;
+		};
+		class Item105
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3967.4561,34.097286,13319.15};
+				angles[]={6.2272429,4.0571394,0.022664838};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+			};
+			id=105;
+			type="Land_PortableLight_double_F";
+			atlOffset=0.0019950867;
+		};
+		class Item106
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4408.1436,98.763351,13399.111};
+				angles[]={6.253859,3.8651714,0.071876638};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="this setVariable [""BIS_fnc_saveScene_init"", {clearWeaponCargo this; clearMagazineCargo this; clearItemCargo this; clearBackpackCargo this; player action [""LightOn"", this]}]";
+			};
+			id=106;
+			type="B_MRAP_01_hmg_F";
+		};
+		class Item107
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3295.8503,4.7901154,12981.697};
+				angles[]={6.1914439,2.5863338,0.086450629};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; [this, 4.14233] call BIS_fnc_setHeight";
+				name="BIS_fire2";
+			};
+			id=107;
+			type="B_MRAP_01_F";
+			atlOffset=-2.3841858e-007;
+		};
+		class Item108
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3278.447,4.4266758,12967.901};
+				angles[]={0.0013372133,6.2645707,0.0013372133};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; [this, 12.0545] call BIS_fnc_setHeight";
+				name="BIS_fire1";
+			};
+			id=108;
+			type="B_MRAP_01_F";
+			atlOffset=6.6757202e-006;
+		};
+		class Item109
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={7366.8398,33.776424,12351.25};
+						angles[]={6.2591896,3.1073318,6.1782393};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						rank="SERGEANT";
+						name="BIS_lacey";
+						isPlayer=1;
+						isPlayable=1;
+					};
+					id=110;
+					type="B_Soldier_TL_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=109;
+		};
+		class Item110
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=5;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={7365.5938,33.371124,12340.75};
+						angles[]={6.2458706,0.43715239,6.249866};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=1;
+						rank="SERGEANT";
+						init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; this setBehaviour ""SAFE""; this disableAI ""MOVE""";
+						name="BIS_adams";
+					};
+					id=112;
+					type="B_Soldier_TL_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={7368.79,33.425247,12347.3};
+					speed="LIMITED";
+					synchronizations[]={16};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					syncId=4;
+					id=113;
+					type="Move";
+				};
+				class Item2
+				{
+					dataType="Waypoint";
+					position[]={7391.6807,34.552574,12359.446};
+					expActiv="BIS_adams reveal BIS_reinf1; BIS_adams doWatch BIS_reinf1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=114;
+					type="Move";
+				};
+				class Item3
+				{
+					dataType="Waypoint";
+					position[]={7391.7202,34.55748,12359.5};
+					synchronizations[]={12};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					syncId=5;
+					id=115;
+					type="Move";
+				};
+				class Item4
+				{
+					dataType="Waypoint";
+					position[]={3361.2573,2.2130232,12982.123};
+					expActiv="BIS_adams reveal BIS_lacey; BIS_adams doWatch BIS_lacey";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=116;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=111;
+		};
+		class Item111
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=4;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4004.4436,34.558102,13323.584};
+						angles[]={6.2206001,3.5632644,0.06258551};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						rank="CORPORAL";
+						init="this setBehaviour ""CARELESS""; this disableAI ""MOVE""; this assignAsDriver BIS_truck; this moveInDriver BIS_truck";
+						name="BIS_truckD";
+					};
+					id=118;
+					type="B_Story_Protagonist_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3773.8247,14.335782,13131.793};
+					combatMode="BLUE";
+					speed="LIMITED";
+					synchronizations[]={11};
+					class Effects
+					{
+					};
+					timeoutMin=2;
+					timeoutMid=2;
+					timeoutMax=2;
+					showWP="NEVER";
+					syncId=6;
+					id=119;
+					type="Move";
+				};
+				class Item2
+				{
+					dataType="Waypoint";
+					position[]={3357.8799,2.2099738,12974.3};
+					synchronizations[]={14};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					syncId=7;
+					id=120;
+					type="Move";
+				};
+				class Item3
+				{
+					dataType="Waypoint";
+					position[]={3357.6084,2.2183886,12974.588};
+					type="GetOut";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=121;
+				};
+			};
+			class Attributes
+			{
+			};
+			id=117;
+		};
+		class Item112
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=3;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={6687.0996,143.01715,12634.305};
+						angles[]={0,2.8860321,0};
+					};
+					side="West";
+					flags=2;
+					class Attributes
+					{
+						name="BIS_heliD";
+					};
+					id=124;
+					type="B_Helipilot_F";
+					atlOffset=50.000015;
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={6687.0996,143.01715,12634.305};
+						angles[]={0,2.8860321,0};
+					};
+					side="West";
+					class Attributes
+					{
+					};
+					id=125;
+					type="B_Helipilot_F";
+					atlOffset=50.000015;
+				};
+				class Item2
+				{
+					dataType="Waypoint";
+					position[]={3984.03,34.150261,13335.4};
+					combatMode="BLUE";
+					synchronizations[]={13};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					syncId=8;
+					id=126;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=2;
+				};
+				class Links
+				{
+					items=2;
+					class Item0
+					{
+						linkID=0;
+						item0=124;
+						item1=123;
+						class CustomData
+						{
+							role=1;
+						};
+					};
+					class Item1
+					{
+						linkID=1;
+						item0=125;
+						item1=123;
+						class CustomData
+						{
+							role=2;
+							turretPath[]={0};
+						};
+					};
+				};
+			};
+			id=122;
+			atlOffset=50.000015;
+		};
+		class Item113
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6687.291,144.7251,12634.71};
+				angles[]={0,2.8860321,0};
+			};
+			side="West";
+			flags=2;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="this setBehaviour ""CARELESS""; clearMagazineCargo this; clearWeaponCargo this; clearItemCargo this; clearBackpackCargo this; {this lockCargo [_x, true]} forEach [0,1]; this allowCrewInImmobile true; this flyInHeight 0; {_x setVariable [""BIS_fnc_saveScene_exclude"", true]} forEach ([vehicle this, this] + units group this); this flyInHeight 0; BIS_heli allowDamage false; this enablePersonTurret [[2], false]";
+				name="BIS_heli";
+			};
+			id=123;
+			type="B_Heli_Light_01_F";
+			atlOffset=50.000015;
+		};
+		class Item114
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4046.1753,115.24759,14399.567};
+						angles[]={6.0717278,0,5.8498478};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						rank="COLONEL";
+						name="BIS_BHQ";
+					};
+					id=128;
+					type="B_Soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=127;
+		};
+		class Item115
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=5;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={6687.9727,94.248283,12626.49};
+						angles[]={0.043971907,0,6.1506343};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=1;
+						rank="SERGEANT";
+						init="BIS_reinf = group this; this assignAsCargoIndex [BIS_heli, 2]; this moveInCargo [BIS_heli, 2]";
+						name="BIS_reinf1";
+					};
+					id=130;
+					type="B_recon_TL_F";
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={6692.9727,93.826607,12621.54};
+						angles[]={0.086450629,0,6.1453972};
+					};
+					side="West";
+					flags=4;
+					class Attributes
+					{
+						skill=0.44999999;
+						rank="CORPORAL";
+						init="0 = this assignAsCargoIndex [BIS_heli, 3]; this moveInCargo [BIS_heli, 3]";
+					};
+					id=131;
+					type="B_recon_M_F";
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={6682.9727,95.242111,12621.54};
+						angles[]={0.051953323,0,6.1532555};
+					};
+					side="West";
+					flags=4;
+					class Attributes
+					{
+						skill=0.40000001;
+						init="0 = this assignAsCargoIndex [BIS_heli, 4]; this moveInCargo [BIS_heli, 4]";
+					};
+					id=132;
+					type="B_recon_F";
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={6697.9727,93.574265,12616.54};
+						angles[]={0.086451322,0,6.161128};
+					};
+					side="West";
+					flags=4;
+					class Attributes
+					{
+						skill=0.40000001;
+						init="0 = this assignAsCargoIndex [BIS_heli, 5]; this moveInCargo [BIS_heli, 5]";
+					};
+					id=133;
+					type="B_recon_medic_F";
+				};
+				class Item4
+				{
+					dataType="Waypoint";
+					position[]={7394.5229,34.750927,12361.408};
+					expActiv="BIS_reinf1 reveal BIS_adams; BIS_reinf1 doWatch BIS_adams";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=134;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=129;
+		};
+		class Item116
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=4;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={7398.3857,31.090492,12309.271};
+						angles[]={6.2605205,5.7106948,6.2418742};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=1;
+						init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; this setBehaviour ""SAFE""";
+						name="BIS_team2";
+					};
+					id=136;
+					type="B_Soldier_GL_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={7400.3999,32.938961,12336.8};
+					speed="LIMITED";
+					expActiv="BIS_team2 reveal BIS_heli; BIS_team2 doWatch BIS_heli";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=137;
+					type="Move";
+					atlOffset=0.87180328;
+				};
+				class Item2
+				{
+					dataType="Waypoint";
+					position[]={7400.4878,32.027119,12336.81};
+					synchronizations[]={17};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					syncId=9;
+					id=138;
+					type="Move";
+				};
+				class Item3
+				{
+					dataType="Waypoint";
+					position[]={3975.5266,33.203243,13316.763};
+					speed="LIMITED";
+					expActiv="BIS_team1 reveal BIS_team2; BIS_team1 doWatch BIS_team2";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=139;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=135;
+		};
+		class Item117
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={7380.5977,32.726402,12336.086};
+						angles[]={6.2259145,0.018056652,6.2645216};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=1;
+						rank="CORPORAL";
+						init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; this setBehaviour ""SAFE""";
+						name="BIS_team1";
+					};
+					id=141;
+					type="B_soldier_AR_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3976.9788,33.233063,13317.345};
+					speed="LIMITED";
+					expActiv="BIS_team2 reveal BIS_team1; BIS_team2 doWatch BIS_team1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=142;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=140;
+		};
+		class Item118
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={7368.1343,33.523006,12348.197};
+						angles[]={6.2232571,0,6.2139621};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						name="BIS_wounded";
+					};
+					id=144;
+					type="I_soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=143;
+		};
+		class Item119
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3308.5261,2.2413301,12954.706};
+						angles[]={6.2791886,0,6.2551923};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						rank="SERGEANT";
+						init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; this hideObject true; this enableSimulation false; this allowDamage false; this setCaptive true; {this disableAI _x} forEach [""ANIM"", ""AUTOTARGET"", ""MOVE"", ""TARGET""]; [this, 1000] call BIS_fnc_setHeight";
+						name="BIS_laceyFake";
+					};
+					id=146;
+					type="B_Soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=145;
+		};
+		class Item120
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3288.5842,2.2425852,12961.571};
+						angles[]={6.2818484,0,0.0053265258};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; this hideObject true; this enableSimulation false; this allowDamage false; this setCaptive true; {this disableAI _x} forEach [""ANIM"", ""AUTOTARGET"", ""MOVE"", ""TARGET""]; this enableMimics false; [this, 1000] call BIS_fnc_setHeight";
+						name="BIS_abuser";
+					};
+					id=148;
+					type="I_soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=147;
+		};
+		class Item121
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3289.0691,2.2440193,12960.707};
+						angles[]={6.2818484,0,0.0053265258};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; this hideObject true; this enableSimulation false; this allowDamage false; this setCaptive true; {this disableAI _x} forEach [""ANIM"", ""AUTOTARGET"", ""MOVE"", ""TARGET""]; this enableMimics false; [this, 1000] call BIS_fnc_setHeight";
+						name="BIS_abused";
+					};
+					id=150;
+					type="B_G_Soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=149;
+		};
+		class Item122
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3291.5413,2.2594709,12962.407};
+						angles[]={6.2818484,3.5831084,0.0053265258};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_exclude"", true]; this setVariable [""BIS_fnc_initInsignias_exclude"", true]; this hideObject true; this enableSimulation false; this setCaptive true; this allowDamage false; {this disableAI _x} forEach [""AUTOTARGET"", ""MOVE"", ""TARGET""]; this enableMimics false; [this, 1000] call BIS_fnc_setHeight; this setBehaviour ""CARELESS""";
+						name="BIS_IHQ";
+					};
+					id=152;
+					type="I_officer_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=151;
+		};
+		class Item123
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={6682.2637,94.966713,12627.589};
+			};
+			init="this setVariable [""BIS_fnc_saveScene_exclude"", true]";
+			id=153;
+			type="ModuleGroupID";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ModuleGroupID_Platoon";
+					expression="_this setVariable ['Platoon',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="Platoon2";
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="ModuleGroupID_Squad";
+					expression="_this setVariable ['Squad',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="Squad3";
+						};
+					};
+				};
+				class Attribute2
+				{
+					property="ModuleGroupID_Company";
+					expression="_this setVariable ['Company',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="CompanyBravo";
+						};
+					};
+				};
+				class Attribute3
+				{
+					property="ModuleGroupID_Custom";
+					expression="_this setVariable ['Custom',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="";
+						};
+					};
+				};
+				nAttributes=4;
+			};
+		};
+		class Item124
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=3;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3376.6396,53.270954,13170.717};
+						angles[]={0,0.34836423,0};
+					};
+					side="East";
+					flags=2;
+					class Attributes
+					{
+						name="BIS_enemyHeli2D";
+					};
+					id=156;
+					type="O_helipilot_F";
+					atlOffset=50.000027;
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3376.6396,53.270954,13170.717};
+						angles[]={0,0.34836423,0};
+					};
+					side="East";
+					class Attributes
+					{
+						name="BIS_enemyHeli2G";
+					};
+					id=157;
+					type="O_helipilot_F";
+					atlOffset=50.000027;
+				};
+				class Item2
+				{
+					dataType="Waypoint";
+					position[]={3283.2803,0.71303558,16178.448};
+					combatMode="BLUE";
+					expActiv="{deleteVehicle _x} forEach ([BIS_enemyHeli2] + units group BIS_enemyHeli2D)";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=158;
+					type="Move";
+					atlOffset=124.16004;
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=2;
+				};
+				class Links
+				{
+					items=2;
+					class Item0
+					{
+						linkID=0;
+						item0=156;
+						item1=155;
+						class CustomData
+						{
+							role=1;
+						};
+					};
+					class Item1
+					{
+						linkID=1;
+						item0=157;
+						item1=155;
+						class CustomData
+						{
+							role=2;
+							turretPath[]={0};
+						};
+					};
+				};
+			};
+			id=154;
+			atlOffset=50.000027;
+		};
+		class Item125
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3376.6604,56.488823,13170.749};
+				angles[]={0,0.34836423,0};
+			};
+			side="East";
+			flags=2;
+			class Attributes
+			{
+				skill=0.60000002;
+				init="this setBehaviour ""CARELESS""";
+				name="BIS_enemyHeli2";
+			};
+			id=155;
+			type="O_Heli_Attack_02_F";
+			atlOffset=50.000027;
+		};
+		class Item126
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=3;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3354.2461,54.034016,13141.472};
+						angles[]={0,0.45760763,0};
+					};
+					side="East";
+					flags=2;
+					class Attributes
+					{
+						name="BIS_enemyHeli3D";
+					};
+					id=161;
+					type="O_helipilot_F";
+					atlOffset=50;
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3354.2461,54.034016,13141.472};
+						angles[]={0,0.45760763,0};
+					};
+					side="East";
+					class Attributes
+					{
+						name="BIS_enemyHeli3G";
+					};
+					id=162;
+					type="O_helipilot_F";
+					atlOffset=50;
+				};
+				class Item2
+				{
+					dataType="Waypoint";
+					position[]={3260.8877,0,16149.203};
+					combatMode="BLUE";
+					expActiv="{deleteVehicle _x} forEach ([BIS_enemyHel3] + units group BIS_enemyHeli3D)";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=163;
+					type="Move";
+					atlOffset=124.16004;
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=2;
+				};
+				class Links
+				{
+					items=2;
+					class Item0
+					{
+						linkID=0;
+						item0=161;
+						item1=160;
+						class CustomData
+						{
+							role=1;
+						};
+					};
+					class Item1
+					{
+						linkID=1;
+						item0=162;
+						item1=160;
+						class CustomData
+						{
+							role=2;
+							turretPath[]={0};
+						};
+					};
+				};
+			};
+			id=159;
+			atlOffset=50;
+		};
+		class Item127
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3354.2539,57.252724,13141.461};
+				angles[]={0,0.45760763,0};
+			};
+			side="East";
+			flags=2;
+			class Attributes
+			{
+				skill=0.60000002;
+				init="this setBehaviour ""CARELESS""";
+				name="BIS_enemyHeli3";
+			};
+			id=160;
+			type="O_Heli_Attack_02_F";
+			atlOffset=50;
+		};
+		class Item128
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={1433.1444,50.043697,12216.779};
+						angles[]={0,0.5955615,0};
+					};
+					side="East";
+					flags=2;
+					class Attributes
+					{
+						name="BIS_enemyPlane1D";
+					};
+					id=166;
+					type="O_Pilot_F";
+					atlOffset=230.14758;
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={2283.2568,0,16617.334};
+					combatMode="BLUE";
+					expActiv="{deleteVehicle _x} forEach [BIS_enemyPlane1, BIS_enemyPlane1D]";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=167;
+					type="Move";
+					atlOffset=149.79187;
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=1;
+				};
+				class Links
+				{
+					items=1;
+					class Item0
+					{
+						linkID=0;
+						item0=166;
+						item1=165;
+						class CustomData
+						{
+							role=1;
+						};
+					};
+				};
+			};
+			id=164;
+			atlOffset=230.1445;
+		};
+		class Item129
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={1433.1404,53.017097,12216.921};
+				angles[]={0,0.5955615,0};
+			};
+			side="East";
+			flags=2;
+			class Attributes
+			{
+				skill=0.60000002;
+				init="this setBehaviour ""CARELESS""";
+				name="BIS_enemyPlane1";
+			};
+			id=165;
+			type="O_Plane_CAS_02_F";
+			atlOffset=230.1445;
+		};
+		class Item130
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={6059.0356,107.9052,12771.216};
+						angles[]={6.2751846,4.8869219,6.2578578};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						name="BIS_ZamakD";
+					};
+					id=170;
+					type="I_soldier_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={6014.1519,108.53057,12806.324};
+					expActiv="(vehicle this) setDamage 1; BIS_Zamak setDamage 1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=171;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=1;
+				};
+				class Links
+				{
+					items=1;
+					class Item0
+					{
+						linkID=0;
+						item0=170;
+						item1=169;
+						class CustomData
+						{
+							role=1;
+						};
+					};
+				};
+			};
+			id=168;
+		};
+		class Item131
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={6059.0962,110.28468,12771.146};
+				angles[]={6.2751846,4.8869219,6.2578578};
+			};
+			side="Independent";
+			flags=6;
+			class Attributes
+			{
+				skill=0.2;
+				name="BIS_Zamak";
+			};
+			id=169;
+			type="I_Truck_02_transport_F";
+		};
+		class Item132
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3979.5925,32.769764,13304.309};
+						angles[]={6.2445378,3.6651914,0.031988446};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.59759045;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""WATCH2"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=173;
+					type="B_soldier_M_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=172;
+		};
+		class Item133
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3976.3291,33.194248,13313.771};
+						angles[]={6.2751846,2.0943952,0.017332481};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+					};
+					id=175;
+					type="B_medic_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=174;
+		};
+		class Item134
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3973.1704,33.172176,13318.77};
+						angles[]={6.2751846,0.08726646,0.021328852};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.65642351;
+					};
+					id=177;
+					type="B_Soldier_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3973.2761,33.186184,13320.096};
+					expActiv="[this,""WATCH1"",""ASIS""] call BIS_fnc_ambientAnimCombat; ";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=178;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=176;
+		};
+		class Item135
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3977.6008,33.208218,13312.761};
+						angles[]={6.2751846,5.3232541,0.017332481};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.59759045;
+						rank="SERGEANT";
+					};
+					id=180;
+					type="B_Soldier_TL_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=179;
+		};
+		class Item136
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3338.4607,3.441061,12981.285};
+						angles[]={6.1663861,2.1816616,6.249866};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""WATCH2"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=182;
+					type="I_soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=181;
+		};
+		class Item137
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3278.3923,2.2104437,12952.222};
+						angles[]={6.2765174,3.4033921,0.0013372133};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""WATCH1"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=184;
+					type="I_Soldier_GL_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=183;
+		};
+		class Item138
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3325.4526,2.1564145,12963.468};
+						angles[]={6.2378831,1.3962634,0};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""WATCH2"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=186;
+					type="I_Soldier_M_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=185;
+		};
+		class Item139
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=4;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3367.2273,2.207751,12976.438};
+						angles[]={6.2778587,2.0943952,0.0039967569};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.59268737;
+						rank="CORPORAL";
+					};
+					id=188;
+					type="I_Soldier_TL_F";
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3366.0674,2.2022226,12976.313};
+						angles[]={6.2765174,2.0943952,0.0053265258};
+					};
+					side="Independent";
+					flags=4;
+					class Attributes
+					{
+						skill=0.59268737;
+					};
+					id=189;
+					type="I_soldier_F";
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3366.5061,2.2101591,12977.43};
+						angles[]={6.2778587,2.0943952,0.0039967569};
+					};
+					side="Independent";
+					flags=4;
+					class Attributes
+					{
+						skill=0.59268737;
+					};
+					id=190;
+					type="I_Soldier_AR_F";
+				};
+				class Item3
+				{
+					dataType="Waypoint";
+					position[]={3367.4502,2.2018375,12975.381};
+					formation="DIAMOND";
+					combat="SAFE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=191;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=187;
+		};
+		class Item140
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={6006.6279,108.51163,12790.637};
+			};
+			id=192;
+			type="ModuleEffectsSmoke_F";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ModuleEffectsSmoke_F_ParticleLifeTime";
+					expression="_this setVariable ['ParticleLifeTime',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=35;
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="ModuleEffectsSmoke_F_ParticleLifting";
+					expression="_this setVariable ['ParticleLifting',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=1;
+						};
+					};
+				};
+				class Attribute2
+				{
+					property="ModuleEffectsSmoke_F_ColorAlpha";
+					expression="_this setVariable ['ColorAlpha',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=0.5;
+						};
+					};
+				};
+				class Attribute3
+				{
+					property="ModuleEffectsSmoke_F_ColorBlue";
+					expression="_this setVariable ['ColorBlue',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=0.5;
+						};
+					};
+				};
+				class Attribute4
+				{
+					property="ModuleEffectsSmoke_F_Timeout";
+					expression="_this setVariable ['Timeout',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=0;
+						};
+					};
+				};
+				class Attribute5
+				{
+					property="ModuleEffectsSmoke_F_Expansion";
+					expression="_this setVariable ['Expansion',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=1;
+						};
+					};
+				};
+				class Attribute6
+				{
+					property="ModuleEffectsSmoke_F_ColorRed";
+					expression="_this setVariable ['ColorRed',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=0.34999999;
+						};
+					};
+				};
+				class Attribute7
+				{
+					property="ModuleEffectsSmoke_F_ParticleDensity";
+					expression="_this setVariable ['ParticleDensity',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=6;
+						};
+					};
+				};
+				class Attribute8
+				{
+					property="ModuleEffectsSmoke_F_ColorGreen";
+					expression="_this setVariable ['ColorGreen',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=0.5;
+						};
+					};
+				};
+				class Attribute9
+				{
+					property="ModuleEffectsSmoke_F_EffectSize";
+					expression="_this setVariable ['EffectSize',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=1;
+						};
+					};
+				};
+				class Attribute10
+				{
+					property="ModuleEffectsSmoke_F_ParticleSpeed";
+					expression="_this setVariable ['ParticleSpeed',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=1;
+						};
+					};
+				};
+				class Attribute11
+				{
+					property="ModuleEffectsSmoke_F_ParticleSize";
+					expression="_this setVariable ['ParticleSize',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=1;
+						};
+					};
+				};
+				class Attribute12
+				{
+					property="ModuleEffectsSmoke_F_WindEffect";
+					expression="_this setVariable ['WindEffect',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"SCALAR"
+								};
+							};
+							value=1;
+						};
+					};
+				};
+				nAttributes=13;
+			};
+		};
+		class Item141
+		{
+			dataType="Group";
+			side="Civilian";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3522.8145,8.7747068,12802.613};
+						angles[]={6.2405448,3.8397243,0.05461248};
+					};
+					side="Civilian";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+					};
+					id=194;
+					type="C_man_p_fugitive_F_euro";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3522.4075,8.7215109,12802.01};
+					expActiv="this setDamage 1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=195;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=193;
+		};
+		class Item142
+		{
+			dataType="Group";
+			side="Civilian";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3411.6589,2.2431655,12879.563};
+						angles[]={6.2511969,1.8325957,0.062584557};
+					};
+					side="Civilian";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+					};
+					id=197;
+					type="C_man_polo_3_F_euro";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3412.8875,2.3191094,12879.719};
+					expActiv="this setDamage 1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=198;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=196;
+		};
+		class Item143
+		{
+			dataType="Group";
+			side="Civilian";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3417.3335,2.6356676,12932.485};
+						angles[]={6.233747,3.8397243,0.055123314};
+					};
+					side="Civilian";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+					};
+					id=200;
+					type="C_man_shorts_2_F_euro";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3419.001,2.8365941,12931.725};
+					expActiv="this setDamage 1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=201;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=199;
+		};
+		class Item144
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3492.9387,7.4815493,12799.282};
+						angles[]={6.223258,2.1816616,0.074527748};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.59759045;
+					};
+					id=203;
+					type="I_soldier_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3493.2578,7.4274683,12797.958};
+					expActiv="this setDamage 1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=204;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=202;
+		};
+		class Item145
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3424.1167,2.7990935,12924.783};
+						angles[]={6.2818484,3.7524579,0.039979152};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+					};
+					id=206;
+					type="B_G_Soldier_AR_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3423.5583,2.7746272,12924.217};
+					expActiv="this setDamage 1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=207;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=205;
+		};
+		class Item146
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3425.4575,2.9386709,12930.585};
+						angles[]={6.2445378,1.8325957,0.050623242};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+					};
+					id=209;
+					type="I_Soldier_GL_F";
+				};
+				class Item1
+				{
+					dataType="Waypoint";
+					position[]={3426.9338,2.9996405,12930.215};
+					expActiv="this setDamage 1";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=210;
+					type="Move";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=208;
+		};
+		class Item147
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3291.2185,2.2618783,12965.504};
+						angles[]={6.2818484,0,0.0053265258};
+					};
+					side="East";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {removeAllWeapons this; this addHeadgear ""H_HelmetSpecO_blk""; {this disableAI _x} forEach [""ANIM"", ""AUTOTARGET"", ""MOVE"", ""TARGET""]; this enableMimics false; this setBehaviour ""CARELESS""; 0 = this spawn {waitUntil {time > 0}; _this switchMove ""UnaErcPoslechVelitele1""; _this addGoggles ""G_Balaclava_blk""}}]";
+						name="BIS_shadow1";
+					};
+					id=212;
+					type="O_recon_TL_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=211;
+		};
+		class Item148
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3288.6311,2.2563205,12969.617};
+						angles[]={6.2805333,2.8877518,0.0053265258};
+					};
+					side="East";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {this addHeadgear ""H_HelmetSpecO_blk""; 0 = this spawn {waitUntil {time > 0}; _this addGoggles ""G_Balaclava_blk""}; [this, ""HubStanding_idle1""] call BIS_animLoop;}]";
+					};
+					id=214;
+					type="O_recon_M_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=213;
+		};
+		class Item149
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3289.4534,2.2617197,12969.997};
+						angles[]={6.2805333,2.8904049,0.0053265258};
+					};
+					side="East";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {this addHeadgear ""H_HelmetSpecO_blk""; 0 = this spawn {waitUntil {time > 0}; _this addGoggles ""G_Balaclava_blk""}; [this, ""HubStandingUB_idle2""] call BIS_animLoop}]";
+					};
+					id=216;
+					type="O_recon_medic_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=215;
+		};
+		class Item150
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3282.1528,2.2271204,12967.941};
+						angles[]={0.0013372133,4.6913748,0.0013372133};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {this setIdentity ""EPB_I_Stavrou""; removeAllWeapons this; removeAllItems this; removeAllAssignedItems this; removeVest this; {this disableAI _x} forEach [""ANIM"", ""AUTOTARGET"", ""MOVE"", ""TARGET""]; this setBehaviour ""CARELESS""; 0 = this spawn {waitUntil {time > 0}; _this switchMove ""AmovPercMstpSsurWnonDnon""; removeHeadgear _this; removeGoggles _this}}]";
+						name="BIS_prison1";
+					};
+					id=218;
+					type="I_G_resistanceLeader_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=217;
+		};
+		class Item151
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3282.1367,2.2258465,12968.88};
+						angles[]={0.0013372133,4.9978027,0.0013372133};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {removeAllWeapons this; removeAllItems this; removeAllAssignedItems this; removeVest this; {this disableAI _x} forEach [""ANIM"", ""AUTOTARGET"", ""MOVE"", ""TARGET""]; this setBehaviour ""CARELESS""; 0 = this spawn {waitUntil {time > 0}; _this switchMove ""AmovPercMstpSsurWnonDnon""; removeHeadgear _this; removeGoggles _this}}]";
+						name="BIS_prison2";
+					};
+					id=220;
+					type="B_G_Soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=219;
+		};
+		class Item152
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3282.8049,2.2260408,12969.915};
+						angles[]={6.2805333,0.068312168,0.0053265258};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {removeAllWeapons this; removeAllItems this; removeAllAssignedItems this; removeVest this; {this disableAI _x} forEach [""ANIM"", ""AUTOTARGET"", ""MOVE"", ""TARGET""]; this setBehaviour ""CARELESS""; this enableMimics false; 0 = this spawn {waitUntil {time > 0}; _this switchMove ""AmovPercMstpSsurWnonDnon""; removeHeadgear _this; removeGoggles _this}}]";
+						name="BIS_prison3";
+					};
+					id=222;
+					type="B_G_Soldier_AR_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=221;
+		};
+		class Item153
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3282.9084,2.2299435,12971.171};
+						angles[]={6.2805333,3.1923645,0.0053265258};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this, ""HubStanding_idle2""] call BIS_animLoop}]";
+					};
+					id=224;
+					type="I_soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=223;
+		};
+		class Item154
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3283.0908,2.2282159,12967.041};
+						angles[]={6.2818484,5.6417999,0.0013372133};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this, ""HubStanding_idle3""] call BIS_animLoop}]";
+					};
+					id=226;
+					type="I_soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=225;
+		};
+		class Item155
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3611.4978,13.969987,12949.891};
+						angles[]={0.025327841,3.2650523,0.065240532};
+					};
+					side="Independent";
+					flags=6;
+					class Attributes
+					{
+						name="BIS_driveby1D";
+					};
+					id=229;
+					type="I_soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=1;
+				};
+				class Links
+				{
+					items=1;
+					class Item0
+					{
+						linkID=0;
+						item0=229;
+						item1=228;
+						class CustomData
+						{
+							role=1;
+						};
+					};
+				};
+			};
+			id=227;
+			atlOffset=-9.5367432e-007;
+		};
+		class Item156
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3611.3425,16.344479,12949.901};
+				angles[]={0.025327841,3.2650523,0.065240532};
+			};
+			side="Independent";
+			flags=6;
+			class Attributes
+			{
+				skill=0.2;
+				lock="LOCKED";
+				init="{_x setVariable [""BIS_fnc_saveScene_exclude"", true]; _x hideObject true; _x enableSimulation false; _x allowDamage false; _x setCaptive true} forEach [BIS_driveby1, BIS_driveby1D]; {BIS_driveby1D disableAI _x} forEach [""ANIM"", ""AUTOTARGET"", ""MOVE"", ""TARGET""]; [BIS_driveby1, 1000] call BIS_fnc_setHeight; this setBehaviour ""CARELESS""; clearWeaponCargo this; clearMagazineCargo this; clearItemCargo this; clearBackpackCargo this";
+				name="BIS_driveby1";
+			};
+			id=228;
+			type="I_Truck_02_covered_F";
+			atlOffset=-9.5367432e-007;
+		};
+		class Item157
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=7;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={5275.7695,108.66061,10907.909};
+						angles[]={0,2.8596292,0};
+					};
+					side="East";
+					flags=2;
+					class Attributes
+					{
+						name="BIS_flyby1D";
+					};
+					id=232;
+					type="O_helipilot_F";
+					atlOffset=50.000004;
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={5275.7695,108.66061,10907.909};
+						angles[]={0,2.8596292,0};
+					};
+					side="East";
+					class Attributes
+					{
+						name="BIS_flyby1G";
+					};
+					id=233;
+					type="O_helipilot_F";
+					atlOffset=50.000004;
+				};
+				class Item2
+				{
+					dataType="Waypoint";
+					position[]={7491.9331,22.326181,12086.589};
+					combatMode="BLUE";
+					speed="FULL";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=234;
+					type="Move";
+				};
+				class Item3
+				{
+					dataType="Waypoint";
+					position[]={7557.2642,56.262169,12474.106};
+					speed="LIMITED";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=235;
+					type="Move";
+				};
+				class Item4
+				{
+					dataType="Waypoint";
+					position[]={9590.3379,24.267996,12621.242};
+					speed="NORMAL";
+					synchronizations[]={15};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					syncId=10;
+					id=236;
+					type="Move";
+				};
+				class Item5
+				{
+					dataType="Waypoint";
+					position[]={6015.7788,71.095062,12014.753};
+					speed="FULL";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=237;
+					type="Move";
+				};
+				class Item6
+				{
+					dataType="Waypoint";
+					position[]={719.28101,-0.065573744,13910.165};
+					expActiv="{deleteVehicle _x} forEach ([BIS_flyby1] + units group BIS_flyby1D)";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+					id=238;
+					type="Move";
+					atlOffset=185.90443;
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=2;
+				};
+				class Links
+				{
+					items=2;
+					class Item0
+					{
+						linkID=0;
+						item0=232;
+						item1=231;
+						class CustomData
+						{
+							role=1;
+						};
+					};
+					class Item1
+					{
+						linkID=1;
+						item0=233;
+						item1=231;
+						class CustomData
+						{
+							role=2;
+							turretPath[]={0};
+						};
+					};
+				};
+			};
+			id=230;
+			atlOffset=50.000004;
+		};
+		class Item158
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={5275.833,111.86371,10907.54};
+				angles[]={0,2.8596292,0};
+			};
+			side="East";
+			flags=2;
+			class Attributes
+			{
+				skill=0.2;
+				init="this setBehaviour ""CARELESS""";
+				name="BIS_flyby1";
+			};
+			id=231;
+			type="O_Heli_Attack_02_F";
+			atlOffset=50.000004;
+		};
+		class Item159
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={7367.0112,33.633072,12348.708};
+				angles[]={0,0.52555001,0};
+			};
+			name="BIS_wounded_logic";
+			id=239;
+			type="Logic";
+		};
+		class Item160
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4362.9087,88.593445,13354.678};
+						angles[]={6.1310368,1.7084347,0.070548877};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""WATCH1"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=241;
+					type="B_soldier_M_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=240;
+		};
+		class Item161
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4365.7764,87.472084,13346.446};
+						angles[]={6.1336436,6.0889635,6.2618537};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""STAND"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=243;
+					type="B_Soldier_TL_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=242;
+		};
+		class Item162
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4365.4341,87.742569,13348.193};
+						angles[]={6.1336436,2.9781775,6.2618537};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""STAND"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=245;
+					type="B_soldier_AR_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=244;
+		};
+		class Item163
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4387.0918,85.600113,13333.675};
+						angles[]={6.1362519,6.0308809,0.043971907};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""WATCH2"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=247;
+					type="B_Soldier_GL_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=246;
+		};
+		class Item164
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={3730.8667,24.909407,12027.771};
+			};
+			id=248;
+			type="ModuleTracers_F";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ModuleTracers_F_Max";
+					expression="_this setVariable ['Max',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="20";
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="ModuleTracers_F_Side";
+					expression="_this setVariable ['Side',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="2";
+						};
+					};
+				};
+				class Attribute2
+				{
+					property="ModuleTracers_F_Min";
+					expression="_this setVariable ['Min',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="10";
+						};
+					};
+				};
+				nAttributes=3;
+			};
+		};
+		class Item165
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={3061.9207,7.7290893,12399.083};
+			};
+			id=249;
+			type="ModuleTracers_F";
+			class CustomAttributes
+			{
+				class Attribute0
+				{
+					property="ModuleTracers_F_Max";
+					expression="_this setVariable ['Max',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="20";
+						};
+					};
+				};
+				class Attribute1
+				{
+					property="ModuleTracers_F_Side";
+					expression="_this setVariable ['Side',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="2";
+						};
+					};
+				};
+				class Attribute2
+				{
+					property="ModuleTracers_F_Min";
+					expression="_this setVariable ['Min',_value,true];";
+					class Value
+					{
+						class data
+						{
+							class type
+							{
+								type[]=
+								{
+									"STRING"
+								};
+							};
+							value="10";
+						};
+					};
+				};
+				nAttributes=3;
+			};
+		};
+		class Item166
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4408.6504,95.952072,13395.949};
+						angles[]={6.2791886,3.2289648,0.046631888};
+					};
+					side="West";
+					flags=6;
+					class Attributes
+					{
+						skill=0.2;
+						init="this setVariable [""BIS_fnc_saveScene_init"", {[this,""WATCH1"",""ASIS""] call BIS_fnc_ambientAnimCombat}]";
+					};
+					id=251;
+					type="B_Soldier_F";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=250;
+		};
+	};
+	class Connections
+	{
+		class LinkIDProvider
+		{
+			nextID=12;
+		};
+		class Links
+		{
+			items=12;
+			class Item0
+			{
+				linkID=0;
+				item0=119;
+				item1=28;
+				class CustomData
+				{
+					type="WaypointActivation";
+				};
+			};
+			class Item1
+			{
+				linkID=1;
+				item0=110;
+				item1=29;
+				class CustomData
+				{
+					type="TriggerOwner";
+				};
+			};
+			class Item2
+			{
+				linkID=2;
+				item0=115;
+				item1=30;
+				class CustomData
+				{
+					type="WaypointActivation";
+				};
+			};
+			class Item3
+			{
+				linkID=3;
+				item0=126;
+				item1=31;
+				class CustomData
+				{
+					type="WaypointActivation";
+				};
+			};
+			class Item4
+			{
+				linkID=4;
+				item0=110;
+				item1=38;
+				class CustomData
+				{
+					type="TriggerOwner";
+				};
+			};
+			class Item5
+			{
+				linkID=5;
+				item0=120;
+				item1=49;
+				class CustomData
+				{
+					type="WaypointActivation";
+				};
+			};
+			class Item6
+			{
+				linkID=6;
+				item0=236;
+				item1=50;
+				class CustomData
+				{
+					type="WaypointActivation";
+				};
+			};
+			class Item7
+			{
+				linkID=7;
+				item0=113;
+				item1=51;
+				class CustomData
+				{
+					type="WaypointActivation";
+				};
+			};
+			class Item8
+			{
+				linkID=8;
+				item0=138;
+				item1=52;
+				class CustomData
+				{
+					type="WaypointActivation";
+				};
+			};
+			class Item9
+			{
+				linkID=9;
+				item0=248;
+				item1=54;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item10
+			{
+				linkID=10;
+				item0=249;
+				item1=55;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item11
+			{
+				linkID=11;
+				item0=153;
+				item1=130;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+		};
+	};
+};
+class OutroLoose
+{
+	class Intel
+	{
+		timeOfChanges=1800.0002;
+		startWeather=0.30000001;
+		startWind=0.1;
+		startWaves=0.1;
+		forecastWeather=0.30000001;
+		forecastWind=0.1;
+		forecastWaves=0.1;
+		forecastLightnings=0.1;
+		year=2035;
+		month=7;
+		day=6;
+		hour=12;
+		minute=0;
+		startFogBase=0.001;
+		forecastFogBase=0.001;
+		startFogDecay=0.0049999999;
+		forecastFogDecay=0.0049999999;
+	};
+};
+class OutroWin
+{
+	class Intel
+	{
+		timeOfChanges=1800.0002;
+		startWeather=0.30000001;
+		startWind=0.1;
+		startWaves=0.1;
+		forecastWeather=0.30000001;
+		forecastWind=0.1;
+		forecastWaves=0.1;
+		forecastLightnings=0.1;
+		year=2035;
+		month=7;
+		day=6;
+		hour=12;
+		minute=0;
+		startFogBase=0.001;
+		forecastFogBase=0.001;
+		startFogDecay=0.0049999999;
+		forecastFogDecay=0.0049999999;
+	};
+};

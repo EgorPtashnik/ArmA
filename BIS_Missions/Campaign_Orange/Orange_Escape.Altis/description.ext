@@ -1,0 +1,30 @@
+#define SCENARIO Orange_Escape
+#define SCENARIO_ID	4
+__EXEC(\
+	_overviewLines = [\
+		["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","str_a3_orange_escape_003_hbo_hub_intro_eod_0"]\
+	];\
+)
+
+#include "\A3\Missions_F_Orange\Campaign\description.inc"
+
+orangeSimpleMap = 1;
+
+class CfgTaskDescriptions
+{
+	class BIS_leave
+	{
+		title = $STR_A3_Orange_Escape_CfgTaskDescriptions_BIS_leave_title;
+		description = $STR_A3_Orange_Escape_CfgTaskDescriptions_BIS_leave_description;
+	};
+	class BIS_church
+	{
+		title = $STR_A3_Orange_Escape_CfgTaskDescriptions_BIS_church_title;
+		description = $STR_A3_Orange_Escape_CfgTaskDescriptions_BIS_church_description;
+	};
+	class BIS_fight
+	{
+		title = $STR_A3_Orange_Escape_CfgTaskDescriptions_BIS_fight_title;
+		description = $STR_A3_Orange_Escape_CfgTaskDescriptions_BIS_fight_description;
+	};
+};

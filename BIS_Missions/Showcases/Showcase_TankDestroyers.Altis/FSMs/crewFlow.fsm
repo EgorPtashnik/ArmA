@@ -1,0 +1,60 @@
+/*%FSM<COMPILE "C:\bis\FSMEditor\scriptedFSM.cfg, crewFlow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Init",0,250,-75.000000,-275.000000,25.000000,-225.000000,0.000000,"Init"};
+item1[] = {"vehicle_destroye",4,218,-75.000000,-150.000000,25.000000,-100.000000,0.000000,"vehicle destroyed"};
+item2[] = {"retreet___END",1,4346,-70.664063,-37.829529,19.335968,12.170456,0.000000,"retreet" \n "# END"};
+link0[] = {0,1};
+link1[] = {1,2};
+globals[] = {0.000000,0,0,0,0,640,480,1,454,6316128,1,-522.096130,203.276367,569.415649,-408.133240,745,1004,1};
+window[] = {2,-1,-1,-1,-1,927,78,1162,78,3,763};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "crewFlow";
+        class States
+        {
+                /*%FSM<STATE "Init">*/
+                class Init
+                {
+                        name = "Init";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"private _vehicle = _this select 0;" \n
+                         "private _vehicleCrew = crew _vehicle;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "vehicle_destroye">*/
+                                class vehicle_destroye
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="retreet___END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(!canMove _vehicle) or (!canFire _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "retreet___END">*/
+                class retreet___END
+                {
+                        name = "retreet___END";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"{_x allowFleeing 1} forEach _vehicleCrew;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Init";
+        finalStates[] =
+        {
+                "retreet___END",
+        };
+};
+/*%FSM</COMPILE>*/

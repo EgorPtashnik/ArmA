@@ -1,0 +1,1801 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, Orange_MineDispenser">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-75.000000,-675.000000,25.000000,-625.000000,0.000000,"Start"};
+item1[] = {"Reach_church",4,218,-75.000000,-150.000000,25.000000,-100.000000,0.000000,"Reach church"};
+item2[] = {"Move_to_position",2,250,-75.000000,-75.000000,25.000000,-25.000000,0.000000,"Move to position"};
+item3[] = {"On_position",4,218,-75.000000,0.000000,25.000000,50.000000,0.000000,"On position"};
+item4[] = {"Place_mine_dispe",2,250,-75.000000,225.000000,25.000000,275.000000,0.000000,"Place" \n "mine dispenser"};
+item5[] = {"Placed",4,218,-75.000000,300.000000,25.000000,350.000000,0.000000,"Placed"};
+item6[] = {"Hide",2,250,-75.000000,375.000000,25.000000,425.000000,0.000000,"Hide"};
+item7[] = {"Hidden",4,218,-75.000000,450.000000,25.000000,500.000000,0.000000,"Hidden"};
+item8[] = {"Delay",2,250,-75.000000,525.000000,25.000000,575.000000,0.000000,"Delay"};
+item9[] = {"Delay",4,218,-75.000000,600.000000,25.000000,650.000000,0.000000,"Delay"};
+item10[] = {"Detonate",2,250,-75.000000,675.000000,25.000000,725.000000,0.000000,"Detonate"};
+item11[] = {"Rotate_towards_the",2,250,-75.000000,975.000000,25.000000,1025.000000,0.000000,"Rotate" \n "towards" \n "the entrance"};
+item12[] = {"Delay",4,218,-75.000000,750.000000,25.000000,800.000000,0.000000,"Delay"};
+item13[] = {"cheat1",4,218,-200.000000,-600.000000,-100.000000,-550.000000,1.000000,"cheat1"};
+item14[] = {"cheat1",2,250,-200.000000,-525.000000,-100.000000,-475.000000,0.000000,"cheat1"};
+item15[] = {"Delay_1",2,250,-75.000000,75.000000,25.000000,125.000000,0.000000,"Delay"};
+item16[] = {"Delay",4,218,-75.000000,150.000000,25.000000,200.000000,0.000000,"Delay"};
+item17[] = {"Moved_final",4,218,-75.000000,1200.000000,25.000000,1250.000000,1.000000,"Moved" \n "final"};
+item18[] = {"Defense",2,4346,-75.000000,1275.000000,25.000000,1325.000000,0.000000,"Defense"};
+item19[] = {"Rotated",4,218,-75.000000,1050.000000,25.000000,1100.000000,0.000000,"Rotated"};
+item20[] = {"Picked",4,218,50.000000,1350.000000,150.000000,1400.000000,0.000000,"Picked"};
+item21[] = {"Place",2,250,50.000000,1425.000000,150.000000,1475.000000,0.000000,"Place"};
+item22[] = {"cheat2",4,218,-325.000000,-600.000000,-225.000000,-550.000000,2.000000,"cheat2"};
+item23[] = {"cheat2",2,250,-325.000000,1200.000000,-225.000000,1250.000000,0.000000,"cheat2"};
+item24[] = {"Some_enemies_dea",4,218,-75.000000,1650.000000,25.000000,1700.000000,0.000000,"Some" \n "enemies dead"};
+item25[] = {"Announce_heli",2,250,-75.000000,2025.000000,25.000000,2075.000000,0.000000,"Announce heli"};
+item26[] = {"cheat4",4,218,-575.000000,-600.000000,-475.000000,-550.000000,4.000000,"cheat4"};
+item27[] = {"cheat4",2,250,-575.000000,-525.000000,-475.000000,-475.000000,0.000000,"cheat4"};
+item28[] = {"Clear",4,218,-75.000000,2100.000000,25.000000,2150.000000,0.000000,"Clear"};
+item29[] = {"Move_to_exfil",2,250,-75.000000,2175.000000,25.000000,2225.000000,0.000000,"Move to exfil"};
+item30[] = {"Landed",4,218,-75.000000,2550.000000,25.000000,2600.000000,0.000000,"Landed"};
+item31[] = {"Get_in",2,250,-75.000000,2625.000000,25.000000,2675.000000,0.000000,"Get in"};
+item32[] = {"In",4,218,-75.000000,2700.000000,25.000000,2750.000000,0.000000,"In"};
+item33[] = {"Outro",2,250,-75.000000,3075.000000,25.000000,3125.000000,0.000000,"Outro"};
+item34[] = {"Delay",4,218,-75.000000,3150.000000,25.000000,3200.000000,0.000000,"Delay"};
+item35[] = {"Exit",1,250,-75.000000,3225.000000,25.000000,3275.000000,0.000000,"Exit"};
+item36[] = {"cheat4",4,218,175.000000,1650.000000,275.000000,1700.000000,1.000000,"cheat4"};
+item37[] = {"cheat4_1",2,250,50.000000,1650.000000,150.000000,1700.000000,0.000000,"cheat4"};
+item38[] = {"Heli_crashed",4,218,-75.000000,-450.000000,25.000000,-400.000000,0.000000,"Heli crashed"};
+item39[] = {"Heli_crashed",2,250,-75.000000,-375.000000,25.000000,-325.000000,0.000000,"Heli crashed"};
+item40[] = {"Placed",4,218,50.000000,1500.000000,150.000000,1550.000000,0.000000,"Placed"};
+item41[] = {"Last_Stand",2,250,50.000000,1575.000000,150.000000,1625.000000,0.000000,"Last Stand"};
+item42[] = {"",7,210,-29.000008,1446.000000,-20.999992,1454.000000,0.000000,""};
+item43[] = {"",7,210,-29.000000,1596.000000,-21.000000,1604.000000,0.000000,""};
+item44[] = {"",7,210,221.000000,1596.000000,229.000000,1604.000000,0.000000,""};
+item45[] = {"",7,210,221.000000,1446.000000,229.000000,1454.000000,0.000000,""};
+item46[] = {"",7,210,221.000000,1296.000000,229.000000,1304.000000,0.000000,""};
+item47[] = {"Delay_2",2,250,-75.000000,1875.000000,25.000000,1925.000000,0.000000,"Delay"};
+item48[] = {"Delay",4,218,-75.000000,1950.000000,25.000000,2000.000000,0.000000,"Delay"};
+item49[] = {"cheat3",4,218,-450.000000,-600.000000,-350.000000,-550.000000,3.000000,"cheat3"};
+item50[] = {"cheat3",2,250,-450.000000,-525.000000,-350.000000,-475.000000,0.000000,"cheat3"};
+item51[] = {"Left_the_church",4,218,-75.000000,2250.000000,25.000000,2300.000000,0.000000,"Left the church"};
+item52[] = {"Send_heli",2,250,-75.000000,2325.000000,25.000000,2375.000000,0.000000,"Send heli"};
+item53[] = {"Moving_away",4,218,-75.000000,2400.000000,25.000000,2450.000000,0.000000,"Moving away"};
+item54[] = {"Conversation",2,250,-75.000000,2475.000000,25.000000,2525.000000,0.000000,"Conversation"};
+item55[] = {"Reveal_mines",2,250,-75.000000,1725.000000,25.000000,1775.000000,0.000000,"Reveal mines"};
+item56[] = {"Most_enemies_dea",4,218,-75.000000,1800.000000,25.000000,1850.000000,0.000000,"Most" \n "enemies dead"};
+item57[] = {"In",2,250,-75.000000,2775.000000,25.000000,2825.000000,0.000000,"In"};
+item58[] = {"Said",4,218,-75.000000,2850.000000,25.000000,2900.000000,0.000000,"Said"};
+item59[] = {"cheat5",4,218,-700.000000,-600.000000,-600.000000,-550.000000,5.000000,"cheat5"};
+item60[] = {"cheat5",2,250,-700.000000,-525.000000,-600.000000,-475.000000,0.000000,"cheat5"};
+item61[] = {"cheat5",4,218,50.000000,2625.000000,150.000000,2675.000000,0.000000,"cheat5"};
+item62[] = {"cheat5_1",2,250,50.000000,2700.000000,150.000000,2750.000000,0.000000,"cheat5"};
+item63[] = {"cheat6",4,218,-825.000000,-600.000000,-725.000000,-550.000000,6.000000,"cheat6"};
+item64[] = {"cheat6",2,250,-825.000000,-525.000000,-725.000000,-475.000000,0.000000,"cheat6"};
+item65[] = {"Said",4,218,-75.000000,-300.000000,25.000000,-250.000000,0.000000,"Said"};
+item66[] = {"Move_to_church",2,250,-75.000000,-225.000000,25.000000,-175.000000,0.000000,"Move to church"};
+item67[] = {"Close_door",2,250,-75.000000,2925.000000,25.000000,2975.000000,0.000000,"Close door"};
+item68[] = {"Closed",4,218,-75.000000,3000.000000,25.000000,3050.000000,0.000000,"Closed"};
+item69[] = {"Heli_hit",4,218,-75.000000,-600.000000,25.000000,-550.000000,0.000000,"Heli hit"};
+item70[] = {"Heli_hit",2,250,-75.000000,-525.000000,25.000000,-475.000000,0.000000,"Heli hit"};
+item71[] = {"Arrived",4,218,50.000000,2475.000000,150.000000,2525.000000,0.000000,"Arrived"};
+item72[] = {"Arrived",2,250,50.000000,2550.000000,150.000000,2600.000000,0.000000,"Arrived"};
+item73[] = {"Move_to_church_e",2,250,-75.000000,825.000000,25.000000,875.000000,0.000000,"Move to church" \n "entrance"};
+item74[] = {"At_the_entrance",4,218,-75.000000,900.000000,25.000000,950.000000,0.000000,"At the" \n "entrance"};
+item75[] = {"Move_inside",2,250,-75.000000,1125.000000,25.000000,1175.000000,0.000000,"Move inside"};
+link0[] = {0,13};
+link1[] = {0,22};
+link2[] = {0,26};
+link3[] = {0,49};
+link4[] = {0,59};
+link5[] = {0,63};
+link6[] = {0,69};
+link7[] = {1,2};
+link8[] = {2,3};
+link9[] = {3,15};
+link10[] = {4,5};
+link11[] = {5,6};
+link12[] = {6,7};
+link13[] = {7,8};
+link14[] = {8,9};
+link15[] = {9,10};
+link16[] = {10,12};
+link17[] = {11,19};
+link18[] = {12,73};
+link19[] = {13,14};
+link20[] = {14,1};
+link21[] = {15,16};
+link22[] = {16,4};
+link23[] = {17,18};
+link24[] = {18,20};
+link25[] = {18,42};
+link26[] = {18,46};
+link27[] = {19,75};
+link28[] = {20,21};
+link29[] = {21,40};
+link30[] = {21,42};
+link31[] = {21,45};
+link32[] = {22,23};
+link33[] = {23,17};
+link34[] = {24,55};
+link35[] = {25,28};
+link36[] = {26,27};
+link37[] = {27,22};
+link38[] = {28,29};
+link39[] = {29,51};
+link40[] = {30,31};
+link41[] = {31,32};
+link42[] = {31,61};
+link43[] = {32,57};
+link44[] = {33,34};
+link45[] = {34,35};
+link46[] = {36,37};
+link47[] = {37,24};
+link48[] = {38,39};
+link49[] = {39,65};
+link50[] = {40,41};
+link51[] = {41,43};
+link52[] = {41,44};
+link53[] = {42,43};
+link54[] = {43,24};
+link55[] = {44,36};
+link56[] = {45,36};
+link57[] = {46,36};
+link58[] = {47,48};
+link59[] = {48,25};
+link60[] = {49,50};
+link61[] = {50,22};
+link62[] = {51,52};
+link63[] = {52,53};
+link64[] = {53,54};
+link65[] = {54,71};
+link66[] = {55,56};
+link67[] = {56,47};
+link68[] = {57,58};
+link69[] = {58,67};
+link70[] = {59,60};
+link71[] = {60,26};
+link72[] = {61,62};
+link73[] = {62,32};
+link74[] = {63,64};
+link75[] = {64,59};
+link76[] = {65,66};
+link77[] = {66,1};
+link78[] = {67,68};
+link79[] = {68,33};
+link80[] = {69,70};
+link81[] = {70,38};
+link82[] = {71,72};
+link83[] = {72,30};
+link84[] = {73,74};
+link85[] = {74,11};
+link86[] = {75,17};
+globals[] = {0.000000,0,0,0,0,640,480,1,151,6316128,1,-457.159210,226.907684,2562.309570,1609.315796,786,1095,1};
+window[] = {2,-1,-1,-32000,-32000,905,26,1271,26,3,804};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Orange_MineDispenser";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"bis_savegame = false;" \n
+                         "bis_dispensers = [];" \n
+                         "bis_playerFireTime = -1000;" \n
+                         "bis_outro = false;" \n
+                         "_showFollowTask = true;" \n
+                         "" \n
+                         "_stuckCounter = 0;" \n
+                         "_stuckPos = [0,0,0];" \n
+                         "_unitPlay = scriptnull;" \n
+                         "" \n
+                         "_enemies = units bis_attackersNATO + units bis_attackersFIA;" \n
+                         "{" \n
+                         "	_x call bis_orange_fnc_incapacitate;" \n
+                         "} foreach _enemies;" \n
+                         "bis_enemies = _enemies;" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_exfil""," \n
+                         "	true," \n
+                         "	""BIS_exfil""," \n
+                         "	[bis_heli,true]," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""heli""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "player addeventhandler [" \n
+                         "	""animChanged""," \n
+                         "	{" \n
+                         "		_anim = _this select 1;" \n
+                         "		if !(_anim in [""amovpercmstpsraswrfldnon"",""amovpercmevasraswrfldf""]) then {" \n
+                         "			[""TakeControl""] spawn bis_fnc_missionConversations;" \n
+                         "			player removeeventhandler [""animChanged"",_thiseventhandler];" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "uinamespace setvariable [""BIS_Orange_MineDispenser_attemptsLoaded"",nil];" \n
+                         "" \n
+                         "//""Situation: One year since cluster bombing, shortly after NATO invasion during East Wind. You're accompanying AAF officer to the evac heli."" call bis_orange_fnc_designHint"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat6">*/
+                                class cheat6
+                                {
+                                        itemno = 63;
+                                        priority = 6.000000;
+                                        to="cheat6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat6"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat5">*/
+                                class cheat5
+                                {
+                                        itemno = 59;
+                                        priority = 5.000000;
+                                        to="cheat5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat4">*/
+                                class cheat4
+                                {
+                                        itemno = 26;
+                                        priority = 4.000000;
+                                        to="cheat4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat3">*/
+                                class cheat3
+                                {
+                                        itemno = 49;
+                                        priority = 3.000000;
+                                        to="cheat3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat2">*/
+                                class cheat2
+                                {
+                                        itemno = 22;
+                                        priority = 2.000000;
+                                        to="cheat2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 13;
+                                        priority = 1.000000;
+                                        to="cheat1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Heli_hit">*/
+                                class Heli_hit
+                                {
+                                        itemno = 69;
+                                        priority = 0.000000;
+                                        to="Heli_hit";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive bis_heli"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Move_to_position">*/
+                class Move_to_position
+                {
+                        name = "Move_to_position";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"bis_boss domove position bis_minePos;" \n
+                         "bis_boss dowatch (bis_minePos getpos [10,0]);"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "On_position">*/
+                                class On_position
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Delay_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"bis_boss distance bis_minePos < 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Place_mine_dispe">*/
+                class Place_mine_dispe
+                {
+                        name = "Place_mine_dispe";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"bis_boss addeventhandler [" \n
+                         "	""fired""," \n
+                         "	{" \n
+                         "		if ((_this select 4) == ""APERSMineDispenser_Ammo"") then {" \n
+                         "			(_this select 6) setdir 340;" \n
+                         "			bis_boss removeeventhandler [""fired"",_thisEventHandler];" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "bis_boss playActionNow ""PutDown"";" \n
+                         "bis_boss setunitpos ""middle"";" \n
+                         "[] spawn {" \n
+                         "	sleep 0.5;" \n
+                         "	bis_boss selectWeapon ""APERSMineDispenserMuzzle""; " \n
+                         "	bis_boss fire [" \n
+                         "	    ""APERSMineDispenserMuzzle"", " \n
+                         "	    ""APERSMineDispenserMuzzle"", " \n
+                         "	    ""APERSMineDispenser_Mag"" " \n
+                         "	];" \n
+                         "};" \n
+                         "" \n
+                         "//""Mine dispenser will be introduced here. We may let player detonate it instead of just watching the leader do it."" call bis_orange_fnc_designHint"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Placed">*/
+                                class Placed
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Hide";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Hide">*/
+                class Hide
+                {
+                        name = "Hide";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"bis_boss domove position bis_mineHideout;" \n
+                         "" \n
+                         "[[""Weapons"",""MineDispensers"",""Hint""],nil,nil,nil,nil,nil,true] call bis_fnc_advHint;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Hidden">*/
+                                class Hidden
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Delay";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"unitready bis_boss && abs speed bis_boss < 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Delay">*/
+                class Delay
+                {
+                        name = "Delay";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"_time = time;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Delay">*/
+                                class Delay
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Detonate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time + 3" \n
+                                         "&&" \n
+                                         "player distance bis_minePos > 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Detonate">*/
+                class Detonate
+                {
+                        name = "Detonate";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"bis_boss action [""TouchOff"",bis_boss];" \n
+                         "_time = time;" \n
+                         "" \n
+                         "[""Mine_Dispenser_Detonate""] spawn bis_fnc_missionConversations;" \n
+                         "" \n
+                         "bis_fiaMove = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Delay">*/
+                                class Delay
+                                {
+                                        itemno = 12;
+                                        priority = 0.000000;
+                                        to="Move_to_church_e";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time + 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Rotate_towards_the">*/
+                class Rotate_towards_the
+                {
+                        name = "Rotate_towards_the";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/"//bis_boss dowatch bis_fia_5;" \n
+                         "" \n
+                         "_time = time + 2;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Rotated">*/
+                                class Rotated
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="Move_inside";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(direction bis_boss > 60 && direction bis_boss < 90) || time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat1">*/
+                class cheat1
+                {
+                        name = "cheat1";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn {" \n
+                         "	waituntil {bis_orange_cameraDone};" \n
+                         "	sleep 1;" \n
+                         "	bis_boss setpos (bis_mineHideout getpos [10,0]);" \n
+                         "	player setpos (bis_mineHideout getpos [12,0]);" \n
+                         "	group player setcurrentwaypoint [group player,3];" \n
+                         "};" \n
+                         "bis_enemyHeli setpos waypointposition [group bis_enemyHeli,2];" \n
+                         "group bis_enemyHeli setcurrentwaypoint [group bis_enemyHeli,2];" \n
+                         "" \n
+                         "{" \n
+                         "	_x setdamage 1;" \n
+                         "} foreach ([bis_heli] + units bis_survivors);" \n
+                         "deletevehicle bis_cas;" \n
+                         "deletevehicle bis_introHeli;" \n
+                         "" \n
+                         "cheat0 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Reach_church">*/
+                                class Reach_church
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Move_to_position";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"currentwaypoint group player == 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Delay_1">*/
+                class Delay_1
+                {
+                        name = "Delay_1";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"_time = time;" \n
+                         "" \n
+                         "[""Mine_Dispenser_Intro""] spawn bis_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Delay">*/
+                                class Delay
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="Place_mine_dispe";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time + 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Defense">*/
+                class Defense
+                {
+                        name = "Defense";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/"_holderPos = [4554.6,21493.6,0.273285];" \n
+                         "_holder = createvehicle [""GroundWeaponHolder_Scripted"",position bis_boss,[],0,""can_collide""];" \n
+                         "_holder setposatl _holderPos;" \n
+                         "bis_boss enableCollisionWith player;" \n
+                         "bis_boss action [""DropBag"",_holder,backpack bis_boss];" \n
+                         "bis_boss dowatch (bis_church getpos [100,270]);" \n
+                         "bis_boss setbehaviour ""combat"";" \n
+                         "bis_boss setcombatmode ""yellow"";" \n
+                         "bis_boss disableai""path"";" \n
+                         "bis_boss enableai ""target"";" \n
+                         "bis_boss enableai ""autotarget"";" \n
+                         "bis_boss setunitpos ""middle"";" \n
+                         "bis_boss addeventhandler [" \n
+                         "	""killed""," \n
+                         "	{" \n
+                         "		if ((_this select 1) != player) then {" \n
+                         "			//--- Play different conversation on each attempt" \n
+                         "			_attemptsOfficer = uinamespace getvariable [""BIS_Orange_MineDispenser_attemptsOfficer"",-1];" \n
+                         "			_attemptsOfficer = _attemptsOfficer + 1;" \n
+                         "			uinamespace setvariable [""BIS_Orange_MineDispenser_attemptsOfficer"",_attemptsOfficer];" \n
+                         "			if (_attemptsOfficer >= 0 && _attemptsOfficer <= 2) then {" \n
+                         "				[[""Officer_Dead_1"",""Officer_Dead_2"",""Officer_Dead_3""] select _attemptsOfficer] spawn bis_fnc_missionConversations;" \n
+                         "			};" \n
+                         "" \n
+                         "			[""BIS_major"",""FAILED"",true] call bis_fnc_taskSetState;" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "bis_boss addeventhandler [" \n
+                         "	""fired""," \n
+                         "	{" \n
+                         "		if (random 1 > 0.5) then {bis_playerFireTime = time;};" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "//setTimeMultiplier 4;" \n
+                         "" \n
+                         "player addeventhandler [" \n
+                         "	""fired""," \n
+                         "	{" \n
+                         "		if ((_this select 4) == ""APERSMineDispenser_Ammo"") then {" \n
+                         "			bis_dispensers pushback (_this select 6);" \n
+                         "			if (count bis_dispensers == 1) then {" \n
+                         "				//--- Play only once per game session" \n
+                         "					if (isnil {uinamespace getvariable ""BIS_Orange_Escape_MineDispenser_Detonate""}) then {" \n
+                         "						uinamespace setvariable [""BIS_Orange_Escape_MineDispenser_Detonate"",true];" \n
+                         "						[""Detonate""] spawn bis_fnc_missionConversations;" \n
+                         "					};" \n
+                         "			};" \n
+                         "			//if (count bis_dispensers == 2) then {" \n
+                         "			//	player removeeventhandler [""fired"",_thisEventHandler];" \n
+                         "			//};" \n
+                         "		} else {" \n
+                         "			bis_playerFireTime = time;" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "	scriptname ""MissionFlow: cursorObject"";" \n
+                         "	_objectOld = objnull;" \n
+                         "	_counter = 0;" \n
+                         "	_saidIncapacitated = false;" \n
+                         "	_saidBrother = false;" \n
+                         "	waituntil {" \n
+                         "		_object = cursortarget;" \n
+                         "		_match = _object == _objectOld;" \n
+                         "		_distance = _object distance player;" \n
+                         "		if (lifestate _object == ""incapacitated"" && {_distance < 12}) then {" \n
+                         "			if (_match) then {" \n
+                         "				_counter = _counter + 0.1;" \n
+                         "				if (_counter > 0.5 || {_distance < 1.5}) then {" \n
+                         "					if (_object == bis_brother) then {" \n
+                         "						if !(_saidBrother) then {" \n
+                         "							[""Brother""] spawn bis_fnc_missionConversations;" \n
+                         "							bis_brotherEncountered = true;" \n
+                         "							_saidBrother = true;" \n
+                         "							_saidIncapacitated = true;" \n
+                         "						};" \n
+                         "					} else {" \n
+                         "						if (!_saidIncapacitated && {([""BIS_incapacitatedKills""] call bis_fnc_counter) == 0}) then {" \n
+                         "							[""Incapacitated""] spawn bis_fnc_missionConversations;" \n
+                         "							_saidIncapacitated = true;" \n
+                         "						};" \n
+                         "					};" \n
+                         "				};" \n
+                         "			};" \n
+                         "		};" \n
+                         "		if !(_match) then {_counter = 0;};" \n
+                         "		_objectOld = _object;" \n
+                         "		sleep 0.1;" \n
+                         "		_saidIncapacitated && _saidBrother" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "bis_brother addeventhandler [" \n
+                         "	""killed""," \n
+                         "	{" \n
+                         "		if (isnil {bis_brother getvariable ""BIS_moanHandle""}) then {" \n
+                         "			bis_brotherEncountered = true;" \n
+                         "			[""Brother_Killed""] spawn bis_fnc_missionConversations;" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "{_x setmarkeralpha 1;} foreach (getmissionlayerentities ""Church Markers"" select 1);" \n
+                         "" \n
+                         "[" \n
+                         "	[""BIS_mines"",""BIS_churchDefend""]," \n
+                         "	true," \n
+                         "	""BIS_mines""," \n
+                         "	_holderPos vectoradd [0,-0.5,0]," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""mine""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "[" \n
+                         "	[""BIS_major"",""BIS_churchDefend""]," \n
+                         "	true," \n
+                         "	""BIS_major""," \n
+                         "	[bis_boss,true]," \n
+                         "	nil," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""major""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "[""Backpack""] spawn bis_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat4">*/
+                                class cheat4
+                                {
+                                        itemno = 36;
+                                        priority = 1.000000;
+                                        to="cheat4_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Some_enemies_dea">*/
+                                class Some_enemies_dea
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="Reveal_mines";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//--- Most enemies are dead" \n
+                                         "{alive _x && lifestate _x != ""incapacitated""} count _enemies <= 9" \n
+                                         "//&&" \n
+                                         "//{" \n
+                                         "//	//--- Some may be wandering though" \n
+                                         "//	{alive _x && lifestate _x != ""incapacitated"" && _x distance bis_church < 150} count _enemies <= 2" \n
+                                         "//}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Picked">*/
+                                class Picked
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="Place";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"""APERSMineDispenser_Mag"" in magazines player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Place">*/
+                class Place
+                {
+                        name = "Place";
+                        itemno = 21;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_mines"",objnull] call BIS_fnc_taskSetDestination;" \n
+                         "" \n
+                         "[[""Weapons"",""IEDs""]] call bis_fnc_advHint;" \n
+                         "" \n
+                         "addmissioneventhandler [" \n
+                         "	""loaded""," \n
+                         "	{" \n
+                         "		if !(bis_minesDispersed) then {" \n
+                         "			_attempts = uinamespace getvariable [""BIS_Orange_MineDispenser_attemptsLoaded"",0];" \n
+                         "			if (_attempts >= 0 && _attempts <= 2) then {" \n
+                         "				[[""Loaded_1"",""Loaded_2"",""Loaded_3""] select _attempts] spawn bis_fnc_missionConversations;" \n
+                         "			};" \n
+                         "			uinamespace setvariable [""BIS_Orange_MineDispenser_attemptsLoaded"",_attempts + 1];" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "if !(bis_savegame) then {" \n
+                         "	[] spawn {" \n
+                         "		sleep 0.5;" \n
+                         "		[] call bis_orange_fnc_savegame;" \n
+                         "		bis_savegame = true;" \n
+                         "" \n
+                         "		sleep 0.5;" \n
+                         "		_attempts = uinamespace getvariable [""BIS_Orange_MineDispenser_attemptsLoaded"",-1];" \n
+                         "		if (_attempts < 0) then {" \n
+                         "			[""Backpack_Equipped""] spawn bis_fnc_missionConversations;" \n
+                         "		};" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat4">*/
+                                class cheat4
+                                {
+                                        itemno = 36;
+                                        priority = 1.000000;
+                                        to="cheat4_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Some_enemies_dea">*/
+                                class Some_enemies_dea
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="Reveal_mines";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//--- Most enemies are dead" \n
+                                         "{alive _x && lifestate _x != ""incapacitated""} count _enemies <= 9" \n
+                                         "//&&" \n
+                                         "//{" \n
+                                         "//	//--- Some may be wandering though" \n
+                                         "//	{alive _x && lifestate _x != ""incapacitated"" && _x distance bis_church < 150} count _enemies <= 2" \n
+                                         "//}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Placed">*/
+                                class Placed
+                                {
+                                        itemno = 40;
+                                        priority = 0.000000;
+                                        to="Last_Stand";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count bis_dispensers == 2 && {isnull _x} count bis_dispensers >= 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat2">*/
+                class cheat2
+                {
+                        name = "cheat2";
+                        itemno = 23;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn {" \n
+                         "	waituntil {bis_orange_cameraDone};" \n
+                         "	sleep 1;" \n
+                         "	bis_boss setpos position bis_church;" \n
+                         "	bis_boss domove position bis_church;" \n
+                         "	bis_boss setunitpos ""middle"";" \n
+                         "	if !(cheat5) then {" \n
+                         "		player setpos (bis_church getpos [3,225]);" \n
+                         "		player switchmove """";" \n
+                         "	};" \n
+                         "	player setvelocity [0,0,0];" \n
+                         "};" \n
+                         "{" \n
+                         "	_x setwaypointposition [position bis_boss,0];" \n
+                         "} foreach waypoints group bis_boss;" \n
+                         "if !(cheat3) then {" \n
+                         "	{" \n
+                         "		unassignvehicle _x;" \n
+                         "		_x setpos position leader bis_survivors;" \n
+                         "	} foreach units bis_attackersNATO;" \n
+                         "};" \n
+                         "bis_attackersNATO leavevehicle bis_enemyHeli;" \n
+                         "bis_fiaMove = true;" \n
+                         "" \n
+                         "deletevehicle bis_introHeli;" \n
+                         "" \n
+                         "{bis_enemyHeli deleteVehicleCrew _x} foreach crew bis_enemyHeli; " \n
+                         "deletevehicle bis_enemyHeli;" \n
+                         "{bis_enemyHeli_2 deleteVehicleCrew _x} foreach crew bis_enemyHeli_2; " \n
+                         "deletevehicle bis_enemyHeli_2;" \n
+                         "{bis_enemyHeli_3 deleteVehicleCrew _x} foreach crew bis_enemyHeli_3; " \n
+                         "deletevehicle bis_enemyHeli_3;" \n
+                         "{" \n
+                         "	_x setdamage 1;" \n
+                         "} foreach ([bis_heli] + units bis_survivors);" \n
+                         "deletevehicle bis_cas;" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_churchDefend""," \n
+                         "	true," \n
+                         "	""BIS_churchDefend""," \n
+                         "	position bis_church," \n
+                         "	true," \n
+                         "	1," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""defend""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "cheat0 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Moved_final">*/
+                                class Moved_final
+                                {
+                                        itemno = 17;
+                                        priority = 1.000000;
+                                        to="Defense";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//--- Make sure the boss won't get stuck when player blocks the way" \n
+                                         "/*" \n
+                                         "if (speed bis_boss < 0.05 ) then {" \n
+                                         "	_stuckCounter = _stuckCounter + (1 / diag_fps);" \n
+                                         "	_stuckPos = position bis_boss;" \n
+                                         "" \n
+                                         "	//--- Stuck for 5s, anti-troll" \n
+                                         "	if (_stuckCounter > 5) then {" \n
+                                         "		bis_boss disableCollisionWith player;" \n
+                                         "" \n
+                                         "		if (_stuckCounter > _stuckCounterNext) then {" \n
+                                         "			_stuckCounterNext = _stuckCounter + 1;" \n
+                                         "		};" \n
+                                         "	};" \n
+                                         "} else {" \n
+                                         "" \n
+                                         "	//--- Back to normal" \n
+                                         "	if (bis_boss distance2d _stuckPos > 2) then {" \n
+                                         "		bis_boss enableCollisionWith player;" \n
+                                         "		_stuckCounter = 0;" \n
+                                         "	};" \n
+                                         "};" \n
+                                         "" \n
+                                         "unitready bis_boss && {bis_boss distance2d bis_church < 2}" \n
+                                         "*/" \n
+                                         "" \n
+                                         "scriptdone _unitPlay"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Announce_heli">*/
+                class Announce_heli
+                {
+                        name = "Announce_heli";
+                        itemno = 25;
+                        init = /*%FSM<STATEINIT""">*/"player move position bis_exfil;" \n
+                         "" \n
+                         "deletevehicle bis_hStart;" \n
+                         "deletevehicle bis_hAttackers;" \n
+                         "" \n
+                         "[""BIS_exfil"",bis_exfil getpos [10,180]] call BIS_fnc_taskSetDestination;" \n
+                         "//[""BIS_exfil"",""CREATED"",false] call bis_fnc_taskSetState;" \n
+                         "[""BIS_exfil""] call bis_fnc_taskSetCurrent;" \n
+                         "" \n
+                         "if (alive bis_boss) then {" \n
+                         "	[""Evac_Officer_Alive""] spawn bis_fnc_missionConversations;" \n
+                         "} else {" \n
+                         "	[""Evac_Officer_Dead""] spawn bis_fnc_missionConversations;" \n
+                         "};" \n
+                         "" \n
+                         "enableEnvironment [false,true];" \n
+                         "" \n
+                         "//""Player is informed that another evac chopper was dispatched."" call bis_orange_fnc_designHint"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Clear">*/
+                                class Clear
+                                {
+                                        itemno = 28;
+                                        priority = 0.000000;
+                                        to="Move_to_exfil";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance bis_church > 40" \n
+                                         "||" \n
+                                         "{alive _x} count _enemies == 0" \n
+                                         "//||" \n
+                                         "//!alive bis_boss"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat4">*/
+                class cheat4
+                {
+                        name = "cheat4";
+                        itemno = 27;
+                        init = /*%FSM<STATEINIT""">*/"{_x setdamage 1;} foreach (units bis_attackersNATO + units bis_attackersFIA);" \n
+                         "cheat2 = true"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat2">*/
+                                class cheat2
+                                {
+                                        itemno = 22;
+                                        priority = 2.000000;
+                                        to="cheat2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Move_to_exfil">*/
+                class Move_to_exfil
+                {
+                        name = "Move_to_exfil";
+                        itemno = 29;
+                        init = /*%FSM<STATEINIT""">*/"if (alive bis_boss) then {" \n
+                         "	bis_boss enableai ""path"";" \n
+                         "	bis_boss disableai ""target"";" \n
+                         "	bis_boss disableai ""autotarget"";" \n
+                         "	bis_boss disableai ""autocombat"";" \n
+                         "	bis_boss setunitpos ""up"";" \n
+                         "	bis_boss setbehaviour ""aware"";" \n
+                         "	bis_boss setcombatmode ""yellow"";" \n
+                         "	bis_boss additem ""MineDetector"";" \n
+                         "	bis_boss setspeedmode ""normal"";" \n
+                         "	bis_boss domove (bis_exfil getpos [20,180]);" \n
+                         "};" \n
+                         "" \n
+                         "bis_moveToExfil = true;" \n
+                         "" \n
+                         "//--- Dogfight" \n
+                         "bis_plane_2 enablesimulation true;" \n
+                         "bis_plane_2 hideobject false;" \n
+                         "bis_plane_2 reveal bis_plane_3;" \n
+                         "bis_plane_2 dofire bis_plane_3;" \n
+                         "bis_plane allowdamage true;" \n
+                         "" \n
+                         "bis_plane_3 enablesimulation true;" \n
+                         "bis_plane_3 hideobject false;" \n
+                         "" \n
+                         "//--- Helicopter would sometiem hover after loaded instead of landing" \n
+                         "//--- Force it to land after load" \n
+                         "addmissioneventhandler [" \n
+                         "	""loaded""," \n
+                         "	{" \n
+                         "		if (landresult bis_exfilHeli == ""Found"") then {" \n
+                         "			bis_exfilHeli land ""get in"";" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "//--- Savegame (only on lower difficulties, and after long struggle)" \n
+                         "_attempts = uinamespace getvariable [""BIS_Orange_MineDispenser_attemptsLoaded"",-1];" \n
+                         "if (_attempts >= 10 && {difficultyOption ""multipleSaves"" > 0}) then {" \n
+                         "	[] spawn bis_orange_fnc_savegame;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Left_the_church">*/
+                                class Left_the_church
+                                {
+                                        itemno = 51;
+                                        priority = 0.000000;
+                                        to="Send_heli";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance bis_church > 40"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Get_in">*/
+                class Get_in
+                {
+                        name = "Get_in";
+                        itemno = 31;
+                        init = /*%FSM<STATEINIT""">*/"bis_exfilHeli animateDoor [""Door_Back_R"",1];" \n
+                         "" \n
+                         "{" \n
+                         "	unassignvehicle _x;" \n
+                         "	[_x] ordergetin false;" \n
+                         "	_x setunitpos ""middle"";" \n
+                         "	_x setbehaviour ""combat"";" \n
+                         "	_x addeventhandler [" \n
+                         "		""getoutman""," \n
+                         "		{" \n
+                         "			(_this select 0) spawn {sleep (3 + 1 * (units _this find _this)); _this disableai ""path"";};" \n
+                         "			bis_bodyguard_2 dowatch (bis_exfilHeli getpos [100,(bis_exfilHeli getdir bis_bodyguard_1) + 45]);" \n
+                         "			bis_bodyguard_1 dowatch (bis_exfilHeli getpos [100,(bis_exfilHeli getdir bis_bodyguard_1) + 90]);" \n
+                         "			bis_bodyguard_1 dotarget player;" \n
+                         "		}" \n
+                         "	];" \n
+                         "} foreach [bis_bodyguard_1,bis_bodyguard_2];" \n
+                         "" \n
+                         "addmissioneventhandler [" \n
+                         "	""loaded""," \n
+                         "	{" \n
+                         "		bis_exfilHeli animateDoor [""Door_Back_R"",1,true];" \n
+                         "	}" \n
+                         "];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat5">*/
+                                class cheat5
+                                {
+                                        itemno = 61;
+                                        priority = 0.000000;
+                                        to="cheat5_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "In">*/
+                                class In
+                                {
+                                        itemno = 32;
+                                        priority = 0.000000;
+                                        to="In";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player in bis_exfilHeli"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Outro">*/
+                class Outro
+                {
+                        name = "Outro";
+                        itemno = 33;
+                        init = /*%FSM<STATEINIT""">*/"_script = [] execvm ""outro.sqf"";" \n
+                         "" \n
+                         "//""Path of the helicopter should let player watch the town disappear in distance, not finished yet. The flight may be longer and ending credits could play here."" call bis_orange_fnc_designHint"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Delay">*/
+                                class Delay
+                                {
+                                        itemno = 34;
+                                        priority = 0.000000;
+                                        to="Exit";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//time > _time + 60" \n
+                                         "scriptdone _script"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Exit">*/
+                class Exit
+                {
+                        name = "Exit";
+                        itemno = 35;
+                        init = /*%FSM<STATEINIT""">*/"bis_orange_minedispenser_decision = if ((""BIS_incapacitatedKills"" call bis_fnc_counter) > 0) then {0} else {1};" \n
+                         "savevar ""bis_orange_minedispenser_decision"";" \n
+                         "" \n
+                         "[" \n
+                         "	[""OrangeCampaignMineDispenserDecisionA"",""OrangeCampaignMineDispenserDecisionB""]," \n
+                         "	bis_orange_minedispenser_decision" \n
+                         "] call bis_orange_fnc_setDecisionStat;" \n
+                         "" \n
+                         "[""Orange_Hub"",nil,0] call bis_fnc_endmission;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat4_1">*/
+                class cheat4_1
+                {
+                        name = "cheat4_1";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/"bis_brother setUnconscious true;" \n
+                         "" \n
+                         "{" \n
+                         "	if (random 1 > 0.7) then {_x setUnconscious true;} else {_x setdamage 1;};" \n
+                         "} foreach (units bis_attackersNATO + units bis_attackersFIA) select {lifestate _x != ""incapacitated""};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Some_enemies_dea">*/
+                                class Some_enemies_dea
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="Reveal_mines";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//--- Most enemies are dead" \n
+                                         "{alive _x && lifestate _x != ""incapacitated""} count _enemies <= 9" \n
+                                         "//&&" \n
+                                         "//{" \n
+                                         "//	//--- Some may be wandering though" \n
+                                         "//	{alive _x && lifestate _x != ""incapacitated"" && _x distance bis_church < 150} count _enemies <= 2" \n
+                                         "//}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Heli_crashed">*/
+                class Heli_crashed
+                {
+                        name = "Heli_crashed";
+                        itemno = 39;
+                        init = /*%FSM<STATEINIT""">*/"enableCamShake true;" \n
+                         "addCamShake [3, 1, 25];" \n
+                         "" \n
+                         "{_x setdamage 1;} foreach units bis_survivors;" \n
+                         "" \n
+                         "_kb = [""Heli_Destroyed""] spawn bis_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Said">*/
+                                class Said
+                                {
+                                        itemno = 65;
+                                        priority = 0.000000;
+                                        to="Move_to_church";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptdone _kb"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Last_Stand">*/
+                class Last_Stand
+                {
+                        name = "Last_Stand";
+                        itemno = 41;
+                        init = /*%FSM<STATEINIT""">*/"bis_minesDispersed = true;" \n
+                         "" \n
+                         "[""BIS_mines"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "" \n
+                         "/*" \n
+                         "//--- Play different conversation on each attempt" \n
+                         "_attemptsPlaced = uinamespace getvariable [""BIS_Orange_MineDispenser_attemptsPlaced"",-1];" \n
+                         "_attemptsPlaced = _attemptsPlaced + 1;" \n
+                         "uinamespace setvariable [""BIS_Orange_MineDispenser_attemptsPlaced"",_attemptsPlaced];" \n
+                         "if (_attemptsPlaced >= 0 && _attemptsPlaced <= 3) then {" \n
+                         "	[[""Placed_1"",""Placed_2"",""Placed_3"",""Placed_4""] select _attemptsPlaced] spawn bis_fnc_missionConversations;" \n
+                         "};" \n
+                         "*/" \n
+                         "" \n
+                         "[""Placed""] spawn bis_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat4">*/
+                                class cheat4
+                                {
+                                        itemno = 36;
+                                        priority = 1.000000;
+                                        to="cheat4_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Some_enemies_dea">*/
+                                class Some_enemies_dea
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="Reveal_mines";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//--- Most enemies are dead" \n
+                                         "{alive _x && lifestate _x != ""incapacitated""} count _enemies <= 9" \n
+                                         "//&&" \n
+                                         "//{" \n
+                                         "//	//--- Some may be wandering though" \n
+                                         "//	{alive _x && lifestate _x != ""incapacitated"" && _x distance bis_church < 150} count _enemies <= 2" \n
+                                         "//}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Delay_2">*/
+                class Delay_2
+                {
+                        name = "Delay_2";
+                        itemno = 47;
+                        init = /*%FSM<STATEINIT""">*/"bis_sendHeli = true;" \n
+                         "" \n
+                         "_time = time;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Delay">*/
+                                class Delay
+                                {
+                                        itemno = 48;
+                                        priority = 0.000000;
+                                        to="Announce_heli";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time + 10" \n
+                                         "||" \n
+                                         "cheat5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat3">*/
+                class cheat3
+                {
+                        name = "cheat3";
+                        itemno = 50;
+                        init = /*%FSM<STATEINIT""">*/"bis_attackersNATO setcurrentwaypoint [bis_attackersNATO,3];" \n
+                         "{" \n
+                         "	unassignvehicle _x;" \n
+                         "	_x setpos position bis_nato;" \n
+                         "} foreach units bis_attackersNATO;" \n
+                         "" \n
+                         "bis_attackersFIA setcurrentwaypoint [bis_attackersFIA,4];" \n
+                         "{bis_attackersFIA leavevehicle vehicle _x;} foreach units bis_attackersFIA;" \n
+                         "{" \n
+                         "	unassignvehicle _x;" \n
+                         "	_x setpos waypointposition [bis_attackersFIA,4];" \n
+                         "} foreach units bis_attackersFIA;" \n
+                         "" \n
+                         "{" \n
+                         "	_mine = createvehicle [""APERSMineDispenser_Mine_Ammo"",_x,[],0,""can_collide""];" \n
+                         "	_mine setposatl _x;" \n
+                         "	_mine enablesimulation true;" \n
+                         "	playerside revealmine _mine;" \n
+                         "} foreach BIS_minesMineDispenser;" \n
+                         "" \n
+                         "" \n
+                         "cheat2 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat2">*/
+                                class cheat2
+                                {
+                                        itemno = 22;
+                                        priority = 2.000000;
+                                        to="cheat2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Send_heli">*/
+                class Send_heli
+                {
+                        name = "Send_heli";
+                        itemno = 52;
+                        init = /*%FSM<STATEINIT""">*/"bis_exfilHeli enablesimulation true;" \n
+                         "bis_exfilHeli hideobject false;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Moving_away">*/
+                                class Moving_away
+                                {
+                                        itemno = 53;
+                                        priority = 0.000000;
+                                        to="Conversation";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance bis_church > 111"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Conversation">*/
+                class Conversation
+                {
+                        name = "Conversation";
+                        itemno = 54;
+                        init = /*%FSM<STATEINIT""">*/"[if (alive bis_boss) then {""Exfil_Officer_Alive""} else {""Exfil_Officer_Dead""}] spawn bis_fnc_missionConversations;" \n
+                         "bis_bossDamageCoef = 0;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "	scriptname ""MissionFlow: Teleport"";" \n
+                         "	_counter = 0;" \n
+                         "	waituntil {" \n
+                         "		_time = time + 0.1;" \n
+                         "		waituntil {time > _time};" \n
+                         "" \n
+                         "		if (player distance bis_church > 111 && {count worldtoscreen position bis_fia == 0 && {count worldtoscreen position bis_boss == 0}}) then {" \n
+                         "			_counter = _counter + 1;" \n
+                         "		} else {" \n
+                         "			_counter = 0;" \n
+                         "		};" \n
+                         "		_counter > 20 || {bis_boss distance bis_church > 50}" \n
+                         "	};" \n
+                         "" \n
+                         "	//--- Teleport the major outside" \n
+                         "	if (bis_boss distance bis_church <= 50) then {" \n
+                         "		bis_boss setpos position bis_fia;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "_landedCounter = 0;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Arrived">*/
+                                class Arrived
+                                {
+                                        itemno = 71;
+                                        priority = 0.000000;
+                                        to="Arrived";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"currentwaypoint group bis_exfilHeli > 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Reveal_mines">*/
+                class Reveal_mines
+                {
+                        name = "Reveal_mines";
+                        itemno = 55;
+                        init = /*%FSM<STATEINIT""">*/"//{west revealmine _x;} foreach allmines;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Most_enemies_dea">*/
+                                class Most_enemies_dea
+                                {
+                                        itemno = 56;
+                                        priority = 0.000000;
+                                        to="Delay_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{alive _x && lifestate _x != ""incapacitated""} count _enemies <= 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "In">*/
+                class In
+                {
+                        name = "In";
+                        itemno = 57;
+                        init = /*%FSM<STATEINIT""">*/"moveout bis_boss;" \n
+                         "moveout player;" \n
+                         "" \n
+                         "if (alive bis_boss) then {" \n
+                         "	bis_boss moveincargo [bis_exfilHeli,5];" \n
+                         "	[""BIS_major"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "};" \n
+                         "" \n
+                         "player moveincargo [bis_exfilHeli,2];" \n
+                         "bis_exfilHeli lock true;" \n
+                         "" \n
+                         "{" \n
+                         "	_x moveincargo bis_exfilHeli;" \n
+                         "	_x setbehaviour ""careless"";" \n
+                         "} foreach [bis_bodyguard_1,bis_bodyguard_2];" \n
+                         "" \n
+                         "[""BIS_churchDefend"",""SUCCEEDED"",false] call bis_fnc_taskSetState;" \n
+                         "[""BIS_exfil"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "" \n
+                         "BIS_disableZoneRestriction = true;" \n
+                         "" \n
+                         "_incapacitatedKills = ""BIS_incapacitatedKills"" call bis_fnc_counter;" \n
+                         "_incapacitated = ""BIS_incapacitated"" call bis_fnc_counter;" \n
+                         "" \n
+                         "bis_outro1 = switch (true) do {" \n
+                         "	case (_incapacitatedKills > 1 && {lifestate _x == ""incapacitated""} count _enemies == 0): {""Outro_1_All_Executed""};" \n
+                         "	case (_incapacitatedKills > 0): {""Outro_1_Some_Executed""};" \n
+                         "	case (_incapacitated > 0): {""Outro_1_Nobody_Executed""};" \n
+                         "	default {""Outro_1_Nobody_Encountered""};" \n
+                         "};" \n
+                         "bis_outro2 = switch (true) do {" \n
+                         "	case (bis_brotherExecuted): {""Outro_2_Brother_Executed""};" \n
+                         "	case (!alive bis_brother): {""Outro_2_Brother_Dead""};" \n
+                         "	case (bis_brotherEncountered): {""Outro_2_Brother_Alive""};" \n
+                         "	default {""Outro_2_Brother_Not_Encountered""};" \n
+                         "};" \n
+                         "" \n
+                         "_kb = [""Outro""] spawn bis_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Said">*/
+                                class Said
+                                {
+                                        itemno = 58;
+                                        priority = 0.000000;
+                                        to="Close_door";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptdone _kb"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat5">*/
+                class cheat5
+                {
+                        name = "cheat5";
+                        itemno = 60;
+                        init = /*%FSM<STATEINIT""">*/"cheat4 = true;" \n
+                         "bis_exfilHeli setpos position bis_exfil;" \n
+                         "(group bis_exfilHeli) setcurrentwaypoint [group bis_exfilHeli,2];" \n
+                         "if (!cheat6) then {player setpos (bis_exfilHeli getpos [10,0]);};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat4">*/
+                                class cheat4
+                                {
+                                        itemno = 26;
+                                        priority = 4.000000;
+                                        to="cheat4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat5_1">*/
+                class cheat5_1
+                {
+                        name = "cheat5_1";
+                        itemno = 62;
+                        init = /*%FSM<STATEINIT""">*/"player moveincargo bis_exfilHeli;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "In">*/
+                                class In
+                                {
+                                        itemno = 32;
+                                        priority = 0.000000;
+                                        to="In";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player in bis_exfilHeli"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat6">*/
+                class cheat6
+                {
+                        name = "cheat6";
+                        itemno = 64;
+                        init = /*%FSM<STATEINIT""">*/"bis_outro = true;" \n
+                         "player moveincargo bis_exfilHeli;" \n
+                         "cheat5 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat5">*/
+                                class cheat5
+                                {
+                                        itemno = 59;
+                                        priority = 5.000000;
+                                        to="cheat5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Move_to_church">*/
+                class Move_to_church
+                {
+                        name = "Move_to_church";
+                        itemno = 66;
+                        init = /*%FSM<STATEINIT""">*/"bis_moveToChurch = true;" \n
+                         "bis_boss setunitpos ""up"";" \n
+                         "" \n
+                         "[""BIS_exfil"",""CANCELED"",true] call bis_fnc_taskSetState;" \n
+                         "" \n
+                         "if (_showFollowTask) then {" \n
+                         "	[" \n
+                         "		""BIS_follow""," \n
+                         "		true," \n
+                         "		""BIS_follow""," \n
+                         "		[bis_boss,true]," \n
+                         "		true," \n
+                         "		nil," \n
+                         "		true," \n
+                         "		nil," \n
+                         "		""default""" \n
+                         "	] call bis_fnc_setTask;" \n
+                         "} else {" \n
+                         "	[" \n
+                         "		""BIS_churchMove""," \n
+                         "		true," \n
+                         "		""BIS_churchMove""," \n
+                         "		position bis_minePos," \n
+                         "		true," \n
+                         "		nil," \n
+                         "		true," \n
+                         "		nil," \n
+                         "		""default""" \n
+                         "	] call bis_fnc_setTask;" \n
+                         "};" \n
+                         "" \n
+                         "_kb = [""Move_Out""] spawn bis_fnc_missionConversations;" \n
+                         "" \n
+                         "playmusic ""BackgroundTrack04_F_EPC"";" \n
+                         "0 fademusic 0.4;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Reach_church">*/
+                                class Reach_church
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Move_to_position";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"currentwaypoint group player == 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Close_door">*/
+                class Close_door
+                {
+                        name = "Close_door";
+                        itemno = 67;
+                        init = /*%FSM<STATEINIT""">*/"bis_exfilHeli animateDoor [""Door_Back_R"",0];" \n
+                         "" \n
+                         "_time = time + 5;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Closed">*/
+                                class Closed
+                                {
+                                        itemno = 68;
+                                        priority = 0.000000;
+                                        to="Outro";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Heli_hit">*/
+                class Heli_hit
+                {
+                        name = "Heli_hit";
+                        itemno = 70;
+                        init = /*%FSM<STATEINIT""">*/"bis_boss playactionnow ""down"";" \n
+                         "bis_boss setunitpos ""down"";" \n
+                         "" \n
+                         "enableCamShake true;" \n
+                         "addCamShake [2, 1, 25];" \n
+                         "[] spawn {" \n
+                         "	scriptname ""MissionFlow: Cam shake"";" \n
+                         "	waituntil {position bis_heli select 2 < 0.5};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Heli_crashed">*/
+                                class Heli_crashed
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="Heli_crashed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vectormagnitude velocity bis_heli < 0.5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Arrived">*/
+                class Arrived
+                {
+                        name = "Arrived";
+                        itemno = 72;
+                        init = /*%FSM<STATEINIT""">*/"bis_boss assignascargo bis_exfilHeli;" \n
+                         "player assignascargo bis_exfilHeli;" \n
+                         "[bis_boss,player] ordergetin true;" \n
+                         "" \n
+                         "playmusic ""LeadTrack01_F_EPC"";" \n
+                         "0 fademusic 0.25;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Landed">*/
+                                class Landed
+                                {
+                                        itemno = 30;
+                                        priority = 0.000000;
+                                        to="Get_in";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//_landedCounter = if ((position bis_exfilHeli select 2) < 2) then {_landedCounter + (1 / diag_fps)} else {0};" \n
+                                         "//_landedCounter > 2" \n
+                                         "" \n
+                                         "(position bis_exfilHeli select 2) < 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Move_to_church_e">*/
+                class Move_to_church_e
+                {
+                        name = "Move_to_church_e";
+                        itemno = 73;
+                        init = /*%FSM<STATEINIT""">*/"_movePos = ((position bis_church nearestobject ""Land_Chapel_V2_F"") buildingExit 0);" \n
+                         "bis_boss domove _movePos;" \n
+                         "bis_boss setunitpos ""up"";" \n
+                         "bis_boss dowatch bis_fia_5;" \n
+                         "" \n
+                         "if (_showFollowTask) then {" \n
+                         "	[""BIS_follow"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "} else {" \n
+                         "	[""BIS_churchMove"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "};" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_churchDefend""," \n
+                         "	true," \n
+                         "	""BIS_churchDefend""," \n
+                         "	position bis_church," \n
+                         "	true," \n
+                         "	1," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""defend""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "_stuckCounter = 0;" \n
+                         "_stuckCounterNext = 0;" \n
+                         "_stuckPos = [0,0,0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "At_the_entrance">*/
+                                class At_the_entrance
+                                {
+                                        itemno = 74;
+                                        priority = 0.000000;
+                                        to="Rotate_towards_the";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"unitready bis_boss && bis_boss distance2d _movePos < 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Move_inside">*/
+                class Move_inside
+                {
+                        name = "Move_inside";
+                        itemno = 75;
+                        init = /*%FSM<STATEINIT""">*/"//--- AI is unpredictable, use UnitPlay" \n
+                         "_data = call compile preprocessfilelinenumbers ""UnitPlay\major.sqf"";" \n
+                         "_unitPlay = [bis_boss,_data] spawn bis_fnc_unitplay;" \n
+                         "bis_boss disableCollisionWith player;" \n
+                         "bis_boss domove position bis_church;" \n
+                         "bis_boss playactionnow ""tactf""; " \n
+                         "for ""_i"" from 0 to 2 do {bis_boss playaction ""tactf"";};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Moved_final">*/
+                                class Moved_final
+                                {
+                                        itemno = 17;
+                                        priority = 1.000000;
+                                        to="Defense";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//--- Make sure the boss won't get stuck when player blocks the way" \n
+                                         "/*" \n
+                                         "if (speed bis_boss < 0.05 ) then {" \n
+                                         "	_stuckCounter = _stuckCounter + (1 / diag_fps);" \n
+                                         "	_stuckPos = position bis_boss;" \n
+                                         "" \n
+                                         "	//--- Stuck for 5s, anti-troll" \n
+                                         "	if (_stuckCounter > 5) then {" \n
+                                         "		bis_boss disableCollisionWith player;" \n
+                                         "" \n
+                                         "		if (_stuckCounter > _stuckCounterNext) then {" \n
+                                         "			_stuckCounterNext = _stuckCounter + 1;" \n
+                                         "		};" \n
+                                         "	};" \n
+                                         "} else {" \n
+                                         "" \n
+                                         "	//--- Back to normal" \n
+                                         "	if (bis_boss distance2d _stuckPos > 2) then {" \n
+                                         "		bis_boss enableCollisionWith player;" \n
+                                         "		_stuckCounter = 0;" \n
+                                         "	};" \n
+                                         "};" \n
+                                         "" \n
+                                         "unitready bis_boss && {bis_boss distance2d bis_church < 2}" \n
+                                         "*/" \n
+                                         "" \n
+                                         "scriptdone _unitPlay"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Exit",
+        };
+};
+/*%FSM</COMPILE>*/

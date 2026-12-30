@@ -1,0 +1,158 @@
+/*%FSM<COMPILE "C:\bis\FSMEditor\scriptedFSM.cfg, deltaMove">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-150.000000,-225.000000,-50.000000,-175.000000,0.000000,"Start"};
+item1[] = {"close",4,218,-150.000000,-100.000000,-50.000000,-50.000000,0.000000,"close"};
+item2[] = {"communication",2,250,-150.000000,0.000000,-50.000000,50.000000,0.000000,"communication"};
+item3[] = {"contact",4,218,-150.000000,125.000000,-50.000000,175.000000,0.000000,"contact"};
+item4[] = {"communication_1",2,250,-150.000000,225.000000,-50.000000,275.000000,0.000000,"communication"};
+item5[] = {"harbour_clear",4,218,-250.000000,300.000000,-150.000000,350.000000,0.000000,"harbour clear"};
+item6[] = {"heavy_loses",4,218,-75.000000,300.000000,25.000000,350.000000,0.000000,"heavy loses"};
+item7[] = {"communication_2",1,250,-250.000000,400.000000,-150.000000,450.000000,0.000000,"communication"};
+item8[] = {"communication_3",1,4346,-75.000000,400.000000,25.000000,450.000000,0.000000,"communication"};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {3,4};
+link4[] = {4,5};
+link5[] = {4,6};
+link6[] = {5,7};
+link7[] = {6,8};
+globals[] = {0.000000,0,0,0,0,640,480,1,106,6316128,1,-566.896118,206.651855,610.272705,-294.904205,858,1004,1};
+window[] = {2,-1,-1,-1,-1,1031,182,1622,182,3,876};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "deltaMove";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_wp0 = BIS_Delta addwaypoint [getMarkerPos ""BIS_DeltaWP01"",0];" \n
+                         "_wp1 = BIS_Delta addwaypoint [getMarkerPos ""BIS_task4"",0];" \n
+                         "_wp1 setWaypointType ""SAD""; " \n
+                         "[""21_Inf_DeltaGo""] spawn BIS_fnc_missionConversations;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="communication";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"leader BIS_Delta distance getMarkerPos ""BIS_DeltaWP01"" < 230;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "communication">*/
+                class communication
+                {
+                        name = "communication";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"[""30_Inf_DeltaETA""] spawn BIS_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "contact">*/
+                                class contact
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="communication_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_DeltaFiring;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "communication_1">*/
+                class communication_1
+                {
+                        name = "communication_1";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"//trigger harbour clear" \n
+                         "_trg = createTrigger [""EmptyDetector"", getMarkerPos ""BIS_DeltaWP01""];" \n
+                         "_trg setTriggerArea [250, 250, 0, false];" \n
+                         "_trg setTriggerActivation [""EAST"", ""NOT PRESENT"", true];" \n
+                         "_trg setTriggerStatements [""this"", ""BIS_DeltaHarbourClear = true"", """"];" \n
+                         "" \n
+                         "[""31_Inf_DeltaInFight""] spawn BIS_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "heavy_loses">*/
+                                class heavy_loses
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="communication_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count units BIS_Delta < 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "harbour_clear">*/
+                                class harbour_clear
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="communication_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_DeltaHarbourClear"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "communication_2">*/
+                class communication_2
+                {
+                        name = "communication_2";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"[""32_Inf_DeltaClear""] spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "//marker color and position" \n
+                         """BIS_i_massive"" setMarkerColor ""colorBLUFOR"";" \n
+                         """BIS_i_delta_final"" setMarkerPos getMarkerPos ""BIS_DeltaWP01"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "communication_3">*/
+                class communication_3
+                {
+                        name = "communication_3";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"{_x move getMarkerPos ""BIS_NATO_InfantryDelta""} forEach units BIS_Delta;" \n
+                         "[""33_Inf_DeltaRetreating""] spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "deleteMarker ""BIS_i_delta_final"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "communication_2",
+                "communication_3",
+        };
+};
+/*%FSM</COMPILE>*/

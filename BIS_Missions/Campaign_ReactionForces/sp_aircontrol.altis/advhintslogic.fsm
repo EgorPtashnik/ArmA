@@ -1,0 +1,759 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1425.000000,-2450.000000,-1325.000000,-2400.000000,0.000000,"START"};
+item1[] = {"_",4,218,-1425.000000,-2375.000000,-1325.000000,-2325.000000,0.000000,""};
+item2[] = {"EXP",2,250,-1425.000000,-2075.000000,-1325.000000,-2025.000000,0.000000,"EXP"};
+item3[] = {"MAP_",2,250,-1250.000000,-2075.000000,-1150.000000,-2025.000000,0.000000,"MAP" \n ""};
+item4[] = {"WEAPS_",2,250,-1600.000000,-2075.000000,-1500.000000,-2025.000000,0.000000,"WEAPS" \n ""};
+item5[] = {"SERVICE__AREA_",2,4346,-1750.000000,-2075.000000,-1650.000000,-2025.000000,0.000000,"SERVICE " \n "AREA" \n ""};
+item6[] = {"MOTOR_POOL_",2,250,-1100.000000,-2075.000000,-1000.000000,-2025.000000,0.000000,"MOTOR POOL" \n ""};
+item7[] = {"",7,210,-1704.000000,-1966.500000,-1696.000000,-1958.500000,0.000000,""};
+item8[] = {"",7,210,-1554.000000,-1966.500000,-1546.000000,-1958.500000,0.000000,""};
+item9[] = {"",7,210,-1379.000000,-1966.500000,-1371.000000,-1958.500000,0.000000,""};
+item10[] = {"",7,210,-1204.000000,-1966.500000,-1196.000000,-1958.500000,0.000000,""};
+item11[] = {"",7,210,-1054.000000,-1966.500000,-1046.000000,-1958.500000,0.000000,""};
+item12[] = {"",7,210,-1379.000000,-1891.500000,-1371.000000,-1883.500000,0.000000,""};
+item13[] = {"setTimer",2,250,-1425.000000,-1775.000000,-1325.000000,-1725.000000,0.000000,"setTimer"};
+item14[] = {"_",8,218,-1425.000000,-1850.000000,-1325.000000,-1800.000000,0.000000,""};
+item15[] = {"_",2,250,-1425.000000,-2300.000000,-1325.000000,-2250.000000,0.000000,""};
+item16[] = {"_",4,218,-1600.000000,-1775.000000,-1500.000000,-1725.000000,0.000000,""};
+item17[] = {"All_Hints_SHOWED",4,218,-1275.000000,-1775.000000,-1175.000000,-1725.000000,0.000000,"All Hints" \n "SHOWED"};
+item18[] = {"TERMINATE",1,250,-1125.000000,-1775.000000,-1025.000000,-1725.000000,0.000000,"TERMINATE"};
+item19[] = {"__1",2,250,-1850.000000,-1775.000000,-1750.000000,-1725.000000,0.000000,""};
+item20[] = {"",7,210,-1804.000000,-2241.500000,-1796.000000,-2233.500000,0.000000,""};
+item21[] = {"__1",4,218,-1750.000000,-2175.000000,-1650.000000,-2125.000000,0.000000,""};
+item22[] = {"_",4,218,-1600.000000,-2175.000000,-1500.000000,-2125.000000,0.000000,""};
+item23[] = {"__7",4,218,-1425.000000,-2175.000000,-1325.000000,-2125.000000,0.000000,""};
+item24[] = {"__2",4,218,-1250.000000,-2175.000000,-1150.000000,-2125.000000,0.000000,""};
+item25[] = {"__3",4,218,-1100.000000,-2175.000000,-1000.000000,-2125.000000,0.000000,""};
+item26[] = {"",7,210,-1379.000000,-2204.000000,-1371.000000,-2196.000000,0.000000,""};
+item27[] = {"",7,210,-1554.000000,-2204.000000,-1546.000000,-2196.000000,0.000000,""};
+item28[] = {"",7,210,-1379.000000,-2241.500000,-1371.000000,-2233.500000,0.000000,""};
+item29[] = {"",7,210,-1704.000000,-2204.000000,-1696.000000,-2196.000000,0.000000,""};
+item30[] = {"",7,210,-1204.000000,-2204.000000,-1196.000000,-2196.000000,0.000000,""};
+item31[] = {"",7,210,-1054.000000,-2204.000000,-1046.000000,-2196.000000,0.000000,""};
+item32[] = {"UAV",2,250,-925.000000,-2075.000000,-825.000000,-2025.000000,0.000000,"UAV"};
+item33[] = {"__4",4,218,-925.000000,-2175.000000,-825.000000,-2125.000000,0.000000,""};
+item34[] = {"",7,210,-866.500000,-1804.000000,-858.500000,-1796.000000,0.000000,""};
+item35[] = {"",7,210,-879.000000,-2204.000000,-871.000061,-2196.000000,0.000000,""};
+item36[] = {"__5",4,218,-746.685608,-2180.905518,-656.685608,-2130.905518,0.000000,""};
+item37[] = {"SLINGLOAD",2,250,-746.685852,-2073.076660,-656.685852,-2023.076416,0.000000,"SLINGLOAD"};
+item38[] = {"_",4,218,-750.000000,-1975.000000,-650.000000,-1925.000000,0.000000,""};
+item39[] = {"__2",2,250,-750.000000,-1900.000000,-650.000000,-1850.000000,0.000000,""};
+item40[] = {"",7,210,-704.000000,-2204.000000,-696.000000,-2196.000000,0.000000,""};
+item41[] = {"",7,210,-703.999939,-1804.000000,-696.000000,-1796.000000,0.000000,""};
+item42[] = {"_",4,218,-913.190918,-1978.157227,-823.190979,-1928.157227,0.000000,""};
+item43[] = {"__3",2,250,-913.190857,-1889.086914,-823.190796,-1839.086914,0.000000,""};
+item44[] = {"",7,210,-1054.000000,-1804.000000,-1046.000122,-1796.000000,0.000000,""};
+item45[] = {"__6",4,218,-575.000000,-2175.000000,-475.000000,-2125.000000,0.000000,""};
+item46[] = {"LOAL",2,250,-575.000000,-2075.000000,-475.000000,-2025.000000,0.000000,"LOAL"};
+item47[] = {"",7,210,-529.000000,-2204.000000,-521.000000,-2196.000000,0.000000,""};
+item48[] = {"",7,210,-529.000000,-1804.000000,-521.000000,-1796.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {1,15};
+link2[] = {2,9};
+link3[] = {3,10};
+link4[] = {4,8};
+link5[] = {5,7};
+link6[] = {6,11};
+link7[] = {7,8};
+link8[] = {8,9};
+link9[] = {9,12};
+link10[] = {10,9};
+link11[] = {11,10};
+link12[] = {12,14};
+link13[] = {13,16};
+link14[] = {13,17};
+link15[] = {14,13};
+link16[] = {15,28};
+link17[] = {16,19};
+link18[] = {17,18};
+link19[] = {19,20};
+link20[] = {20,28};
+link21[] = {21,5};
+link22[] = {22,4};
+link23[] = {23,2};
+link24[] = {24,3};
+link25[] = {25,6};
+link26[] = {26,23};
+link27[] = {26,27};
+link28[] = {26,30};
+link29[] = {27,22};
+link30[] = {27,29};
+link31[] = {28,26};
+link32[] = {29,21};
+link33[] = {30,24};
+link34[] = {30,31};
+link35[] = {31,25};
+link36[] = {31,35};
+link37[] = {32,42};
+link38[] = {33,32};
+link39[] = {34,44};
+link40[] = {35,33};
+link41[] = {35,40};
+link42[] = {36,37};
+link43[] = {37,38};
+link44[] = {38,39};
+link45[] = {39,41};
+link46[] = {40,36};
+link47[] = {40,47};
+link48[] = {41,34};
+link49[] = {42,43};
+link50[] = {43,34};
+link51[] = {44,11};
+link52[] = {45,46};
+link53[] = {46,48};
+link54[] = {47,45};
+link55[] = {48,41};
+globals[] = {0.000000,0,0,0,0,640,480,1,521,6316128,1,-1852.550781,-135.362061,-1072.129395,-2747.620361,906,884,1};
+window[] = {2,-1,-1,-1,-1,1087,208,1602,208,3,924};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_advHintCount = 0;" \n
+                         "" \n
+                         "//"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""GHOST_1_DONE""" \n
+                                         "||" \n
+                                         "(isMultiplayer && time > 200)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "EXP">*/
+                class EXP
+                {
+                        name = "EXP";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"[[""AirControl_RF"", ""AC_HintExp_RF""],30,"""",30,"""",true,true] call BIS_fnc_advHint;" \n
+                         "_expHint = true;" \n
+                         "_advHintCount = _advHintCount  + 1;" \n
+                         "" \n
+                         "" \n
+                         "//systemchat ""ADV HINT: EXPERIENCES (PLACEHOLDER)"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="setTimer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "MAP_">*/
+                class MAP_
+                {
+                        name = "MAP_";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"[[""AirControl_RF"", ""AC_HintBase_RF""],30,"""",30,"""",true,true] call BIS_fnc_advHint;" \n
+                         "_advHintCount = _advHintCount  + 1;" \n
+                         "_mapHint = true;" \n
+                         "_advMotorPool = true;" \n
+                         "" \n
+                         "" \n
+                         "//systemchat ""ADV HINT: BASE ATTRIBUTES IN MAP (PLACEHOLDER)"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="setTimer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "WEAPS_">*/
+                class WEAPS_
+                {
+                        name = "WEAPS_";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"[[""AirControl_RF"", ""AC_HintWeapDel_RF""],30,"""",30,"""",true] call BIS_fnc_advHint;" \n
+                         "_advHintCount = _advHintCount  + 1;" \n
+                         "_weapHint = true;" \n
+                         "" \n
+                         "" \n
+                         "//systemchat ""ADV HINT: WEAPON DELIVERY (PLACEHOLDER)"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="setTimer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SERVICE__AREA_">*/
+                class SERVICE__AREA_
+                {
+                        name = "SERVICE__AREA_";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"[[""AirControl_RF"", ""AC_HintService_RF""],30,"""",30,"""",true] call BIS_fnc_advHint;" \n
+                         "_advHintCount = _advHintCount  + 1;" \n
+                         "_serviceHint = true;" \n
+                         "" \n
+                         "//systemchat ""ADV HINT: SERVICE AREA (PLACEHOLDER)"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="setTimer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "MOTOR_POOL_">*/
+                class MOTOR_POOL_
+                {
+                        name = "MOTOR_POOL_";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"[[""AirControl_RF"", ""AC_HintReqVeh_RF""],30,"""",30,"""",true,true] call BIS_fnc_advHint;" \n
+                         "_advHintCount = _advHintCount  + 1;" \n
+                         "_vehHint = true;" \n
+                         "" \n
+                         "" \n
+                         "//systemchat ""ADV HINT: MOTOR POOL (PLACEHOLDER)"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="setTimer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "setTimer">*/
+                class setTimer
+                {
+                        name = "setTimer";
+                        itemno = 13;
+                        init = /*%FSM<STATEINIT""">*/"_timer = time + 30 ;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "All_Hints_SHOWED">*/
+                                class All_Hints_SHOWED
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_advHintCount == 8"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 22;
+                                        priority = 0.000000;
+                                        to="WEAPS_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance lxRF_Armory < 20" \n
+                                         "&&" \n
+                                         "isnil ""_weapHint""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="SERVICE__AREA_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance lxRF_RepairSpot < 20" \n
+                                         "&&" \n
+                                         "isnil ""_serviceHint""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__2">*/
+                                class __2
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="MAP_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""_mapHint""" \n
+                                         "&&" \n
+                                         "visiblemap" \n
+                                         "&&" \n
+                                         "!isnil ""SP_Intro_Done""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__3">*/
+                                class __3
+                                {
+                                        itemno = 25;
+                                        priority = 0.000000;
+                                        to="MOTOR_POOL_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""_vehHint""" \n
+                                         "&&" \n
+                                         "_advHintCount > 0" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	!isnil ""_advMotorPool""" \n
+                                         "	&& " \n
+                                         "	player distance lxrf_MP < 80" \n
+                                         "	&&" \n
+                                         "	isnil ""lxRF_Hints""" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__4">*/
+                                class __4
+                                {
+                                        itemno = 33;
+                                        priority = 0.000000;
+                                        to="UAV";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxrf_bases findif {_x distance player < 500 && _x getvariable [""lxrf_hostile"",true]} != -1" \n
+                                         "&&" \n
+                                         "isnil ""_uavHint""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__5">*/
+                                class __5
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="SLINGLOAD";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance lxRF_SupplyPoint_0 < 50" \n
+                                         "&&" \n
+                                         "(vehicle player) iskindof ""Air""" \n
+                                         "&&" \n
+                                         "isnil ""_slingHint""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__6">*/
+                                class __6
+                                {
+                                        itemno = 45;
+                                        priority = 0.000000;
+                                        to="LOAL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""_LOALHint""" \n
+                                         "&&" \n
+                                         "!isnil ""SP_Intro_Done""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints""" \n
+                                         "&& " \n
+                                         "(cameraon distance lxRF_DummyBase_1 < 1000 )"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__7">*/
+                                class __7
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="EXP";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""_expHint""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 19;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 22;
+                                        priority = 0.000000;
+                                        to="WEAPS_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance lxRF_Armory < 20" \n
+                                         "&&" \n
+                                         "isnil ""_weapHint""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="SERVICE__AREA_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance lxRF_RepairSpot < 20" \n
+                                         "&&" \n
+                                         "isnil ""_serviceHint""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__2">*/
+                                class __2
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="MAP_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""_mapHint""" \n
+                                         "&&" \n
+                                         "visiblemap" \n
+                                         "&&" \n
+                                         "!isnil ""SP_Intro_Done""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__3">*/
+                                class __3
+                                {
+                                        itemno = 25;
+                                        priority = 0.000000;
+                                        to="MOTOR_POOL_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""_vehHint""" \n
+                                         "&&" \n
+                                         "_advHintCount > 0" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	!isnil ""_advMotorPool""" \n
+                                         "	&& " \n
+                                         "	player distance lxrf_MP < 80" \n
+                                         "	&&" \n
+                                         "	isnil ""lxRF_Hints""" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__4">*/
+                                class __4
+                                {
+                                        itemno = 33;
+                                        priority = 0.000000;
+                                        to="UAV";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxrf_bases findif {_x distance player < 500 && _x getvariable [""lxrf_hostile"",true]} != -1" \n
+                                         "&&" \n
+                                         "isnil ""_uavHint""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__5">*/
+                                class __5
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="SLINGLOAD";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance lxRF_SupplyPoint_0 < 50" \n
+                                         "&&" \n
+                                         "(vehicle player) iskindof ""Air""" \n
+                                         "&&" \n
+                                         "isnil ""_slingHint""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__6">*/
+                                class __6
+                                {
+                                        itemno = 45;
+                                        priority = 0.000000;
+                                        to="LOAL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""_LOALHint""" \n
+                                         "&&" \n
+                                         "!isnil ""SP_Intro_Done""" \n
+                                         "&&" \n
+                                         "isnil ""lxRF_Hints""" \n
+                                         "&& " \n
+                                         "(cameraon distance lxRF_DummyBase_1 < 1000 )"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__7">*/
+                                class __7
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="EXP";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""_expHint""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "UAV">*/
+                class UAV
+                {
+                        name = "UAV";
+                        itemno = 32;
+                        init = /*%FSM<STATEINIT""">*/"[[""AirControl_RF"", ""AC_HintUAVScan_RF""],30,"""",30,"""",true,true] call BIS_fnc_advHint;" \n
+                         "_uavHint = true;" \n
+                         "_advHintCount = _advHintCount  + 1;" \n
+                         "" \n
+                         "" \n
+                         "//systemchat ""ADV HINT: UAV SCOUT (PLACEHOLDER)"";" \n
+                         "" \n
+                         "_timerInf = time + 60;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 42;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timerInf"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SLINGLOAD">*/
+                class SLINGLOAD
+                {
+                        name = "SLINGLOAD";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/"if (count (ropeAttachedObjects vehicle player) == 0) then " \n
+                         "{" \n
+                         "	[[""Slingloading"", ""SlingloadCamera""],30,"""",30,"""",true] call BIS_fnc_advHint;" \n
+                         "};" \n
+                         "_slingHint = true;" \n
+                         "_advHintCount = _advHintCount  + 1;" \n
+                         "" \n
+                         "_timer = time + 30;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 39;
+                        init = /*%FSM<STATEINIT""">*/"if (count (ropeAttachedObjects vehicle player) == 0) then {[[""Slingloading"", ""CargoHook""]] call BIS_fnc_advHint;};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="setTimer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 43;
+                        init = /*%FSM<STATEINIT""">*/"if (isMultiplayer) then " \n
+                         "{" \n
+                         "	if !(player iskindof ""B_Helipilot_F"") then " \n
+                         "	{" \n
+                         "		[[""Weapons"", ""RC40_RF""], nil, nil, 30, nil, nil, false] spawn BIS_fnc_advHint;" \n
+                         "	};" \n
+                         "	" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="setTimer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "LOAL">*/
+                class LOAL
+                {
+                        name = "LOAL";
+                        itemno = 46;
+                        init = /*%FSM<STATEINIT""">*/"[[""Weapons"", ""LOAL""],30,"""",30,"""",true] call BIS_fnc_advHint;" \n
+                         "_advHintCount = _advHintCount  + 1;" \n
+                         "_LOALHint = true;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="setTimer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,1364 @@
+/*%FSM<COMPILE "C:\bis\FSMEditor\scriptedFSM.cfg, missionFlow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-73.976105,-435.751862,26.023895,-385.751862,0.000000,"Start"};
+item1[] = {"player_in_Rhino",4,218,-75.000000,-150.000000,25.000000,-100.000000,0.000000,"player in Rhino"};
+item2[] = {"chat_and_task__",2,250,-75.000000,-50.000000,25.000000,0.000000,0.000000,"chat and task " \n "(move on position)"};
+item3[] = {"on_position_",4,218,-75.524170,51.374985,24.475830,101.374977,0.000000," on position" \n ""};
+item4[] = {"chat_and_task___1",2,250,-75.000000,150.000000,25.000000,200.000000,0.000000,"chat and task " \n "(eliminate spotter)"};
+item5[] = {"spotter_killed",4,218,-75.000000,250.000000,25.000000,300.000000,0.000000,"spotter killed"};
+item6[] = {"enemy__counterat",2,250,-75.000000,350.000000,25.000000,400.000000,0.000000,"enemy " \n "counterattack"};
+item7[] = {"counterattack_el",4,218,-75.000000,450.000000,25.000000,500.000000,0.000000,"counterattack" \n "eliminated"};
+item8[] = {"counterattack_el",2,250,-75.000000,550.000000,25.000000,600.000000,0.000000,"counterattack" \n "eliminated"};
+item9[] = {"redirecting_play",4,218,-78.644531,792.134521,21.355469,842.134521,0.000000,"redirecting" \n "player"};
+item10[] = {"comm_and_new_task",2,250,-78.644531,892.134521,21.355469,942.134521,0.000000,"comm and new" \n "task for player" \n " + rearm"};
+item11[] = {"CSAT_tanks__elim",4,218,-84.171692,1140.354614,15.828308,1190.354492,0.000000,"CSAT tanks " \n "eliminated"};
+item12[] = {"end",1,250,-83.649414,1755.857666,16.350586,1805.857788,0.000000,"end"};
+item13[] = {"__CHEAT_1",4,218,77.584473,-437.975281,177.584473,-387.975281,0.000000,"#CHEAT 1"};
+item14[] = {"Stuff_to_do_test",2,250,75.000000,150.000000,175.000000,200.000000,0.000000,"Stuff to do test"};
+item15[] = {"__CHEAT_2",4,218,75.000000,350.000000,175.000000,400.000000,0.000000,"#CHEAT 2"};
+item16[] = {"Stuff_to_do",2,250,75.000000,450.000000,175.000000,500.000000,0.000000,"Stuff to do"};
+item17[] = {"__CHEAT_3",4,218,75.000000,550.000000,175.000000,600.000000,0.000000,"#CHEAT 3"};
+item18[] = {"Stuff_to_do_1",2,250,71.355469,792.134521,171.355469,842.134521,0.000000,"Stuff to do"};
+item19[] = {"player_lost_Rhin",4,218,-249.606750,46.949768,-149.606750,96.949768,0.000000,"player lost Rhino"};
+item20[] = {"player_lost_Rhin",4,218,-249.870911,552.766052,-149.870911,602.766052,0.000000,"player lost Rhino"};
+item21[] = {"___BAD_END",1,250,-655.227783,41.303589,-555.227844,91.303589,0.000000,"# BAD END"};
+item22[] = {"communication_and",2,250,-407.841675,551.411560,-307.841644,601.411560,0.000000,"communication" \n "and" \n "task added"};
+item23[] = {"player_in_friendly",4,218,-532.841675,476.411560,-432.841675,526.411560,0.000000,"player in friendly" \n "APC"};
+item24[] = {"player_retreated",4,4314,-532.841675,626.411560,-432.841675,676.411560,0.000000,"player retreated"};
+item25[] = {"___SAD_END",1,250,-682.841675,476.411560,-582.841675,526.411560,0.000000,"# SAD END"};
+item26[] = {"___SAD_END_1",1,250,-682.841675,626.411560,-582.841675,676.411560,0.000000,"# SAD END"};
+item27[] = {"task_succes_and",2,250,-83.148865,1234.431030,6.851151,1284.431030,0.000000,"task succes" \n "and comm"};
+item28[] = {"",7,210,262.452820,1105.083252,270.452820,1113.083252,0.000000,""};
+item29[] = {"after_speech",4,218,-84.631577,1592.914917,15.368423,1642.914795,0.000000,"after speech"};
+item30[] = {"NATO_tanks__elim",4,218,215.706741,1136.516479,315.706726,1186.516357,0.000000,"NATO tanks " \n "eliminated"};
+item31[] = {"_",-1,250,169.215897,1154.447021,208.094894,1154.447021,0.000000,""};
+item32[] = {"less",4,218,-299.586792,1360.638184,-209.586792,1410.638184,0.000000,"less"};
+item33[] = {"comm",2,250,-299.375885,1454.924683,-209.375854,1504.924683,0.000000,"comm"};
+item34[] = {"units_are__spawn",4,218,-69.925018,632.426392,20.074982,682.426392,0.000000,"units are " \n "spawned"};
+item35[] = {"nothing",2,250,-71.808441,718.637085,18.191574,768.637085,0.000000,"nothing"};
+item36[] = {"units_are__spawn",4,218,-77.055359,978.453979,12.944641,1028.454102,0.000000,"units are " \n "spawned"};
+item37[] = {"nothing_1",2,250,-76.906189,1058.492676,13.093826,1108.492676,0.000000,"nothing"};
+item38[] = {"same",4,218,-174.022736,1361.565186,-84.022736,1411.565186,0.000000,"same"};
+item39[] = {"comm_1",2,250,-174.579590,1452.780518,-84.579559,1502.780518,0.000000,"comm"};
+item40[] = {"more",4,218,28.642136,1359.234619,118.642143,1409.234619,0.000000,"more"};
+item41[] = {"all_nato_armored",4,218,263.287048,717.909790,353.287048,767.909790,0.000000,"all nato armored" \n "GONE"};
+item42[] = {"",7,210,69.602356,1255.294312,77.602371,1263.294312,0.000000,""};
+item43[] = {"comm_2",2,250,27.888901,1454.903564,117.888931,1504.903564,0.000000,"comm"};
+item44[] = {"comm_task_cancel",2,250,263.174866,801.340027,353.174866,851.340027,0.000000,"comm task" \n "canceled"};
+item45[] = {"player_retreated",4,218,258.133301,901.830444,358.133301,951.830444,0.000000,"player retreated"};
+item46[] = {"___SAD_END_2",1,250,258.339294,1011.247925,358.339294,1061.247803,0.000000,"# SAD END"};
+item47[] = {"player_close_to",4,218,-67.898804,-356.233246,22.101196,-306.233246,0.000000,"player close" \n "to engineer"};
+item48[] = {"chat",2,250,-69.042084,-257.939087,20.957932,-207.939087,0.000000,"chat"};
+item49[] = {"",7,210,-132.438568,1255.229004,-124.438583,1263.229004,0.000000,""};
+item50[] = {"",7,210,-258.743408,1254.469360,-250.743439,1262.469360,0.000000,""};
+item51[] = {"",7,210,-132.848007,1613.864502,-124.848038,1621.864502,0.000000,""};
+item52[] = {"",7,210,-261.993988,1613.698730,-253.993988,1621.698730,0.000000,""};
+item53[] = {"",7,210,69.499176,1613.875732,77.499146,1621.875732,0.000000,""};
+item54[] = {"",7,210,-204.650604,169.712128,-196.650635,177.712128,0.000000,""};
+item55[] = {"",7,210,-205.679932,-31.014130,-197.679962,-23.014130,0.000000,""};
+item56[] = {"",7,210,-202.819946,370.855072,-194.819977,378.855072,0.000000,""};
+item57[] = {"",7,210,-204.086578,737.841492,-196.086609,745.841492,0.000000,""};
+item58[] = {"",7,210,-204.166168,914.387634,-196.166199,922.387634,0.000000,""};
+item59[] = {"",7,210,-204.194153,1080.365112,-196.194183,1088.365112,0.000000,""};
+item60[] = {"rhino_out__of_fu",4,218,518.645813,1056.056396,608.646057,1106.056396,0.000000,"rhino out " \n "of fuel"};
+item61[] = {"",7,210,559.223877,908.527588,567.223877,916.527588,0.000000,""};
+item62[] = {"",7,210,559.294861,740.175293,567.294861,748.175293,0.000000,""};
+item63[] = {"",7,210,559.579041,567.646545,567.578918,575.646545,0.000000,""};
+item64[] = {"",7,210,560.271484,370.163544,568.271423,378.163544,0.000000,""};
+item65[] = {"___BAD_END_1",1,250,688.422241,1057.079468,778.422241,1107.079468,0.000000,"# BAD END"};
+item66[] = {"",7,210,-986.699402,1255.294067,-978.699402,1263.294067,0.000000,""};
+item67[] = {"",7,210,-982.721252,-414.252991,-974.721252,-406.252991,0.000000,""};
+item68[] = {"__Cheat_4",4,218,-253.787415,-435.916229,-163.787415,-385.916229,0.000000,"#Cheat 4"};
+item69[] = {"___SAD_END_3",1,250,220.505936,1234.829590,310.505981,1284.829590,0.000000,"# SAD END"};
+version=1;
+class LayoutItems
+{
+	class Item31
+	{
+		class ItemInfo
+		{
+			FontFace="Arial";
+			FontHeight=10;
+			lStyle=1;
+		};
+	};
+};
+link0[] = {0,13};
+link1[] = {0,47};
+link2[] = {0,68};
+link3[] = {1,2};
+link4[] = {2,3};
+link5[] = {2,55};
+link6[] = {3,4};
+link7[] = {4,5};
+link8[] = {4,54};
+link9[] = {5,6};
+link10[] = {6,7};
+link11[] = {6,15};
+link12[] = {6,56};
+link13[] = {6,64};
+link14[] = {7,8};
+link15[] = {8,17};
+link16[] = {8,20};
+link17[] = {8,34};
+link18[] = {8,63};
+link19[] = {9,10};
+link20[] = {10,36};
+link21[] = {10,58};
+link22[] = {10,61};
+link23[] = {11,27};
+link24[] = {13,14};
+link25[] = {14,5};
+link26[] = {15,16};
+link27[] = {16,7};
+link28[] = {17,18};
+link29[] = {18,9};
+link30[] = {19,21};
+link31[] = {20,22};
+link32[] = {22,23};
+link33[] = {22,24};
+link34[] = {23,25};
+link35[] = {24,26};
+link36[] = {27,42};
+link37[] = {27,49};
+link38[] = {28,30};
+link39[] = {29,12};
+link40[] = {30,69};
+link41[] = {32,33};
+link42[] = {33,52};
+link43[] = {34,35};
+link44[] = {35,9};
+link45[] = {35,41};
+link46[] = {35,57};
+link47[] = {35,62};
+link48[] = {36,37};
+link49[] = {37,11};
+link50[] = {37,28};
+link51[] = {37,59};
+link52[] = {37,60};
+link53[] = {38,39};
+link54[] = {39,51};
+link55[] = {40,43};
+link56[] = {41,44};
+link57[] = {42,40};
+link58[] = {43,53};
+link59[] = {44,45};
+link60[] = {45,46};
+link61[] = {47,48};
+link62[] = {48,1};
+link63[] = {49,38};
+link64[] = {49,50};
+link65[] = {50,32};
+link66[] = {51,29};
+link67[] = {52,51};
+link68[] = {53,29};
+link69[] = {54,19};
+link70[] = {55,19};
+link71[] = {56,20};
+link72[] = {57,20};
+link73[] = {58,57};
+link74[] = {59,58};
+link75[] = {60,65};
+link76[] = {61,60};
+link77[] = {62,61};
+link78[] = {63,62};
+link79[] = {64,63};
+link80[] = {66,27};
+link81[] = {67,66};
+link82[] = {68,67};
+globals[] = {0.000000,0,0,0,0,640,480,1,562,6316128,1,-895.544617,571.403931,1827.680542,-149.254120,745,1004,1};
+window[] = {2,-1,-1,-1,-1,1109,260,1344,260,3,763};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "missionFlow";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"//goes true, when CSAT counterattack start, after spotter is killed." \n
+                         "BIS_counterAttack = false;" \n
+                         "//goes true, when player is redirecting closer to Sofia." \n
+                         "BIS_redirectingPlayer = false;" \n
+                         "//goes true, when counterattack is eliminated" \n
+                         "BIS_counterAttackEliminated = false;" \n
+                         "//goes true, when any CSAT tank near sofia is hit by player first time" \n
+                         "//NOTE: In case of timer, make sure, that this variable goes true as well, because othervies mission cannot finnished." \n
+                         "BIS_isNotImmortal = false;" \n
+                         "//goes true when player chat with Zulu at the end of mission end." \n
+                         "BIS_speechWithZuluEnd = false;" \n
+                         "//goes true when player chat with HQ ends" \n
+                         "BIS_speechWithHQEnd = false;" \n
+                         "//goes true when speech about ammout of killes is dead" \n
+                         "BIS_speechKilsEnd = false;" \n
+                         "" \n
+                         "//define tank score for bet with tank commander" \n
+                         "BIS_tankScore = 0;" \n
+                         "//set the time when attack on Sofia start (is changed in script)" \n
+                         "BIS_TimeToStartSofiaAttack = 9999;" \n
+                         "" \n
+                         "//add repair kit to cargo of Rhino" \n
+                         "{_x addBackpackCargo [""B_AssaultPack_rgr"",1]} forEach [BIS_AFV,BIS_boxTool];" \n
+                         "{{_x addItemCargo [""ToolKit"",1]} forEach everyBackpack _x} forEach [BIS_AFV,BIS_boxTool];" \n
+                         "" \n
+                         "//list of NATO tanks in first part" \n
+                         "BIS_NATO_Tanks = [BIS_Slammer01,BIS_Slammer02,BIS_Panther,BIS_Marshall];" \n
+                         "" \n
+                         "//list of NATO tanks Sofia" \n
+                         "BIS_NATO_TanksSofia = [BIS_NATO_t1,BIS_NATO_t2,BIS_NATO_t3];" \n
+                         "" \n
+                         "//-------------------- TASK -----------------------------" \n
+                         """BIS_getIntoRhino"" call BIS_fnc_missionTasks;" \n
+                         "//-------------------- TASK -----------------------------" \n
+                         "" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	waitUntil {!isNil {BIS_missionStarted}};" \n
+                         "" \n
+                         "	playMusic ""EventTrack02_F_EPA"";" \n
+                         "	BIS_baseSquadLeader switchMove ""Acts_welcomeOnHUB02_PlayerWalk_2"";" \n
+                         " " \n
+                         "	sleep 3;" \n
+                         "	[""BIS_getIntoRhino"" , ""ASSIGNED""] call BIS_fnc_taskhint;" \n
+                         "};" \n
+                         "" \n
+                         "// aftillery fire" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	sleep 1;" \n
+                         "	BIS_Scorcher01 doArtilleryFire [getMarkerPos ""BIS_ArtilleryTarget"", ""32Rnd_155mm_Mo_shells"", 16];" \n
+                         "	sleep 1.25;" \n
+                         "	BIS_Scorcher02 doArtilleryFire [getMarkerPos ""BIS_ArtilleryTarget"", ""32Rnd_155mm_Mo_shells"", 16];" \n
+                         "	sleep 0.75;" \n
+                         "	BIS_Scorcher03 doArtilleryFire [getMarkerPos ""BIS_ArtilleryTarget"", ""32Rnd_155mm_Mo_shells"", 16];" \n
+                         "};" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "player_close_to">*/
+                                class player_close_to
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="chat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_TDEngineer < 5;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__Cheat_4">*/
+                                class __Cheat_4
+                                {
+                                        itemno = 68;
+                                        priority = 0.000000;
+                                        to="task_succes_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__CHEAT_1">*/
+                                class __CHEAT_1
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="Stuff_to_do_test";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "chat_and_task__">*/
+                class chat_and_task__
+                {
+                        name = "chat_and_task__";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"//enemy ratillery falling on NATO" \n
+                         "_nic = [BIS_BombingArea,""Sh_82mm_AMOS"",300,17,30,0,{alive BIS_CSAT_spotter}] execVM ""BIS_artilleryStrike.sqf"";" \n
+                         "" \n
+                         "//group player with Rhino crew" \n
+                         "[gunner BIS_AFV,driver BIS_AFV] joinSilent player;" \n
+                         "" \n
+                         "//Check if player take bag from Rhino. If not, add him." \n
+                         "If (isNull unitBackpack player) then {" \n
+                         "	player addBackpack ""B_AssaultPack_rgr"";" \n
+                         "	unitBackpack player addItemCargo [""ToolKit"",1];" \n
+                         "	clearBackpackCargo BIS_AFV;" \n
+                         "};" \n
+                         "" \n
+                         "//player can repair vehicles now" \n
+                         "player setUnitTrait [""Engineer"",true];" \n
+                         "" \n
+                         "//add radio to zulu and engineer" \n
+                         "{_x linkItem ""ItemRadio""} forEach [BIS_TDEngineer,BIS_TDZulu];" \n
+                         "" \n
+                         "[] spawn" \n
+                         "" \n
+                         "{" \n
+                         "	sleep 1;" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "	""BIS_supportInfantry"" call BIS_fnc_missionTasks;" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "" \n
+                         "	""02_TA_TD_PlayerInRhino"" spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	sleep 3;" \n
+                         "" \n
+                         "  	//give player hint, seats" \n
+                         "  	_null = [[""Vehicle"", ""Commanding""], 15] spawn BIS_fnc_advHint;" \n
+                         "" \n
+                         "  	sleep 30;" \n
+                         "" \n
+                         "	//give player hint, how to aim target" \n
+                         "	_null = [[""Vehicle"", ""FCS""], 30,nil,nil,nil,true,true] spawn BIS_fnc_advHint;" \n
+                         "  	""25_TA_TD_FCSFixed"" spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	sleep 20;" \n
+                         "	0 fadeMusic 0;" \n
+                         "	10 fadeMusic 1;" \n
+                         "  	playMusic [""LeadTrack03_F_EPC"",55];" \n
+                         "	sleep 20;" \n
+                         " 	""03_TA_TD_TaskUpdate"" spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	//make old charlie marker grey and create a new one" \n
+                         "	""marker_41"" setMarkerColor ""ColorGrey"";" \n
+                         "	""marker_41"" setMarkerText """";" \n
+                         "	""BIS_CharliePoz"" setMarkerType ""b_inf"";" \n
+                         "	""BIS_CharliePoz"" setMarkerColor ""ColorWEST"";" \n
+                         "	""BIS_CharliePoz"" setMarkerText Localize ""STR_A3_radio_c"";" \n
+                         "};" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "player_lost_Rhin">*/
+                                class player_lost_Rhin
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="___BAD_END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_AFV and alive player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "on_position_">*/
+                                class on_position_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="chat_and_task___1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(BIS_AFV in list BIS_playerPresenceTrigger) and (vehicle player == BIS_AFV);"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "chat_and_task___1">*/
+                class chat_and_task___1
+                {
+                        name = "chat_and_task___1";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"//set marker on spotter position" \n
+                         """BIS_house"" setMarkerType ""hd_objective"";" \n
+                         """BIS_house"" setMarkerColor ""colorOPFOR"";" \n
+                         "" \n
+                         "//delete small object in Alamo base" \n
+                         "private _deleteSmallObject = (getMissionLayerEntities ""BIS_Base_smallObjects"") select 0;" \n
+                         "{deleteVehicle _x} forEach _deleteSmallObject;" \n
+                         "" \n
+                         "//new task, conversation and pop up hints" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	""04_TA_TD_playerOnPosition"" spawn BIS_fnc_missionConversations;" \n
+                         "	sleep 35;" \n
+                         "	saveGame;" \n
+                         "" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "	""BIS_killSpotter"" call BIS_fnc_missionTasks;" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "" \n
+                         "	//give player hint, swith ammo" \n
+                         "	_null = [[""Vehicle"", ""VehicleAmmo""],15,nil,nil,nil,true,true] spawn BIS_fnc_advHint;" \n
+                         "	sleep 15;" \n
+                         "	//give player hint, type of ammo" \n
+                         "	_null = [[""Weapons"", ""WarheadTypes""],30,nil,nil,nil,true,true] spawn BIS_fnc_advHint;" \n
+                         "	sleep 30;" \n
+                         "	//give player hint, how to shoot as commander (from UP version)" \n
+                         "	" \n
+                         "};" \n
+                         "" \n
+                         "//setPos Slammers on markers" \n
+                         "BIS_Slammer01 setPos getMarkerPos ""BIS_Slammer01_cheatPoz"";" \n
+                         "BIS_Slammer02 setPos getMarkerPos ""BIS_Slammer02_cheatPoz"";" \n
+                         "" \n
+                         "//exec spotter FSM" \n
+                         "_handle = execFSM ""FSMs\spotterFlow.fsm"";" \n
+                         "" \n
+                         "//spotter is looking out of the window" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	while {alive BIS_CSAT_spotter} do" \n
+                         "	{" \n
+                         "	 	BIS_CSAT_spotter setUnitPos ""MIDDLE"";" \n
+                         "	 	sleep 10;" \n
+                         "	 	BIS_CSAT_spotter setUnitPos ""UP"";" \n
+                         "	 	sleep 15;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "player_lost_Rhin">*/
+                                class player_lost_Rhin
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="___BAD_END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_AFV and alive player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "spotter_killed">*/
+                                class spotter_killed
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="enemy__counterat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_CSAT_spotter"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "enemy__counterat">*/
+                class enemy__counterat
+                {
+                        name = "enemy__counterat";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"//set marker on spotter position grey" \n
+                         """BIS_house"" setMarkerColor ""ColorGrey"";" \n
+                         "" \n
+                         "//list of CSAT armored vehicles - counterattack" \n
+                         "BIS_CSAT_counterattack = [BIS_Marid,BIS_Ifrit,BIS_Kamysh];" \n
+                         "" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	//civilians are running from the house" \n
+                         "	{_x move getMarkerPos ""BIS_civWP""} forEach [BIS_civ01,BIS_civ02];" \n
+                         "	sleep 1;" \n
+                         "	" \n
+                         "	""07_TA_TD_SpotterKilled"" spawn BIS_fnc_missionConversations;" \n
+                         "	" \n
+                         "	//delete goat trigger - no text then..." \n
+                         "	deleteVehicle BIS_GoatTrigger;" \n
+                         "	sleep 5;" \n
+                         "	" \n
+                         "	waitUntil {[""BIS_killSpotter""] call BIS_fnc_taskExists};" \n
+                         "	[""BIS_killSpotter"", ""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	//give player hint, countermeasures" \n
+                         "	_null = [[""Vehicle"", ""Countermeasures""], 15] spawn BIS_fnc_advHint;" \n
+                         "" \n
+                         "	BIS_counterAttack = true;" \n
+                         "	_CSAT_infantrySquads = units BIS_CSATGroup01 + units BIS_CSATGroup02;" \n
+                         "	{_x move getMarkerPos ""BIS_CSAT_AttackPoz""} forEach _CSAT_infantrySquads;" \n
+                         "	{_x allowFleeing 0.1} forEach _CSAT_infantrySquads;" \n
+                         "	sleep 30;" \n
+                         "	BIS_Marid move getMarkerPos ""BIS_CSAT_AttackPoz"";" \n
+                         "	sleep 5;" \n
+                         "	BIS_Ifrit move getMarkerPos ""BIS_CSAT_AttackPoz"";" \n
+                         "	sleep 20;" \n
+                         "	_wp1 = group BIS_Kamysh addwaypoint [getMarkerPos ""BIS_CSAT_KamyshAttackPoz"",0];" \n
+                         "	waitUntil {BIS_Kamysh distance getMarkerPos ""BIS_CSAT_KamyshAttackPoz"" < 15};" \n
+                         "	_nic = [group BIS_Kamysh,group player,15,50] spawn BIS_fnc_stalk;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__CHEAT_2">*/
+                                class __CHEAT_2
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Stuff_to_do";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "player_lost_Rhin">*/
+                                class player_lost_Rhin
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="communication_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_AFV and alive player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "rhino_out__of_fu">*/
+                                class rhino_out__of_fu
+                                {
+                                        itemno = 60;
+                                        priority = 0.000000;
+                                        to="___BAD_END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"fuel BIS_AFV == 0 and alive BIS_AFV"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "counterattack_el">*/
+                                class counterattack_el
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="counterattack_el";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({((!canMove _x) or (!canFire _x))} count BIS_CSAT_counterattack) == 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "counterattack_el">*/
+                class counterattack_el
+                {
+                        name = "counterattack_el";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"BIS_counterAttackEliminated = true;" \n
+                         "" \n
+                         "//delete big object in Alamo base" \n
+                         "private _deleteBigObject = (getMissionLayerEntities ""BIS_Base_BigObjects"") select 0;" \n
+                         "{deleteVehicle _x} forEach _deleteBigObject;" \n
+                         "" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	sleep 5;" \n
+                         "	saveGame;" \n
+                         "	sleep 2;" \n
+                         "	//playMusic ""LeadTrack04_F_EPC""; " \n
+                         "	playMusic ""LeadTrack05_F_Tank"";" \n
+                         "" \n
+                         "	[""BIS_stopCounterattack"", ""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	""10_TA_TD_CounterAttackEliminated"" spawn BIS_fnc_missionConversations;" \n
+                         "};" \n
+                         "" \n
+                         "// spawn CSAT infantry" \n
+                         "BIS_CSAT_InfantrySquad01 = [getMarkerPos ""BIS_CSAT_InfSpawn01"", east, [""O_Soldier_TL_F"",""O_medic_F"",""O_Soldier_AR_F"",""O_Soldier_GL_F"",""O_Soldier_lite_F"",""O_Soldier_LAT_F"",""O_support_MG_F""]] call BIS_fnc_spawnGroup;" \n
+                         "_wp1 = BIS_CSAT_InfantrySquad01 addwaypoint [getMarkerPos ""BIS_CSAT_InfSpawn01"",0];" \n
+                         "_wp1 setWaypointType ""GUARD"";" \n
+                         "" \n
+                         "BIS_CSAT_InfantrySquad02 = [getMarkerPos ""BIS_CSAT_InfSpawn02"", east, [""O_Soldier_TL_F"",""O_medic_F"",""O_Soldier_AR_F"",""O_Soldier_GL_F"",""O_Soldier_lite_F"",""O_Soldier_LAT_F"",""O_support_MG_F""]] call BIS_fnc_spawnGroup;" \n
+                         "_wp1 = BIS_CSAT_InfantrySquad02 addwaypoint [getMarkerPos ""BIS_CSAT_defendWP"",0];" \n
+                         "_wp1 setWaypointType ""GUARD"";" \n
+                         "" \n
+                         "BIS_CSAT_InfantrySquad03 = [getMarkerPos ""BIS_CSAT_InfSpawn03"", east, [""O_Soldier_TL_F"",""O_medic_F"",""O_Soldier_AR_F"",""O_Soldier_GL_F"",""O_Soldier_lite_F"",""O_Soldier_LAT_F"",""O_support_MG_F""]] call BIS_fnc_spawnGroup;" \n
+                         "_wp1 = BIS_CSAT_InfantrySquad03 addwaypoint [getMarkerPos ""BIS_CSAT_InfSpawn03"",0];" \n
+                         "_wp1 setWaypointType ""GUARD"";" \n
+                         "" \n
+                         "// spawn NATO infantry" \n
+                         "BIS_NATO_InfantrySquad04 = [getMarkerPos ""BIS_NATO_InfantrySpawn04"", west, [""B_Soldier_SL_F"",""B_Soldier_LAT_F"",""B_Soldier_TL_F"",""B_Soldier_A_F"",""B_Soldier_F"",""B_soldier_M_F"",""B_medic_F"",""B_soldier_AR_F""]] call BIS_fnc_spawnGroup;" \n
+                         "_wp1 = BIS_NATO_InfantrySquad04 addwaypoint [getMarkerPos ""BIS_NATOInfWP01"",0];" \n
+                         "_wp1 setWaypointType ""GUARD"";" \n
+                         "" \n
+                         "BIS_Marid01 move getMarkerPos ""BIS_CSAT_MaridWP01"";" \n
+                         "" \n
+                         "[] spawn" \n
+                         "{ " \n
+                         "		//artillery is helping NATO" \n
+                         "		BIS_Scorcher01 doArtilleryFire [[""BIS_ArtilleryTarget1"",80] call BIS_fnc_randomPosTrigger, ""32Rnd_155mm_Mo_shells"", 15];" \n
+                         "		sleep 1.25;" \n
+                         "		BIS_Scorcher02 doArtilleryFire [[""BIS_ArtilleryTarget1"",80] call BIS_fnc_randomPosTrigger, ""32Rnd_155mm_Mo_shells"", 15];" \n
+                         "		sleep 0.75;" \n
+                         "		BIS_Scorcher03 doArtilleryFire [[""BIS_ArtilleryTarget1"",80] call BIS_fnc_randomPosTrigger, ""32Rnd_155mm_Mo_shells"", 15];" \n
+                         "		//Varsuk in trees is revealed to NATO" \n
+                         "		sleep 60;" \n
+                         "		{_x reveal BIS_Varsuk02} forEach [BIS_Slammer01,BIS_Slammer02]; " \n
+                         "};" \n
+                         "" \n
+                         "[] spawn" \n
+                         "{ " \n
+                         "	sleep 60;" \n
+                         "" \n
+                         "	//Marid" \n
+                         "	_Marid = [selectrandom [getMarkerpos ""BIS_CSAT_IfritSpawn01""], 97, ""O_APC_Wheeled_02_rcws_v2_F"", east] call BIS_fnc_spawnVehicle;" \n
+                         "	BIS_Marid = _Marid select 0;" \n
+                         "	BIS_Marid removeMagazineTurret [""96Rnd_40mm_G_belt"", [0]];" \n
+                         "" \n
+                         "	{_x move getMarkerPos ""BIS_CSAT_AttackPoz""} forEach [BIS_Ifrit,BIS_Marid];" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "player_lost_Rhin">*/
+                                class player_lost_Rhin
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="communication_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_AFV and alive player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "units_are__spawn">*/
+                                class units_are__spawn
+                                {
+                                        itemno = 34;
+                                        priority = 0.000000;
+                                        to="nothing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{!isNil _x} forEach [""BIS_Marid01"",""BIS_Marid02"",""BIS_Varsuk01"",""BIS_Varsuk02""]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "rhino_out__of_fu">*/
+                                class rhino_out__of_fu
+                                {
+                                        itemno = 60;
+                                        priority = 0.000000;
+                                        to="___BAD_END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"fuel BIS_AFV == 0 and alive BIS_AFV"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__CHEAT_3">*/
+                                class __CHEAT_3
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="Stuff_to_do_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm_and_new_task">*/
+                class comm_and_new_task
+                {
+                        name = "comm_and_new_task";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"//set nato tanks on positions" \n
+                         "BIS_NATO_t1 setPos getMarkerPos ""BIS_NATO_t1Poz"";" \n
+                         "BIS_NATO_t2 setPos getMarkerPos ""BIS_NATO_t2Poz"";" \n
+                         "BIS_NATO_t3 setPos getMarkerPos ""BIS_NATO_t3Poz"";" \n
+                         "" \n
+                         "//NATO tanks direction fix" \n
+                         "{" \n
+                         "	_x setDir 237;" \n
+                         "	driver _x disableAI ""MOVE"";" \n
+                         "} foreach [BIS_NATO_t1,BIS_NATO_t2,BIS_NATO_t3];" \n
+                         "" \n
+                         "" \n
+                         "//spawn support and make them move on position" \n
+                         "//Marshall" \n
+                         "_MarshalSupport = [getMarkerpos ""BIS_MarshallSupport"", 245, ""B_APC_Wheeled_01_cannon_F"", west] call BIS_fnc_spawnVehicle;" \n
+                         "_MarshalSupport select 0 setVehicleReportOwnPosition true;" \n
+                         "_module = [""AddUnits"", [_MarshalSupport select 1,true]] call BIS_fnc_moduleFriendlyFire;" \n
+                         "BIS_MarshalSupport = _MarshalSupport select 0;" \n
+                         "BIS_MarshalSupport move getMarkerPos ""BIS_MarshalSupportWP01"";" \n
+                         "" \n
+                         "//Bobcat" \n
+                         "_BobcatSupport = [getMarkerpos ""BIS_BobcatSupport"", 245, ""B_APC_Tracked_01_CRV_F"", west] call BIS_fnc_spawnVehicle;" \n
+                         "_BobcatSupport select 0 setVehicleReportOwnPosition true;" \n
+                         "BIS_BobcatSupport = _BobcatSupport select 0;" \n
+                         "_module = [""AddUnits"", [_BobcatSupport select 1,true]] call BIS_fnc_moduleFriendlyFire;" \n
+                         "BIS_BobcatSupport move getMarkerPos ""BIS_BobcatSupportWP01"";" \n
+                         "BIS_BobcatSupport setSpeedMode ""FULL"";" \n
+                         "_nic = execFSM ""FSMs\bobcatStop.fsm"";" \n
+                         "" \n
+                         "//set the time, when the CSAT attack on Sofia will start, if player don't go there" \n
+                         "BIS_TimeToStartSofiaAttack = time + 180;" \n
+                         "" \n
+                         "//EH count, how many times player miss the target (probably don't use FCS) and show him hint again." \n
+                         "BIS_AFV addEventHandler" \n
+                         "[" \n
+                         "	 ""fired""," \n
+                         "	{" \n
+                         "		private _whatGun = _this select 1;" \n
+                         "" \n
+                         "		If (_whatGun == ""cannon_120mm"") then " \n
+                         "		{" \n
+                         "			BIS_ammountOfPlayerShots = BIS_ammountOfPlayerShots +1;" \n
+                         "			If (BIS_ammountOfPlayerShots == 5) then " \n
+                         "			{" \n
+                         "				BIS_AFV removeAllEventHandlers ""fired"";" \n
+                         "				_null = [[""Vehicle"", ""FCS""],30,nil,nil,nil,true,true] spawn BIS_fnc_advHint;" \n
+                         "			};" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "//spawn the NATO jet" \n
+                         "_NATOjet = [getMarkerpos ""BIS_planeSpawnPoint"", 221, ""B_Plane_CAS_01_dynamicLoadout_F"", west] call BIS_fnc_spawnVehicle;" \n
+                         "_NATOjet select 0 flyinHeight 250;" \n
+                         "_NATOjet select 0 setVehicleReportOwnPosition true;" \n
+                         "_module = [""AddUnits"", [_NATOjet select 1,true]] call BIS_fnc_moduleFriendlyFire;" \n
+                         "BIS_NATOjet = _NATOjet select 2;" \n
+                         "BIS_NATOjet setCombatMode ""BLUE"";" \n
+                         "BIS_NATOjet setSpeedMode ""FULL"";" \n
+                         "" \n
+                         "_wp1 = BIS_NATOjet addwaypoint [getMarkerPos ""BIS_AAPos"",0];" \n
+                         "_wp1 setWaypointType ""MOVE"";" \n
+                         "" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	sleep 4;" \n
+                         "	""16_TA_TD_dispatch"" spawn BIS_fnc_missionConversations;" \n
+                         "	sleep 15;" \n
+                         "	saveGame;" \n
+                         "	sleep 2;" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "	""BIS_helpSofia"" call BIS_fnc_missionTasks;" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "	""BIS_rearm"" call BIS_fnc_missionTasks;" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "	//check and wait till player is rearmed" \n
+                         "	[] spawn" \n
+                         "	{" \n
+                         "		private _mainCannonAmmo = (BIS_AFV magazineTurretAmmo [""12Rnd_120mm_APFSDS_shells_Tracer_Red"",[0]]);" \n
+                         "		waitUntil {_mainCannonAmmo + 2 < (BIS_AFV magazineTurretAmmo [""12Rnd_120mm_APFSDS_shells_Tracer_Red"",[0]])};" \n
+                         "		[""BIS_rearm"", ""SUCCEEDED""] call BIS_fnc_taskSetState;	" \n
+                         "		[""BIS_helpSofia"", ""ASSIGNED""] call BIS_fnc_taskSetState;" \n
+                         "		" \n
+                         "	};" \n
+                         "	sleep 60;" \n
+                         "" \n
+                         "	//FSM with conversation" \n
+                         "	If (alive BIS_AFV and fuel BIS_AFV > 0) then  {_handle = execFSM ""FSMs\subTaskFlow.fsm""};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "player_lost_Rhin">*/
+                                class player_lost_Rhin
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="communication_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_AFV and alive player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "rhino_out__of_fu">*/
+                                class rhino_out__of_fu
+                                {
+                                        itemno = 60;
+                                        priority = 0.000000;
+                                        to="___BAD_END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"fuel BIS_AFV == 0 and alive BIS_AFV"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "units_are__spawn">*/
+                                class units_are__spawn
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="nothing_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{!isNil _x} forEach [""BIS_AngaraSof01"",""BIS_VarsukSof01"",""BIS_VarsukSof02"",""BIS_VarsukSof03""]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "end">*/
+                class end
+                {
+                        name = "end";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_rearm""] call BIS_fnc_TA_failUnfinishedTasks;" \n
+                         "" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	If ({(canMove _x or canFire _x)} count BIS_NATO_TanksSofia == 0) then" \n
+                         "		{" \n
+                         "			""33_TA_TD_WinZuluGone"" spawn BIS_fnc_missionConversations" \n
+                         "		};" \n
+                         "	[""end1"",true,true,false] call BIS_fnc_endMission;" \n
+                         "}"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Stuff_to_do_test">*/
+                class Stuff_to_do_test
+                {
+                        name = "Stuff_to_do_test";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"player moveInCommander BIS_AFV;" \n
+                         "[gunner BIS_AFV,driver BIS_AFV] joinSilent player;" \n
+                         "" \n
+                         "BIS_AFV setPos getPos bis_defendPosition;" \n
+                         "BIS_AFV setDir 225;" \n
+                         "BIS_CSAT_spotter setDamage 1;" \n
+                         "" \n
+                         "Hint ""Cheat1 activated"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "spotter_killed">*/
+                                class spotter_killed
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="enemy__counterat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_CSAT_spotter"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Stuff_to_do">*/
+                class Stuff_to_do
+                {
+                        name = "Stuff_to_do";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"{_x setDamage 1} forEach [BIS_Ifrit,BIS_Marid,BIS_Kamysh];" \n
+                         "" \n
+                         "Hint ""Cheat2 activated"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "counterattack_el">*/
+                                class counterattack_el
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="counterattack_el";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({((!canMove _x) or (!canFire _x))} count BIS_CSAT_counterattack) == 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Stuff_to_do_1">*/
+                class Stuff_to_do_1
+                {
+                        name = "Stuff_to_do_1";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/"{_x setDamage 1} forEach list BIS_CheatTrigger;" \n
+                         "vehicle player setPos getMarkerPos ""BIS_CSAT_InfSpawn01"";" \n
+                         "BIS_redirectingPlayer = true;" \n
+                         "" \n
+                         "Hint ""Cheat2 activated"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "redirecting_play">*/
+                                class redirecting_play
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="comm_and_new_task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((BIS_AFV in list BIS_RedirectingPlayerTrigger) and ({((!canMove _x) or (!canFire _x))} count BIS_CSATValleyTanks) == 5) or (BIS_AFV distance getMarkerPos ""BIS_Rooikat_task05Poz"" < 200)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "___BAD_END">*/
+                class ___BAD_END
+                {
+                        name = "___BAD_END";
+                        itemno = 21;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn" \n
+                         "" \n
+                         "{" \n
+                         "	sleep 2;" \n
+                         "	If (alive player) then " \n
+                         "	{" \n
+                         "" \n
+                         "	""29_TA_TD_RhinoLostAccident"" spawn BIS_fnc_missionConversations;" \n
+                         "	sleep 20;" \n
+                         "	[""LOSER"",false,true,true,true] call BIS_fnc_endMission;" \n
+                         "" \n
+                         "	} " \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "communication_and">*/
+                class communication_and
+                {
+                        name = "communication_and";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/"//retreat distance in directioin to base" \n
+                         "BIS_retreatDistance = (player distance getMarkerPos ""BIS_markerCampBig"") - 300;" \n
+                         "" \n
+                         """30_TA_TD_RhinoLostFight"" spawn BIS_fnc_missionConversations;" \n
+                         "[""BIS_stopCounterattack"",""BIS_attack"",""BIS_helpSofia"",""BIS_destroyAAOptional"",""BIS_rearm"",""BIS_destroyAAOptional""] call BIS_fnc_TA_failUnfinishedTasks;" \n
+                         "" \n
+                         "//-------------------- TASK -----------------------------" \n
+                         """BIS_retreatRhinoGone"" call BIS_fnc_missionTasks;" \n
+                         "//-------------------- TASK -----------------------------"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "player_retreated">*/
+                                class player_retreated
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="___SAD_END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isNil ""BIS_retreatDistance"" and player distance getMarkerPos ""BIS_markerCampBig"" < BIS_retreatDistance"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "player_in_friendly">*/
+                                class player_in_friendly
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="___SAD_END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{vehicle player == _x} count BIS_NATO_Tanks > 0 and alive driver vehicle player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "___SAD_END">*/
+                class ___SAD_END
+                {
+                        name = "___SAD_END";
+                        itemno = 25;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn" \n
+                         "" \n
+                         "{" \n
+                         "	[""BIS_retreatRhinoGone"", ""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	sleep 5; " \n
+                         "	[""end3"",false,true,true] call BIS_fnc_endMission;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "___SAD_END_1">*/
+                class ___SAD_END_1
+                {
+                        name = "___SAD_END_1";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn" \n
+                         "" \n
+                         "{" \n
+                         "	[""BIS_retreatRhinoGone"", ""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	sleep 5; " \n
+                         "	[""end2"",false,true,true] call BIS_fnc_endMission;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "task_succes_and">*/
+                class task_succes_and
+                {
+                        name = "task_succes_and";
+                        itemno = 27;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn" \n
+                         "{" \n
+                         "	sleep 3;" \n
+                         "	playMusic ""LeadTrack06_F_Tank"";" \n
+                         "	sleep 10;" \n
+                         "	{{_x setDamage 1} foreach crew _x} foreach BIS_CSATSofiaTanks;" \n
+                         "	sleep 10;" \n
+                         "	[""BIS_helpSofia"", ""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	sleep 3;" \n
+                         "	""17_TA_TD_WinHQ"" spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "same">*/
+                                class same
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="comm_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_tankScore == 3 and BIS_speechWithZuluEnd"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "less">*/
+                                class less
+                                {
+                                        itemno = 32;
+                                        priority = 0.000000;
+                                        to="comm";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_tankScore < 3 and BIS_speechWithZuluEnd"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "more">*/
+                                class more
+                                {
+                                        itemno = 40;
+                                        priority = 0.000000;
+                                        to="comm_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_tankScore > 3 and BIS_speechWithZuluEnd"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm">*/
+                class comm
+                {
+                        name = "comm";
+                        itemno = 33;
+                        init = /*%FSM<STATEINIT""">*/"""19_TA_TD_WinBetLower"" spawn BIS_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "after_speech">*/
+                                class after_speech
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="end";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_speechKilsEnd"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "nothing">*/
+                class nothing
+                {
+                        name = "nothing";
+                        itemno = 35;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "all_nato_armored">*/
+                                class all_nato_armored
+                                {
+                                        itemno = 41;
+                                        priority = 0.000000;
+                                        to="comm_task_cancel";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({((canMove _x) or (canFire _x))} count BIS_NATO_Tanks) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "player_lost_Rhin">*/
+                                class player_lost_Rhin
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="communication_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_AFV and alive player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "rhino_out__of_fu">*/
+                                class rhino_out__of_fu
+                                {
+                                        itemno = 60;
+                                        priority = 0.000000;
+                                        to="___BAD_END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"fuel BIS_AFV == 0 and alive BIS_AFV"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "redirecting_play">*/
+                                class redirecting_play
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="comm_and_new_task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((BIS_AFV in list BIS_RedirectingPlayerTrigger) and ({((!canMove _x) or (!canFire _x))} count BIS_CSATValleyTanks) == 5) or (BIS_AFV distance getMarkerPos ""BIS_Rooikat_task05Poz"" < 200)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "nothing_1">*/
+                class nothing_1
+                {
+                        name = "nothing_1";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/"//just make a list of tanks attacking on Sofia" \n
+                         "BIS_CSATSofiaTanks = [BIS_AngaraSof01,BIS_VarsukSof01,BIS_VarsukSof02,BIS_VarsukSof03,BIS_KamyshSof01,BIS_KamyshSof02,BIS_KamyshSof03,BIS_MaridSof03];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "rhino_out__of_fu">*/
+                                class rhino_out__of_fu
+                                {
+                                        itemno = 60;
+                                        priority = 0.000000;
+                                        to="___BAD_END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"fuel BIS_AFV == 0 and alive BIS_AFV"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "NATO_tanks__elim">*/
+                                class NATO_tanks__elim
+                                {
+                                        itemno = 30;
+                                        priority = 0.000000;
+                                        to="___SAD_END_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{(canMove _x or canFire _x)} count BIS_NATO_TanksSofia == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "player_lost_Rhin">*/
+                                class player_lost_Rhin
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="communication_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_AFV and alive player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CSAT_tanks__elim">*/
+                                class CSAT_tanks__elim
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="task_succes_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{(!canMove _x or !canFire _x)} count BIS_CSATSofiaTanks == 8 and BIS_isNotImmortal and alive player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm_1">*/
+                class comm_1
+                {
+                        name = "comm_1";
+                        itemno = 39;
+                        init = /*%FSM<STATEINIT""">*/"""20_TA_TD_WinBetEqual"" spawn BIS_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "after_speech">*/
+                                class after_speech
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="end";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_speechKilsEnd"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm_2">*/
+                class comm_2
+                {
+                        name = "comm_2";
+                        itemno = 43;
+                        init = /*%FSM<STATEINIT""">*/"""21_TA_TD_WinBetHigher"" spawn BIS_fnc_missionConversations;" \n
+                         "//unlock achivement" \n
+                         "setStatValue [""TankEasyMoney"",1];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "after_speech">*/
+                                class after_speech
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="end";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_speechKilsEnd"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm_task_cancel">*/
+                class comm_task_cancel
+                {
+                        name = "comm_task_cancel";
+                        itemno = 44;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn" \n
+                         "" \n
+                         "{" \n
+                         "	""32_TA_TD_NATOtanksLost"" spawn BIS_fnc_missionConversations;" \n
+                         "	[""BIS_Rooikat_task04"",""BIS_Rooikat_task05"",""BIS_Rooikat_task06"",""BIS_Rooikat_task05_optional""] call BIS_fnc_TA_failUnfinishedTasks;" \n
+                         "" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "	""BIS_retreatNATOGone"" call BIS_fnc_missionTasks;" \n
+                         "	//-------------------- TASK -----------------------------" \n
+                         "" \n
+                         "	//Retreat distance in direction to base" \n
+                         "	BIS_retreatDistance = (player distance getMarkerPos ""BIS_markerCampBig"") - 300;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "player_retreated">*/
+                                class player_retreated
+                                {
+                                        itemno = 45;
+                                        priority = 0.000000;
+                                        to="___SAD_END_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isNil ""BIS_retreatDistance"" and player distance getMarkerPos ""BIS_markerCampBig"" < BIS_retreatDistance"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "___SAD_END_2">*/
+                class ___SAD_END_2
+                {
+                        name = "___SAD_END_2";
+                        itemno = 46;
+                        init = /*%FSM<STATEINIT""">*/"[""end4"",false,true,true,true] call BIS_fnc_endMission;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "chat">*/
+                class chat
+                {
+                        name = "chat";
+                        itemno = 48;
+                        init = /*%FSM<STATEINIT""">*/"""01_TA_TD_Opening_speech"" spawn BIS_fnc_missionConversations;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "player_in_Rhino">*/
+                                class player_in_Rhino
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="chat_and_task__";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player != player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "___BAD_END_1">*/
+                class ___BAD_END_1
+                {
+                        name = "___BAD_END_1";
+                        itemno = 65;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_rearm""] call BIS_fnc_TA_failUnfinishedTasks;" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	sleep 3;" \n
+                         "	""35_TA_TD_OutOfFuel"" spawn BIS_fnc_missionConversations;" \n
+                         "	sleep 60; " \n
+                         "	[""end5"",false,true,true,true] call BIS_fnc_endMission;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "___SAD_END_3">*/
+                class ___SAD_END_3
+                {
+                        name = "___SAD_END_3";
+                        itemno = 69;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_rearm""] call BIS_fnc_TA_failUnfinishedTasks;" \n
+                         "[] spawn" \n
+                         "{" \n
+                         "	""36_TA_TD_CSATseizeSofia"" spawn BIS_fnc_missionConversations;" \n
+                         "	sleep 15;" \n
+                         "	[""end4"",false,true,true,true] call BIS_fnc_endMission;" \n
+                         "}"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "end",
+                "___BAD_END",
+                "___SAD_END",
+                "___SAD_END_1",
+                "___SAD_END_2",
+                "___BAD_END_1",
+                "___SAD_END_3",
+        };
+};
+/*%FSM</COMPILE>*/

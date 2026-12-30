@@ -1,0 +1,106 @@
+//enableCampaignSystems = 1;
+
+dev = "C.J";
+author = $STR_A3_Bohemia_Interactive;
+briefingName = $STR_A3_to_c01m01_Mission_Name;
+onLoadName = $STR_A3_to_c01m01_Mission_Name;
+onLoadMission = $STR_A3_to_c01m01_OverviewText;
+overviewText = "";
+overviewPicture = "A3\Missions_F_Tacops\data\img\campaign1_m1_ca.paa";
+briefing = 0;
+
+class CfgFunctions
+{
+	class A3_Missions_F_Tacops
+    {
+        tag = "BIS";
+		project = "arma3";
+
+		#include "\A3\Missions_F_Tacops\cfgFunctions.inc"
+
+        class Flares
+        {
+			file = "functions\flares";
+
+			class EXP_m04_flareCreate {};
+			class EXP_m04_flareInit   {preInit = 1;};
+			class EXP_m04_flareLight  {};
+			class EXP_m04_flareSound  {};
+        };
+    };
+};
+
+class CfgCommunicationMenu
+{
+    class BIS_ArtilleryStarts
+    {
+        text = $STR_A3_to_c01m01_SU_ArtilleryStrike;
+        submenu = ""; // Submenu opened upon activation (expression is ignored when submenu is not empty.)
+        expression = "[] spawn fn_ArtilleryStarts;"; // Code executed upon activation
+        icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\cas_ca.paa";
+        cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa"; // Custom cursor displayed when the item is selected
+        enable = "1"; // Simple expression condition for enabling the item
+        removeAfterExpressionCall = 0; // 1 to remove the item after calling
+    };
+
+    class BIS_ArtilleryTargets
+    {
+        text = $STR_A3_to_c01m01_SU_MarkTarget;
+        submenu = ""; // Submenu opened upon activation (expression is ignored when submenu is not empty.)
+        expression ="[_pos] spawn fn_ArtilleryTargets;"; // Code executed upon activation ;
+        icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\call_ca.paa";
+        cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa"; // Custom cursor displayed when the item is selected
+        enable = "1"; // Simple expression condition for enabling the item
+        removeAfterExpressionCall = 0; // 1 to remove the item after calling
+    };
+
+    class BIS_OrinoAttack
+    {
+        text = $STR_A3_to_c01m01_SU_StartMainAssault;
+        submenu = ""; // Submenu opened upon activation (expression is ignored when submenu is not empty.)
+        expression = "ARMORED_ATTACK = TRUE"; // Code executed upon activation
+        icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\attack_ca.paa";
+        cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa"; // Custom cursor displayed when the item is selected
+        enable = "1"; // Simple expression condition for enabling the item
+        removeAfterExpressionCall = 1; // 1 to remove the item after calling
+    };
+};
+
+class CfgDebriefing
+{
+    class End1
+    {
+        title = $STR_A3_to_c01m01_MissionCompleted;
+        subtitle = $STR_A3_to_MissionEndSubtitle_OrinoSecured;
+        description = $STR_A3_to_MissionEndSubtitle_OrinoSecured_Description;
+        pictureBackground = "";
+        //picture = "b_inf";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class End2
+    {
+        title = $STR_A3_to_c01m01_MissionCompleted;
+        subtitle = $STR_A3_to_MissionEndSubtitle_OrinoSecured;
+        description = $STR_A3_to_MissionEndSubtitle_OrinoSecured_Description;
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class Fail1
+    {
+        title = $STR_A3_to_c01m01_MissionFailed;
+        subtitle = $STR_A3_to_MissionEndSubtitle_AttackUnsuccessful;
+        description = $STR_A3_to_MissionEndSubtitle_AttackUnsuccessful_Description;
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class Fail2
+    {
+        title =  $STR_A3_to_c01m01_MissionFailed;
+        subtitle = $STR_A3_to_MissionEndSubtitle_Civilians;
+        description = "";
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+};
+
+/*

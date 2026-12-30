@@ -1,0 +1,336 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, Support Call">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-25.000000,-175.000000,75.000000,-125.000000,0.000000,"Start"};
+item1[] = {"In_area",4,218,-25.000000,-100.000000,75.000000,-50.000000,0.000000,"In area"};
+item2[] = {"Add_comm_menu_it",2,250,-25.000000,-25.000000,75.000000,25.000000,0.000000,"Add" \n "comm menu item"};
+item3[] = {"Not_in_area",4,218,-150.000000,-25.000000,-50.000000,25.000000,0.000000,"Not" \n "in area"};
+item4[] = {"Remove_comm_menu",2,250,-150.000000,-100.000000,-50.000000,-50.000000,0.000000,"Remove" \n "comm menu item"};
+item5[] = {"Called",4,218,-25.000000,50.000000,75.000000,100.000000,0.000000,"Called"};
+item6[] = {"Pick_direction",2,250,-25.000000,125.000000,75.000000,175.000000,0.000000,"Pick direction"};
+item7[] = {"Cancelled",4,218,100.000000,125.000000,200.000000,175.000000,0.000000,"Cancelled"};
+item8[] = {"",7,210,146.000000,-3.999996,154.000000,3.999996,0.000000,""};
+item9[] = {"Picked",4,218,-25.000000,200.000000,75.000000,250.000000,1.000000,"Picked"};
+item10[] = {"Send_plane",1,4346,-25.000000,275.000000,75.000000,325.000000,0.000000,"Send plane"};
+item11[] = {"",7,210,-104.000000,146.000000,-96.000008,154.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {2,5};
+link4[] = {3,4};
+link5[] = {4,1};
+link6[] = {5,6};
+link7[] = {6,7};
+link8[] = {6,9};
+link9[] = {6,11};
+link10[] = {7,8};
+link11[] = {8,2};
+link12[] = {9,10};
+link13[] = {11,3};
+globals[] = {0.000000,0,0,0,0,640,480,1,-17964,6316128,1,-343.124969,310.054626,441.978760,-354.200256,877,1095,1};
+window[] = {2,-1,-1,-32000,-32000,1061,182,1427,182,3,895};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Support Call";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"private ""_commMenuItem"";" \n
+                         "" \n
+                         "bis_airDropState = 0;" \n
+                         "BIS_airDropDir = -1;" \n
+                         "BIS_airDropSmoke = false;" \n
+                         "" \n
+                         "_hint1Shown = false;" \n
+                         "_hint2Shown = false;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "In_area">*/
+                                class In_area
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Add_comm_menu_it";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player == player" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	player inarea ""bis_fnc_moduleCoverMap_border""" \n
+                                         "	&&" \n
+                                         "	{!(player inarea ""bis_blacklist"")}" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Add_comm_menu_it">*/
+                class Add_comm_menu_it
+                {
+                        name = "Add_comm_menu_it";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"if (isnil ""_commMenuItem"") then {" \n
+                         "	_commMenuItem = [" \n
+                         "		player," \n
+                         "		""Support_Request_Drop""" \n
+                         "	] call bis_fnc_addCommMenuItem;" \n
+                         "};" \n
+                         "" \n
+                         "if !(_hint1Shown) then {" \n
+                         "	_hint1Shown = true;" \n
+                         "	[[""Tactics"",""Supports""]] call bis_fnc_advHint;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Called">*/
+                                class Called
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Pick_direction";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil {player getVariable ""BIS_SUPP_request""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Not_in_area">*/
+                                class Not_in_area
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Remove_comm_menu";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(" \n
+                                         "	vehicle player == player" \n
+                                         "	&&" \n
+                                         "	{" \n
+                                         "		player inarea ""bis_fnc_moduleCoverMap_border""" \n
+                                         "		&&" \n
+                                         "		{!(player inarea ""bis_blacklist"")}" \n
+                                         "	}" \n
+                                         ")"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Remove_comm_menu">*/
+                class Remove_comm_menu
+                {
+                        name = "Remove_comm_menu";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"[" \n
+                         "	player," \n
+                         "	_commMenuItem" \n
+                         "] call BIS_fnc_removeCommMenuItem;" \n
+                         "_commMenuItem = nil;" \n
+                         "" \n
+                         "if (commandingmenu == ""#USER:BIS_MenuDirection"") then {showcommandingmenu """";};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "In_area">*/
+                                class In_area
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Add_comm_menu_it";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player == player" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	player inarea ""bis_fnc_moduleCoverMap_border""" \n
+                                         "	&&" \n
+                                         "	{!(player inarea ""bis_blacklist"")}" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Pick_direction">*/
+                class Pick_direction
+                {
+                        name = "Pick_direction";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"player setVariable [""BIS_SUPP_request"",nil];" \n
+                         "BIS_MenuDirection = [" \n
+                         "	[localize ""STR_A3_Orange_AirDrop_PlaneDirection"",true]" \n
+                         "];" \n
+                         "" \n
+                         "{" \n
+                         "	_dir= _foreachindex * 45;" \n
+                         "	_text = localize _x;" \n
+                         "	if (_dir == bis_windDir) then {" \n
+                         "		_text = _text + format ["" (%1)"",localize ""STR_A3_Orange_AirDrop_WindDirection""];" \n
+                         "	};" \n
+                         "	BIS_MenuDirection pushback [" \n
+                         "		_text," \n
+                         "		[2 + _foreachindex]," \n
+                         "		""""," \n
+                         "		-5," \n
+                         "		[[""expression"",format [""BIS_airDropDir = %1;"",_dir]]]," \n
+                         "		""1""," \n
+                         "		""1""" \n
+                         "	]," \n
+                         "} foreach [" \n
+                         "	""STR_MOVE_N""," \n
+                         "	""STR_MOVE_NE""," \n
+                         "	""STR_MOVE_E""," \n
+                         "	""STR_MOVE_SE""," \n
+                         "	""STR_MOVE_S""," \n
+                         "	""STR_MOVE_SW""," \n
+                         "	""STR_MOVE_W""," \n
+                         "	""STR_MOVE_NW""" \n
+                         "];" \n
+                         "showCommandingMenu ""#USER:BIS_MenuDirection"";" \n
+                         "" \n
+                         "if !(_hint2Shown) then {" \n
+                         "	_hint2Shown = true;" \n
+                         "	[[""Navigation"",""Direction""]] call bis_fnc_advHint;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Picked">*/
+                                class Picked
+                                {
+                                        itemno = 9;
+                                        priority = 1.000000;
+                                        to="Send_plane";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_airDropDir >= 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Not_in_area">*/
+                                class Not_in_area
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Remove_comm_menu";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(" \n
+                                         "	vehicle player == player" \n
+                                         "	&&" \n
+                                         "	{" \n
+                                         "		player inarea ""bis_fnc_moduleCoverMap_border""" \n
+                                         "		&&" \n
+                                         "		{!(player inarea ""bis_blacklist"")}" \n
+                                         "	}" \n
+                                         ")"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Cancelled">*/
+                                class Cancelled
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Add_comm_menu_it";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"commandingmenu == """""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Send_plane">*/
+                class Send_plane
+                {
+                        name = "Send_plane";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"bis_airDropState = 1;" \n
+                         "" \n
+                         "showcommandingmenu """";" \n
+                         "[" \n
+                         "	player," \n
+                         "	_commMenuItem" \n
+                         "] call BIS_fnc_removeCommMenuItem;" \n
+                         "" \n
+                         "//--- Decrease wind strength when approach vector is in line with wind direction" \n
+                         "bis_windStr = abs sin (BIS_airDropDir - bis_windDir) max 0.3;" \n
+                         "" \n
+                         "//--- Set the plane" \n
+                         "BIS_airDropPos = position player;" \n
+                         "_pos = BIS_airDropPos;" \n
+                         "_dir = BIS_airDropDir;" \n
+                         "" \n
+                         "_alt = 150;" \n
+                         "_plane = bis_plane;" \n
+                         "_posPlane = _pos getpos [3000,_dir + 180];" \n
+                         "_posPlane set [2,_alt];" \n
+                         "_plane setpos _posPlane;" \n
+                         "_plane setdir _dir;" \n
+                         "_plane setvelocitymodelspace [0,50,0];" \n
+                         "_plane flyinheight _alt;" \n
+                         "driver _plane forcespeed 50;" \n
+                         "" \n
+                         "_posOffset = _pos getpos [50 + random 50,BIS_airDropDir + selectrandom [90,-90]];" \n
+                         "_wp0 = (group bis_plane) addwaypoint [_posOffset,0];" \n
+                         "_wp1 = (group bis_plane) addwaypoint [_posOffset,0];" \n
+                         "_wp1 setwaypointstatements [""true"",""bis_plane setVehicleCargo objnull; bis_airDropState = 2;""];" \n
+                         "_wp2 = (group bis_plane) addwaypoint [BIS_airDropPos getpos [3000,BIS_airDropDir],0];" \n
+                         "_wp2 setwaypointstatements [""true"",""{bis_plane deletevehiclecrew _x;} foreach crew bis_plane; deletevehicle bis_plane;""];" \n
+                         "" \n
+                         "//--- Mark the zone" \n
+                         "_marker = createmarker [""bis_airDropArea"",position player];" \n
+                         "_marker setmarkerdir BIS_airDropDir;" \n
+                         "_marker setmarkersize [75,250];" \n
+                         "_marker setmarkershape ""rectangle"";" \n
+                         "_marker setmarkerbrush ""grid"";" \n
+                         "_marker setmarkercolor ""colorBLUFOR"";" \n
+                         "_marker setmarkeralpha 0.5;" \n
+                         "" \n
+                         "_marker = createmarker [""bis_airDropArrow"",position player];" \n
+                         "_marker setmarkerdir BIS_airDropDir;" \n
+                         "_marker setmarkersize [1,3];" \n
+                         "_marker setmarkertype ""mil_arrow2"";" \n
+                         "_marker setmarkercolor ""colorBLUFOR"";" \n
+                         "" \n
+                         "//--- Smoke precision" \n
+                         "player addeventhandler [" \n
+                         "	""fired""," \n
+                         "	{" \n
+                         "		_ammo = _this select 4;" \n
+                         "		_projectile = _this select 6;" \n
+                         "		if (_ammo == ""SmokeShellOrange"") then {" \n
+                         "			_projectile spawn {" \n
+                         "				_projectile = _this;" \n
+                         "				waituntil {vectorMagnitude velocity _projectile < 0.1};" \n
+                         "" \n
+                         "				BIS_airDropSmoke = true;" \n
+                         "				bis_plane domove position bis_plane;" \n
+                         "				[group bis_plane,2] setwaypointposition [position _projectile,0];" \n
+                         "				[group bis_plane,0] setwaypointposition [position bis_plane,0];" \n
+                         "				group bis_plane setcurrentwaypoint [group bis_plane,1];" \n
+                         "			};" \n
+                         "			player removeeventhandler [""fired"",_thiseventhandler];" \n
+                         "		};" \n
+                         "	}" \n
+                         "];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Send_plane",
+        };
+};
+/*%FSM</COMPILE>*/

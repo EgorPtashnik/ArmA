@@ -1,0 +1,325 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, MusicEvents">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-500.000000,-1075.000000,-400.000000,-1025.000000,0.000000,"START"};
+item1[] = {"_",2,250,-850.000000,-1100.000000,-750.000000,-1050.000000,0.000000,""};
+item2[] = {"Mortar_Secured",4,218,-725.000000,-1100.000000,-625.000000,-1050.000000,0.000000,"Mortar" \n "Secured"};
+item3[] = {"Survivor_Found",4,218,-725.000000,-1025.000000,-625.000000,-975.000000,0.000000,"Survivor" \n "Found"};
+item4[] = {"__1",2,250,-850.000000,-1025.000000,-750.000000,-975.000000,0.000000,""};
+item5[] = {"Artillery__fired",4,218,-725.000000,-875.000000,-625.000000,-825.000000,0.000000,"Artillery " \n "fired"};
+item6[] = {"__2",2,4346,-850.000000,-875.000000,-750.000000,-825.000000,0.000000,""};
+item7[] = {"terminate",4,218,-500.000000,-875.000000,-400.000000,-825.000000,0.000000,"terminate"};
+item8[] = {"END",1,250,-500.000000,-975.000000,-400.000000,-925.000000,0.000000,"END"};
+item9[] = {"timer",4,218,-850.000000,-1175.000000,-750.000000,-1125.000000,0.000000,"timer"};
+item10[] = {"FADER",2,250,-650.000000,-1175.000000,-550.000000,-1125.000000,0.000000,"FADER"};
+item11[] = {"",7,210,-604.000000,-1104.000000,-596.000000,-1096.000000,0.000000,""};
+item12[] = {"",7,210,-904.000000,-854.000000,-896.000000,-846.000000,0.000000,""};
+item13[] = {"",7,210,-903.999939,-1004.000000,-896.000000,-996.000000,0.000000,""};
+item14[] = {"",7,210,-904.000000,-1079.000000,-896.000061,-1071.000000,0.000000,""};
+item15[] = {"",7,210,-904.000000,-1154.000000,-896.000000,-1146.000000,0.000000,""};
+item16[] = {"",7,210,-604.000000,-854.000000,-596.000000,-846.000000,0.000000,""};
+item17[] = {"",7,210,-604.000000,-1004.000000,-596.000000,-995.999939,0.000000,""};
+item18[] = {"",7,210,-604.000000,-1079.000000,-596.000000,-1071.000000,0.000000,""};
+item19[] = {"Default",4,218,-725.000000,-950.000000,-625.000000,-900.000000,0.000000,"Default"};
+item20[] = {"__3",2,250,-850.000000,-950.000000,-750.000000,-900.000000,0.000000,""};
+item21[] = {"",7,210,-604.000000,-929.000000,-596.000000,-921.000000,0.000000,""};
+item22[] = {"",7,210,-904.000000,-929.000000,-896.000000,-921.000000,0.000000,""};
+item23[] = {"_",8,218,-500.000000,-1175.000000,-400.000000,-1125.000000,0.000000,""};
+link0[] = {0,23};
+link1[] = {1,14};
+link2[] = {2,1};
+link3[] = {3,4};
+link4[] = {4,13};
+link5[] = {5,6};
+link6[] = {6,12};
+link7[] = {7,8};
+link8[] = {9,10};
+link9[] = {10,11};
+link10[] = {11,18};
+link11[] = {12,22};
+link12[] = {13,14};
+link13[] = {14,15};
+link14[] = {15,9};
+link15[] = {16,5};
+link16[] = {16,7};
+link17[] = {17,3};
+link18[] = {17,21};
+link19[] = {18,2};
+link20[] = {18,17};
+link21[] = {19,20};
+link22[] = {20,22};
+link23[] = {21,16};
+link24[] = {21,19};
+link25[] = {22,13};
+link26[] = {23,10};
+globals[] = {0.000000,0,0,0,0,640,480,1,524,6316128,1,-1078.914063,-274.810669,-659.193970,-1479.465576,746,761,1};
+window[] = {0,-1,-1,-1,-1,1193,2180,3562,260,1,764};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "MusicEvents";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"bis_MusicAmbCount = 0;" \n
+                         "Playmusic ""AmbientTrack01a_F_Tacops"";" \n
+                         "/*" \n
+                         "BIS_MusicLoop = addMusicEventHandler " \n
+                         "[" \n
+                         "	""MusicStop""," \n
+                         "	{" \n
+                         "		if !(ARMORED_ATTACK) then " \n
+                         "		{" \n
+                         "			if (bis_MusicAmbCount <5) then " \n
+                         "			{" \n
+                         "				playMusic [""AmbientTrack01a_F_Tacops"", 0];" \n
+                         "				bis_MusicAmbCount = bis_MusicAmbCount + 1;" \n
+                         "			};" \n
+                         "			" \n
+                         "		};" \n
+                         "	}" \n
+                         "];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="FADER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"MortarTension = TRUE;" \n
+                         "" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	3.5 fademusic 0;" \n
+                         "	sleep 3.6;" \n
+                         "	playMusic [""EventTrack03a_F_Tacops"", 0]; " \n
+                         "	10 fademusic 0.5;" \n
+                         "	sleep 70;" \n
+                         "	5 fademusic 0;" \n
+                         "};" \n
+                         "private _time = time + 70;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="FADER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"SurvivorTension = TRUE;" \n
+                         "" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	3.5 fademusic 0;" \n
+                         "	sleep 3.6;" \n
+                         "	playMusic """";" \n
+                         "	playMusic [""AmbientTrack02b_F_Tacops"", 0]; " \n
+                         "	10 fademusic 0.5;" \n
+                         "	sleep 60;" \n
+                         "	5 fademusic 0;" \n
+                         "};" \n
+                         "private _time = time + 60;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="FADER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"ArtilleryTension = TRUE;" \n
+                         "" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	_TimeRemain = BIS_Artilery getArtilleryETA [getmarkerPos ""artmarker_1"", getArtilleryAmmo [BIS_Artilery] select 0];" \n
+                         "	3.5 fademusic 0;" \n
+                         "	sleep 3.6;" \n
+                         "	playMusic [""EventTrack01a_F_Tacops"", 57.8 - _timeRemain]; //59 tacops" \n
+                         "	10 fademusic 0.5;" \n
+                         "	sleep _timeRemain;//-7 tacops" \n
+                         "	1 fademusic 0;" \n
+                         "	//playmusic """";" \n
+                         "};" \n
+                         "private _time = time + 90;" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         "//EventTrack01_F_Orange" \n
+                         "//EventTrack01a_F_Tacops"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="FADER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FADER">*/
+                class FADER
+                {
+                        name = "FADER";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"1 fademusic 0.5;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Survivor_Found">*/
+                                class Survivor_Found
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""TOLH_SURVIVOR_TASK"" &&" \n
+                                         "isnil ""SurvivorTension"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Default">*/
+                                class Default
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""PlayAmbient"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Artillery__fired">*/
+                                class Artillery__fired
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_ARTILLERY_FIRED"" && " \n
+                                         "isnil ""ArtilleryTension"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "terminate">*/
+                                class terminate
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""StopAmbient"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Mortar_Secured">*/
+                                class Mortar_Secured
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_MORTARS_SECURED &&" \n
+                                         "isnil ""MortarTension"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="FADER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "END",
+        };
+};
+/*%FSM</COMPILE>*/

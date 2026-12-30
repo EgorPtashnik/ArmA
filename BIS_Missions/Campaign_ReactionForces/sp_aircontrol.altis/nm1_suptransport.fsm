@@ -1,0 +1,544 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, nm1_SupTransport">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"_",0,250,-1475.000000,-1350.000000,-1375.000000,-1300.000000,0.000000,""};
+item1[] = {"_",4,218,-1475.000000,-1275.000000,-1375.000000,-1225.000000,0.000000,""};
+item2[] = {"__1",2,250,-1475.000000,-1175.000000,-1375.000000,-1125.000000,0.000000,""};
+item3[] = {"still_free",4,218,-1475.000000,-1075.000000,-1375.000000,-1025.000000,0.000000,"still free"};
+item4[] = {"already__loaded",4,218,-1600.000000,-1175.000000,-1500.000000,-1125.000000,0.000000,"already " \n "loaded"};
+item5[] = {"RTB",2,4346,-1750.000000,-1175.000000,-1650.000000,-1125.000000,0.000000,"RTB"};
+item6[] = {"attach_____set_WP",2,250,-1475.000000,-800.000000,-1375.000000,-750.000000,0.000000,"attach " \n " &" \n "set WP" \n ""};
+item7[] = {"destroyed",4,218,-1600.000000,-800.000000,-1500.000000,-750.000000,0.000000,"destroyed"};
+item8[] = {"",7,210,-1704.000000,-779.000000,-1696.000000,-771.000000,0.000000,""};
+item9[] = {"close",4,218,-1475.000000,-700.000000,-1375.000000,-650.000000,0.000000,"close"};
+item10[] = {"land",2,250,-1475.000000,-625.000000,-1375.000000,-575.000000,0.000000,"land"};
+item11[] = {"low_enough_",4,218,-1475.000000,-550.000000,-1375.000000,-500.000000,0.000000,"low enough" \n ""};
+item12[] = {"Detach_box_",2,250,-1475.000000,-450.000000,-1375.000000,-400.000000,0.000000,"Detach box" \n ""};
+item13[] = {"close_to__FOB",4,218,-1750.000000,-1250.000000,-1650.000000,-1200.000000,0.000000,"close to " \n "FOB"};
+item14[] = {"__2",2,250,-1750.000000,-1325.000000,-1650.000000,-1275.000000,0.000000,""};
+item15[] = {"LANDING",4,218,-1750.000000,-1400.000000,-1650.000000,-1350.000000,0.000000,"LANDING"};
+item16[] = {"TURN_OF__ENGINES",1,250,-1750.000000,-1475.000000,-1650.000000,-1425.000000,0.000000,"TURN OF " \n "ENGINES"};
+item17[] = {"_",4,218,-1750.000000,-450.000000,-1660.000000,-399.999969,0.000000,""};
+item18[] = {"",7,210,-1554.000000,-604.000000,-1546.000000,-596.000000,0.000000,""};
+item19[] = {"helo_dead_",4,218,-1225.000000,-1175.000000,-1125.000000,-1125.000000,0.000000,"helo dead" \n ""};
+item20[] = {"__3",1,250,-1225.000000,-1350.000000,-1125.000000,-1300.000000,0.000000,""};
+item21[] = {"",7,210,-1291.500000,-1154.000000,-1283.500000,-1146.000000,0.000000,""};
+item22[] = {"",7,210,-1291.500000,-779.000000,-1283.500000,-771.000000,0.000000,""};
+item23[] = {"",7,210,-1291.500000,-604.000000,-1283.500000,-596.000000,0.000000,""};
+item24[] = {"",7,210,-1291.500000,-429.000000,-1283.500000,-421.000000,0.000000,""};
+item25[] = {"",7,210,-1541.500000,-1404.000000,-1533.500000,-1396.000000,0.000000,""};
+item26[] = {"",7,210,-1291.500000,-1404.000000,-1283.500000,-1396.000000,0.000000,""};
+item27[] = {"__4",2,250,-1475.000000,-1000.000000,-1375.000000,-950.000000,0.000000,""};
+item28[] = {"_",4,218,-1475.000000,-900.000000,-1375.000000,-850.000000,0.000000,""};
+item29[] = {"tasked_with_Supply",4,218,-1900.000000,-1250.000000,-1800.000000,-1200.000000,0.000000,"tasked with" \n "Supply run"};
+item30[] = {"",7,210,-1854.000000,-1154.000000,-1846.000122,-1146.000000,0.000000,""};
+item31[] = {"__5",1,250,-1900.000000,-1375.000000,-1800.000000,-1325.000000,0.000000,""};
+item32[] = {"REPOSITION_OF_BO",2,250,-1750.000000,-550.000000,-1650.000000,-500.000000,0.000000,"REPOSITION" \n "OF BOX"};
+item33[] = {"_",8,218,-1750.000000,-650.000000,-1650.000000,-600.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {2,4};
+link4[] = {2,21};
+link5[] = {3,27};
+link6[] = {4,5};
+link7[] = {5,13};
+link8[] = {5,25};
+link9[] = {5,30};
+link10[] = {6,7};
+link11[] = {6,9};
+link12[] = {6,22};
+link13[] = {7,8};
+link14[] = {8,5};
+link15[] = {9,10};
+link16[] = {10,11};
+link17[] = {10,18};
+link18[] = {10,23};
+link19[] = {11,12};
+link20[] = {12,17};
+link21[] = {12,24};
+link22[] = {13,14};
+link23[] = {14,15};
+link24[] = {14,25};
+link25[] = {15,16};
+link26[] = {17,32};
+link27[] = {18,7};
+link28[] = {19,20};
+link29[] = {21,19};
+link30[] = {22,21};
+link31[] = {23,22};
+link32[] = {24,23};
+link33[] = {25,26};
+link34[] = {26,21};
+link35[] = {27,28};
+link36[] = {28,6};
+link37[] = {29,31};
+link38[] = {30,29};
+link39[] = {32,33};
+link40[] = {33,8};
+globals[] = {0.000000,0,0,0,0,640,480,1,529,6316128,1,-2095.458252,-1141.281982,-145.698486,-1430.575073,629,847,1};
+window[] = {0,-1,-1,-1,-1,1227,208,1794,208,1,647};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "nm1_SupTransport";
+        class States
+        {
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_helo = _this select 0;" \n
+                         "_grpHeli = _this select 1;" \n
+                         "_box = _this select 2;" \n
+                         "" \n
+                         "" \n
+                         "_helo setvariable [""SRTR"",true];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_helo distance _box < 200" \n
+                                         "&&" \n
+                                         "getPosATL _helo select 2 > 30" \n
+                                         "&&" \n
+                                         "unitready _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_players = (call BIS_fnc_listPlayers);" \n
+                         "" \n
+                         "_isFree = _players findif {_box in ropeAttachedObjects (vehicle _x) || _box in (getVehicleCargo (vehicle _x))};" \n
+                         "" \n
+                         "_helo setvariable [""Extraction"",""FORSUPPLIES"",true];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "already__loaded">*/
+                                class already__loaded
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_isFree > -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "helo_dead_">*/
+                                class helo_dead_
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "still_free">*/
+                                class still_free
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_isFree == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "RTB">*/
+                class RTB
+                {
+                        name = "RTB";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"while {(count (waypoints _grpHeli)) > 0} do" \n
+                         "{" \n
+                         "	deleteWaypoint ((waypoints _grpHeli) select 0);" \n
+                         "};" \n
+                         "_wpRTB = _grpHeli addWaypoint [getpos LxRF_Reaper2_H,0];" \n
+                         "_helo setvariable [""Extraction"",""RTB"",true];" \n
+                         "_helo setvariable [""SRTR"",false];" \n
+                         "_helo forceSpeed -1;" \n
+                         "_helo limitSpeed 300;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "helo_dead_">*/
+                                class helo_dead_
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "tasked_with_Supply">*/
+                                class tasked_with_Supply
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="__5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_helo getvariable [""extraction"",""READY""] == ""FORSUPPLIES"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_to__FOB">*/
+                                class close_to__FOB
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_helo distance LxRF_Reaper2_H < 300 " \n
+                                         "&&" \n
+                                         "unitready _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "attach_____set_WP">*/
+                class attach_____set_WP
+                {
+                        name = "attach_____set_WP";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"_box allowDamage false;" \n
+                         "_helo setSlingLoad _box;" \n
+                         "" \n
+                         "0 = [_box] spawn " \n
+                         "{" \n
+                         "	params [""_box""];" \n
+                         "	" \n
+                         "	sleep 20;" \n
+                         "	_box allowDamage true;" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "_frBases = lxRF_bases select {!(_x getvariable ""lxRF_Hostile"")};" \n
+                         "_dropPoint = ((synchronizedObjects (selectRandom _frBases)) select {_x getvariable [""DropPoint"",false]}) select 0;" \n
+                         "" \n
+                         "if (_box iskindof ""Box_Cargo_Medical_RF"") then" \n
+                         "{" \n
+                         "   _dropPoint = ((synchronizedObjects (selectRandom _frBases)) select {_x getvariable [""Lazaret"",false]}) select 0;" \n
+                         "};" \n
+                         "" \n
+                         "/*_safePos = [_droppoint, 0, 50, 10, 0, 0.4, 0,[],getpos _droppoint] call BIS_fnc_findSafePos;" \n
+                         "systemchat str _Droppoint;" \n
+                         "systemchat str _safePos;*/" \n
+                         "" \n
+                         "_helo setvariable [""Extraction"",""SUPPLYRUN"",true];" \n
+                         "" \n
+                         "_helo land ""NONE"";" \n
+                         "[_helo,""NONE""] remoteExec [""land"", 0, TRUE];" \n
+                         "" \n
+                         "_wp = _grpHeli addWaypoint [getpos _dropPoint,0];" \n
+                         "_wp setWaypointSpeed ""NORMAL"";" \n
+                         "_wp setWaypointType ""UNHOOK"";" \n
+                         "_helo forceSpeed 150;" \n
+                         "_helo limitSpeed 150;" \n
+                         "" \n
+                         "[localize ""STR_LXRF_M_AC_NightmareSupport_Supplies01""] remoteexec [""systemchat"",lxRF_FriendlySide];" \n
+                         "//systemchat ""Nightmare-1 picked up the supplies!"";" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="land";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_helo distance _dropPoint < 250" \n
+                                         "&&" \n
+                                         "unitready _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "helo_dead_">*/
+                                class helo_dead_
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "destroyed">*/
+                                class destroyed
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _box"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "land">*/
+                class land
+                {
+                        name = "land";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"_wp setWaypointSpeed ""LIMITED"";" \n
+                         "_helo land ""LAND"";" \n
+                         "[_helo,""LAND""] remoteExec [""land"", 0, TRUE];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "destroyed">*/
+                                class destroyed
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _box"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "helo_dead_">*/
+                                class helo_dead_
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "low_enough_">*/
+                                class low_enough_
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="Detach_box_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"getPosATL _helo select 2 < 15"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Detach_box_">*/
+                class Detach_box_
+                {
+                        name = "Detach_box_";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"_box allowDamage false;" \n
+                         "_helo setSlingLoad objnull;" \n
+                         "_box setvelocity [0,0,0];" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "helo_dead_">*/
+                                class helo_dead_
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="REPOSITION_OF_BO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(getSlingLoad (missionNamespace getVariable [""Reaper2"",objnull])) isequalto objnull"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"_helo land ""LAND"";" \n
+                         "[_helo,""LAND""] remoteExec [""land"", 0, TRUE];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "helo_dead_">*/
+                                class helo_dead_
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _helo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "LANDING">*/
+                                class LANDING
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="TURN_OF__ENGINES";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"getposatl _helo select 2 < 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TURN_OF__ENGINES">*/
+                class TURN_OF__ENGINES
+                {
+                        name = "TURN_OF__ENGINES";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"[_helo, ""open""] spawn fn_HeliDoors;" \n
+                         "_helo setvariable [""Extraction"",""READY"",true];" \n
+                         "_helo engineOn false;" \n
+                         "_helo setfuel 1;" \n
+                         "_helo setdamage 0;" \n
+                         "_helo setVehicleAmmo 1;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/"_helo setvariable [""SRTR"",false];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__4">*/
+                class __4
+                {
+                        name = "__4";
+                        itemno = 27;
+                        init = /*%FSM<STATEINIT""">*/"_timer = time + 5;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 28;
+                                        priority = 0.000000;
+                                        to="attach_____set_WP";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__5">*/
+                class __5
+                {
+                        name = "__5";
+                        itemno = 31;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "REPOSITION_OF_BO">*/
+                class REPOSITION_OF_BO
+                {
+                        name = "REPOSITION_OF_BO";
+                        itemno = 32;
+                        init = /*%FSM<STATEINIT""">*/"_helo land ""NONE"";" \n
+                         "[_helo,""NONE""] remoteExec [""land"", 0, TRUE];" \n
+                         "" \n
+                         "/*if (_box distance _droppoint > 50) then" \n
+                         "{" \n
+                         "	_defaultPos = [getpos _droppoint];" \n
+                         "	if (_box getvariable [""rq"",false]) then {_defaultPos = getpos _droppoint};" \n
+                         "" \n
+                         "	_safePos = [_droppoint, 0, 50, 10, 0, 0.4, 0,[],_defaultPos] call BIS_fnc_findSafePos;" \n
+                         "	" \n
+                         "	_box setpos _safePos;" \n
+                         "};*/" \n
+                         "_box enablesimulation false;" \n
+                         "_box setpos (getpos _droppoint);" \n
+                         "" \n
+                         "[localize ""STR_LXRF_M_AC_NightmareSupport_Supplies02""] remoteexec [""systemchat"",lxRF_FriendlySide];" \n
+                         "//systemchat ""Nightmare-1 dropped the supplies!"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 33;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="_";
+        finalStates[] =
+        {
+                "TURN_OF__ENGINES",
+                "__3",
+                "__5",
+        };
+};
+/*%FSM</COMPILE>*/

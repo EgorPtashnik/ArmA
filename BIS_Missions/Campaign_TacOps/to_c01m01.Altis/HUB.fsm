@@ -1,0 +1,1022 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, HUB">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"__Start_",0,250,-450.000000,-925.000000,-350.000000,-875.000000,0.000000,"#Start" \n ""};
+item1[] = {"timer",4,218,-350.000000,-675.000000,-250.000000,-625.000000,0.000000,"timer"};
+item2[] = {"",7,210,-304.000000,-604.000000,-296.000000,-596.000000,0.000000,""};
+item3[] = {"map_closed",4,218,-450.000000,-850.000000,-350.000000,-800.000000,0.000000,"map closed"};
+item4[] = {"Add_tasks",2,250,-450.000000,-775.000000,-350.000000,-725.000000,0.000000,"Add tasks"};
+item5[] = {"ready",4,218,-550.000000,-675.000000,-450.000000,-625.000000,0.000000,"ready"};
+item6[] = {"cheat1",4,218,-650.000000,-675.000000,-550.000000,-625.000000,0.000000,"cheat1"};
+item7[] = {"skip_to_new_loca",2,4346,-450.000000,-575.000000,-350.000000,-525.000000,0.000000,"skip to new" \n "location"};
+item8[] = {"away",4,218,-450.000000,-675.000000,-350.000000,-625.000000,0.000000,"away"};
+item9[] = {"_",8,218,-700.000000,-575.000000,-600.000000,-525.000000,0.000000,""};
+item10[] = {"END",1,250,-700.000000,-925.000000,-600.000000,-875.000000,0.000000,"END"};
+item11[] = {"",7,210,-229.000000,-754.000000,-220.999985,-746.000000,0.000000,""};
+item12[] = {"",7,210,-604.000000,-604.000000,-596.000000,-596.000000,0.000000,""};
+item13[] = {"",7,210,-504.000000,-604.000000,-496.000000,-596.000000,0.000000,""};
+item14[] = {"",7,210,-404.000000,-604.000000,-396.000000,-596.000000,0.000000,""};
+item15[] = {"",7,210,-304.000000,-754.000000,-296.000031,-746.000000,0.000000,""};
+item16[] = {"close",4,218,-275.000000,-850.000000,-175.000000,-800.000000,0.000000,"close"};
+item17[] = {"close_1",4,218,-200.000000,-825.000000,-100.000000,-775.000000,0.000000,"close"};
+item18[] = {"close_2",4,218,-125.000000,-850.000000,-25.000000,-800.000000,0.000000,"close"};
+item19[] = {"close_3",4,218,-50.000000,-825.000000,50.000000,-775.000000,0.000000,"close"};
+item20[] = {"",7,210,-404.000000,-716.500000,-396.000000,-708.500000,0.000000,""};
+item21[] = {"",7,210,-504.000000,-716.500000,-496.000000,-708.500000,0.000000,""};
+item22[] = {"",7,210,-604.000000,-716.500000,-596.000000,-708.500000,0.000000,""};
+item23[] = {"",7,210,-304.000000,-716.500000,-296.000000,-708.500000,0.000000,""};
+item24[] = {"",7,210,-154.000000,-754.000000,-146.000015,-746.000000,0.000000,""};
+item25[] = {"",7,210,-78.999992,-754.000000,-71.000008,-746.000000,0.000000,""};
+item26[] = {"",7,210,-4.000000,-754.000000,4.000000,-746.000000,0.000000,""};
+item27[] = {"amb_talk__1",2,250,-275.000000,-925.000000,-175.000000,-875.000000,0.000000,"amb" \n "talk #1"};
+item28[] = {"amb_talk__2",2,250,-200.000000,-975.000000,-100.000000,-925.000000,0.000000,"amb" \n "talk #2"};
+item29[] = {"amb_talk__3",2,250,-125.000000,-925.000000,-25.000000,-875.000000,0.000000,"amb" \n "talk #3"};
+item30[] = {"amb_talk__4",2,250,-50.000000,-975.000000,50.000000,-925.000000,0.000000,"amb" \n "talk #4"};
+item31[] = {"",7,210,-229.000000,-1016.500000,-221.000000,-1008.500000,0.000000,""};
+item32[] = {"",7,210,-154.000000,-1016.500000,-146.000015,-1008.500000,0.000000,""};
+item33[] = {"",7,210,-79.000008,-1016.500000,-70.999992,-1008.500000,0.000000,""};
+item34[] = {"",7,210,-4.000000,-1016.500000,4.000000,-1008.500000,0.000000,""};
+item35[] = {"",7,210,-303.999969,-1016.500000,-296.000000,-1008.500000,0.000000,""};
+item36[] = {"___2_timer",4,218,25.000000,-850.000000,125.000000,-800.000000,0.000000,"1/2 timer"};
+item37[] = {"",7,210,70.999992,-1016.500000,79.000008,-1008.500000,0.000000,""};
+item38[] = {"conversations",2,250,25.000000,-925.000000,125.000000,-875.000000,0.000000,"conversations"};
+item39[] = {"",7,210,71.000000,-754.000000,79.000000,-746.000000,0.000000,""};
+link0[] = {0,3};
+link1[] = {1,2};
+link2[] = {2,14};
+link3[] = {3,4};
+link4[] = {4,15};
+link5[] = {5,13};
+link6[] = {6,12};
+link7[] = {7,9};
+link8[] = {8,14};
+link9[] = {9,10};
+link10[] = {11,16};
+link11[] = {11,24};
+link12[] = {12,13};
+link13[] = {13,14};
+link14[] = {14,7};
+link15[] = {15,11};
+link16[] = {15,23};
+link17[] = {16,27};
+link18[] = {17,28};
+link19[] = {18,29};
+link20[] = {19,30};
+link21[] = {20,8};
+link22[] = {20,21};
+link23[] = {21,5};
+link24[] = {21,22};
+link25[] = {22,6};
+link26[] = {23,1};
+link27[] = {23,20};
+link28[] = {24,17};
+link29[] = {24,25};
+link30[] = {25,18};
+link31[] = {25,26};
+link32[] = {26,19};
+link33[] = {26,39};
+link34[] = {27,31};
+link35[] = {28,32};
+link36[] = {29,33};
+link37[] = {30,34};
+link38[] = {31,35};
+link39[] = {32,31};
+link40[] = {33,32};
+link41[] = {34,33};
+link42[] = {35,15};
+link43[] = {36,38};
+link44[] = {37,34};
+link45[] = {38,37};
+link46[] = {39,36};
+globals[] = {0.000000,0,0,0,0,640,480,1,523,6316128,1,-708.539246,-79.622406,-466.206909,-1128.844116,746,786,1};
+window[] = {0,-1,-1,-1,-1,1193,2180,3562,260,1,764};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "HUB";
+        class States
+        {
+                /*%FSM<STATE "__Start_">*/
+                class __Start_
+                {
+                        name = "__Start_";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_time = time;" \n
+                         "_timer = time;" \n
+                         "" \n
+                         "PlayMusic ""AmbientTrack01_F_Orange"";" \n
+                         "" \n
+                         "detach BIS_sparrowhawk;" \n
+                         "BIS_sparrowhawk setposasl [9580.67,16045,100.943];" \n
+                         "BIS_Sparrowhawk setdir 123.8;" \n
+                         "bis_hoplite attachto [stolek,[-0.45,-1.9,-0.39]];" \n
+                         "bis_hoplite switchmove ""Acts_CivilIdle_1"";" \n
+                         "borec3 switchmove ""Acts_GetAttention_Loop"";" \n
+                         "BIS_mavros setpos [9583.21,16034.2,0.00144196];" \n
+                         "BIS_mavros switchmove """";" \n
+                         "BIS_olympos setdir 0;" \n
+                         "BIS_sparrowhawk switchmove ""Acts_JetsCrewaidF_idle_m"";" \n
+                         "/*" \n
+                         "thuf disableai ""anim"";" \n
+                         "thuf switchmove ""HubSittingChairUB_idle2"";" \n
+                         "thuf attachto [zidle,[-0.1,-0.2,-0.5]];" \n
+                         "thuf setdir 180;" \n
+                         "*/" \n
+                         "thuf2 disableai ""anim"";" \n
+                         "thuf2 switchmove ""KIA_passenger_flatground_generic"";" \n
+                         "thuf2 attachto [zidle,[-2,2.2,-0.5]];" \n
+                         "thuf2 setdir 150;" \n
+                         "thuf2 enablemimics false;" \n
+                         "" \n
+                         "light2 = ""#lightpoint"" createVehicleLocal [9586.01,16044.4,7]; " \n
+                         "light2 setLightBrightness 0.07; " \n
+                         "light2 setLightAmbient [1, 0.5, 0.1]; " \n
+                         "light2 setLightColor [1, 0.5, 0.4];" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "map_closed">*/
+                                class map_closed
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Add_tasks";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!visibleMap"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Add_tasks">*/
+                class Add_tasks
+                {
+                        name = "Add_tasks";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"private _time = time + 400;" \n
+                         "private _timer = time + 40;" \n
+                         "private _timer2 = time + 10;" \n
+                         "private _timer3 = 350;" \n
+                         "" \n
+                         "[""eve_introduction_hub""] spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_task_m01C""," \n
+                         "	[" \n
+                         "		localize ""STR_A3_to_c01m01_Task_Loadout_Description""," \n
+                         "		localize ""STR_A3_to_c01m01_Task_Loadout_title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	[BIS_SUPPLY_ROOM,true]," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	""Rearm""," \n
+                         "	true" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_task_m01B""," \n
+                         "	[" \n
+                         "		localize ""STR_A3_to_c01m01_Task_BoardOffroad_Description""," \n
+                         "		localize ""STR_A3_to_c01m01_Task_BoardOffroad_title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	(getpos BIS_C_OFFROAD)," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	""GetIn""," \n
+                         "	true" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "away">*/
+                                class away
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Olympos > 100"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ready">*/
+                                class ready
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player != player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="amb_talk__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer2 && " \n
+                                         "{player distance BIS_Sparrowhawk < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_A""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_1">*/
+                                class close_1
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="amb_talk__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Soldier_02 < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_B""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_2">*/
+                                class close_2
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="amb_talk__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_absconder < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_C""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_3">*/
+                                class close_3
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="amb_talk__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer && {player distance stolek < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_D""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2_timer">*/
+                                class ___2_timer
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="conversations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer3 && isnil ""BIS_HUB_warning"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "skip_to_new_loca">*/
+                class skip_to_new_loca
+                {
+                        name = "skip_to_new_loca";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn " \n
+                         "{" \n
+                         "	3 fademusic 0;" \n
+                         "	titleCut ["""",""BLACK IN"", 10e10];" \n
+                         "	sleep 3;" \n
+                         "	playMusic """";" \n
+                         "	4 fademusic 0.8;" \n
+                         "	[" \n
+                         "		""<t font='PuristaBold' size='0.75'>"" + localize ""STR_A3_to_c01m02_date"" +""<br />"" +""</t>"" +" \n
+                         "		""<t font='PuristaBold' size='1.25' color='#a49f95'>"" + localize ""STR_A3_to_c01m02_time_sniper"" + ""<br />"" +" \n
+                         "		""<t font='PuristaBold' size='0.55'color='#eeeeee'>"" + localize ""STR_A3_to_c01m01_Task_A0_Title"" + ""<br />""+ ""</t>"",				0,0.4,3,0,0,3011" \n
+                         "	] spawn bis_fnc_dynamicText;" \n
+                         "" \n
+                         "	//_ChoosedLoadout = getunitloadout player;" \n
+                         "	//selectplayer BIS_Mavros;" \n
+                         "	//BIS_Mavros setunitloadout _ChoosedLoadout;" \n
+                         "	//player" \n
+                         "	{_x enableAI ""MOVE"";_x enableAI ""ANIM""} foreach [BIS_falcon,BIS_sparrowhawk];" \n
+                         "	BIS_mavros setpos [9349.272,16560.789,0];" \n
+                         "	BIS_mavros setdir 59.859;" \n
+                         "	//player action [""nvGogglesOff"", player];" \n
+                         "	BIS_mavros playaction ""Crouch"";" \n
+                         "	//falcon" \n
+                         "	Detach BIS_falcon;" \n
+                         "	BIS_falcon switchmove """";" \n
+                         "	BIS_falcon setpos [9353.480,16561.205,0];" \n
+                         "	BIS_falcon setdir 63.825;" \n
+                         "	BIS_falcon dowatch BIS_task1;" \n
+                         "	BIS_falcon selectweapon ""binocular"";" \n
+                         "	BIS_falcon stop true;" \n
+                         "	sleep 5;" \n
+                         "	//sparrowhawk" \n
+                         "	BIS_sparrowhawk switchmove """";" \n
+                         "	//BIS_sparrowhawk selectweapon (primaryweapon BIS_sparrowhawk);" \n
+                         "	BIS_sparrowhawk setpos [9346.007,16567.68,0];" \n
+                         "	BIS_sparrowhawk setdir 64.37;" \n
+                         "	BIS_sparrowhawk domove [9354.398,16570.023,0];" \n
+                         "	BIS_sparrowhawk setunitpos ""MIDDLE"";" \n
+                         "	BIS_sparrowhawk setbehaviour ""COMBAT"";" \n
+                         "	BIS_sparrowhawk dowatch BIS_task1;" \n
+                         "" \n
+                         "	{" \n
+                         "		_x setpos [9342.488,16562.107,0];" \n
+                         "		_x enableAI ""ANIM"";" \n
+                         "		_x	switchmove """";" \n
+                         "		_x setunitpos ""AUTO"";" \n
+                         "	} foreach [BIS_AI1,BIS_AI2,BIS_AI3,BIS_AI4,BIS_AI5];" \n
+                         "" \n
+                         "	[BIS_AI1,BIS_AI2,BIS_AI3,BIS_AI4,BIS_AI5] joinsilent BIS_Mavros;" \n
+                         "" \n
+                         "	0 setfog [0.35,0.05,92];" \n
+                         "	800 setfog 0.02;" \n
+                         "	titleCut ["""",""BLACK In"", 4];" \n
+                         "	enableSentences true;" \n
+                         "" \n
+                         "	MISSION_INICIALIZED = TRUE;" \n
+                         "	//BIS_Medic_B enableAI ""ANIM"";" \n
+                         "	{Deletevehicle _x} foreach BIS_Agio_HUB;" \n
+                         "	{Deletevehicle  _x} foreach [Light,Light2];" \n
+                         "" \n
+                         "	sleep 3;" \n
+                         "	[""ta_introduction_a""] spawn BIS_fnc_missionConversations;" \n
+                         "	sleep 10;" \n
+                         "	[""fil_introduction_b""] spawn BIS_fnc_missionConversations;" \n
+                         "	sleep 15;" \n
+                         "	supportTar = [player,""BIS_ArtilleryTargets"",nil,nil,""""] call BIS_fnc_addCommMenuItem;" \n
+                         "	supportArt = [player,""BIS_ArtilleryStarts"",nil,nil,""""] call BIS_fnc_addCommMenuItem;" \n
+                         "	supportAtt = [player,""BIS_OrinoAttack"",nil,nil,""""] call BIS_fnc_addCommMenuItem;" \n
+                         "	sleep 5;" \n
+                         "	[""fil_introduction_c""] spawn BIS_fnc_missionConversations;" \n
+                         "	sleep 10;" \n
+                         "	[[""Tactics"",""Annoucning""]] call bis_fnc_advHint;" \n
+                         "	sleep 5;" \n
+                         "	savegame;" \n
+                         "	sleep 5;" \n
+                         "	execFSM ""HandleMusic.fsm"";" \n
+                         "	{_x setpos getmarkerpos ""BIS_safe_mrk""} foreach [BIS_olympos,BIS_centaur,BIS_hoplite,BIS_Soldier_01,BIS_Soldier_02,BIS_absconder];" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_task_m01C"", ""Succeeded"",false] call BIS_fnc_taskSetState;" \n
+                         "[""BIS_task_m01B"", ""Succeeded"",false] call BIS_fnc_taskSetState;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "amb_talk__1">*/
+                class amb_talk__1
+                {
+                        name = "amb_talk__1";
+                        itemno = 27;
+                        init = /*%FSM<STATEINIT""">*/"[""am_ambient_conversation_a""] spawn BIS_fnc_missionConversations;" \n
+                         "TOLH_ambTalk_A  = TRUE;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "away">*/
+                                class away
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Olympos > 100"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ready">*/
+                                class ready
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player != player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="amb_talk__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer2 && " \n
+                                         "{player distance BIS_Sparrowhawk < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_A""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_1">*/
+                                class close_1
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="amb_talk__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Soldier_02 < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_B""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_2">*/
+                                class close_2
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="amb_talk__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_absconder < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_C""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_3">*/
+                                class close_3
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="amb_talk__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer && {player distance stolek < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_D""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2_timer">*/
+                                class ___2_timer
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="conversations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer3 && isnil ""BIS_HUB_warning"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "amb_talk__2">*/
+                class amb_talk__2
+                {
+                        name = "amb_talk__2";
+                        itemno = 28;
+                        init = /*%FSM<STATEINIT""">*/"[""am_ambient_conversation_b""] spawn BIS_fnc_missionConversations;" \n
+                         "TOLH_ambTalk_B  = TRUE;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "away">*/
+                                class away
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Olympos > 100"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ready">*/
+                                class ready
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player != player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="amb_talk__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer2 && " \n
+                                         "{player distance BIS_Sparrowhawk < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_A""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_1">*/
+                                class close_1
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="amb_talk__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Soldier_02 < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_B""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_2">*/
+                                class close_2
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="amb_talk__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_absconder < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_C""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_3">*/
+                                class close_3
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="amb_talk__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer && {player distance stolek < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_D""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2_timer">*/
+                                class ___2_timer
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="conversations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer3 && isnil ""BIS_HUB_warning"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "amb_talk__3">*/
+                class amb_talk__3
+                {
+                        name = "amb_talk__3";
+                        itemno = 29;
+                        init = /*%FSM<STATEINIT""">*/"[""am_ambient_conversation_c""] spawn BIS_fnc_missionConversations;" \n
+                         "TOLH_ambTalk_C  = TRUE;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "away">*/
+                                class away
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Olympos > 100"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ready">*/
+                                class ready
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player != player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="amb_talk__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer2 && " \n
+                                         "{player distance BIS_Sparrowhawk < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_A""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_1">*/
+                                class close_1
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="amb_talk__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Soldier_02 < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_B""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_2">*/
+                                class close_2
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="amb_talk__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_absconder < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_C""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_3">*/
+                                class close_3
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="amb_talk__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer && {player distance stolek < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_D""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2_timer">*/
+                                class ___2_timer
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="conversations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer3 && isnil ""BIS_HUB_warning"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "amb_talk__4">*/
+                class amb_talk__4
+                {
+                        name = "amb_talk__4";
+                        itemno = 30;
+                        init = /*%FSM<STATEINIT""">*/"[""am_ambient_conversation_d""] spawn BIS_fnc_missionConversations;" \n
+                         "TOLH_ambTalk_D  = TRUE;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "away">*/
+                                class away
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Olympos > 100"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ready">*/
+                                class ready
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player != player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="amb_talk__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer2 && " \n
+                                         "{player distance BIS_Sparrowhawk < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_A""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_1">*/
+                                class close_1
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="amb_talk__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Soldier_02 < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_B""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_2">*/
+                                class close_2
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="amb_talk__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_absconder < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_C""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_3">*/
+                                class close_3
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="amb_talk__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer && {player distance stolek < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_D""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2_timer">*/
+                                class ___2_timer
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="conversations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer3 && isnil ""BIS_HUB_warning"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "conversations">*/
+                class conversations
+                {
+                        name = "conversations";
+                        itemno = 38;
+                        init = /*%FSM<STATEINIT""">*/"[""eve_introduction_hub"",""to_c01_m01"",[""to_c01_m01_083_eve_introduction_hub_OLYMPOS_2"",false],""SIDE""] call BIS_fnc_kbTell; " \n
+                         "BIS_HUB_warning = TRUE;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "away">*/
+                                class away
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Olympos > 100"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ready">*/
+                                class ready
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="skip_to_new_loca";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player != player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="amb_talk__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer2 && " \n
+                                         "{player distance BIS_Sparrowhawk < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_A""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_1">*/
+                                class close_1
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="amb_talk__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_Soldier_02 < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_B""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_2">*/
+                                class close_2
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="amb_talk__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_absconder < 4 &&" \n
+                                         "{isnil ""TOLH_ambTalk_C""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_3">*/
+                                class close_3
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="amb_talk__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer && {player distance stolek < 4 &&" \n
+                                         "isnil ""TOLH_ambTalk_D""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2_timer">*/
+                                class ___2_timer
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="conversations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _timer3 && isnil ""BIS_HUB_warning"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="__Start_";
+        finalStates[] =
+        {
+                "END",
+        };
+};
+/*%FSM</COMPILE>*/

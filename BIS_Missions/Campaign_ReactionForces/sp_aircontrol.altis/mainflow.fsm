@@ -1,0 +1,2115 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, lxRF_MainFlow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1425.000000,-2100.000000,-1325.000000,-2050.000000,0.000000,"START"};
+item1[] = {"MP",4,218,-1425.000000,-1900.000000,-1325.000000,-1850.000000,0.000000,"MP"};
+item2[] = {"day_starts",2,250,-1425.000000,-1800.000000,-1325.000000,-1750.000000,0.000000,"day starts"};
+item3[] = {"__server_",4,218,-1325.000000,-2150.000000,-1225.000000,-2100.000000,10.000000,"!server" \n ""};
+item4[] = {"TERMINATE",1,250,-1325.000000,-2225.000000,-1225.000000,-2175.000000,0.000000,"TERMINATE"};
+item5[] = {"__1",4,218,-1425.000000,-1700.000000,-1325.000000,-1650.000000,0.000000,""};
+item6[] = {"REFRESH__BASES",2,250,-1425.000000,-1625.000000,-1325.000000,-1575.000000,0.000000,"REFRESH " \n "BASES"};
+item7[] = {"LOOP",4,218,-1100.000000,-1250.000000,-1000.000000,-1200.000000,0.000000,"LOOP"};
+item8[] = {"timer",2,250,-1775.000000,-1500.000000,-1685.000000,-1450.000000,0.000000,"timer"};
+item9[] = {"MORE__TASKS",4,218,-1625.000000,-1625.000000,-1525.000000,-1575.000000,0.000000,"MORE " \n "TASKS"};
+item10[] = {"ALL_TASKS_DONE",4,218,-1775.000000,-1625.000000,-1675.000000,-1575.000000,12.000000,"ALL TASKS" \n "DONE"};
+item11[] = {"create_RTB_task",2,250,-1775.000000,-1875.000000,-1675.000000,-1825.000000,0.000000,"create" \n "RTB task"};
+item12[] = {"all_players_at_F",4,218,-1775.000000,-1950.000000,-1675.000000,-1900.000000,0.000000,"all players" \n "at FOB"};
+item13[] = {"task_completed_",2,250,-1775.000000,-2025.000000,-1675.000000,-1975.000000,0.000000,"task completed" \n ""};
+item14[] = {"__1",4,218,-1775.000000,-2100.000000,-1675.000000,-2050.000000,0.000000,""};
+item15[] = {"End_of_the_day_",2,250,-1775.000000,-2175.000000,-1675.000000,-2125.000000,0.000000,"End of the day" \n ""};
+item16[] = {"_",4,218,-1650.000000,-2175.000000,-1550.000000,-2125.000000,0.000000,""};
+item17[] = {"_",1,250,-1525.000000,-2175.000000,-1425.000000,-2125.000000,0.000000,""};
+item18[] = {"_",4,218,-1775.000000,-1775.000000,-1675.000000,-1725.000000,0.000000,""};
+item19[] = {"EMPTY",2,250,-1775.000000,-1700.000000,-1675.000000,-1650.000000,0.000000,"EMPTY"};
+item20[] = {"FINAL_TASK",4,218,-1625.000000,-1700.000000,-1525.000000,-1650.000000,10.000000,"FINAL TASK"};
+item21[] = {"GHOST_TASK_",2,250,-1625.000000,-1800.000000,-1525.000000,-1750.000000,0.000000,"GHOST TASK" \n ""};
+item22[] = {"DONE",4,218,-1625.000000,-1875.000000,-1525.000000,-1825.000000,0.000000,"DONE"};
+item23[] = {"",7,210,-1379.000000,-2004.000000,-1371.000000,-1996.000000,0.000000,""};
+item24[] = {"DAY_0_SP",4,218,-1350.000000,-2025.000000,-1250.000000,-1975.000000,1.000000,"DAY 0" \n "SP"};
+item25[] = {"__1",2,250,-850.000000,-2025.000000,-750.000000,-1975.000000,0.000000,""};
+item26[] = {"GHOSTS_TRANSPORTED",4,218,-800.000000,-1875.000000,-700.000000,-1825.000000,0.000000,"GHOSTS" \n "TRANSPORTED" \n ""};
+item27[] = {"times_up_",4,218,-1475.000000,-2300.000000,-1375.000000,-2250.000000,0.000000,"times up" \n ""};
+item28[] = {"GET_BACK",2,250,-950.000000,-1875.000000,-850.000000,-1825.000000,0.000000,"GET BACK"};
+item29[] = {"ENGINE_ON",4,218,-675.000000,-2025.000000,-575.000000,-1975.000000,0.000000,"ENGINE ON"};
+item30[] = {"RTB_Done",4,218,-1025.903320,-1800.000000,-925.903259,-1750.000000,0.000000,"RTB" \n "Done"};
+item31[] = {"CREDITS___MUSIC",2,250,-525.000000,-2025.000000,-425.000000,-1975.000000,0.000000,"CREDITS" \n "&" \n "MUSIC"};
+item32[] = {"__2",2,250,-1150.000000,-1800.000000,-1050.000000,-1750.000000,0.000000,""};
+item33[] = {"_",8,218,-1275.000000,-1800.000000,-1175.000000,-1750.000000,0.000000,""};
+item34[] = {"",7,210,-1279.000000,-2079.000000,-1271.000000,-2071.000000,0.000000,""};
+item35[] = {"LOST",4,218,-1150.000000,-2150.000000,-1050.000000,-2100.000000,0.000000,"LOST"};
+item36[] = {"",7,210,-1104.000000,-2079.000000,-1096.000000,-2071.000000,0.000000,""};
+item37[] = {"RETREAT",2,250,-1150.000000,-2225.000000,-1050.000000,-2175.000000,0.000000,"RETREAT"};
+item38[] = {"all_player__retr",4,218,-1150.000000,-2300.000000,-1050.000000,-2250.000000,0.000000,"all player " \n "retreated"};
+item39[] = {"END_MISSION",1,250,-1150.000000,-2375.000000,-1050.000000,-2325.000000,0.000000,"END" \n "MISSION"};
+item40[] = {"SIDE_TASK",4,218,-1200.000000,-1475.000000,-1100.000000,-1425.000000,4.000000,"SIDE" \n "TASK"};
+item41[] = {"BATTLE_",4,218,-1075.000000,-1475.000000,-975.000000,-1425.000000,6.000000,"BATTLE" \n ""};
+item42[] = {"SUPPLY_RUN_",4,218,-950.000000,-1475.000000,-850.000000,-1425.000000,2.000000,"SUPPLY RUN" \n ""};
+item43[] = {"MEDEVAC",4,218,-800.000000,-1475.000000,-700.000000,-1425.000000,10.000000,"MEDEVAC"};
+item44[] = {"TRANSPORT",4,218,-650.000000,-1478.582275,-550.000000,-1428.582275,8.000000,"TRANSPORT"};
+item45[] = {"SIDE_TASK_STATE",2,250,-1200.000000,-1400.000000,-1100.000000,-1350.000000,0.000000,"SIDE TASK" \n "STATE"};
+item46[] = {"BATTLE_STATE",2,250,-1075.000000,-1400.000000,-975.000000,-1350.000000,0.000000,"BATTLE" \n "STATE"};
+item47[] = {"SR_STATE",2,250,-950.000000,-1400.000000,-850.000000,-1350.000000,0.000000,"SR" \n "STATE"};
+item48[] = {"MEDEVAC_STATE",2,250,-800.000000,-1400.000000,-700.000000,-1350.000000,0.000000,"MEDEVAC" \n "STATE"};
+item49[] = {"TRANSPORT_STATE",2,4346,-650.000000,-1400.000000,-550.000000,-1350.000000,0.000000,"TRANSPORT" \n "STATE"};
+item50[] = {"",7,210,-1154.000000,-1304.000000,-1146.000000,-1296.000000,0.000000,""};
+item51[] = {"",7,210,-1029.000000,-1304.000000,-1021.000000,-1296.000000,0.000000,""};
+item52[] = {"",7,210,-904.000000,-1304.000000,-896.000000,-1296.000000,0.000000,""};
+item53[] = {"",7,210,-754.000000,-1304.000000,-746.000000,-1296.000000,0.000000,""};
+item54[] = {"",7,210,-604.000000,-1304.000000,-596.000000,-1296.000000,0.000000,""};
+item55[] = {"",7,210,-1129.000000,-1604.000000,-1121.000000,-1596.000000,0.000000,""};
+item56[] = {"",7,210,-1129.000000,-1566.500000,-1121.000000,-1558.500000,0.000000,""};
+item57[] = {"",7,210,-604.000000,-1566.500000,-596.000000,-1558.500000,0.000000,""};
+item58[] = {"",7,210,-604.000000,-1504.000000,-596.000000,-1496.000000,0.000000,""};
+item59[] = {"",7,210,-754.000000,-1504.000000,-746.000000,-1496.000000,0.000000,""};
+item60[] = {"",7,210,-904.000000,-1504.000000,-896.000000,-1496.000000,0.000000,""};
+item61[] = {"",7,210,-1029.000000,-1504.000000,-1021.000000,-1496.000000,0.000000,""};
+item62[] = {"",7,210,-1154.000000,-1504.000000,-1146.000000,-1496.000000,0.000000,""};
+item63[] = {"",7,210,-1729.000000,-1229.000000,-1721.000000,-1221.000000,0.000000,""};
+item64[] = {"INITIAL__TASKS",4,218,-800.000000,-1250.000000,-700.000000,-1200.000000,0.000000,"INITIAL " \n "TASKS"};
+item65[] = {"STOP_INITIAL_LOO",2,250,-675.000000,-1250.000000,-575.000000,-1200.000000,0.000000,"STOP" \n "INITIAL LOOP"};
+item66[] = {"timer",4,218,-525.000000,-1250.000000,-425.000000,-1200.000000,0.000000,"timer"};
+item67[] = {"",7,210,-479.000000,-1566.500000,-471.000000,-1558.500000,0.000000,""};
+item68[] = {"no_task__selecte",4,218,-1325.000000,-1475.000000,-1225.000000,-1425.000000,0.000000,"no task " \n "selected"};
+item69[] = {"EMPTY_1",3,250,-1325.000000,-1400.000000,-1235.000000,-1350.000000,0.000000,"EMPTY"};
+item70[] = {"",7,210,-1279.000000,-1504.000000,-1271.000000,-1496.000000,0.000000,""};
+item71[] = {"",7,210,-1279.000000,-1304.000000,-1271.000000,-1296.000000,0.000000,""};
+item72[] = {"",7,210,-904.000000,-1229.000000,-896.000000,-1221.000000,0.000000,""};
+item73[] = {"__3",2,250,-525.000000,-1500.000000,-425.000000,-1450.000000,0.000000,""};
+item74[] = {"TaskLimit_Reache",4,218,-1900.000000,-1500.000000,-1800.000000,-1450.000000,0.000000,"TaskLimit" \n "Reached"};
+item75[] = {"set_timer",2,250,-2225.000000,-1575.000000,-2125.000000,-1525.000000,0.000000,"set timer"};
+item76[] = {"timer",4,218,-2225.000000,-1675.000000,-2125.000000,-1625.000000,0.000000,"timer"};
+item77[] = {"",7,210,-2179.000000,-1604.000000,-2171.000000,-1596.000000,0.000000,""};
+item78[] = {"__4",2,250,-2375.000000,-1675.000000,-2275.000000,-1625.000000,0.000000,""};
+item79[] = {"_",8,218,-2375.000000,-1575.000000,-2275.000000,-1525.000000,0.000000,""};
+item80[] = {"",7,210,-1579.000000,-1479.000000,-1571.000000,-1471.000000,0.000000,""};
+item81[] = {"FAIL__TIMER",4,218,-950.000000,-1125.000000,-850.000000,-1075.000000,0.000000,"FAIL " \n "TIMER"};
+item82[] = {"FAIL_SAFE_TIMER",2,250,-1250.000000,-1125.000000,-1150.000000,-1075.000000,0.000000,"FAIL SAFE" \n "TIMER"};
+item83[] = {"_",8,218,-1500.000000,-1125.000000,-1400.000000,-1075.000000,0.000000,""};
+item84[] = {"",7,210,-1729.000000,-1104.000000,-1721.000000,-1096.000000,0.000000,""};
+item85[] = {"_",4,218,-1525.000000,-1950.000000,-1425.000000,-1900.000000,1.000000,""};
+item86[] = {"__5",1,250,-1525.000000,-2025.000000,-1425.000000,-1975.000000,0.000000,""};
+item87[] = {"",7,210,-1479.000000,-1779.000000,-1471.000000,-1771.000000,0.000000,""};
+item88[] = {"_",4,218,-1925.000000,-2025.000000,-1825.000000,-1975.000000,1.000000,""};
+item89[] = {"OPERATION_DONE_",1,250,-1925.000000,-2100.000000,-1825.000000,-2050.000000,0.000000,"OPERATION" \n "DONE" \n ""};
+item90[] = {"",7,210,-1854.000000,-1604.000000,-1846.000000,-1596.000000,0.000000,""};
+item91[] = {"vehicle_destroye",4,218,-825.000000,-1725.000000,-725.000000,-1675.000000,0.000000,"vehicle" \n "destroyed"};
+item92[] = {"",7,210,-904.000000,-1779.000000,-896.000000,-1771.000000,0.000000,""};
+item93[] = {"",7,210,-779.000000,-1779.000000,-771.000000,-1771.000000,0.000000,""};
+item94[] = {"__6",2,250,-1025.000000,-1725.000000,-925.000000,-1675.000000,0.000000,""};
+item95[] = {"NO_TASK_CHECK",2,250,-2075.000000,-1500.000000,-1975.000000,-1450.000000,0.000000,"NO TASK" \n "CHECK"};
+item96[] = {"_",8,218,-2225.000000,-1500.000000,-2125.000000,-1450.000000,0.000000,""};
+item97[] = {"FAR_AWAY_",4,218,-525.000000,-1875.000000,-425.000000,-1825.000000,0.000000,"FAR" \n "AWAY" \n ""};
+item98[] = {"__7",2,250,-650.000000,-1875.000000,-550.000000,-1825.000000,0.000000,""};
+item99[] = {"__8",2,250,-1200.000000,-2025.000000,-1100.000000,-1975.000000,0.000000,""};
+item100[] = {"TIMER",4,218,-1025.000000,-2025.000000,-925.000000,-1975.000000,0.000000,"TIMER"};
+item101[] = {"____FAKE____",9,0,0.000000,0.000000,0.000000,0.000000,0.000000,"____FAKE____"};
+link0[] = {0,23};
+link1[] = {0,34};
+link2[] = {1,2};
+link3[] = {2,5};
+link4[] = {2,87};
+link5[] = {3,4};
+link6[] = {5,6};
+link7[] = {6,55};
+link8[] = {7,63};
+link9[] = {8,10};
+link10[] = {8,74};
+link11[] = {8,80};
+link12[] = {9,6};
+link13[] = {10,19};
+link14[] = {11,12};
+link15[] = {12,13};
+link16[] = {13,14};
+link17[] = {13,88};
+link18[] = {14,15};
+link19[] = {15,16};
+link20[] = {16,17};
+link21[] = {18,11};
+link22[] = {19,18};
+link23[] = {19,20};
+link24[] = {20,21};
+link25[] = {21,22};
+link26[] = {22,11};
+link27[] = {23,1};
+link28[] = {23,24};
+link29[] = {24,99};
+link30[] = {25,29};
+link31[] = {25,97};
+link32[] = {26,28};
+link33[] = {28,92};
+link34[] = {29,31};
+link35[] = {30,32};
+link36[] = {31,97};
+link37[] = {32,33};
+link38[] = {33,2};
+link39[] = {34,3};
+link40[] = {34,36};
+link41[] = {35,37};
+link42[] = {36,35};
+link43[] = {37,38};
+link44[] = {38,39};
+link45[] = {40,45};
+link46[] = {41,46};
+link47[] = {42,47};
+link48[] = {43,48};
+link49[] = {44,49};
+link50[] = {45,50};
+link51[] = {46,51};
+link52[] = {47,52};
+link53[] = {48,53};
+link54[] = {49,54};
+link55[] = {50,51};
+link56[] = {51,52};
+link57[] = {52,72};
+link58[] = {53,52};
+link59[] = {54,53};
+link60[] = {55,56};
+link61[] = {56,57};
+link62[] = {57,58};
+link63[] = {58,44};
+link64[] = {58,59};
+link65[] = {59,43};
+link66[] = {59,60};
+link67[] = {60,42};
+link68[] = {60,61};
+link69[] = {61,41};
+link70[] = {61,62};
+link71[] = {62,40};
+link72[] = {62,70};
+link73[] = {63,8};
+link74[] = {64,65};
+link75[] = {65,66};
+link76[] = {66,73};
+link77[] = {67,57};
+link78[] = {68,69};
+link79[] = {69,71};
+link80[] = {70,68};
+link81[] = {71,50};
+link82[] = {72,7};
+link83[] = {72,64};
+link84[] = {72,81};
+link85[] = {73,67};
+link86[] = {74,95};
+link87[] = {75,77};
+link88[] = {76,78};
+link89[] = {77,76};
+link90[] = {77,90};
+link91[] = {78,79};
+link92[] = {79,75};
+link93[] = {80,9};
+link94[] = {81,82};
+link95[] = {82,83};
+link96[] = {83,84};
+link97[] = {84,63};
+link98[] = {85,86};
+link99[] = {87,85};
+link100[] = {88,89};
+link101[] = {90,10};
+link102[] = {91,94};
+link103[] = {92,30};
+link104[] = {92,93};
+link105[] = {93,91};
+link106[] = {94,30};
+link107[] = {95,96};
+link108[] = {96,75};
+link109[] = {97,98};
+link110[] = {98,26};
+link111[] = {99,100};
+link112[] = {100,25};
+link113[] = {27,101};
+link114[] = {101,27};
+globals[] = {0.000000,0,0,0,0,640,480,1,570,6316128,1,-1312.574097,-360.827148,-1288.250610,-2443.943359,728,884,1};
+window[] = {2,-1,-1,-1,-1,1087,208,1602,208,3,746};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "lxRF_MainFlow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_noVOtime = time + 80;" \n
+                         "PublicVariable ""lxRF_noVOtime"";" \n
+                         "" \n
+                         "lxrf_skipCheat = false;" \n
+                         "" \n
+                         "lxRF_TasksDone = 0;" \n
+                         "lxRF_dayTasks = 0;" \n
+                         "PublicVariable ""lxRF_dayTasks"";" \n
+                         "" \n
+                         "missionNamespace setvariable [""lxRF_CurSupplies"",0,true];" \n
+                         "" \n
+                         "_soldiersReady = missionnamespace getvariable [""TR_Soldiers"",0];" \n
+                         "_healingWoundedCost = 10;" \n
+                         "_woundedForEvacNeeded = 3;" \n
+                         "_soldiersReady = _soldiersReady + selectrandom [6,7,8,9,10,11];" \n
+                         "" \n
+                         "//--- just debug - feel free to remove this line later" \n
+                         "missionnamespace setvariable [""TR_Soldiers"",_soldiersReady]; " \n
+                         "" \n
+                         "//-- friendly reinf number every 100 seconds" \n
+                         "_addSoldierCount = 1;" \n
+                         "" \n
+                         "_attackPossibility = selectrandom [40,60,80];" \n
+                         "_enemySoldierIncome = 5;" \n
+                         "_enemyAmmoIncome = 3;" \n
+                         "_enemySuppliesIncome = 10;" \n
+                         "" \n
+                         "{_x setdamage 0} foreach (allunits select {(side group _x) == lxRF_FriendlySide});" \n
+                         "" \n
+                         "lxRF_BL_Arr = [];" \n
+                         "" \n
+                         "_Time = time + 10;" \n
+                         "_TimeSP = time + 4;" \n
+                         "DAY_ENDS = FALSE;" \n
+                         "" \n
+                         "if !(isnil ""FIRST_INIT"") then " \n
+                         "{" \n
+                         "	{" \n
+                         "		if !(_x getVariable [""ambLife"",false]) then" \n
+                         "		{" \n
+                         "			[_x] execFSM ""FOB_amb.fsm"";" \n
+                         "		};" \n
+                         "	} foreach lxRF_FOBs;" \n
+                         "};" \n
+                         "" \n
+                         "FIRST_INIT = TRUE;" \n
+                         "_allAirAssets = (nearestObjects [lxrf_fob, [""Air""], 300]) - [(missionNamespace getvariable [""lxRF_Falcon"",objnull])] - [missionNamespace getvariable [""Reaper2"",objnull]];" \n
+                         "if (count _allAirAssets == 0 ) then " \n
+                         "{" \n
+                         "	[""B_Heli_EC_02_RF"",lxrf_fob,objnull,0] spawn fn_ReqVeh;" \n
+                         "};" \n
+                         "" \n
+                         "GhostTasks = nil;" \n
+                         "180 setfog 0;" \n
+                         "{_x setVariable [""SITREP"",false];} foreach lxrf_bases;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__server_">*/
+                                class __server_
+                                {
+                                        itemno = 3;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DAY_0_SP">*/
+                                class DAY_0_SP
+                                {
+                                        itemno = 24;
+                                        priority = 1.000000;
+                                        to="__8";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _TimeSP" \n
+                                         "&&" \n
+                                         "((call bis_fnc_listplayers) findif {_x getvariable [""lxRF_introDone"",false]}) != -1" \n
+                                         "&& " \n
+                                         "!isMultiplayer" \n
+                                         "&&" \n
+                                         "isnil ""SP_Branch""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "LOST">*/
+                                class LOST
+                                {
+                                        itemno = 35;
+                                        priority = 0.000000;
+                                        to="RETREAT";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true])}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MP">*/
+                                class MP
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="day_starts";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "day_starts">*/
+                class day_starts
+                {
+                        name = "day_starts";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "" \n
+                         "Fade_ambJBX = nil;" \n
+                         "PublicVariable ""Fade_ambJBX"";" \n
+                         "" \n
+                         "_day = [] call fn_calCurDay;" \n
+                         "if (_day < 5) then " \n
+                         "{" \n
+                         "	[] execFSM ""weaponUnlock.fsm"";" \n
+                         "};" \n
+                         "" \n
+                         "[] execFSM ""mng_ambBattles.fsm"";" \n
+                         "[] remoteexec [""fn_BrStats"",lxRF_FriendlySide,true];	" \n
+                         "" \n
+                         "_playersC = count (call bis_fnc_listplayers);" \n
+                         "_taskCountLimit = (3 + _playersC) min 8;" \n
+                         "" \n
+                         "_attack = 0;" \n
+                         "_supplies = 0;" \n
+                         "_transport = 0;" \n
+                         "_sideTasks = 0;" \n
+                         "" \n
+                         "_attackMax = (_playersC + 1) min 4;" \n
+                         "_attackCap = 2;//(_playersC) min 2;//2;" \n
+                         "_suppliesMax = (_playersC + 1) min 4;//if !(ismultiplayer) then {selectrandom [1,1,2]} else {((_playersC) + 1) min 6;};" \n
+                         "_supplyCap = 3;" \n
+                         "//if (ismultiplayer) then {_supplyCap = 6;};" \n
+                         "_transportMax = (_playersC + 1) min 3;" \n
+                         "_sideTasksMax = 2;//(_playersC + 1) min 3; //2" \n
+                         "" \n
+                         "if (lxrf_curDay > 0) then " \n
+                         "{" \n
+                         "	_convo = ""255_DAYSTARTS"";" \n
+                         "	if ((count (lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true])}) == 1) && isnil ""lxrf_OL"") then {_convo = ""290_OPERATION_LOOSING"";lxrf_OL = true};" \n
+                         "	if ((count (lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true])}) == count ((lxRF_bases select {(_x getvariable [""lxRF_Hostile"",true])}))+1) && isnil ""lxrf_Oh"") then {_convo = ""295_OPERATION_HALF"",lxrf_Oh = true;};" \n
+                         "	if ((count (lxRF_bases select {(_x getvariable [""lxRF_Hostile"",true])}) == ceil ((count lxRF_bases)/5)) && isnil ""lxrf_OPush"") then {_convo = ""300_OPERATION_PUSH"";lxrf_OPush=true;};" \n
+                         "	if ((count (lxRF_bases select {(_x getvariable [""lxRF_Hostile"",true])})) == 2 && isnil ""lxrf_OperationEnds"") then " \n
+                         "	{" \n
+                         "		_convo = ""305_OPERATION_DONE"";" \n
+                         "		[] execFsm ""Ends\Victory.fsm"";" \n
+                         "		lxrf_OperationEnds = TRUE;" \n
+                         "	};" \n
+                         "	[_convo] remoteexec [""BIS_fnc_missionConversations"",0]; // no need remoteExec since only SP" \n
+                         "} else {" \n
+                         "	if (ismultiplayer) then {GHOST_A = TRUE;PublicVariable ""GHOST_A""};" \n
+                         "};" \n
+                         "" \n
+                         "if !(isnil ""lxrf_OperationEnds"") exitwith {};" \n
+                         "" \n
+                         "// add some supplies to bases when day starts" \n
+                         "_frBases = lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true])};" \n
+                         "_enBases = lxRF_bases select {(_x getvariable [""lxRF_Hostile"",true]) && !(_x getvariable [""lxRF_UnderAttack"",false])};" \n
+                         "" \n
+                         "{" \n
+                         "	if (_x getvariable [""Garrison"",0] < 50) then {_x setvariable [""Garrison"",(_x getvariable [""Garrison"",0]) + 2,true];}; //(4-_playersC) max 0" \n
+                         "	if (_x getvariable [""Supplies"",0] < 50) then {_x setvariable [""Supplies"",(_x getvariable [""Supplies"",0]) + 5,true];}; //(15 - (_playersC*2)) max 0" \n
+                         "	_x setvariable [""Wounded"",(_x getvariable [""Wounded"",0]) + (floor (random 3)),true];" \n
+                         "	_x setvariable [""MedicSup"",(_x getvariable [""MedicSup"",0]) + 5,true];" \n
+                         "	_x setVariable [""SITREP"",false];" \n
+                         "} foreach _frBases;" \n
+                         "" \n
+                         "_resupBases = lxRF_bases select {(_x getvariable [""MedResup"",false])};" \n
+                         "{_x setvariable [""MedicSup"",100,true]} foreach _resupBases;" \n
+                         "" \n
+                         "{" \n
+                         "	_x setvariable [""Garrison"",(_x getvariable [""Garrison"",0]) + _enemySoldierIncome,true];" \n
+                         "	_x setvariable [""Supplies"",(_x getvariable [""Supplies"",0]) + _enemySuppliesIncome,true];" \n
+                         "	if !(isnil ""HVT_TSK"") then " \n
+                         "	{" \n
+                         "		if (HVT_TSK) then " \n
+                         "		{ //HVT SECURED - MORALE LOW" \n
+                         "			_x setvariable [""Morale"",10 + (selectrandom [5,10,15]),true];" \n
+                         "		} else {" \n
+                         "			//HVT KILLED DURING FINAL TASKS - REVENGE MODE" \n
+                         "			_x setvariable [""Morale"",(_x getvariable [""Morale"",0]) + 30,true];" \n
+                         "		};" \n
+                         "	};" \n
+                         "} foreach _enBases;" \n
+                         "" \n
+                         "//--- heal all soldiers in hospitals" \n
+                         "//TODO: FIX - working for only one hospital (declare/grab all hospitals sooner)" \n
+                         "_healed = 0;" \n
+                         "{" \n
+                         "	_exactCount = (_x getvariable [""Wounded"",0]);" \n
+                         "	_healed = _healed  + _exactCount;" \n
+                         "	_x setvariable [""Wounded"",(_x getvariable [""Wounded"",0]) - _exactCount,true];" \n
+                         "} foreach lxRF_hospitals;" \n
+                         "missionnamespace setvariable [""wndH"",(missionnamespace getvariable [""wndH"",0]) + _healed,true];" \n
+                         "_soldiersReady = _soldiersReady + _addSoldierCount + _healed;" \n
+                         "" \n
+                         "_sideTaskTime = time + 600;" \n
+                         "if (lxrf_curday > 0) then {_sideTaskTime = time + 0};" \n
+                         "_transportChance = selectrandom [1,1,1,2,2];" \n
+                         "_supplyChance = selectrandom [1,1,1,2,2];" \n
+                         "" \n
+                         "_initialDayTasksCreated = nil;" \n
+                         "_startLooping = nil;" \n
+                         "lxRF_Hints = NIL;" \n
+                         "PublicVariable ""lxRF_Hints"";" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 85;
+                                        priority = 1.000000;
+                                        to="__5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""lxrf_OperationEnds"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="REFRESH__BASES";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_dayTasks <= _taskCountLimit" \n
+                                         "&&" \n
+                                         "isnil ""lxrf_OperationEnds"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "REFRESH__BASES">*/
+                class REFRESH__BASES
+                {
+                        name = "REFRESH__BASES";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"_frBases = lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true])};" \n
+                         "_enBases = lxRF_bases select {(_x getvariable [""lxRF_Hostile"",true]) && !(_x getvariable [""lxRF_UnderAttack"",false])};" \n
+                         "" \n
+                         "//--- heal one wounded soldier in every hospital and add it to pool of available units" \n
+                         "{" \n
+                         "	if (_x getvariable [""Wounded"",0] > 0) then " \n
+                         "	{" \n
+                         "		_x setvariable [""Wounded"",(_x getvariable [""Wounded"",0]) - 1,true];" \n
+                         "		_soldiersReady = _soldiersReady + 1;" \n
+                         "	}; " \n
+                         "} foreach lxrf_hospitals;" \n
+                         "" \n
+                         "//--- default income of soldiers during time " \n
+                         "_soldiersReady = _soldiersReady + _addSoldierCount;" \n
+                         "" \n
+                         "//--- heal 1 soldier in every lazaret" \n
+                         "_evacNeeded = [];" \n
+                         "_medicNeeded = (lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true]) && (_x getvariable [""Wounded"",0]) > 0});" \n
+                         "if (count _medicNeeded > 0) then " \n
+                         "{" \n
+                         "	//--- heal some soldiers if base has supplies" \n
+                         "	{" \n
+                         "		//for ""_i"" from 1 to (_x getvariable [""wounded"",0]) do " \n
+                         "		//{" \n
+                         "			if (_x getvariable [""MedicSup"",0] >= _healingWoundedCost) then " \n
+                         "			{" \n
+                         "				_x setvariable [""MedicSup"",(_x getvariable [""MedicSup"",0]) - _healingWoundedCost,true];" \n
+                         "				_x setvariable [""Wounded"",(_x getvariable [""Wounded"",0]) -1,true];" \n
+                         "				_x setvariable [""Garrison"",(_x getvariable [""Garrison"",0]) +1,true];" \n
+                         "				missionnamespace setvariable [""wndR"",(missionnamespace getvariable [""wndR"",0]) + 1,true];" \n
+                         "			};" \n
+                         "		//};" \n
+                         "	} foreach _medicNeeded;" \n
+                         "" \n
+                         "	//--- create MEDEVAC task if any base have wounded count more than 3 (and base has no medical supplies for full heal" \n
+                         "	_evacNeeded = _medicNeeded select {((_x getvariable [""Wounded"",0]) > _woundedForEvacNeeded) && ((_x getvariable [""MedicSup"",0]) < _healingWoundedCost)};" \n
+                         "};" \n
+                         "" \n
+                         "_attackPossibility = _attackPossibility + 30;" \n
+                         "_transportChance = selectrandom [1,1,1,2,2];" \n
+                         "_supplyChance = selectrandom [1,1,1,2,2];" \n
+                         "_sidetaskpossibility = selectrandom [1,1,2,2,2];" \n
+                         "" \n
+                         "_frBases = count (lxrf_bases select {!(_x getvariable [""lxrf_hostile"",true])});" \n
+                         "if ( _frBases > ((count lxrf_bases)/2)) then {_attackPossibility = _attackPossibility + 30};" \n
+                         "" \n
+                         "if ((missionnamespace getvariable [""lxRF_CurSupplies"",0]) >1) then {_transportChance = 1;};" \n
+                         "" \n
+                         "_players = (call BIS_fnc_ListPlayers);" \n
+                         "if (count _players > 0) then " \n
+                         "{" \n
+                         "	_ranPlay = selectrandom _players;" \n
+                         "	_countOfCurrentTasks = count ((_ranPlay call BIS_fnc_tasksUnit) - [""LxRF_Deliver_TaskList"",""LxRF_Transport_TaskList""]);" \n
+                         "	if (!isnil ""_startLooping"") then " \n
+                         "	{" \n
+                         "		if ( _countOfCurrentTasks == 0) then {_sidetaskpossibility = 2;_attackPossibility = 100;_supplyrun = 1;_transportChance = 1};" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "DAY_STARTED = TRUE;" \n
+                         "missionnamespace setvariable [""State"",""REFRESH BASES""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "MEDEVAC">*/
+                                class MEDEVAC
+                                {
+                                        itemno = 43;
+                                        priority = 10.000000;
+                                        to="MEDEVAC_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "" \n
+                                         "count _evacNeeded > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TRANSPORT">*/
+                                class TRANSPORT
+                                {
+                                        itemno = 44;
+                                        priority = 8.000000;
+                                        to="TRANSPORT_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "_soldiersReady >= 9 " \n
+                                         "&&" \n
+                                         "_transport < _transportMax" \n
+                                         "&&" \n
+                                         "_transportChance == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "BATTLE_">*/
+                                class BATTLE_
+                                {
+                                        itemno = 41;
+                                        priority = 6.000000;
+                                        to="BATTLE_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "_attackPossibility > 80"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SIDE_TASK">*/
+                                class SIDE_TASK
+                                {
+                                        itemno = 40;
+                                        priority = 4.000000;
+                                        to="SIDE_TASK_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "_sidetaskpossibility == 2 " \n
+                                         "&&" \n
+                                         "_sideTasks < _sideTasksMax" \n
+                                         "&& " \n
+                                         "time > _sideTaskTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SUPPLY_RUN_">*/
+                                class SUPPLY_RUN_
+                                {
+                                        itemno = 42;
+                                        priority = 2.000000;
+                                        to="SR_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "(missionnamespace getvariable [""lxRF_CurSupplies"",0]) < _supplyCap " \n
+                                         "&&" \n
+                                         "_supplies < _suppliesMax" \n
+                                         "&&" \n
+                                         "_supplyChance == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "no_task__selecte">*/
+                                class no_task__selecte
+                                {
+                                        itemno = 68;
+                                        priority = 0.000000;
+                                        to="EMPTY_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "timer">*/
+                class timer
+                {
+                        name = "timer";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"_ranTime = selectrandom [80,90,100,110,120];" \n
+                         "_timep = time + _ranTime;" \n
+                         "" \n
+                         "_failCount = 0;" \n
+                         "_extraFailCount = 0;" \n
+                         "" \n
+                         "missionnamespace setvariable [""State"",""TIMER""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "ALL_TASKS_DONE">*/
+                                class ALL_TASKS_DONE
+                                {
+                                        itemno = 10;
+                                        priority = 12.000000;
+                                        to="EMPTY";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_TasksDone >= lxRF_dayTasks" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORE__TASKS">*/
+                                class MORE__TASKS
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="REFRESH__BASES";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timep " \n
+                                         "&&" \n
+                                         "lxRF_dayTasks < _taskCountLimit"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TaskLimit_Reache">*/
+                                class TaskLimit_Reache
+                                {
+                                        itemno = 74;
+                                        priority = 0.000000;
+                                        to="NO_TASK_CHECK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_dayTasks >= _taskCountLimit"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "create_RTB_task">*/
+                class create_RTB_task
+                {
+                        name = "create_RTB_task";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "//--- create task to pick it up" \n
+                         "_taskPos = selectrandom (lxrf_FOBs select {!(_x getvariable [""RW_C"",false])});" \n
+                         "" \n
+                         "[lxRF_FriendlySide,""lxRF_RTB""," \n
+                         "[" \n
+                         "   localize ""STR_LXRF_M_AC_TaskDescription_RTB""," \n
+                         "   localize ""STR_LXRF_M_AC_TaskTitle_RTB""," \n
+                         "   nil" \n
+                         "], _taskPos ,true, 2, true,""wait"",true] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "" \n
+                         "if (isnil ""FNL_TSK"") then " \n
+                         "{" \n
+                         "	[""135_RTB""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "};" \n
+                         "" \n
+                         "lxRF_RTB = TRUE; PublicVariable ""lxRF_RTB"";" \n
+                         "lxRF_Hints = TRUE;PublicVariable ""lxRF_Hints"";" \n
+                         "" \n
+                         "[] remoteexec [""fn_FOBcheck"",lxrf_friendlySide,true];" \n
+                         "if (ismultiplayer) then " \n
+                         "{" \n
+                         "	[] remoteexec [""fn_FTcheck"",lxrf_friendlySide,true];" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "all_players_at_F">*/
+                                class all_players_at_F
+                                {
+                                        itemno = 12;
+                                        priority = 0.000000;
+                                        to="task_completed_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(call bis_fnc_listplayers) findif {!(_x getvariable [""atFOB"",false])} == -1" \n
+                                         "&&" \n
+                                         "(call bis_fnc_listplayers) findif {vehicle _x != _x} == -1" \n
+                                         "//count ((call bis_fnc_listplayers) select {vehicle _x == _x}) == count (call bis_fnc_listPlayers)" \n
+                                         "" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "task_completed_">*/
+                class task_completed_
+                {
+                        name = "task_completed_";
+                        itemno = 13;
+                        init = /*%FSM<STATEINIT""">*/"[""lxRF_RTB"",""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "" \n
+                         "_time = time + 10;" \n
+                         "" \n
+                         "if !(isnil ""FNL_TSK"") then " \n
+                         "{//--- final task is active - HQ says debrief (HVT)" \n
+                         "	if !(FNL_TSK) then " \n
+                         "	{" \n
+                         "		//--- bad (HVT DEAD)" \n
+                         "		[""130_DEBRIEF_BAD""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	} else {" \n
+                         "		//--- good (HVT EXTRACTED)" \n
+                         "		[""125_DEBRIEF_GOOD""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	};" \n
+                         "	FNL_TSK = nil;" \n
+                         "} else {" \n
+                         "	if (count (lxRF_bases select {(_x getvariable [""lxRF_Hostile"",true])}) <= 2) exitwith {};" \n
+                         "	//---- final task is not active - HQ says random line" \n
+                         "	[""140_RTB_DONE""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "};" \n
+                         "" \n
+                         "Fade_ambJBX = TRUE;" \n
+                         "PublicVariable ""Fade_ambJBX"";" \n
+                         "FNL_TSK = NIL;" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 88;
+                                        priority = 1.000000;
+                                        to="OPERATION_DONE_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (lxRF_bases select {(_x getvariable [""lxRF_Hostile"",true])}) <= 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="End_of_the_day_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "End_of_the_day_">*/
+                class End_of_the_day_
+                {
+                        name = "End_of_the_day_";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"[] remoteexec [""fn_skiptime"",0];" \n
+                         "_time = time + 5;" \n
+                         "" \n
+                         "missionnamespace setvariable [""TR_Soldiers"",_soldiersReady,true];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"_emptyGrps = allgroups select {count (units _x) == 0};" \n
+                         "{deletegroup _x} foreach _emptyGrps;" \n
+                         "" \n
+                         "_falcon = missionNamespace getvariable [""lxRF_Falcon"",objnull];" \n
+                         "_reaper2 = missionNamespace getvariable [""Reaper2"",objnull];" \n
+                         "" \n
+                         "if !(_falcon isEqualto objnull) then " \n
+                         "{" \n
+                         "	if (_falcon distance  lxrf_FOB < 100  || !(alive _falcon)) exitwith {};" \n
+                         "	_falcon setvelocity [0,0,0];" \n
+                         "	_obj = nearestObjects [[9193.4,21622.5,0], [""Car"", ""Tank"",""Air""], 20];" \n
+                         "	if (count _obj == 0) then " \n
+                         "	{" \n
+                         "		_falcon setpos [9193.4,21622.5,0];" \n
+                         "		_falcon setdir 165.646;" \n
+                         "	} " \n
+                         "		else " \n
+                         "	{" \n
+                         "		_safepos = [[9193.4,21622.5,0], 0, 100, 20, 0, 0.4, 0] call BIS_fnc_findSafePos;" \n
+                         "		_falcon setpos _safepos;" \n
+                         "	};" \n
+                         "	_falcon land ""LAND"";" \n
+                         "	_falcon engineon false;" \n
+                         "};" \n
+                         "" \n
+                         "if !(_reaper2 isequalto objnull)  then " \n
+                         "{" \n
+                         "	if (_reaper2 distance  lxrf_FOB < 100 || !(alive _reaper2)) exitwith {};" \n
+                         "	_reaper2 setvelocity [0,0,0];" \n
+                         "	_obj = nearestObjects [LxRF_Reaper2_H, [""Car"", ""Tank"",""Air""], 20];" \n
+                         "	if (count _obj == 0) then " \n
+                         "	{" \n
+                         "		_reaper2 setpos getpos LxRF_Reaper2_H;" \n
+                         "		_reaper2 setdir getdir LxRF_Reaper2_H;" \n
+                         "	} else {" \n
+                         "		_safepos = [LxRF_Reaper2_H, 0, 100, 20, 0, 0.4, 0] call BIS_fnc_findSafePos;" \n
+                         "		_reaper2 setpos _safepos;" \n
+                         "	};" \n
+                         "" \n
+                         "	_reaper2 land ""LAND"";" \n
+                         "	_reaper2 engineon false;" \n
+                         "};" \n
+                         "" \n
+                         "PublicVariable ""lxRF_FOBs"";" \n
+                         "" \n
+                         "[] call fn_FOBSetUp;" \n
+                         "[] call fn_dayClearance;" \n
+                         "" \n
+                         "DAY_ENDS = TRUE;" \n
+                         "lxRF_RTB = NIL; PublicVariable ""lxRF_RTB"";" \n
+                         "" \n
+                         "if (ismultiplayer) then {" \n
+                         "	0 spawn {" \n
+                         "		sleep 10 ;" \n
+                         "		//systemChat str date ;" \n
+                         "		""save"" remoteexec [""fn_ACSaveLoad"",0];" \n
+                         "	} ;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "EMPTY">*/
+                class EMPTY
+                {
+                        name = "EMPTY";
+                        itemno = 19;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_NoTsk = nil; PublicVariable ""lxRF_NoTsk"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FINAL_TASK">*/
+                                class FINAL_TASK
+                                {
+                                        itemno = 20;
+                                        priority = 10.000000;
+                                        to="GHOST_TASK_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""FNL_TSK"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="create_RTB_task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""FNL_TSK"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "GHOST_TASK_">*/
+                class GHOST_TASK_
+                {
+                        name = "GHOST_TASK_";
+                        itemno = 21;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "" \n
+                         "//--- this gives signal into ghostteam.fsm nod" \n
+                         "START_TASK = TRUE;" \n
+                         "PublicVariable ""START_TASK"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "DONE">*/
+                                class DONE
+                                {
+                                        itemno = 22;
+                                        priority = 0.000000;
+                                        to="create_RTB_task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""HVT_TSK""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 25;
+                        init = /*%FSM<STATEINIT""">*/"//_firstTimer = time + 300;" \n
+                         "//_player = (call bis_fnc_listplayers) select 0;" \n
+                         "" \n
+                         "" \n
+                         "5 fadesound 1;" \n
+                         "[] spawn fn_AmbientIntroduction;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FAR_AWAY_">*/
+                                class FAR_AWAY_
+                                {
+                                        itemno = 97;
+                                        priority = 0.000000;
+                                        to="__7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance sp_start > 3000"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ENGINE_ON">*/
+                                class ENGINE_ON
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="CREDITS___MUSIC";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//_player distance lxrf_FOB > 100" \n
+                                         "//&&" \n
+                                         "count (crew vehicle  player) > 7" \n
+                                         "&& " \n
+                                         "isengineon vehicle player" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "GET_BACK">*/
+                class GET_BACK
+                {
+                        name = "GET_BACK";
+                        itemno = 28;
+                        init = /*%FSM<STATEINIT""">*/"_taskID_SP = [lxRF_FriendlySide,""lxRF_RTB_SP""," \n
+                         "[" \n
+                         "   localize ""STR_LXRF_M_AC_TaskDescription_RTB""," \n
+                         "   localize ""STR_LXRF_M_AC_TaskTitle_RTB""," \n
+                         "   nil" \n
+                         "], lxRF_FOB ,true, 2, true,""wait"",true] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "vehicle_destroye">*/
+                                class vehicle_destroye
+                                {
+                                        itemno = 91;
+                                        priority = 0.000000;
+                                        to="__6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(canmove _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "RTB_Done">*/
+                                class RTB_Done
+                                {
+                                        itemno = 30;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call bis_fnc_listplayers) select 0) distance lxrf_FOB < 400"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "CREDITS___MUSIC">*/
+                class CREDITS___MUSIC
+                {
+                        name = "CREDITS___MUSIC";
+                        itemno = 31;
+                        init = /*%FSM<STATEINIT""">*/"player setvariable [""jbxForced"",""music_hero_full_RF""];" \n
+                         "" \n
+                         "[] spawn fn_introCredits;" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	sleep 7;" \n
+                         "" \n
+                         "	sleep 3;" \n
+                         "	lxrf_takeoff = true;" \n
+                         "	respect setAnimSpeedCoef  0.5;" \n
+                         "	respect switchmove ""Acts_JetsCrewaidFCrouch_out_m"";" \n
+                         "	respect_2 disableai ""anim"";" \n
+                         "	respect_2 switchmove ""Acts_Peering_Back"";" \n
+                         "	sleep 2;" \n
+                         "	" \n
+                         "	respect_1 switchmove ""Acts_GetAttention_End"";" \n
+                         "	sleep 3;" \n
+                         "	//respect_3 switchmove ""AwopPercMstpSoptWbinDnon"";" \n
+                         "	sleep 4;" \n
+                         "	//respect_3 switchmove ""AwopPercMstpSoptWbinDnon_AwopPknlMstpSoptWbinDnon_non"";" \n
+                         "" \n
+                         "	respect_2 switchmove ""Acts_Peering_Back"";" \n
+                         "	sleep 1;" \n
+                         "	respect_4 setAnimSpeedCoef  0.5;" \n
+                         "	respect_4 switchmove ""Acts_HeliCargoHopInSignal"";" \n
+                         "	//respect_6 disableAI ""ANIM"";" \n
+                         "	//respect_6 switchmove ""Acts_Hilltop_Calibration_Heli_In"";" \n
+                         "};" \n
+                         "" \n
+                         "//[""400_GHOST_AMB_INTRO""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FAR_AWAY_">*/
+                                class FAR_AWAY_
+                                {
+                                        itemno = 97;
+                                        priority = 0.000000;
+                                        to="__7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance sp_start > 3000"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 32;
+                        init = /*%FSM<STATEINIT""">*/"SP_Intro_Done = true;" \n
+                         "[""lxRF_RTB_SP"",""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "" \n
+                         "[""420_RTB_INTRO""] spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "[""lxRF_RTB_SP"",lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "lxRF_noVOtime = time + 40;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 33;
+                                        priority = 0.000000;
+                                        to="day_starts";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "RETREAT">*/
+                class RETREAT
+                {
+                        name = "RETREAT";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/"[""285_OPERATION_FAILED""] remoteexec [""BIS_fnc_missionConversations"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "all_player__retr">*/
+                                class all_player__retr
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="END_MISSION";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance EVAC_Fail > 500}) == -1 "/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END_MISSION">*/
+                class END_MISSION
+                {
+                        name = "END_MISSION";
+                        itemno = 39;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SIDE_TASK_STATE">*/
+                class SIDE_TASK_STATE
+                {
+                        name = "SIDE_TASK_STATE";
+                        itemno = 45;
+                        init = /*%FSM<STATEINIT""">*/"_sideTasks  = _sideTasks + 1;" \n
+                         "_posBases = [];" \n
+                         "   //--- create pool of potential bases to attack" \n
+                         "   {" \n
+                         "       _base = _x;" \n
+                         "       //--- check which enemy bases are connected" \n
+                         "       _enBases = (synchronizedObjects _base) select {_x getvariable [""lxRF_Hostile"",true] && (_x in  lxRF_bases)};" \n
+                         "       //--- insert enemy base into pool" \n
+                         "       _posBases append _enBases;" \n
+                         "   } foreach (lxrf_bases select {!(_x getvariable [""lxRF_hostile"",true])});" \n
+                         "" \n
+                         "//--check if base have side task available" \n
+                         "_sideTasksArr = [];" \n
+                         "{" \n
+                         "	_base = _x;" \n
+                         "	_sideTask = (synchronizedObjects _base) select {_x getvariable [""SideMissions"",false]};" \n
+                         "	_sideTasksArr append _sideTask;" \n
+                         "} foreach _posBases;" \n
+                         "" \n
+                         "if (count _sideTasksArr > 0 ) then " \n
+                         "{" \n
+                         "	_finalST = selectrandom _sideTasksArr;" \n
+                         "	_finalST setvariable [""SideMissions"",false,true];" \n
+                         "	[_finalST,nil] spawn fn_CreateSideTask;" \n
+                         "};" \n
+                         "" \n
+                         "_sideTaskTime = time + 180;" \n
+                         "_failSafeTime = time + 130;" \n
+                         "" \n
+                         "missionnamespace setvariable [""State"",""SIDE TASK""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "INITIAL__TASKS">*/
+                                class INITIAL__TASKS
+                                {
+                                        itemno = 64;
+                                        priority = 0.000000;
+                                        to="STOP_INITIAL_LOO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_dayTasks < 3" \n
+                                         "&&" \n
+                                         "isnil ""_initialDayTasksCreated"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FAIL__TIMER">*/
+                                class FAIL__TIMER
+                                {
+                                        itemno = 81;
+                                        priority = 0.000000;
+                                        to="FAIL_SAFE_TIMER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _failSafeTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "LOOP">*/
+                                class LOOP
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_startLooping""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "BATTLE_STATE">*/
+                class BATTLE_STATE
+                {
+                        name = "BATTLE_STATE";
+                        itemno = 46;
+                        init = /*%FSM<STATEINIT""">*/"// --- 0: FRIENDLY ATTACK" \n
+                         "// --- 1: ENEMY ATTACK" \n
+                         "" \n
+                         "_ran = [0,0,1,1];" \n
+                         "_frBaseReady = lxRF_bases select {(_x getvariable [""Garrison"",0] > 50) && !(_x getvariable [""lxRF_Hostile"",true]) && !(_x getvariable [""lxRF_Attacking"",false])};" \n
+                         "if (count _frBaseReady > 0) then " \n
+                         "{" \n
+                         "	_ran append [0];" \n
+                         "	if (count _frBaseReady > 3) then {_ran append [0];};" \n
+                         "};" \n
+                         "_ultimateBases = lxRF_bases select {(_x getvariable [""Garrison"",0] > 100) && !(_x getvariable [""lxRF_Hostile"",true]) && !(_x getvariable [""lxRF_Attacking"",false])};" \n
+                         "if (count _frBaseReady > 0) then " \n
+                         "{" \n
+                         "	_ran append [0,0];" \n
+                         "};" \n
+                         "" \n
+                         "_frBases = count (lxrf_bases select {!(_x getvariable [""lxrf_hostile"",true])});" \n
+                         "_hostileBases = (count (lxrf_bases select {_x getvariable [""lxrf_hostile"",true]}));" \n
+                         "if (_frBases > _hostileBases) then " \n
+                         "{" \n
+                         "	_ran append [0];" \n
+                         "};" \n
+                         "" \n
+                         "_enUltBases = lxRF_bases select {(_x getvariable [""Garrison"",0] > 60) && (_x getvariable [""lxRF_Hostile"",true]) && !(_x getvariable [""lxRF_Attacking"",false])};" \n
+                         "if (count _enUltBases > 0) then " \n
+                         "{" \n
+                         "	_ran append [1];" \n
+                         "};" \n
+                         "" \n
+                         "_finalDecision = selectrandom _ran;" \n
+                         "if (_finalDecision == 0) then {_finalDecision = true} else {_finalDecision = false};" \n
+                         "[_finalDecision] spawn fn_selAttackPoint;" \n
+                         "_attackPossibility = _attackPossibility - 100;" \n
+                         "_failSafeTime = time + 130;" \n
+                         "missionnamespace setvariable [""State"",""BATTLE""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "INITIAL__TASKS">*/
+                                class INITIAL__TASKS
+                                {
+                                        itemno = 64;
+                                        priority = 0.000000;
+                                        to="STOP_INITIAL_LOO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_dayTasks < 3" \n
+                                         "&&" \n
+                                         "isnil ""_initialDayTasksCreated"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FAIL__TIMER">*/
+                                class FAIL__TIMER
+                                {
+                                        itemno = 81;
+                                        priority = 0.000000;
+                                        to="FAIL_SAFE_TIMER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _failSafeTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "LOOP">*/
+                                class LOOP
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_startLooping""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SR_STATE">*/
+                class SR_STATE
+                {
+                        name = "SR_STATE";
+                        itemno = 47;
+                        init = /*%FSM<STATEINIT""">*/"//_depot = selectrandom lxRF_SupplyPoints;" \n
+                         "_ranPlayer = selectrandom (call bis_fnc_listplayers);" \n
+                         "_ranDepot = lxRF_SupplyPoints select {_x distance _ranPlayer < 2000};" \n
+                         "_depot = selectrandom _ranDepot;" \n
+                         "" \n
+                         "if ((missionnamespace getvariable [""lxRF_CurSupplies"",0]) < _supplyCap) then //<==" \n
+                         "{" \n
+                         "	if !(isnil ""_depot"") then " \n
+                         "	{" \n
+                         "		[_depot,nil,nil,objnull,nil] execFsm ""supplyRun.fsm"";" \n
+                         "	};" \n
+                         "	_supplies = _supplies + 1;" \n
+                         "};" \n
+                         "_failSafeTime = time + 130;" \n
+                         "missionnamespace setvariable [""State"",""SUPPLY RUN""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "INITIAL__TASKS">*/
+                                class INITIAL__TASKS
+                                {
+                                        itemno = 64;
+                                        priority = 0.000000;
+                                        to="STOP_INITIAL_LOO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_dayTasks < 3" \n
+                                         "&&" \n
+                                         "isnil ""_initialDayTasksCreated"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FAIL__TIMER">*/
+                                class FAIL__TIMER
+                                {
+                                        itemno = 81;
+                                        priority = 0.000000;
+                                        to="FAIL_SAFE_TIMER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _failSafeTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "LOOP">*/
+                                class LOOP
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_startLooping""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "MEDEVAC_STATE">*/
+                class MEDEVAC_STATE
+                {
+                        name = "MEDEVAC_STATE";
+                        itemno = 48;
+                        init = /*%FSM<STATEINIT""">*/"_base = selectrandom _evacNeeded;" \n
+                         "_base setvariable [""EvacWait"",floor (_base getvariable [""Wounded"",0]),true];" \n
+                         "" \n
+                         "_hasHospital = (synchronizedobjects _base) select {_x getvariable [""LxRF_Hospital"",false]};" \n
+                         "" \n
+                         "if (count _hasHospital == 0) then " \n
+                         "{" \n
+                         "	if (count lxRF_hospitals > 1) then " \n
+                         "	{" \n
+                         "		[_base,nil,""MEDEVAC"",nil] spawn fn_createTransportTask;" \n
+                         "	} else {" \n
+                         "		[_base,(lxRF_hospitals select 0),""MEDEVAC"",nil] spawn fn_createTransportTask;" \n
+                         "	};" \n
+                         "} else {" \n
+                         "	_base setvariable [""MedicSup"",60,true];" \n
+                         "	_base setvariable [""Wounded"",0,true];" \n
+                         "	_base setvariable [""EvacWait"",0,true];" \n
+                         "};" \n
+                         "" \n
+                         "_evacNeeded = [];" \n
+                         "_failSafeTime = time + 130;" \n
+                         "missionnamespace setvariable [""State"",""MEDEVAC""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "INITIAL__TASKS">*/
+                                class INITIAL__TASKS
+                                {
+                                        itemno = 64;
+                                        priority = 0.000000;
+                                        to="STOP_INITIAL_LOO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_dayTasks < 3" \n
+                                         "&&" \n
+                                         "isnil ""_initialDayTasksCreated"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FAIL__TIMER">*/
+                                class FAIL__TIMER
+                                {
+                                        itemno = 81;
+                                        priority = 0.000000;
+                                        to="FAIL_SAFE_TIMER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _failSafeTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "LOOP">*/
+                                class LOOP
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_startLooping""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TRANSPORT_STATE">*/
+                class TRANSPORT_STATE
+                {
+                        name = "TRANSPORT_STATE";
+                        itemno = 49;
+                        init = /*%FSM<STATEINIT""">*/"_pos = (lxRF_RegroupPoints select {(_x getVariable [""Transport"",grpNull] isEqualTo grpNull)});" \n
+                         "" \n
+                         "_ranPlayer = selectrandom (call bis_fnc_listplayers);" \n
+                         "_closestPuPpoints = lxRF_RegroupPoints select { (_x distance _ranPlayer < 2000 ) && (_x getVariable [""Transport"",grpNull] isEqualTo grpNull)};" \n
+                         "" \n
+                         "if (count _closestPuPpoints > 0) then " \n
+                         "{" \n
+                         "	_pos = _closestPuPpoints;" \n
+                         "};" \n
+                         "" \n
+                         "// REMOVED LINE C:" \n
+                         "if (count  _pos > 0) then " \n
+                         "{" \n
+                         "	_soldiersReady = _soldiersReady - 10;" \n
+                         "	[selectRandom _pos,nil,""GROUP"",nil] spawn fn_createTransportTask;" \n
+                         "	_transport = _transport + 1;" \n
+                         "};" \n
+                         "_failSafeTime = time + 130;" \n
+                         "missionnamespace setvariable [""State"",""TRANSPORT""];" \n
+                         "" \n
+                         "" \n
+                         "// LINE C: _pos = (lxRF_RegroupPoints select {(_x getVariable [""Transport"",grpNull] isEqualTo grpNull)});"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "INITIAL__TASKS">*/
+                                class INITIAL__TASKS
+                                {
+                                        itemno = 64;
+                                        priority = 0.000000;
+                                        to="STOP_INITIAL_LOO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_dayTasks < 3" \n
+                                         "&&" \n
+                                         "isnil ""_initialDayTasksCreated"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FAIL__TIMER">*/
+                                class FAIL__TIMER
+                                {
+                                        itemno = 81;
+                                        priority = 0.000000;
+                                        to="FAIL_SAFE_TIMER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _failSafeTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "LOOP">*/
+                                class LOOP
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_startLooping""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "STOP_INITIAL_LOO">*/
+                class STOP_INITIAL_LOO
+                {
+                        name = "STOP_INITIAL_LOO";
+                        itemno = 65;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "_t = 60;" \n
+                         "if (lxRF_dayTasks >= 2) then " \n
+                         "{" \n
+                         "	_initialDayTasksCreated = true;" \n
+                         "	_startLooping = true;" \n
+                         "	_t = selectrandom [40,60,80,100,120,140,160]; " \n
+                         "	GhostTasks = time + _t;" \n
+                         "};" \n
+                         "" \n
+                         "_transportChance = selectrandom [1,1,1,2,2];" \n
+                         "_supplyChance = selectrandom [1,1,2,2,2];" \n
+                         "" \n
+                         "_timer = time + 1;" \n
+                         "" \n
+                         "missionnamespace setvariable [""State"",""INITTIAL LOOP""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 66;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _Timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "EMPTY_1">*/
+                class EMPTY_1
+                {
+                        name = "EMPTY_1";
+                        itemno = 69;
+                        init = /*%FSM<STATEINIT""">*/"missionnamespace setvariable [""State"",""EMPTY""];" \n
+                         "" \n
+                         "_failSafeTime = time + 130;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "INITIAL__TASKS">*/
+                                class INITIAL__TASKS
+                                {
+                                        itemno = 64;
+                                        priority = 0.000000;
+                                        to="STOP_INITIAL_LOO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_dayTasks < 3" \n
+                                         "&&" \n
+                                         "isnil ""_initialDayTasksCreated"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FAIL__TIMER">*/
+                                class FAIL__TIMER
+                                {
+                                        itemno = 81;
+                                        priority = 0.000000;
+                                        to="FAIL_SAFE_TIMER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _failSafeTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "LOOP">*/
+                                class LOOP
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_startLooping""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 73;
+                        init = /*%FSM<STATEINIT""">*/"missionnamespace setvariable [""State"",""TOTAL EMPTY""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "MEDEVAC">*/
+                                class MEDEVAC
+                                {
+                                        itemno = 43;
+                                        priority = 10.000000;
+                                        to="MEDEVAC_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "" \n
+                                         "count _evacNeeded > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TRANSPORT">*/
+                                class TRANSPORT
+                                {
+                                        itemno = 44;
+                                        priority = 8.000000;
+                                        to="TRANSPORT_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "_soldiersReady >= 9 " \n
+                                         "&&" \n
+                                         "_transport < _transportMax" \n
+                                         "&&" \n
+                                         "_transportChance == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "BATTLE_">*/
+                                class BATTLE_
+                                {
+                                        itemno = 41;
+                                        priority = 6.000000;
+                                        to="BATTLE_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "_attackPossibility > 80"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SIDE_TASK">*/
+                                class SIDE_TASK
+                                {
+                                        itemno = 40;
+                                        priority = 4.000000;
+                                        to="SIDE_TASK_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "_sidetaskpossibility == 2 " \n
+                                         "&&" \n
+                                         "_sideTasks < _sideTasksMax" \n
+                                         "&& " \n
+                                         "time > _sideTaskTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SUPPLY_RUN_">*/
+                                class SUPPLY_RUN_
+                                {
+                                        itemno = 42;
+                                        priority = 2.000000;
+                                        to="SR_STATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "(missionnamespace getvariable [""lxRF_CurSupplies"",0]) < _supplyCap " \n
+                                         "&&" \n
+                                         "_supplies < _suppliesMax" \n
+                                         "&&" \n
+                                         "_supplyChance == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "no_task__selecte">*/
+                                class no_task__selecte
+                                {
+                                        itemno = 68;
+                                        priority = 0.000000;
+                                        to="EMPTY_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "set_timer">*/
+                class set_timer
+                {
+                        name = "set_timer";
+                        itemno = 75;
+                        init = /*%FSM<STATEINIT""">*/"_failSafeTimer = time + 10;" \n
+                         "" \n
+                         "missionnamespace setvariable [""State"",""SET TIMER""];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "ALL_TASKS_DONE">*/
+                                class ALL_TASKS_DONE
+                                {
+                                        itemno = 10;
+                                        priority = 12.000000;
+                                        to="EMPTY";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_TasksDone >= lxRF_dayTasks" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 76;
+                                        priority = 0.000000;
+                                        to="__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _failSafeTimer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__4">*/
+                class __4
+                {
+                        name = "__4";
+                        itemno = 78;
+                        init = /*%FSM<STATEINIT""">*/"/*_players =  (call BIS_fnc_ListPlayers) select {alive _x};" \n
+                         "if (count _players > 0) then " \n
+                         "{" \n
+                         "	_ranPlay = selectrandom (_players);" \n
+                         "	_curTasks = ((_ranPlay call BIS_fnc_tasksUnit) - [""LxRF_Deliver_TaskList"",""LxRF_Transport_TaskList""]);" \n
+                         "	_countOfCurrentTasks = count ( _curTasks select {(_x call BIS_fnc_taskState == ""CREATED"") || (_x call BIS_fnc_taskState == ""ASSIGNED"") || (_x call BIS_fnc_taskState == ""AUTOASSIGNED"")});" \n
+                         "	//_countOfCurrentTasks = count ((_ranPlay call BIS_fnc_tasksUnit) - [""LxRF_Deliver_TaskList"",""LxRF_Transport_TaskList""]);" \n
+                         "	if ( _countOfCurrentTasks == 0) then {_failCount = _failCount + 1;systemchat str format [""FailSafe - no task assigned check %1"",_failcount]};" \n
+                         "	if (_failCount > 2) then {lxRF_TasksDone = lxRF_TasksDone + 1};" \n
+                         "	_extraFailCount = _extraFailCount + 1;" \n
+                         "};*/" \n
+                         "" \n
+                         "if ((call bis_fnc_listplayers) findif {!(_x getvariable [""noTasks"",true])} == -1) then " \n
+                         "{" \n
+                         "	_failCount = _failCount + 1;" \n
+                         "	if (_failCount > 2) then {lxRF_TasksDone = lxRF_TasksDone + 1};" \n
+                         "};" \n
+                         "" \n
+                         "missionnamespace setvariable [""State"",""CYCLE CHECK FOR TASKS""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 79;
+                                        priority = 0.000000;
+                                        to="set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FAIL_SAFE_TIMER">*/
+                class FAIL_SAFE_TIMER
+                {
+                        name = "FAIL_SAFE_TIMER";
+                        itemno = 82;
+                        init = /*%FSM<STATEINIT""">*/"missionnamespace setvariable [""State"",""FAIL SAFE TIMER""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 83;
+                                        priority = 0.000000;
+                                        to="timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__5">*/
+                class __5
+                {
+                        name = "__5";
+                        itemno = 86;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "OPERATION_DONE_">*/
+                class OPERATION_DONE_
+                {
+                        name = "OPERATION_DONE_";
+                        itemno = 89;
+                        init = /*%FSM<STATEINIT""">*/"_convo = ""305_OPERATION_DONE"";" \n
+                         "[] execFsm ""Ends\Victory.fsm"";" \n
+                         "lxrf_OperationEnds = TRUE;" \n
+                         "[_convo] remoteexec [""BIS_fnc_missionConversations"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__6">*/
+                class __6
+                {
+                        name = "__6";
+                        itemno = 94;
+                        init = /*%FSM<STATEINIT""">*/"if (alive player) then " \n
+                         "{" \n
+                         "	SP_Intro_Done = true;" \n
+                         "" \n
+                         "	[""465_FAIL_RTB""] spawn BIS_fnc_missionConversations;" \n
+                         "	[[""AirControl_RF"", ""AC_HintR2_RF""]] call BIS_fnc_advHint;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "RTB_Done">*/
+                                class RTB_Done
+                                {
+                                        itemno = 30;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call bis_fnc_listplayers) select 0) distance lxrf_FOB < 400"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "NO_TASK_CHECK">*/
+                class NO_TASK_CHECK
+                {
+                        name = "NO_TASK_CHECK";
+                        itemno = 95;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "lxRF_NoTsk = TRUE; PublicVariable ""lxRF_NoTsk"";" \n
+                         "" \n
+                         "[] remoteexec [""fn_taskCheck"",lxrf_friendlySide,true];" \n
+                         "" \n
+                         "missionnamespace setvariable [""State"",""NO TASK CHECK""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 96;
+                                        priority = 0.000000;
+                                        to="set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__7">*/
+                class __7
+                {
+                        name = "__7";
+                        itemno = 98;
+                        init = /*%FSM<STATEINIT""">*/"[""400_GHOST_AMB_INTRO""] spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "_vehicle = vehicle player;" \n
+                         "if (!isnil ""lxRF_1st_LZ"") then" \n
+                         "{" \n
+                         "" \n
+                         "_positions = (getMissionLayerEntities ""Ghost_SP_StartPoses"") select 0; " \n
+                         "{deletevehicle _x} foreach  _positions;" \n
+                         "_objects = (getMissionLayerEntities ""3DEN_SP_START"") select 0; " \n
+                         "{deletevehicle _x} foreach  _objects;" \n
+                         "_vehPos = ((synchronizedobjects lxRF_1st_LZ) select {_x getvariable [""veh"",false]}) select 0;" \n
+                         "" \n
+                         "//--- create APC" \n
+                         "_veh = createVehicle [ selectrandom lxrf_enAPCs, getpos _vehPos, [], 0, ""NONE""];" \n
+                         "createVehicleCrew _veh;" \n
+                         "_veh setdir getdir _vehPos;" \n
+                         "" \n
+                         "//--- create amb fight" \n
+                         "_abPos = ((synchronizedobjects lxRF_1st_LZ) select {_x getvariable [""ab"",false]}) select 0;" \n
+                         "[_abPos,true,true,false] execFSM ""AmbBattle.fsm"";" \n
+                         "" \n
+                         "//--- create ambient artilery" \n
+                         "_artPos = ((synchronizedobjects lxRF_1st_LZ) select {_x getvariable [""art"",false]}) select 0;" \n
+                         "[_artPos] spawn " \n
+                         "{" \n
+                         "	params [""_artPos""];" \n
+                         "	waituntil {(player distance _artPos < 1500) || !isnil ""SP_Intro_Done""};" \n
+                         "	if (!isnil ""SP_Intro_Done"") exitwith {};" \n
+                         "	[getpos _artPos, ""Sh_82mm_AMOS"", 150, 20, (3 + (random 3)), {false}, 20, 250, 150] spawn BIS_fnc_fireSupportVirtual;" \n
+                         "};" \n
+                         "" \n
+                         "0 = [EVAC_Fail,_veh] spawn" \n
+                         "{" \n
+                         "    params [""_spawn"",""_target""];" \n
+                         "" \n
+                         "    _target engineon true;" \n
+                         "" \n
+                         "    _veh = createVehicle [""B_Plane_CAS_01_dynamicLoadout_F"", getpos _spawn, [], 0, ""FLY""];" \n
+                         "    createVehicleCrew _veh;" \n
+                         "" \n
+                         "    sleep 2;" \n
+                         "    _veh2 = createVehicle [""B_Plane_CAS_01_dynamicLoadout_F"", getpos _spawn, [], 0, ""FLY""];" \n
+                         "    createVehicleCrew _veh2;" \n
+                         "" \n
+                         "    _driver = driver _veh;" \n
+                         "    _driver setSpeedMode ""FULL"";" \n
+                         "    _driver2 = driver _veh2;" \n
+                         "    [_driver2] joinsilent (group _driver);" \n
+                         "    [group _driver,(group player),20,400,{!isnil ""FlyOver_A""},_spawn] spawn BIS_fnc_Stalk;" \n
+                         "" \n
+                         "        call{west reportRemoteTarget [_target, 100];" \n
+                         "        _target confirmSensorTarget [west, true];" \n
+                         "        _driver dotarget _target;" \n
+                         "        _driver2 dotarget _target;" \n
+                         "        _driver commandTarget _target;" \n
+                         "        _driver reveal [_spawn,4]" \n
+                         "    };" \n
+                         "    waitUntil {_driver distance player < 500};" \n
+                         "" \n
+                         "   //_veh fireAtTarget [_target, ""Missile_AGM_02_Plane_CAS_01_F""];" \n
+                         "   //sleep 2;" \n
+                         "   //_veh fireAtTarget [_target, ""Missile_AGM_02_Plane_CAS_01_F""];" \n
+                         "   _veh2 fireAtTarget [_target, currentweapon _veh2];" \n
+                         "   //sleep 1;" \n
+                         "   //_veh fireAtTarget [_target, ""Missile_AGM_02_Plane_CAS_01_F""];*/" \n
+                         "    " \n
+                         "	sleep 6;" \n
+                         "	FlyOver_A = true;" \n
+                         "	if (alive _target) then {_target setdamage 1};" \n
+                         "   waituntil {_Driver distance _spawn < 500};" \n
+                         "   {deletevehicle _x} foreach [_driver,_driver2,_veh,_veh2];" \n
+                         "	FlyOver_A = nil;" \n
+                         "};" \n
+                         "" \n
+                         "//--- helo on its way back" \n
+                         "0 = [lxRF_1st_LZ,EVAC_Fail] spawn" \n
+                         "{" \n
+                         "	params [""_spawn"",""_endpos""];" \n
+                         "	_spawn1 = _spawn getrelpos [100,180];" \n
+                         "	sleep 30;" \n
+                         "    _veh = createVehicle [""B_Heli_Attack_01_dynamicLoadout_F"", getpos _spawn, [], 0, ""FLY""];" \n
+                         "    createVehicleCrew _veh;" \n
+                         "		_veh setcaptive true;" \n
+                         "	sleep 2;" \n
+                         "    _veh2 = createVehicle [""B_Heli_EC_02_RF"", _spawn1, [], 0, ""FLY""];" \n
+                         "    createVehicleCrew _veh2;" \n
+                         "	_veh2 setcaptive true;" \n
+                         "" \n
+                         "    _driver = driver _veh;" \n
+                         "    _driver setSpeedMode ""FULL"";" \n
+                         "	 _driver setbehaviour ""CARELESS"";" \n
+                         "    _driver2 = driver _veh2;" \n
+                         "	 _driver2 setbehaviour ""CARELESS"";" \n
+                         "    [_driver2] joinsilent (group _driver);" \n
+                         "	[group _driver,(group player),20,400,{!isnil ""FlyOver_B""},getpos _endpos] spawn BIS_fnc_Stalk;" \n
+                         "    waitUntil {_driver distance player < 500};" \n
+                         "    FlyOver_B = true;" \n
+                         "    waituntil {_Driver distance _endpos < 500};" \n
+                         "	waituntil {player distance _endpos > 800}; " \n
+                         "    {deletevehicle _x} foreach [_driver,_driver2,_veh,_veh2];" \n
+                         "    FlyOver_B = nil;" \n
+                         "};" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GHOSTS_TRANSPORTED">*/
+                                class GHOSTS_TRANSPORTED
+                                {
+                                        itemno = 26;
+                                        priority = 0.000000;
+                                        to="GET_BACK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isNil ""GHOST_1_DONE""" \n
+                                         "||" \n
+                                         "missionnamespace getvariable [""1_Gtask"",""""] == ""FAILED""" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__8">*/
+                class __8
+                {
+                        name = "__8";
+                        itemno = 99;
+                        init = /*%FSM<STATEINIT""">*/"player setdir 284.84;" \n
+                         "player switchmove ""Acts_welcomeOnHUB02_PlayerWalk_1"";" \n
+                         "respect_5 disableAI ""ANIM"";respect_5 switchmove ""Acts_NATOCommanderArrival_Larkin_1"";" \n
+                         "_timerExtra = time + 5;" \n
+                         "" \n
+                         "SP_Branch = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "TIMER">*/
+                                class TIMER
+                                {
+                                        itemno = 100;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timerExtra"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "____FAKE____">*/
+                class ____FAKE____
+                {
+                        name = "____FAKE____";
+                        itemno = 101;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "times_up_">*/
+                                class times_up_
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="____FAKE____";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _firstTimer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+                "_",
+                "END_MISSION",
+                "__5",
+                "OPERATION_DONE_",
+        };
+};
+/*%FSM</COMPILE>*/

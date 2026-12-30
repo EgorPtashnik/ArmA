@@ -1,0 +1,347 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"start",0,250,-1300.000000,-1800.000000,-1200.000000,-1750.000000,0.000000,"start"};
+item1[] = {"_",4,218,-1300.000000,-1725.000000,-1200.000000,-1675.000000,0.000000,""};
+item2[] = {"spawn_attackers",2,250,-1300.000000,-1650.000000,-1200.000000,-1600.000000,0.000000,"spawn attackers"};
+item3[] = {"defenders",4,218,-1125.000000,-1650.000000,-1025.000000,-1600.000000,0.000000,"defenders"};
+item4[] = {"check_for_QRF",2,250,-1125.000000,-1550.000000,-1025.000000,-1500.000000,0.000000,"check for QRF"};
+item5[] = {"cleared",4,218,-1125.000000,-1425.000000,-1025.000000,-1375.000000,0.000000,"cleared"};
+item6[] = {"__isServer",4,218,-1425.000000,-1800.000000,-1325.000000,-1750.000000,1.000000,"!isServer"};
+item7[] = {"_",1,250,-1425.000000,-1875.000000,-1325.000000,-1825.000000,0.000000,""};
+item8[] = {"__1",2,250,-1125.000000,-1350.000000,-1025.000000,-1300.000000,0.000000,""};
+item9[] = {"players_away",4,218,-1300.000000,-1350.000000,-1200.000000,-1300.000000,0.000000,"players away"};
+item10[] = {"END",1,4346,-1300.000000,-1275.000000,-1200.000000,-1225.000000,0.000000,"END"};
+item11[] = {"attackers_dead",4,218,-1475.000000,-1650.000000,-1375.000000,-1600.000000,0.000000,"attackers" \n "dead"};
+item12[] = {"set_timer",2,250,-1475.000000,-1525.000000,-1375.000000,-1475.000000,0.000000,"set timer"};
+item13[] = {"timer",4,218,-1475.000000,-1425.000000,-1375.000000,-1375.000000,0.000000,"timer"};
+item14[] = {"__2",2,250,-1475.000000,-1350.000000,-1375.000000,-1300.000000,0.000000,""};
+item15[] = {"",7,210,-1254.000000,-1666.500000,-1246.000000,-1658.500000,0.000000,""};
+item16[] = {"",7,210,-1341.500000,-1529.000000,-1333.500000,-1521.000000,0.000000,""};
+item17[] = {"",7,210,-1341.500000,-1629.000000,-1333.500000,-1621.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,6};
+link2[] = {1,15};
+link3[] = {2,3};
+link4[] = {2,17};
+link5[] = {3,4};
+link6[] = {4,5};
+link7[] = {4,16};
+link8[] = {5,8};
+link9[] = {6,7};
+link10[] = {8,9};
+link11[] = {9,10};
+link12[] = {11,12};
+link13[] = {12,13};
+link14[] = {13,14};
+link15[] = {14,9};
+link16[] = {15,2};
+link17[] = {16,17};
+link18[] = {17,11};
+globals[] = {0.000000,0,0,0,0,640,480,1,428,6316128,1,-1588.140259,-845.099854,-1042.174194,-1860.444580,642,707,1};
+window[] = {0,-1,-1,-1,-1,1009,130,1524,130,1,660};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "start">*/
+                class start
+                {
+                        name = "start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_deffenders = _this select 0;" \n
+                         "_defBase = _this select 1;" \n
+                         "_attBase = _this select 2;" \n
+                         "_areaPoint = _this select 3;" \n
+                         "_defpoint = _this select 4;" \n
+                         "_attPos = _this select 5;" \n
+                         "" \n
+                         "_rotation = [_defpoint,_attPos ] call BIS_fnc_relativeDirTo;" \n
+                         "" \n
+                         "_dummyGroup= CreateGroup Civilian;" \n
+                         "_dummySol = _dummyGroup createUnit [""C_man_1_1_F"", _defpoint, [], 0, ""FORM""];" \n
+                         "_dummySol hideobjectglobal true;" \n
+                         "_dummySol allowdamage false;" \n
+                         "_dummySol disableAI ""ALL"";" \n
+                         "" \n
+                         "_defBase setvariable [""DumGrp"",_dummyGroup];" \n
+                         "" \n
+                         "_color = """";" \n
+                         "_taskEnd = """";" \n
+                         "if (_defBase getVariable [""lxRF_Hostile"",true]) then" \n
+                         "{	" \n
+                         "	_color = ""ColorKhaki"";" \n
+                         "} else {" \n
+                         "	_color = ""ColorOpfor"";" \n
+                         "};" \n
+                         "" \n
+                         "//_defBase setvariable [""DumGrp"",_dummyGroup,true];" \n
+                         "// create attack marker" \n
+                         "_attMarker = createMarker [format [""AttPoint_%1_%2"",_defBase,time], _attPos];" \n
+                         "_attMarker setMarkerType ""loc_Ambush"";" \n
+                         "_attMarker setmarkercolor _color;" \n
+                         "_attMarker setMarkerSize [2, 2];" \n
+                         "_attMarker setMarkerAlpha 0.5;" \n
+                         "_attMarker setMarkerDir (_rotation + 90);" \n
+                         "" \n
+                         "_markers = _defpoint getvariable [""Markers"",[]];" \n
+                         "//systemchat ""DEF-LINE - Start"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__isServer">*/
+                                class __isServer
+                                {
+                                        itemno = 6;
+                                        priority = 1.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="spawn_attackers";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "spawn_attackers">*/
+                class spawn_attackers
+                {
+                        name = "spawn_attackers";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_AllAttackers = [];" \n
+                         "// create attackers" \n
+                         "" \n
+                         "for ""_i"" from 0 to 1 do " \n
+                         "{" \n
+                         "	_grp = [_attBase,_attPos] call fn_CreateGarrisonGroup;" \n
+                         "	//_grp addWaypoint [getpos _defpoint,0];" \n
+                         "	_Attackers = units _grp;" \n
+                         "	_AllAttackers append _Attackers;" \n
+                         "	[_grp] spawn fn_groupOrbat;" \n
+                         "	[_grp,_dummyGroup,35,200] spawn BIS_fnc_Stalk;" \n
+                         "};" \n
+                         "//systemchat ""DEF-LINE spawn attackers"";" \n
+                         "" \n
+                         "[_attbase,_defbase,_AllAttackers,_attPos] call fn_spawnAttackVehs;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "attackers_dead">*/
+                                class attackers_dead
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (_AllAttackers select {alive _x}) <= 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "defenders">*/
+                                class defenders
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="check_for_QRF";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (_deffenders select {alive _x}) < 7"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "check_for_QRF">*/
+                class check_for_QRF
+                {
+                        name = "check_for_QRF";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_ranWounded = selectrandom [2,2,3,3,4,5];" \n
+                         "_defBase setvariable [""Wounded"",(_defBase getvariable [""Wounded"",0]) + _ranWounded,true];" \n
+                         "" \n
+                         "//systemchat ""BB"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "attackers_dead">*/
+                                class attackers_dead
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (_AllAttackers select {alive _x}) <= 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cleared">*/
+                                class cleared
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (_deffenders select {alive _x}) <= 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"if (_defBase getVariable [""lxRF_Hostile"",true]) then" \n
+                         "{	//---defending base was hostile (defenders are dead - done)" \n
+                         "	_taskEnd = ""SUCCEEDED"";" \n
+                         "} else {" \n
+                         "	//--- defending base was friednly (defender are dead - fail)" \n
+                         "	_taskEnd = ""FAILED"";" \n
+                         "};" \n
+                         "" \n
+                         "[format [""tsk_DefPoint_%1"",_defBase],""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "_defBase setVariable [""lxRF_UnderAttack"",false,true];" \n
+                         "" \n
+                         "DeleteMarker _attMarker;" \n
+                         "{DeleteMarker _x} foreach _markers;" \n
+                         "" \n
+                         "lxRF_TasksDone = lxRF_TasksDone + 1;" \n
+                         "" \n
+                         "//SYSTEMCHAT ""DDD"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_away">*/
+                                class players_away
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _defpoint < 1000}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"//despawn all units" \n
+                         "//[format [""tsk_DefPoint_%1"",_defBase],lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "{deletevehicle _x} foreach (units _dummyGroup);" \n
+                         "deletegroup _dummyGroup;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "set_timer">*/
+                class set_timer
+                {
+                        name = "set_timer";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"_timer = time + 10;" \n
+                         "" \n
+                         "//SYSTEMCHAT ""AA"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"if (_defBase getVariable [""lxRF_Hostile"",true]) then" \n
+                         "{	//---defending base was hostile (attackers are dead - fail)" \n
+                         "	_taskEnd = ""FAILED"";" \n
+                         "	missionnamespace setvariable [""tskF"",(missionnamespace getvariable [""tskF"",0]) +1,true];" \n
+                         "} else {" \n
+                         "	//--- defending base was friednly (attackers are dead - done)" \n
+                         "	_taskEnd = ""SUCCEEDED"";" \n
+                         "	missionnamespace setvariable [""tskD"",(missionnamespace getvariable [""tskD"",0]) +1,true];" \n
+                         "};" \n
+                         "" \n
+                         "[format [""tsk_DefPoint_%1"",_defBase],_taskEnd] call BIS_fnc_taskSetState;" \n
+                         "_defBase setVariable [""lxRF_UnderAttack"",false,true];" \n
+                         "" \n
+                         "_ranWounded = selectrandom [2,2,3,3,4,5];" \n
+                         "_attBase setvariable [""Wounded"",(_attBase getvariable [""Wounded"",0]) + _ranWounded,true];" \n
+                         "DeleteMarker _attMarker;" \n
+                         "lxRF_TasksDone = lxRF_TasksDone + 1;" \n
+                         "" \n
+                         "" \n
+                         "{DeleteMarker _x} foreach _markers;" \n
+                         "" \n
+                         "//SYSTEMCHAT ""CCC"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_away">*/
+                                class players_away
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _defpoint < 1000}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="start";
+        finalStates[] =
+        {
+                "_",
+                "END",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,43 @@
+dev = "Zipper";
+author = $STR_A3_Bohemia_Interactive;
+briefingName = $STR_A3_Showcase_Gunships_Mission_Name;
+
+onLoadName = $STR_A3_Showcase_Gunships_Mission_Name;
+onLoadMission = $STR_A3_Showcase_Gunships_Showcase_Summary_text;
+
+overviewText = $STR_A3_Showcase_Gunships_Showcase_Summary_text;
+overviewPicture = "\a3\Missions_F_Gamma\data\img\showcase_gunships_overview_ca.paa";
+
+doneKeys[] = {"BIS_Showcase_Gunships.Altis_done"};
+
+briefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+debriefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+
+class CfgDebriefing
+{
+	class Win01
+	{
+		subtitle = $STR_A3_Showcase_Gunships_Debriefing_Win01_subtitle;
+		description = $STR_A3_Showcase_Gunships_Debriefing_Win01_description;
+	};
+	
+	class Win02
+	{
+		description = $STR_A3_Showcase_Gunships_Debriefing_Win02_description;
+	};
+	
+	class Fail01
+	{
+		subtitle = $STR_A3_Showcase_Gunships_Debriefing_Fail01_subtitle;
+	};
+	
+	class Fail02
+	{
+		subtitle = $STR_A3_Showcase_Gunships_Debriefing_Fail02_subtitle;
+	};
+	
+	class Fail03
+	{
+		subtitle = $STR_A3_Showcase_Gunships_Debriefing_Fail03_subtitle;
+	};
+};

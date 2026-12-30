@@ -1,0 +1,70 @@
+#define SCENARIO Orange_MineDispenser
+#define SCENARIO_ID	5
+//__EXEC(\
+//	_overviewLines = [\
+//		["STR_A3_Orange_Campaign_CfgIdentities_JOURNALIST_nameShort","str_a3_orange_minedispenser_004_hbo_hub_intro_journalist_0"],\
+//		["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","str_a3_orange_minedispenser_004_hbo_hub_intro_eod_0"]\
+//	];\
+//)
+__EXEC(\
+	_overviewLines = [\
+		["STR_A3_Orange_Campaign_CfgIdentities_JOURNALIST_nameShort","STR_A3_orange_minedispenser_003_trg_hub_intro_JOURNALIST_0"],\
+		["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","STR_A3_orange_minedispenser_003_trg_hub_intro_EOD_1"]\
+	];\
+)
+
+//#define OVERVIEW_TEXT\
+//	OVERVIEW_LINE("STR_A3_Orange_Campaign_CfgIdentities_JOURNALIST_nameShort",localize "str_a3_orange_minedispenser_003_trg_hub_intro_journalist_0") + \
+//	OVERVIEW_LINE("STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort",localize "str_a3_orange_minedispenser_003_trg_hub_intro_eod_1")
+
+#include "\A3\Missions_F_Orange\Campaign\description.inc"
+
+class CfgTaskDescriptions
+{
+	class BIS_exfil
+	{
+		title = $STR_A3_Orange_MineDispenser_CfgTaskDescriptions_BIS_exfil_title;
+		description = $STR_A3_Orange_MineDispenser_CfgTaskDescriptions_BIS_exfil_description;
+	};
+	class BIS_churchMove
+	{
+		title = $STR_A3_Orange_MineDispenser_BIS_churchMove_title;
+		description = $STR_A3_Orange_MineDispenser_BIS_churchMove_description;
+	};
+	class BIS_follow
+	{
+		title = $STR_A3_Orange_MineDispenser_BIS_follow_title;
+		description = $STR_A3_Orange_MineDispenser_BIS_follow_description;
+	};
+	class BIS_churchDefend
+	{
+		title = $STR_A3_Orange_MineDispenser_BIS_churchDefend_title;
+		description = $STR_A3_Orange_MineDispenser_BIS_churchDefend_description;
+	};
+	class BIS_major
+	{
+		title = $STR_A3_Orange_MineDispenser_BIS_major_title;
+		description[] = {
+			"%1%2",
+			OPTIONAL_TASK,
+			$STR_A3_Orange_MineDispenser_BIS_major_description
+		};
+	};
+	class BIS_mines
+	{
+		title = $STR_A3_Orange_MineDispenser_BIS_mines_title;
+		description[] = {
+			"%1%2",
+			OPTIONAL_TASK,
+			$STR_A3_Orange_MineDispenser_BIS_mines_description
+		};
+	};
+};
+class CfgTaskTypes
+{
+	class Major
+	{
+		displayName = $STR_major;
+		icon = "\a3\Ui_f\data\GUI\Cfg\Ranks\major_gs.paa";
+	};
+};

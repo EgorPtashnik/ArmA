@@ -1,0 +1,767 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, playLaunchAnims">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-175.000000,-250.000000,-75.000000,-200.000000,0.000000,"Start"};
+item1[] = {"_",2,250,-325.000000,975.000000,-225.000000,1025.000000,0.000000,""};
+item2[] = {"_crewAidF__Acts",2,250,-250.000000,100.000000,0.000000,150.000000,0.000000,"_crewAidF" \n """Acts_JetsCrewaidFCrouch_loop_m"""};
+item3[] = {"_crewAidL__Acts",2,250,-250.000000,400.000000,0.000000,450.000000,0.000000,"_crewAidL" \n """Acts_JetsCrewaidLCrouchThumbup_loop_m"""};
+item4[] = {"___6",4,218,-175.000000,475.000000,-75.000000,525.000000,0.000000,"> 6"};
+item5[] = {"_crewAidR__Acts",2,250,-250.000000,550.000000,0.000000,600.000000,0.000000,"_crewAidR" \n """Acts_JetsCrewaidRCrouchThumbup_loop_m"""};
+item6[] = {"___8",4,218,-175.000000,625.000000,-75.000000,675.000000,0.000000,"> 8"};
+item7[] = {"_crewAidF__Acts_1",2,250,-250.000000,700.000000,0.000000,750.000000,0.000000,"_crewAidF" \n """Acts_JetsCrewaidFCrouchThumbup_loop_m"""};
+item8[] = {"___10",4,218,-175.000000,775.000000,-75.000000,825.000000,0.000000,"> 10"};
+item9[] = {"_shooter__Acts_J",2,250,-250.000000,850.000000,0.000000,900.000000,0.000000,"_shooter" \n """Acts_JetsShooterShootingReady_pointing_m"""};
+item10[] = {"Launched",4,218,-175.000000,975.000000,-75.000000,1025.000000,0.000000,"Launched"};
+item11[] = {"___1",4,218,-175.000000,175.000000,-75.000000,225.000000,0.000000,"> 1"};
+item12[] = {"_shooter__Acts_J_1",2,250,-250.000000,250.000000,0.000000,300.000000,0.000000,"_shooter" \n """Acts_JetsShooterShootingReady_loop_m"""};
+item13[] = {"___4",4,218,-175.000000,325.000000,-75.000000,375.000000,0.000000,"> 4"};
+item14[] = {"",7,210,-829.000000,421.000000,-821.000000,429.000000,0.000000,""};
+item15[] = {"",7,210,-829.000000,271.000000,-821.000000,279.000000,0.000000,""};
+item16[] = {"cancelled",4,218,-875.000000,100.000000,-775.000000,150.000000,0.000000,"cancelled"};
+item17[] = {"",7,210,-829.000000,571.000000,-821.000000,579.000000,0.000000,""};
+item18[] = {"",7,210,-829.000000,721.000000,-821.000000,729.000000,0.000000,""};
+item19[] = {"",7,210,-829.000000,871.000000,-821.000000,879.000000,0.000000,""};
+item20[] = {"Reset_animations",2,250,-1000.000000,275.000000,-900.000000,325.000000,0.000000,"Reset" \n "animations"};
+item21[] = {"block_user_action",2,250,-1000.000000,100.000000,-900.000000,150.000000,0.000000,"block user action" \n "until anims are " \n "re-initialized"};
+item22[] = {"avoid_out_and_in",4,218,-1000.000000,175.000000,-900.000000,225.000000,0.000000,"avoid" \n "out and in" \n "transitions"};
+item23[] = {"__1",4,218,-175.000000,-150.000000,-75.000000,-100.000000,0.000000,""};
+item24[] = {"_",4,218,-450.000000,975.000000,-350.000000,1025.000000,0.000000,""};
+item25[] = {"__1",2,250,-575.000000,975.000000,-475.000000,1025.000000,0.000000,""};
+item26[] = {"__2",2,250,-175.000000,-50.000000,-75.000000,0.000000,0.000000,""};
+item27[] = {"__1",4,218,-175.000000,25.000000,-75.000000,75.000000,0.000000,""};
+item28[] = {"",7,210,-954.000000,383.500000,-946.000000,391.500000,0.000000,""};
+item29[] = {"",7,210,-1079.000000,383.500000,-1071.000000,391.500000,0.000000,""};
+item30[] = {"",7,210,-529.000000,121.000000,-521.000000,129.000000,0.000000,""};
+item31[] = {"",7,210,-529.000000,271.000000,-521.000000,279.000000,0.000000,""};
+item32[] = {"__1",4,218,-1000.000000,450.000000,-900.000000,500.000000,0.000000,""};
+item33[] = {"",7,210,-954.000000,996.000000,-946.000000,1004.000000,0.000000,""};
+item34[] = {"_",4,218,-575.000000,1075.000000,-475.000000,1125.000000,0.000000,""};
+item35[] = {"__3",1,250,-425.000000,1075.000000,-325.000000,1125.000000,0.000000,""};
+item36[] = {"_",4,218,-450.000000,-250.000000,-350.000000,-200.000000,0.000000,""};
+item37[] = {"TERMINATE",1,250,-450.000000,-150.000000,-350.000000,-100.000000,0.000000,"TERMINATE"};
+item38[] = {"",7,210,-1079.000000,1146.000000,-1071.000000,1154.000000,0.000000,""};
+item39[] = {"",7,210,71.000000,1146.000000,79.000000,1154.000000,0.000000,""};
+item40[] = {"",7,210,71.000000,46.000000,79.000000,54.000000,0.000000,""};
+item41[] = {"",7,210,-529.000000,421.000000,-521.000000,429.000000,0.000000,""};
+item42[] = {"",7,210,-529.000000,571.000000,-521.000000,579.000000,0.000000,""};
+item43[] = {"",7,210,-529.000000,721.000000,-521.000000,729.000000,0.000000,""};
+item44[] = {"",7,210,-529.000000,871.000000,-521.000000,879.000000,0.000000,""};
+item45[] = {"_",4,4314,-575.000000,900.000000,-475.000000,950.000000,8.000000,""};
+item46[] = {"",7,210,-529.000000,-29.000000,-521.000000,-21.000000,0.000000,""};
+link0[] = {0,23};
+link1[] = {0,36};
+link2[] = {1,24};
+link3[] = {2,11};
+link4[] = {2,30};
+link5[] = {3,4};
+link6[] = {3,41};
+link7[] = {4,5};
+link8[] = {5,6};
+link9[] = {5,42};
+link10[] = {6,7};
+link11[] = {7,8};
+link12[] = {7,43};
+link13[] = {8,9};
+link14[] = {9,10};
+link15[] = {9,44};
+link16[] = {10,1};
+link17[] = {11,12};
+link18[] = {12,13};
+link19[] = {12,31};
+link20[] = {13,3};
+link21[] = {14,15};
+link22[] = {15,16};
+link23[] = {16,21};
+link24[] = {17,14};
+link25[] = {18,17};
+link26[] = {19,18};
+link27[] = {20,28};
+link28[] = {21,22};
+link29[] = {22,20};
+link30[] = {23,26};
+link31[] = {24,25};
+link32[] = {25,34};
+link33[] = {26,27};
+link34[] = {26,46};
+link35[] = {27,2};
+link36[] = {28,29};
+link37[] = {28,32};
+link38[] = {29,38};
+link39[] = {30,16};
+link40[] = {30,31};
+link41[] = {31,15};
+link42[] = {31,41};
+link43[] = {32,33};
+link44[] = {33,25};
+link45[] = {34,35};
+link46[] = {36,37};
+link47[] = {38,39};
+link48[] = {39,40};
+link49[] = {40,27};
+link50[] = {41,14};
+link51[] = {41,42};
+link52[] = {42,17};
+link53[] = {42,43};
+link54[] = {43,18};
+link55[] = {43,44};
+link56[] = {44,19};
+link57[] = {44,45};
+link58[] = {45,25};
+link59[] = {46,30};
+globals[] = {0.000000,0,0,0,0,640,480,1,289,6316128,1,-1215.038818,200.815063,1237.608765,-281.341309,824,884,1};
+window[] = {2,-1,-1,-1,-1,916,156,1056,156,3,842};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "playLaunchAnims";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"params [""_vehicle""];" \n
+                         "_canceling = nil;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"driver _vehicle == objnull" \n
+                                         "||" \n
+                                         "!(alive _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_vehicle distance (missionNamespace getvariable [""n_shooter"",objnull]) < 50 //" \n
+                                         "&&" \n
+                                         "!(lxrf_carrier getvariable [""InUse"",false])"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"_timer = time + 10;" \n
+                         "" \n
+                         "" \n
+                         "(driver _vehicle) setVariable [""carrierCatapultState"",-1,true];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_crewAidF__Acts">*/
+                class _crewAidF__Acts
+                {
+                        name = "_crewAidF__Acts";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"//[_crewAidF,""Acts_JetsCrewaidFCrouch_loop""] remoteexec [""playmovenow"",0];" \n
+                         "" \n
+                         "_canceling = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 45;
+                                        priority = 8.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//driver _vehicle isEqualto objnull" \n
+                                         "//||" \n
+                                         "_vehicle distance (missionNamespace getvariable [""n_shooter"",objnull]) > 50" \n
+                                         "||" \n
+                                         "!(alive _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cancelled">*/
+                                class cancelled
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="block_user_action";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] == -1" \n
+                                         "&&" \n
+                                         "!(isnil ""_canceling"")" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___1">*/
+                                class ___1
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="_shooter__Acts_J_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_crewAidL__Acts">*/
+                class _crewAidL__Acts
+                {
+                        name = "_crewAidL__Acts";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"[_crewAidL,""Acts_JetsCrewaidLCrouchThumbup_loop""] remoteexec [""playmovenow"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 45;
+                                        priority = 8.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//driver _vehicle isEqualto objnull" \n
+                                         "//||" \n
+                                         "_vehicle distance (missionNamespace getvariable [""n_shooter"",objnull]) > 50" \n
+                                         "||" \n
+                                         "!(alive _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cancelled">*/
+                                class cancelled
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="block_user_action";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] == -1" \n
+                                         "&&" \n
+                                         "!(isnil ""_canceling"")" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___6">*/
+                                class ___6
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="_crewAidR__Acts";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] > 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_crewAidR__Acts">*/
+                class _crewAidR__Acts
+                {
+                        name = "_crewAidR__Acts";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"[_crewAidR,""Acts_JetsCrewaidRCrouchThumbup_loop""] remoteexec [""playmovenow"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 45;
+                                        priority = 8.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//driver _vehicle isEqualto objnull" \n
+                                         "//||" \n
+                                         "_vehicle distance (missionNamespace getvariable [""n_shooter"",objnull]) > 50" \n
+                                         "||" \n
+                                         "!(alive _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cancelled">*/
+                                class cancelled
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="block_user_action";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] == -1" \n
+                                         "&&" \n
+                                         "!(isnil ""_canceling"")" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___8">*/
+                                class ___8
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="_crewAidF__Acts_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] > 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_crewAidF__Acts_1">*/
+                class _crewAidF__Acts_1
+                {
+                        name = "_crewAidF__Acts_1";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"[_crewAidF,""Acts_JetsCrewaidFCrouchThumbup_loop""] remoteexec [""playmovenow"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 45;
+                                        priority = 8.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//driver _vehicle isEqualto objnull" \n
+                                         "//||" \n
+                                         "_vehicle distance (missionNamespace getvariable [""n_shooter"",objnull]) > 50" \n
+                                         "||" \n
+                                         "!(alive _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cancelled">*/
+                                class cancelled
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="block_user_action";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] == -1" \n
+                                         "&&" \n
+                                         "!(isnil ""_canceling"")" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___10">*/
+                                class ___10
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="_shooter__Acts_J";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] > 6"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_shooter__Acts_J">*/
+                class _shooter__Acts_J
+                {
+                        name = "_shooter__Acts_J";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"[_shooter,""Acts_JetsShooterShootingReady_pointing""] remoteexec [""playmovenow"",0];" \n
+                         "[_shooter,""Acts_JetsShooterShootingLaunch_loop""] remoteexec [""playmove"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 45;
+                                        priority = 8.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//driver _vehicle isEqualto objnull" \n
+                                         "//||" \n
+                                         "_vehicle distance (missionNamespace getvariable [""n_shooter"",objnull]) > 50" \n
+                                         "||" \n
+                                         "!(alive _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cancelled">*/
+                                class cancelled
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="block_user_action";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] == -1" \n
+                                         "&&" \n
+                                         "!(isnil ""_canceling"")" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Launched">*/
+                                class Launched
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] == 25" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_shooter__Acts_J_1">*/
+                class _shooter__Acts_J_1
+                {
+                        name = "_shooter__Acts_J_1";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"[_shooter,""Acts_JetsShooterShootingReady_loop""] remoteexec [""playmove"",0];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 45;
+                                        priority = 8.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//driver _vehicle isEqualto objnull" \n
+                                         "//||" \n
+                                         "_vehicle distance (missionNamespace getvariable [""n_shooter"",objnull]) > 50" \n
+                                         "||" \n
+                                         "!(alive _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cancelled">*/
+                                class cancelled
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="block_user_action";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] == -1" \n
+                                         "&&" \n
+                                         "!(isnil ""_canceling"")" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___4">*/
+                                class ___4
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="_crewAidL__Acts";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] > 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Reset_animations">*/
+                class Reset_animations
+                {
+                        name = "Reset_animations";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/"if ([_shooter,""acts_jetsshootershootingready_loop"",false] call bis_fnc_carrier01CrewInAnim) then" \n
+                         "{" \n
+                         "	[_shooter,""Acts_JetsShooterIdle2""] remoteexec [""playmovenow"",0];" \n
+                         "};" \n
+                         "" \n
+                         "if ([_shooter,[""Acts_JetsShooterShootingReady_pointing"",""Acts_JetsShooterShootingLaunch_loop""],false] call bis_fnc_carrier01CrewInAnim) then" \n
+                         "{" \n
+                         "	[_shooter,""Acts_JetsShooterIdle2_actions""] remoteexec [""playaction"",0];" \n
+                         "	[_shooter,""Acts_JetsShooterIdle2""] remoteexec [""playmovenow"",0];" \n
+                         "};" \n
+                         "" \n
+                         "if ([_crewAidF,""Acts_JetsCrewaidFCrouchThumbup_loop"",false] call bis_fnc_carrier01CrewInAnim) then" \n
+                         "{" \n
+                         "	[_crewAidF,""Acts_JetsCrewaidFCrouch_loop""] remoteexec [""playmove"",0];" \n
+                         "};" \n
+                         "" \n
+                         "[_crewAidL,""Acts_JetsCrewaidLCrouch_loop""] remoteexec [""playmovenow"",0];" \n
+                         "[_crewAidR,""Acts_JetsCrewaidRCrouch_loop""] remoteexec [""playmovenow"",0];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="_crewAidF__Acts";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] > 0" \n
+                                         "//&&" \n
+                                         "//_vehicle distance lxRF_Catapult <= 12"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 32;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "block_user_action">*/
+                class block_user_action
+                {
+                        name = "block_user_action";
+                        itemno = 21;
+                        init = /*%FSM<STATEINIT""">*/"_pilot setVariable ['bis_canLaunch',false];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "avoid_out_and_in">*/
+                                class avoid_out_and_in
+                                {
+                                        itemno = 22;
+                                        priority = 0.000000;
+                                        to="Reset_animations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!([_shooter,_shooterTransitions,false] call bis_fnc_carrier01CrewInAnim) &&" \n
+                                         "!([_crewaidF,_crewaidFTransitions,false] call bis_fnc_carrier01CrewInAnim) &&" \n
+                                         "!([_crewaidL,_crewaidLTransitions,false] call bis_fnc_carrier01CrewInAnim) &&" \n
+                                         "!([_crewaidR,_crewaidRTransitions,false] call bis_fnc_carrier01CrewInAnim)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 25;
+                        init = /*%FSM<STATEINIT""">*/"fn_resetUSSCrew = " \n
+                         "{" \n
+                         "	params [""_shooter"",""_crewAidF"",""_crewAidL"",""_crewAidR""];" \n
+                         "	_shooter playmove ""Acts_JetsShooterIdle"";" \n
+                         "	_crewAidF playmove ""Acts_JetsCrewaidF_idle"";" \n
+                         "	_crewAidL playmove ""Acts_JetsCrewaidL_idle"";" \n
+                         "	_crewAidR playmove ""Acts_JetsCrewaidR_idle"";" \n
+                         "};" \n
+                         "_vehicle allowDamage true;" \n
+                         "[_shooter,_crewAidF,_crewAidL,_crewAidR] remoteexec [""fn_resetUSSCrew"",0];" \n
+                         "_timer2 = time + 5;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 34;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer2" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/"lxrf_carrier setvariable [""InUse"",true,true];" \n
+                         "" \n
+                         "_pilot = driver _vehicle;" \n
+                         "" \n
+                         "_pilot setvariable [""Catapult"",true,true];" \n
+                         "" \n
+                         "_shooter = missionnamespace getvariable [""N_Shooter"",objnull];" \n
+                         "_crewAidF = missionnamespace getvariable [""N_AID_1"",objnull];" \n
+                         "_crewAidL = missionnamespace getvariable [""N_AID_2"",objnull];" \n
+                         "_crewAidR = missionnamespace getvariable [""N_AID_3"",objnull];" \n
+                         "" \n
+                         "0 = [_crewAidR,_crewAidL,_crewAidF,_shooter] spawn " \n
+                         "{" \n
+                         "	params [""_crewAidR"",""_crewAidL"",""_crewAidF"",""_shooter""];" \n
+                         "	[_crewAidL,""Acts_JetsCrewaidLCrouch_loop""] remoteexec [""playMove"",0];" \n
+                         "	[_crewAidL,""Acts_JetsCrewaidLCrouch_loop""] remoteexec [""playMoveNow"",0];" \n
+                         "" \n
+                         "	sleep 0.5;" \n
+                         "	[_crewAidR,""Acts_JetsCrewaidRCrouch_loop""] remoteexec [""playMove"",0];" \n
+                         "	[_crewAidR,""Acts_JetsCrewaidRCrouch_loop""] remoteexec [""playMoveNow"",0];" \n
+                         "	sleep 0.5;	" \n
+                         "	[_crewAidF,""Acts_JetsCrewaidF_runB""] remoteexec [""playMoveNow"",0];" \n
+                         "" \n
+                         "	[_shooter,""Acts_JetsShooterIdle""] remoteexec [""playmove"",0];" \n
+                         "	[_shooter,""Acts_JetsShooterIdleMoveaway_loop""] remoteexec [""playmovenow"",0];" \n
+                         "	sleep 4.7;" \n
+                         "	[_shooter,""Acts_JetsShooterIdleMoveaway_out""] remoteexec [""playmove"",0];" \n
+                         "};" \n
+                         "" \n
+                         "private _shooterTransitions =" \n
+                         "[" \n
+                         "	""Acts_JetsShooterShootingLaunch_in""," \n
+                         "	""Acts_JetsShooterShootingLaunch_out""," \n
+                         "	""Acts_JetsShooterShootingReady_in""" \n
+                         "];" \n
+                         "" \n
+                         "private _crewaidFTransitions =" \n
+                         "[" \n
+                         "	""Acts_JetsCrewaidFCrouch_in""," \n
+                         "	""Acts_JetsCrewaidFCrouchThumbup_in""," \n
+                         "	""Acts_JetsCrewaidFCrouchThumbup_out""," \n
+                         "	""Acts_JetsCrewaidFCrouch_out""" \n
+                         "];" \n
+                         "" \n
+                         "private _crewaidLTransitions =" \n
+                         "[" \n
+                         "	""Acts_JetsCrewaidLCrouch_in""," \n
+                         "	""Acts_JetsCrewaidLCrouchThumbup_in""," \n
+                         "	""Acts_JetsCrewaidLCrouchThumbup_out""," \n
+                         "	""Acts_JetsCrewaidLCrouch_out""" \n
+                         "];" \n
+                         "" \n
+                         "private _crewaidRTransitions =" \n
+                         "[" \n
+                         "	""Acts_JetsCrewaidRCrouch_in""," \n
+                         "	""Acts_JetsCrewaidRCrouchThumbup_in""," \n
+                         "	""Acts_JetsCrewaidRCrouchThumbup_out""," \n
+                         "	""Acts_JetsCrewaidRCrouch_out""" \n
+                         "];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 45;
+                                        priority = 8.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//driver _vehicle isEqualto objnull" \n
+                                         "//||" \n
+                                         "_vehicle distance (missionNamespace getvariable [""n_shooter"",objnull]) > 50" \n
+                                         "||" \n
+                                         "!(alive _vehicle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cancelled">*/
+                                class cancelled
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="block_user_action";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] == -1" \n
+                                         "&&" \n
+                                         "!(isnil ""_canceling"")" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="_crewAidF__Acts";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_pilot getVariable [""carrierCatapultState"",-1] > 0" \n
+                                         "//&&" \n
+                                         "//_vehicle distance lxRF_Catapult <= 12"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 35;
+                        init = /*%FSM<STATEINIT""">*/"lxrf_carrier setvariable [""InUse"",false,true];" \n
+                         "[_shooter,_crewAidL,_crewAidF,_crewAidR] remoteexec [""fn_resNav"",2];" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "__3",
+                "TERMINATE",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,274 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start_",0,250,-1375.000000,-1650.000000,-1275.000000,-1600.000000,0.000000,"Start" \n ""};
+item1[] = {"group__spawned",4,218,-1375.000000,-1450.000000,-1275.000000,-1400.000000,0.000000,"group " \n "spawned"};
+item2[] = {"create_transport",2,250,-1525.000000,-1375.000000,-1425.000000,-1325.000000,0.000000,"create transport " \n "task"};
+item3[] = {"players_away",4,218,-1375.000000,-1300.000000,-1275.000000,-1250.000000,0.000000,"players" \n "away"};
+item4[] = {"end",1,4346,-1375.000000,-1075.000000,-1275.000000,-1025.000000,0.000000,"end"};
+item5[] = {"___isServer_",4,218,-1500.000000,-1650.000000,-1400.000000,-1600.000000,10.000000,"!" \n "isServer" \n ""};
+item6[] = {"end_1",1,250,-1625.000000,-1650.000000,-1525.000000,-1600.000000,0.000000,"end"};
+item7[] = {"team__transporte",4,218,-1375.000000,-1375.000000,-1275.000000,-1325.000000,0.000000,"team " \n "transported"};
+item8[] = {"_",2,250,-1525.000000,-1300.000000,-1425.000000,-1250.000000,0.000000,""};
+item9[] = {"set_timer",2,250,-1375.000000,-1225.000000,-1275.000000,-1175.000000,0.000000,"set timer"};
+item10[] = {"time_is__UP",4,218,-1375.000000,-1150.000000,-1275.000000,-1100.000000,0.000000,"time is " \n "UP"};
+item11[] = {"_",4,218,-1375.000000,-1575.000000,-1275.000000,-1525.000000,0.000000,""};
+item12[] = {"select_pickup_Point",2,250,-1525.000000,-1525.000000,-1425.000000,-1475.000000,0.000000,"select pickup" \n "Point" \n ""};
+item13[] = {"",7,210,-1566.500000,-1354.000000,-1558.500000,-1346.000000,0.000000,""};
+item14[] = {"",7,210,-1566.500000,-1279.000000,-1558.500000,-1271.000000,0.000000,""};
+item15[] = {"all_dead",4,218,-1675.000000,-1425.000000,-1575.000000,-1375.000000,0.000000,"all dead"};
+item16[] = {"",7,210,-1629.000000,-1279.000000,-1621.000000,-1271.000000,0.000000,""};
+item17[] = {"AA_still_active",1,250,-1675.000000,-1500.000000,-1575.000000,-1450.000000,0.000000,"AA" \n "still active" \n ""};
+link0[] = {0,5};
+link1[] = {0,11};
+link2[] = {1,2};
+link3[] = {2,7};
+link4[] = {2,13};
+link5[] = {3,9};
+link6[] = {5,6};
+link7[] = {7,8};
+link8[] = {8,3};
+link9[] = {8,14};
+link10[] = {9,10};
+link11[] = {10,4};
+link12[] = {11,12};
+link13[] = {12,1};
+link14[] = {13,14};
+link15[] = {14,16};
+link16[] = {15,17};
+link17[] = {16,15};
+globals[] = {0.000000,0,0,0,0,640,480,1,459,6316128,1,-1907.265991,-1196.723145,-948.650452,-1731.133057,642,707,1};
+window[] = {0,-1,-1,-1,-1,1061,182,1576,182,1,660};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "Start_">*/
+                class Start_
+                {
+                        name = "Start_";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_aalZ_Pos = _this select 0;" \n
+                         "_aaLogic = _this select 1;" \n
+                         "" \n
+                         "_logicCenter = createCenter sideLogic;" \n
+                         "_logicGroup = createGroup _logicCenter;" \n
+                         "_LZLogicObject = _logicGroup createUnit [""Logic"", _aalZ_Pos, [], 0, ""NONE""];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "___isServer_">*/
+                                class ___isServer_
+                                {
+                                        itemno = 5;
+                                        priority = 10.000000;
+                                        to="end_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="select_pickup_Point";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_RegroupPoints findif {_x getvariable [""Transport"",grpNull] isEqualTo grpNull} != -1 "/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "create_transport">*/
+                class create_transport
+                {
+                        name = "create_transport";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"[nil,_LZLogicObject,""GROUP"",_groupSpecOps] spawn fn_createTransportTask;" \n
+                         "" \n
+                         "[""105_GHOST_AA""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "all_dead">*/
+                                class all_dead
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="AA_still_active";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((units _groupSpecOps)  select {alive _x}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "team__transporte">*/
+                                class team__transporte
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_groupSpecOps getvariable [""TransportDone"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "end">*/
+                class end
+                {
+                        name = "end";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_aaLogic setvariable [""AA_Disabled"",true,true];" \n
+                         "//systemchat str format [""%1 DISABLED"",_aaLogic];" \n
+                         "" \n
+                         "[""120_GHOST_AA""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "end_1">*/
+                class end_1
+                {
+                        name = "end_1";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"missionnamespace setvariable [""aa_gtask"",""COMPLETED"",true];" \n
+                         "[""110_GHOST_AA""] remoteexec [""BIS_fnc_missionConversations"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "all_dead">*/
+                                class all_dead
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="AA_still_active";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((units _groupSpecOps)  select {alive _x}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "players_away">*/
+                                class players_away
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="set_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance (leader _groupSpecOps) < 500}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "set_timer">*/
+                class set_timer
+                {
+                        name = "set_timer";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"_t = time + 300;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "time_is__UP">*/
+                                class time_is__UP
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="end";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "select_pickup_Point">*/
+                class select_pickup_Point
+                {
+                        name = "select_pickup_Point";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"_pupId = lxRF_RegroupPoints findif {_x getvariable [""Transport"",grpNull] isEqualTo grpNull};" \n
+                         "_pup = lxRF_RegroupPoints select _pupId;" \n
+                         "" \n
+                         "private _groupSpecOps = createGroup lxRF_FriendlySide;" \n
+                         "" \n
+                         "for ""_i"" from 0 to 9 do" \n
+                         "{" \n
+                         "   _soldier = _groupSpecOps createUnit [selectrandom lxRF_SpecOpsUnits,_pup, [], 0, ""FORM""];" \n
+                         "   _soldier spawn fn_setUpSoldier;" \n
+                         "	_soldier setskill 1;" \n
+                         "};" \n
+                         "_groupSpecOps setGroupIdGlobal [format [""%1 %2"",localize ""STR_LXRF_M_AC_Ghost_Default"",(selectrandom [2,3,4,5,6])]];" \n
+                         "_groupSpecOps setVariable [""DropPosInfo"",_LZLogicObject,true];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "group__spawned">*/
+                                class group__spawned
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="create_transport";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (units _groupSpecOps) > 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "AA_still_active">*/
+                class AA_still_active
+                {
+                        name = "AA_still_active";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"_aaLogic setvariable [""SpecOpSent"",false];" \n
+                         "missionnamespace setvariable [""aa_gtask"",""FAILED"",true];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start_";
+        finalStates[] =
+        {
+                "end",
+                "end_1",
+                "AA_still_active",
+        };
+};
+/*%FSM</COMPILE>*/

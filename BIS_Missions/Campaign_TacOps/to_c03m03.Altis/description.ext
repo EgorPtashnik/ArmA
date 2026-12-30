@@ -1,0 +1,40 @@
+dev = "Will";
+author = $STR_A3_Bohemia_Interactive;
+briefingName = $STR_A3_TO_C03m03_missionName;
+onLoadName = $STR_A3_TO_C03m03_missionName;
+onLoadMission = $STR_A3_TO_C03m03_onLoadMission;
+overviewText = "";
+overviewPicture = "A3\Missions_F_Tacops\data\img\campaign3_m3_ca.paa";
+briefing = 0;
+
+class CfgFunctions
+{
+	class A3_Missions_F_Tacops
+    {
+        tag = "BIS";
+		project = "arma3";
+
+		#include "\A3\Missions_F_Tacops\cfgFunctions.inc"
+    };
+};
+
+class CfgDebriefing
+{
+    class End1
+    {
+        title = $STR_A3_TO_C03m03_end01Title;
+        description = "";
+        //description = $STR_A3_TO_C03m03_end01Desc;
+        pictureBackground = "A3\Missions_F_Tacops\data\img\campaign3_m3_ca.paa";
+        //picture = "b_inf";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class End2
+    {
+        title = $STR_A3_TO_C03m03_end01Title;
+        description = "";
+        //description = $STR_A3_TO_C03m03_end02Desc;
+        pictureBackground = "A3\Missions_F_Tacops\data\img\campaign3_m3_ca.paa";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+};

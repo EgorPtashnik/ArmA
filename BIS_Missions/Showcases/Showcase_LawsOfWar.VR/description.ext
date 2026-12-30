@@ -1,0 +1,139 @@
+dev 				= "Joris";
+author				= $STR_A3_Bohemia_Interactive;
+briefingName 		= $STR_A3_Orange_Showcase_LawsOfWar_briefingName;
+onLoadName 			= $STR_A3_Orange_Showcase_LawsOfWar_briefingName;
+onLoadMission 		= $STR_A3_Orange_Showcase_LawsOfWar_overviewText;
+overviewText 		= $STR_A3_Orange_Showcase_LawsOfWar_overviewText;
+overviewPicture 	= "\a3\Missions_F_Orange\data\img\Showcase_LawsOfWar_overview_CA.paa";
+doneKeys[]			= {"BIS_Showcase_LawsOfWar.VR_done"};
+
+briefing = 0;
+
+class CfgDebriefing
+{
+	class End1 
+	{
+        title = $STR_A3_Orange_Showcase_LawsOfWar_CfgDebriefing_End1_title;
+        description = $STR_A3_Orange_Showcase_LawsOfWar_CfgDebriefing_End1_description;
+		picture = ""; //TODO?
+	};
+};
+
+class CfgIdentities
+{
+	//Player (AAF recruit)
+	class Orange_Player 
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Player_name;
+		face = "GreekHead_A3_06";
+		glasses = "None";
+		speaker = "Male02GRE";
+		pitch = 1;
+	};
+
+	//Main IDAP instructor
+	class Orange_Instructor
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Instructor_name;
+		face = "WhiteHead_19";
+		glasses = "None";
+		speaker = "Male03ENGB";
+		pitch = 1;
+	};
+	
+	//VR station AAF recruits
+	class Orange_Recruit1 
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Recruit1_name;
+		face = "GreekHead_A3_05";
+		glasses = "G_Goggles_VR";
+		speaker = "Male01GRE";
+		pitch = 1;
+	};
+	class Orange_Recruit2: Orange_Recruit1 
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Recruit2_name;
+		face = "GreekHead_A3_01";
+		speaker = "Male05GRE";
+		pitch = 1;
+	};
+	class Orange_Recruit3: Orange_Recruit1 
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Recruit3_name;
+		face = "GreekHead_A3_02";
+		speaker = "Male04GRE";
+		pitch = 1;
+	};
+	
+	//AAF attendees
+	class Orange_Attendee1 //Officer
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Attendee1_name;
+		face = "GreekHead_A3_02";
+		glasses = "None";
+		speaker = "Male06GRE";
+		pitch = 1;
+	};
+	class Orange_Attendee2: Orange_Attendee1 
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Attendee2_name;
+		face = "GreekHead_A3_09";
+		speaker = "Male02GRE";
+		pitch = 1;
+	};
+	class Orange_Attendee3: Orange_Attendee1 
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Attendee3_name;
+		face = "GreekHead_A3_08";
+		speaker = "Male01GRE";
+		pitch = 1;
+	};
+	
+	//VR sim IDAP instructor
+	class Orange_Guide
+	{
+		name = $STR_A3_Orange_Showcase_LawsOfWar_CfgIdentities_Guide_name;
+		face = "AsianHead_A3_01";
+		glasses = "None";
+		speaker = "Male03ENG";
+		pitch = 1;
+	};
+};
+
+class CfgCommunicationMenu
+{
+	class Attack;
+	class Infantry: Attack
+	{
+		text = $STR_A3_Orange_Showcase_LawsOfWar_CfgCommunicationMenu_Infantry_text;
+		expression = "execVM 'sim3_infantry.sqf'";
+		icon = "\a3\ui_f\data\map\markers\nato\n_inf.paa";
+		removeAfterExpressionCall = 1;
+	};
+};
+
+class CfgSFX
+{
+	class AmbientTent_SFX_1
+	{
+		sound0[] = {"@a3\Sounds_F_Orange\MissionSFX\Showcase_Tent_Interior_Loop_01.wss", db+10, 1.0, 30, 1, 0, 0, 0};
+		sounds[] = {sound0};
+		empty[] = {"", 0, 0, 0, 0, 0, 0, 0};
+	};
+	class AmbientTent_SFX_2: AmbientTent_SFX_1 
+	{
+		sound0[] = {"@a3\Sounds_F_Orange\MissionSFX\Showcase_Tent_Interior_Loop_02.wss", db-15, 1.0, 30, 1, 0, 0, 0};
+	};
+};
+
+class CfgVehicles
+{
+	#define SOUND_OBJECT(CLASS)\
+		class Sound_##CLASS\
+		{\
+			sound = CLASS;\
+		};
+		
+	SOUND_OBJECT(AmbientTent_SFX_1)
+	SOUND_OBJECT(AmbientTent_SFX_2)
+};		

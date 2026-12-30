@@ -1,0 +1,41 @@
+dev = "Warka";
+author = $STR_A3_Bohemia_Interactive;
+briefingName = $STR_A3_Showcase_Helicopters_Mission_Name;
+onLoadName = $STR_A3_Showcase_Helicopters_Mission_Name;
+loadScreen = "\A3\Missions_F\data\img\Showcase_Helicopters_overview_CA.paa";
+onLoadMission = $STR_A3_Showcase_Helicopters_Showcase_Summary_text;
+
+overviewText = $STR_A3_showcase_helicopters_showcase_summary_text;
+overviewPicture = "\a3\missions_f\data\img\Showcase_Helicopters_overview_CA.paa";
+
+doneKeys[] = {"BIS_Showcase_Helicopters.Stratis_done"};
+
+briefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+debriefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+
+class CfgDebriefing
+{
+	class Showcase_Vehicles_1
+	{
+        	title = "$STR_A3_Mission_Completed_title";
+        	subtitle = "";
+        	description = "$STR_A3_Showcase_Helicopters_Debriefing_End1";
+       		picture = "b_air";
+		pictureColor[] = {0.5,0.0,0.0,1};
+	};
+	class Showcase_Helicopters_1: Showcase_Vehicles_1
+	{
+        	title = "$STR_A3_Mission_Failed_title";
+        	description = "$STR_A3_Mission_Failed_Orders_Disobeyed";
+	};
+	class Showcase_Helicopters_2: Showcase_Vehicles_1
+	{
+        	title = "$STR_A3_Mission_Failed_title";
+        	description = "$STR_A3_Showcase_Helicopters_Debriefing_End4";
+	};
+	class Showcase_Helicopters_3: Showcase_Vehicles_1
+	{
+        	title = "$STR_A3_Mission_Failed_title";
+        	description = "$STR_A3_Mission_Failed_Friendly_Fire";
+	};
+};

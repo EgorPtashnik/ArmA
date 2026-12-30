@@ -1,0 +1,1 @@
+["22_Inf_FoundAmmo"] spawn BIS_fnc_missionConversations;

@@ -1,0 +1,627 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, TransTask_Manager">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"_",0,250,-950.000000,-1550.000000,-850.000000,-1500.000000,0.000000,""};
+item1[] = {"TIMER",4,218,-1450.000000,-1375.000000,-1350.000000,-1325.000000,0.000000,"TIMER"};
+item2[] = {"DAY_ENDS",4,218,-825.000000,-1375.000000,-725.000000,-1325.000000,0.000000,"DAY" \n "ENDS"};
+item3[] = {"set_timer__AGAIN",2,4346,-1450.000000,-1275.000000,-1350.000000,-1225.000000,0.000000,"set timer " \n "AGAIN"};
+item4[] = {"players_close",4,218,-1325.000000,-1375.000000,-1225.000000,-1325.000000,0.000000,"players" \n "close"};
+item5[] = {"player_close_all",4,218,-1200.000000,-1375.000000,-1100.000000,-1325.000000,0.000000,"player close" \n "all dead"};
+item6[] = {"all_dead__virtually",4,218,-1075.000000,-1375.000000,-975.000000,-1325.000000,0.000000,"all dead" \n "(virtually dead)"};
+item7[] = {"isPlayer",4,218,-950.000000,-1375.000000,-850.000000,-1325.000000,0.000000,"isPlayer"};
+item8[] = {"CANCEL_TASK",1,250,-1200.000000,-1275.000000,-1100.000000,-1225.000000,0.000000,"CANCEL" \n "TASK"};
+item9[] = {"FAIL_TASK",1,250,-1075.000000,-1275.000000,-975.000000,-1225.000000,0.000000,"FAIL" \n "TASK"};
+item10[] = {"EMPTY",2,250,-1325.000000,-1275.000000,-1225.000000,-1225.000000,0.000000,"EMPTY"};
+item11[] = {"EMPTY_1",2,250,-950.000000,-1275.000000,-850.000000,-1225.000000,0.000000,"EMPTY"};
+item12[] = {"",7,210,-1279.000000,-1416.500000,-1271.000000,-1408.500000,0.000000,""};
+item13[] = {"",7,210,-1154.000000,-1416.500000,-1146.000000,-1408.500000,0.000000,""};
+item14[] = {"",7,210,-1029.000000,-1416.500000,-1021.000000,-1408.500000,0.000000,""};
+item15[] = {"",7,210,-904.000000,-1416.500000,-896.000061,-1408.500000,0.000000,""};
+item16[] = {"",7,210,-1404.000000,-1416.500000,-1396.000000,-1408.500000,0.000000,""};
+item17[] = {"",7,210,-1504.000000,-1254.000000,-1496.000000,-1246.000000,0.000000,""};
+item18[] = {"_",4,218,-1550.000000,-1500.000000,-1450.000000,-1450.000000,0.000000,""};
+item19[] = {"",7,210,-903.999939,-1479.000000,-896.000061,-1471.000000,0.000000,""};
+item20[] = {"ALL_DEAD",4,218,-1325.000000,-1075.000000,-1225.000000,-1025.000000,0.000000,"ALL DEAD"};
+item21[] = {"PLAYER__AWAY",4,218,-1075.000000,-1075.000000,-975.000000,-1025.000000,0.000000,"PLAYER " \n "AWAY"};
+item22[] = {"PLAYER_FOUND_VEH",4,218,-950.000000,-1075.000000,-850.000000,-1025.000000,0.000000,"PLAYER" \n "FOUND VEHICLE"};
+item23[] = {"VIP__DEAD",4,218,-1200.000000,-1075.000000,-1100.000000,-1025.000000,0.000000,"VIP " \n "DEAD"};
+item24[] = {"CANCEL",1,250,-1325.000000,-975.000000,-1225.000000,-925.000000,0.000000,"CANCEL"};
+item25[] = {"FAIL",1,250,-1200.000000,-975.000000,-1100.000000,-925.000000,0.000000,"FAIL"};
+item26[] = {"DELETE_LOGIC",1,250,-1075.000000,-975.000000,-975.000000,-925.000000,0.000000,"DELETE LOGIC"};
+item27[] = {"CANCEL_OR_COMPLE",1,250,-950.000000,-975.000000,-850.000000,-925.000000,0.000000,"CANCEL OR" \n "COMPLETED"};
+item28[] = {"__1",2,250,-1350.000000,-1500.000000,-1250.000000,-1450.000000,0.000000,""};
+item29[] = {"",7,210,-1279.000000,-1191.500000,-1271.000000,-1183.500000,0.000000,""};
+item30[] = {"",7,210,-904.000000,-1191.500000,-896.000000,-1183.500000,0.000000,""};
+item31[] = {"",7,210,-904.000000,-1116.500000,-896.000000,-1108.500000,0.000000,""};
+item32[] = {"",7,210,-1028.999878,-1116.500000,-1021.000122,-1108.500000,0.000000,""};
+item33[] = {"",7,210,-1154.000000,-1116.500000,-1146.000000,-1108.500000,0.000000,""};
+item34[] = {"",7,210,-1279.000000,-1116.500000,-1271.000000,-1108.500000,0.000000,""};
+item35[] = {"ALL_TEAM_BOARDED",4,218,-1450.000000,-1075.000000,-1350.000000,-1025.000000,0.000000,"ALL TEAM" \n "BOARDED"};
+item36[] = {"COMPLETED",1,250,-1450.000000,-975.000000,-1350.000000,-925.000000,0.000000,"COMPLETED"};
+item37[] = {"",7,210,-1404.000000,-1116.500000,-1396.000000,-1108.500000,0.000000,""};
+item38[] = {"",7,210,-779.000000,-1416.500000,-771.000000,-1408.500000,0.000000,""};
+item39[] = {"",7,210,-779.000000,-1191.500000,-771.000000,-1183.500000,0.000000,""};
+item40[] = {"",7,210,-679.000000,-1354.000000,-671.000000,-1346.000000,0.000000,""};
+item41[] = {"__2",1,250,-725.000000,-1075.000000,-625.000000,-1025.000000,0.000000,""};
+item42[] = {"",7,210,-1566.500000,-1529.000000,-1558.500000,-1521.000000,0.000000,""};
+item43[] = {"",7,210,-1566.500000,-1116.500000,-1558.500000,-1108.500000,0.000000,""};
+link0[] = {0,19};
+link1[] = {0,42};
+link2[] = {1,3};
+link3[] = {2,40};
+link4[] = {3,17};
+link5[] = {3,37};
+link6[] = {4,10};
+link7[] = {5,8};
+link8[] = {6,9};
+link9[] = {7,11};
+link10[] = {10,29};
+link11[] = {11,30};
+link12[] = {12,4};
+link13[] = {12,16};
+link14[] = {13,5};
+link15[] = {13,12};
+link16[] = {14,6};
+link17[] = {14,13};
+link18[] = {15,7};
+link19[] = {15,14};
+link20[] = {15,38};
+link21[] = {16,1};
+link22[] = {17,18};
+link23[] = {18,28};
+link24[] = {19,15};
+link25[] = {20,24};
+link26[] = {21,26};
+link27[] = {22,27};
+link28[] = {23,25};
+link29[] = {28,19};
+link30[] = {29,30};
+link31[] = {30,31};
+link32[] = {30,39};
+link33[] = {31,22};
+link34[] = {31,32};
+link35[] = {32,21};
+link36[] = {32,33};
+link37[] = {33,23};
+link38[] = {33,34};
+link39[] = {34,20};
+link40[] = {34,37};
+link41[] = {35,36};
+link42[] = {37,35};
+link43[] = {38,2};
+link44[] = {39,2};
+link45[] = {40,41};
+link46[] = {42,43};
+link47[] = {43,37};
+globals[] = {0.000000,0,0,0,0,640,480,1,462,6316128,1,-1611.686523,-642.706787,-557.064880,-1623.378296,667,734,1};
+window[] = {0,-1,-1,-1,-1,932,26,1473,26,1,685};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "TransTask_Manager";
+        class States
+        {
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_newGrp = _this select 0;" \n
+                         "_pickupPoint = _this select 1;" \n
+                         "_taskID = _this select 2;" \n
+                         "" \n
+                         "_time = time + 5;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "all_dead__virtually">*/
+                                class all_dead__virtually
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="FAIL_TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_newGrp getvariable [""Alive"",9]) <= 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "player_close_all">*/
+                                class player_close_all
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="CANCEL_TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(count ((units _newGrp) select {alive _x}) == 0 && ((call BIS_fnc_listPlayers) findif {_x distance _pickupPoint < 400}) != -1)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "players_close">*/
+                                class players_close
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="EMPTY";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _pickupPoint < 400}) != -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TIMER">*/
+                                class TIMER
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="set_timer__AGAIN";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DAY_ENDS">*/
+                                class DAY_ENDS
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"""lxRF_RTB"" call BIS_fnc_taskCompleted"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ALL_TEAM_BOARDED">*/
+                                class ALL_TEAM_BOARDED
+                                {
+                                        itemno = 35;
+                                        priority = 0.000000;
+                                        to="COMPLETED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((units _newGrp) select {vehicle _x != _x}) == count ((units _newGrp) select {alive _x})"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "isPlayer">*/
+                                class isPlayer
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="EMPTY_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(leader _newGrp) in (call BIS_fnc_listPlayers)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "set_timer__AGAIN">*/
+                class set_timer__AGAIN
+                {
+                        name = "set_timer__AGAIN";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 5;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "ALL_TEAM_BOARDED">*/
+                                class ALL_TEAM_BOARDED
+                                {
+                                        itemno = 35;
+                                        priority = 0.000000;
+                                        to="COMPLETED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((units _newGrp) select {vehicle _x != _x}) == count ((units _newGrp) select {alive _x})"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "CANCEL_TASK">*/
+                class CANCEL_TASK
+                {
+                        name = "CANCEL_TASK";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"[_taskID,""CANCELED""] call BIS_fnc_taskSetState;" \n
+                         "//[_taskID,lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FAIL_TASK">*/
+                class FAIL_TASK
+                {
+                        name = "FAIL_TASK";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"[_taskID,""FAILED""] call BIS_fnc_taskSetState;" \n
+                         "//_pickupPoint setVariable [""Transport"",grpNull,true];" \n
+                         "//[_taskID,lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "EMPTY">*/
+                class EMPTY
+                {
+                        name = "EMPTY";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "PLAYER__AWAY">*/
+                                class PLAYER__AWAY
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="DELETE_LOGIC";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(leader _newGrp) distance _pickupPoint > 500"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "VIP__DEAD">*/
+                                class VIP__DEAD
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((_newGrp getvariable [""VIP_D"",69]) == (_newGrp getVariable [""VIP_A"",0]))"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ALL_DEAD">*/
+                                class ALL_DEAD
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="CANCEL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(count ((units _newGrp) select {alive _x}) == 0)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ALL_TEAM_BOARDED">*/
+                                class ALL_TEAM_BOARDED
+                                {
+                                        itemno = 35;
+                                        priority = 0.000000;
+                                        to="COMPLETED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((units _newGrp) select {vehicle _x != _x}) == count ((units _newGrp) select {alive _x})"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DAY_ENDS">*/
+                                class DAY_ENDS
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"""lxRF_RTB"" call BIS_fnc_taskCompleted"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "PLAYER_FOUND_VEH">*/
+                                class PLAYER_FOUND_VEH
+                                {
+                                        itemno = 22;
+                                        priority = 0.000000;
+                                        to="CANCEL_OR_COMPLE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(vehicle (leader _newGrp) != leader _newGrp && isMultiplayer)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "EMPTY_1">*/
+                class EMPTY_1
+                {
+                        name = "EMPTY_1";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "PLAYER__AWAY">*/
+                                class PLAYER__AWAY
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="DELETE_LOGIC";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(leader _newGrp) distance _pickupPoint > 500"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "VIP__DEAD">*/
+                                class VIP__DEAD
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((_newGrp getvariable [""VIP_D"",69]) == (_newGrp getVariable [""VIP_A"",0]))"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ALL_DEAD">*/
+                                class ALL_DEAD
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="CANCEL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(count ((units _newGrp) select {alive _x}) == 0)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ALL_TEAM_BOARDED">*/
+                                class ALL_TEAM_BOARDED
+                                {
+                                        itemno = 35;
+                                        priority = 0.000000;
+                                        to="COMPLETED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((units _newGrp) select {vehicle _x != _x}) == count ((units _newGrp) select {alive _x})"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DAY_ENDS">*/
+                                class DAY_ENDS
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"""lxRF_RTB"" call BIS_fnc_taskCompleted"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "PLAYER_FOUND_VEH">*/
+                                class PLAYER_FOUND_VEH
+                                {
+                                        itemno = 22;
+                                        priority = 0.000000;
+                                        to="CANCEL_OR_COMPLE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(vehicle (leader _newGrp) != leader _newGrp && isMultiplayer)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "CANCEL">*/
+                class CANCEL
+                {
+                        name = "CANCEL";
+                        itemno = 24;
+                        init = /*%FSM<STATEINIT""">*/"[_taskID,""CANCELED""] call BIS_fnc_taskSetState;" \n
+                         "//[_taskID,lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "" \n
+                         "0 = [_pickupPoint] spawn  " \n
+                         "{" \n
+                         "	params [""_pickupPoint""];" \n
+                         "	sleep 20;" \n
+                         "	if !(isnull _pickupPoint) then " \n
+                         "	{" \n
+                         "		_pickupPoint setVariable [""Transport"",grpNull,true];" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FAIL">*/
+                class FAIL
+                {
+                        name = "FAIL";
+                        itemno = 25;
+                        init = /*%FSM<STATEINIT""">*/"[_taskID,""FAILED""] call BIS_fnc_taskSetState;" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DELETE_LOGIC">*/
+                class DELETE_LOGIC
+                {
+                        name = "DELETE_LOGIC";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/"_logic = _newGrp getvariable [""Logic"",objNUll];" \n
+                         "deletevehicle _logic;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "CANCEL_OR_COMPLE">*/
+                class CANCEL_OR_COMPLE
+                {
+                        name = "CANCEL_OR_COMPLE";
+                        itemno = 27;
+                        init = /*%FSM<STATEINIT""">*/"_pickupPoint setVariable [""Transport"",grpNull,true];" \n
+                         "" \n
+                         "if (count (crew (vehicle (leader _newGrp))) == 1) then" \n
+                         "{" \n
+                         "	[_taskID,""CANCELED""] call BIS_fnc_taskSetState;" \n
+                         "	[_taskID,lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "};" \n
+                         "" \n
+                         "if (count (crew (vehicle (leader _newGrp))) > 1) then" \n
+                         "{" \n
+                         "	//add reward to driver for pickup" \n
+                         "	//[20,driver (vehicle (leader _newGrp)),nil,localize ""STR_LXRF_M_AC_Rwrd_PickUp""] remoteexec [""fn_addPlayerReward"",driver (vehicle (leader _newGrp))];" \n
+                         "" \n
+                         "	[_taskID,""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	[_taskID,lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "	//--- create task for driver" \n
+                         "	//[(leader _newGrp),vehicle (leader _newGrp),_pickupPoint] spawn fn_transportTeam;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 28;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 5;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "all_dead__virtually">*/
+                                class all_dead__virtually
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="FAIL_TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_newGrp getvariable [""Alive"",9]) <= 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "player_close_all">*/
+                                class player_close_all
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="CANCEL_TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(count ((units _newGrp) select {alive _x}) == 0 && ((call BIS_fnc_listPlayers) findif {_x distance _pickupPoint < 400}) != -1)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "players_close">*/
+                                class players_close
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="EMPTY";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _pickupPoint < 400}) != -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TIMER">*/
+                                class TIMER
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="set_timer__AGAIN";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DAY_ENDS">*/
+                                class DAY_ENDS
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"""lxRF_RTB"" call BIS_fnc_taskCompleted"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "isPlayer">*/
+                                class isPlayer
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="EMPTY_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(leader _newGrp) in (call BIS_fnc_listPlayers)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "COMPLETED">*/
+                class COMPLETED
+                {
+                        name = "COMPLETED";
+                        itemno = 36;
+                        init = /*%FSM<STATEINIT""">*/"[_taskID,""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "[_taskID,lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "" \n
+                         "// new task will be created inside of fn_transportTeam (functions.sqf)" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 41;
+                        init = /*%FSM<STATEINIT""">*/"{deletevehicle _x} foreach (units _newGrP);" \n
+                         "[_taskID,lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "_pickupPoint setVariable [""Transport"",grpNull,true];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="_";
+        finalStates[] =
+        {
+                "CANCEL_TASK",
+                "FAIL_TASK",
+                "CANCEL",
+                "FAIL",
+                "DELETE_LOGIC",
+                "CANCEL_OR_COMPLE",
+                "COMPLETED",
+                "__2",
+        };
+};
+/*%FSM</COMPILE>*/

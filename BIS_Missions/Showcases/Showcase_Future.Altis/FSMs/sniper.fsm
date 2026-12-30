@@ -1,0 +1,429 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, missionFlow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,375.000000,750.000000,475.000000,800.000000,0.000000,"START"};
+item1[] = {"Spotted",4,218,375.000000,850.000000,475.000000,900.000000,0.000000,"Spotted"};
+item2[] = {"Intel",4,218,525.000000,750.000000,625.000000,800.000000,0.000000,"Intel"};
+item3[] = {"Reveal",2,250,375.000000,950.000000,475.000000,1000.000000,0.000000,"Reveal"};
+item4[] = {"Reveal_1",2,250,525.000000,950.000000,625.000000,1000.000000,0.000000,"Reveal"};
+item5[] = {"Fired",4,218,225.000000,750.000000,325.000000,800.000000,0.000000,"Fired"};
+item6[] = {"Spotted",2,250,225.000000,950.000000,325.000000,1000.000000,0.000000,"Spotted"};
+item7[] = {"Killed_1",4,218,375.000000,600.000000,475.000000,650.000000,0.000000,"Killed"};
+item8[] = {"DONE",1,4346,375.000000,500.000000,475.000000,550.000000,0.000000,"DONE"};
+item9[] = {"",7,210,271.000000,1046.000000,279.000000,1054.000000,0.000000,""};
+item10[] = {"",7,210,421.000000,1046.000000,429.000000,1054.000000,0.000000,""};
+item11[] = {"",7,210,571.000000,1046.000000,579.000000,1054.000000,0.000000,""};
+item12[] = {"",7,210,171.000000,1046.000000,179.000000,1054.000000,0.000000,""};
+item13[] = {"",7,210,171.000000,696.000000,179.000000,704.000000,0.000000,""};
+item14[] = {"DONE_1",1,250,375.000000,1200.000000,475.000000,1250.000000,0.000000,"DONE"};
+item15[] = {"Killed",4,218,375.000000,1100.000000,475.000000,1150.000000,0.000000,"Killed"};
+item16[] = {"",7,210,671.000000,696.000000,679.000000,704.000000,0.000000,""};
+item17[] = {"",7,210,671.000000,1121.000000,679.000000,1129.000000,0.000000,""};
+item18[] = {"",7,210,421.000000,696.000000,429.000000,704.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,2};
+link2[] = {0,5};
+link3[] = {0,18};
+link4[] = {1,3};
+link5[] = {2,4};
+link6[] = {3,10};
+link7[] = {4,11};
+link8[] = {5,6};
+link9[] = {6,9};
+link10[] = {7,8};
+link11[] = {9,12};
+link12[] = {10,9};
+link13[] = {11,10};
+link14[] = {12,13};
+link15[] = {13,18};
+link16[] = {15,14};
+link17[] = {16,17};
+link18[] = {17,15};
+link19[] = {18,7};
+link20[] = {18,16};
+globals[] = {0.000000,0,0,0,0,640,480,1,368,6316128,1,-2.325993,794.623230,1440.830933,339.410492,479,662,1};
+window[] = {0,-1,-1,-1,-1,938,104,1069,104,1,497};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "missionFlow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"// Timeout Sniper" \n
+                         "" \n
+                         "_timeoutSniper = time + 150;" \n
+                         "" \n
+                         "// Reveal Dummy Pos" \n
+                         "" \n
+                         "player reveal [BIS_sniperPos, 4];" \n
+                         "" \n
+                         "// Check if Sniper Spotted" \n
+                         "" \n
+                         "_sniperSpotted = [] spawn {" \n
+                         "" \n
+                         "	while {alive BIS_sniper1} do {" \n
+                         "" \n
+                         "		waitUntil { " \n
+                         "" \n
+                         "			cameraView isEqualTo ""GUNNER""" \n
+                         "" \n
+                         "			&&" \n
+                         "" \n
+                         "			player distance BIS_sniper1 < 240" \n
+                         "" \n
+                         "			&&" \n
+                         "" \n
+                         "			cursorObject isEqualTo BIS_sniperPos" \n
+                         "" \n
+                         "			OR" \n
+                         "" \n
+                         "			cursorTarget isEqualTo BIS_sniperPos" \n
+                         "" \n
+                         "		};" \n
+                         "" \n
+                         "		sleep 2;" \n
+                         "" \n
+                         "		if (" \n
+                         "" \n
+                         "			cameraView isEqualTo ""GUNNER""" \n
+                         "" \n
+                         "			&&" \n
+                         "" \n
+                         "			cursorObject isEqualTo BIS_sniperPos" \n
+                         "" \n
+                         "			OR" \n
+                         "" \n
+                         "			cursorTarget isEqualTo BIS_sniperPos" \n
+                         "" \n
+                         "		) then {" \n
+                         "" \n
+                         "			BIS_sniperSpottedPlayer = true;" \n
+                         "" \n
+                         "		};" \n
+                         "" \n
+                         "		sleep 3;" \n
+                         "" \n
+                         "	};" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Intel">*/
+                                class Intel
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="Reveal_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance BIS_FIA3 < 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Fired">*/
+                                class Fired
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Spotted";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperSpotted OR time >= _timeoutSniper"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Killed">*/
+                                class Killed
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="DONE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperKilledPlayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Killed_1">*/
+                                class Killed_1
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="DONE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperKilled"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Spotted">*/
+                                class Spotted
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Reveal";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperSpottedPlayer" \n
+                                         "" \n
+                                         " "/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Reveal">*/
+                class Reveal
+                {
+                        name = "Reveal";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"// Remove Sniper EventHandler" \n
+                         "" \n
+                         "BIS_sniper1 removeEventHandler [""FIRED"", 0];" \n
+                         "" \n
+                         "// Sniper Spotted" \n
+                         "" \n
+                         "[""eve_sniper_found"", ""showcase_future"", nil, ""DIRECT""] call BIS_fnc_kbTell;" \n
+                         "" \n
+                         "// Relay Sniper Position" \n
+                         "" \n
+                         "_relayPos = [player, ""Marksman""] call BIS_fnc_addCommMenuItem;" \n
+                         "" \n
+                         "BIS_commAdded = true;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Killed">*/
+                                class Killed
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="DONE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperKilled"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Killed_1">*/
+                                class Killed_1
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="DONE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperKilledPlayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Reveal_1">*/
+                class Reveal_1
+                {
+                        name = "Reveal_1";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"// Remove Sniper EventHandler" \n
+                         "" \n
+                         "BIS_sniper1 removeEventHandler [""FIRED"", 0];" \n
+                         "" \n
+                         "// Intel from Officer" \n
+                         "" \n
+                         "[""eve_wounded_guerrilla"", ""showcase_future"", nil, ""DIRECT""] call BIS_fnc_kbTell;" \n
+                         "" \n
+                         "// Relay Sniper Position" \n
+                         "" \n
+                         "_relayPos = [player, ""Marksman""] call BIS_fnc_addCommMenuItem;" \n
+                         "" \n
+                         "BIS_commAdded = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Killed">*/
+                                class Killed
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="DONE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperKilled"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Killed_1">*/
+                                class Killed_1
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="DONE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperKilledPlayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Spotted">*/
+                class Spotted
+                {
+                        name = "Spotted";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"// Timeout" \n
+                         "" \n
+                         "BIS_sniperSpotted = true;" \n
+                         "" \n
+                         "// Remove Sniper EventHandler" \n
+                         "" \n
+                         "BIS_sniper1 removeEventHandler [""FIRED"", 0];" \n
+                         "" \n
+                         "_handleShot = execVM ""scripts\marksmanTarget.sqf"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Killed">*/
+                                class Killed
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="DONE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperKilled"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Killed_1">*/
+                                class Killed_1
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="DONE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sniperKilledPlayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DONE">*/
+                class DONE
+                {
+                        name = "DONE";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"// Remove Communications Menu Option" \n
+                         "" \n
+                         "_removeSupport = [] spawn {" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	if ((!BIS_sniperRevealed) && BIS_commAdded) then {" \n
+                         "" \n
+                         "		_removeRelayPos = [player, 1] call BIS_fnc_removeCommMenuItem;" \n
+                         "" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "// Move Squad" \n
+                         "" \n
+                         "_moveSquad = [] spawn {" \n
+                         "" \n
+                         "	BIS_autorifleman move position BIS_autoriflemanMovepoint1;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	BIS_squadLeader move position BIS_squadLeaderMovepoint1;" \n
+                         "" \n
+                         "	waitUntil {" \n
+                         "" \n
+                         "		sleep 6;" \n
+                         "" \n
+                         "		player distance position BIS_ugv < 115;" \n
+                         "" \n
+                         "	};" \n
+                         "" \n
+                         "	BIS_autorifleman move position BIS_autoriflemanMovepoint2;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	BIS_squadLeader move position BIS_squadLeaderMovepoint2;" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "// Execute Follow Script" \n
+                         "	" \n
+                         "_specialistFollow = [] execVM ""scripts\specialistFollow.sqf"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DONE_1">*/
+                class DONE_1
+                {
+                        name = "DONE_1";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"// Remove Communications Menu Option" \n
+                         "" \n
+                         "_removeSupport = [] spawn {" \n
+                         "	" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	if ((!BIS_sniperRevealed) && BIS_commAdded) then {" \n
+                         "" \n
+                         "		_removeRelayPos = [player, 1] call BIS_fnc_removeCommMenuItem;" \n
+                         "" \n
+                         "	};" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "_moveSquad = [] spawn {" \n
+                         "" \n
+                         "	BIS_autorifleman move position BIS_autoriflemanMovepoint1;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	BIS_squadLeader move position BIS_squadLeaderMovepoint1;" \n
+                         "	" \n
+                         "	waitUntil {" \n
+                         "" \n
+                         "		sleep 10;" \n
+                         "" \n
+                         "		player distance position BIS_ugv < 115;" \n
+                         "" \n
+                         "	};" \n
+                         "" \n
+                         "	BIS_autorifleman move position BIS_autoriflemanMovepoint2;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	BIS_squadLeader move position BIS_squadLeaderMovepoint2;" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "// Execute Follow Script" \n
+                         "	" \n
+                         "_specialistFollow = [] execVM ""scripts\specialistFollow.sqf"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "DONE",
+                "DONE_1",
+        };
+};
+/*%FSM</COMPILE>*/

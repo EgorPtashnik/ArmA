@@ -1,0 +1,155 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, Mng_AmbBattles">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,4346,-1425.000000,-1475.000000,-1325.000000,-1425.000000,0.000000,"START"};
+item1[] = {"not_server",4,218,-1425.000000,-1575.000000,-1325.000000,-1525.000000,10.000000,"not server"};
+item2[] = {"TERMINATE",1,250,-1200.000000,-1575.000000,-1100.000000,-1525.000000,0.000000,"TERMINATE"};
+item3[] = {"TIMER",4,218,-1425.000000,-1375.000000,-1325.000000,-1325.000000,0.000000,"TIMER"};
+item4[] = {"START_AMB_BATTLE",2,250,-1425.000000,-1275.000000,-1325.000000,-1225.000000,0.000000,"START" \n "AMB BATTLE"};
+item5[] = {"",7,210,-1154.000000,-1254.000000,-1146.000000,-1246.000000,0.000000,""};
+item6[] = {"",7,210,-1154.000000,-1354.000000,-1146.000000,-1346.000000,0.000000,""};
+item7[] = {"CAP_RTB",4,218,-1200.000000,-1450.000000,-1100.000000,-1400.000000,0.000000,"CAP/RTB"};
+link0[] = {0,1};
+link1[] = {0,3};
+link2[] = {1,2};
+link3[] = {3,4};
+link4[] = {4,5};
+link5[] = {5,6};
+link6[] = {6,3};
+link7[] = {6,7};
+link8[] = {7,2};
+globals[] = {0.000000,0,0,0,0,640,480,1,484,6316128,1,-1620.687622,-948.695190,-793.969666,-1617.836548,646,792,1};
+window[] = {0,-1,-1,-1,-1,1146,182,1651,182,1,664};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Mng_AmbBattles";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_ambB_count = 0;" \n
+                         "_ambB_DayCap = 3;" \n
+                         "" \n
+                         "_ranTimer = 80 + (random 300);" \n
+                         "_Timer = time +  _ranTimer;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "not_server">*/
+                                class not_server
+                                {
+                                        itemno = 1;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TIMER">*/
+                                class TIMER
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="START_AMB_BATTLE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _Timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "START_AMB_BATTLE">*/
+                class START_AMB_BATTLE
+                {
+                        name = "START_AMB_BATTLE";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_playerCount = count (call BIS_fnc_listplayers);" \n
+                         "_ranBase = objnull;" \n
+                         "_selectedBattleArea = objnull;" \n
+                         "" \n
+                         "if (_playerCount < 5) then {_ambB_DayCap = 1};" \n
+                         "if (_playerCount < 9 && _playerCount >= 5) then {_ambB_DayCap = 2};" \n
+                         "if (_playerCount >=9 ) then {_ambB_DayCap = 3};" \n
+                         "" \n
+                         "_friendlyBases = lxRF_Bases select {!(_x getvariable [""lxRF_hostile"",true])};" \n
+                         "if (count _friendlyBases > 0) then " \n
+                         "{" \n
+                         "	_ranBase = selectrandom _friendlyBases;" \n
+                         "};" \n
+                         "" \n
+                         "_allPossibleAreas = lxRF_AmbBatAreas select {(_x distance _ranBase < 3000) && !(_x getvariable [""ambFight"",false])};" \n
+                         "if (count _allPossibleAreas > 0) then " \n
+                         "{" \n
+                         "	_selectedBattleArea = selectrandom _allPossibleAreas;" \n
+                         "	_enBase = lxRF_Bases select {(_x getvariable [""lxRF_hostile"",true]) && (_x distance _selectedBattleArea < 1500)};" \n
+                         "	if (count _enBase > 0) then {_selectedBattleArea = objnull}; " \n
+                         "};" \n
+                         "" \n
+                         "if !(isnull _selectedBattleArea) then " \n
+                         "{" \n
+                         "	if (count Allunits < 150 && _ambB_count <= _ambB_DayCap && isnil ""lxRF_RTB"") then " \n
+                         "	{" \n
+                         "		[_selectedBattleArea,true,true,true] execFSM ""AmbBattle.fsm"";" \n
+                         "		_selectedBattleArea setvariable [""ambFight"",true];" \n
+                         "		_ambB_count = _ambB_count + 1;" \n
+                         "	}; " \n
+                         "};" \n
+                         "" \n
+                         "_ranTimer = 200 + (random 300);" \n
+                         "_Timer = time +  _ranTimer;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "CAP_RTB">*/
+                                class CAP_RTB
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_ambB_count >= _ambB_DayCap" \n
+                                         "||" \n
+                                         "!isnil ""lxRF_RTB"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TIMER">*/
+                                class TIMER
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="START_AMB_BATTLE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _Timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+        };
+};
+/*%FSM</COMPILE>*/

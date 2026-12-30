@@ -1,0 +1,452 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, TransportStrider">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-70.000000,-340.000000,20.000000,-290.000000,0.000000,"Start"};
+item1[] = {"Confirmation",2,250,-70.000000,-130.000000,20.000000,-80.000000,0.000000,"Confirmation"};
+item2[] = {"Destroyed",4,218,150.000000,150.000000,240.000000,200.000000,10.000000,"Destroyed"};
+item3[] = {"Delivered",4,218,40.000000,10.000000,130.000000,60.000000,5.000000,"Delivered"};
+item4[] = {"Hooked",4,218,-70.000000,-200.000000,20.000000,-150.000000,0.000000,"Hooked"};
+item5[] = {"",7,210,-139.791687,-249.395767,-130.208313,-240.604233,0.000000,""};
+item6[] = {"",7,210,-28.999998,-248.999954,-21.000002,-241.000046,0.000000,""};
+item7[] = {"Done",1,250,40.000000,220.000000,130.000000,270.000000,0.000000,"Done"};
+item8[] = {"Fail",1,250,150.000000,220.000000,240.000000,270.000000,0.000000,"Fail"};
+item9[] = {"",7,210,190.999969,-248.999985,199.000031,-241.000015,0.000000,""};
+item10[] = {"",7,210,80.999916,-38.999939,89.000076,-31.000061,0.000000,""};
+item11[] = {"",7,210,191.000061,-38.999939,198.999939,-31.000061,0.000000,""};
+item12[] = {"",7,210,-139.791687,170.604202,-130.208313,179.395798,0.000000,""};
+item13[] = {"Wrong_spot",4,218,-70.000000,10.000000,20.000000,60.000000,0.000000,"Wrong" \n "spot"};
+item14[] = {"Hook_again",2,250,-70.000000,80.000000,20.000000,130.000000,0.000000,"Hook" \n "again"};
+item15[] = {"",7,210,-28.999996,-38.999939,-21.000004,-31.000061,0.000000,""};
+item16[] = {"",7,210,-29.791668,170.604202,-20.208332,179.395798,0.000000,""};
+item17[] = {"Timer",2,250,40.000000,80.000000,130.000000,130.000000,0.000000,"Timer"};
+item18[] = {"Timeout",4,218,40.000000,150.000000,130.000000,200.000000,0.000000,"Timeout"};
+item19[] = {"",7,210,191.000061,101.000061,198.999939,108.999939,0.000000,""};
+item20[] = {"Timeout_or_Winch_1",4,218,260.000000,-270.000000,350.000000,-220.000000,5.000000,"Timeout" \n "or Winch KO"};
+item21[] = {"Timeout_or_Winch",4,218,260.000000,-60.000000,350.000000,-10.000000,5.000000,"Timeout" \n "or Winch KO"};
+item22[] = {"",7,210,411.000031,-39.000004,418.999939,-30.999996,0.000000,""};
+item23[] = {"Timeout_Fail",1,250,370.000000,220.000000,460.000000,270.000000,0.000000,"Timeout" \n "Fail"};
+item24[] = {"",7,210,411.000061,-249.000015,418.999939,-240.999985,0.000000,""};
+link0[] = {0,6};
+link1[] = {1,15};
+link2[] = {2,8};
+link3[] = {3,17};
+link4[] = {4,1};
+link5[] = {5,6};
+link6[] = {6,4};
+link7[] = {6,9};
+link8[] = {9,11};
+link9[] = {9,20};
+link10[] = {10,3};
+link11[] = {10,11};
+link12[] = {11,19};
+link13[] = {11,21};
+link14[] = {12,5};
+link15[] = {13,14};
+link16[] = {14,16};
+link17[] = {15,10};
+link18[] = {15,13};
+link19[] = {16,12};
+link20[] = {17,18};
+link21[] = {17,19};
+link22[] = {18,7};
+link23[] = {19,2};
+link24[] = {20,24};
+link25[] = {21,22};
+link26[] = {22,23};
+link27[] = {24,22};
+globals[] = {10.000000,1,0,0,0,640,480,1,36,6316128,1,-377.217438,509.816711,292.727600,-359.112915,1403,1031,1};
+window[] = {2,-1,-1,-1,-1,875,25,1465,25,3,1421};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "TransportStrider";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_t = time;" \n
+                         "" \n
+                         "BIS_StriderTaken = 0;" \n
+                         "" \n
+                         "{_x setMarkerAlpha 1} forEach" \n
+                         "[" \n
+                         "	""BIS_mrkStrider_Take""," \n
+                         "	""BIS_mrkStrider_Drop""" \n
+                         "];" \n
+                         "" \n
+                         "// [""[i] Timeout for sling load of STRIDER has just begun""] call BIS_fnc_logFormat;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Destroyed">*/
+                                class Destroyed
+                                {
+                                        itemno = 2;
+                                        priority = 10.000000;
+                                        to="Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"damage BIS_Strider == 1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_or_Winch">*/
+                                class Timeout_or_Winch
+                                {
+                                        itemno = 21;
+                                        priority = 5.000000;
+                                        to="Timeout_Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((time > _t + 600) and" \n
+                                         "(BIS_StriderTaken > 0))" \n
+                                         "" \n
+                                         "or " \n
+                                         "" \n
+                                         "(BIS_Heli getHitPointDamage ""hitWinch"" > 0.9)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_or_Winch_1">*/
+                                class Timeout_or_Winch_1
+                                {
+                                        itemno = 20;
+                                        priority = 5.000000;
+                                        to="Timeout_Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((time > _t + 600) and" \n
+                                         "(BIS_StriderTaken == 0))" \n
+                                         "" \n
+                                         "or " \n
+                                         "" \n
+                                         "(BIS_Heli getHitPointDamage ""hitWinch"" > 0.9)" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Hooked">*/
+                                class Hooked
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="Confirmation";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"getSlingload BIS_Heli == BIS_Strider" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Confirmation">*/
+                class Confirmation
+                {
+                        name = "Confirmation";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"If (BIS_StriderTaken == 0) Then {_t = time};" \n
+                         "" \n
+                         "BIS_StriderTaken = BIS_StriderTaken + 1;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "sleep 0.5;" \n
+                         "" \n
+                         "[""BIS_tskStriderLoad"",objNull] call BIS_fnc_taskSetDestination;" \n
+                         "[""BIS_tskStriderLoad"",""Succeeded""] call BIS_fnc_missionTasks;" \n
+                         "[""BIS_tskStriderDrop"",""Current""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "sleep 2.5;" \n
+                         "If (BIS_StriderTaken == 1) Then " \n
+                         "" \n
+                         "	{" \n
+                         "		_null = BIS_missionScope execVM ""Scripts\Music_CargoHooked.sqf"";" \n
+                         "		""StriderLoaded"" call BIS_fnc_missionConversations;" \n
+                         "	};" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "WaitUntil {BIS_Heli distance getMarkerPos ""BIS_mrkStrider_Drop"" < 1250};" \n
+                         "" \n
+                         "_shellType = ""SmokeShellGreen""; " \n
+                         "_shell = _shellType createVehicle getMarkerPos ""BIS_mrkStrider_Drop"";" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "// [""[i] Timeout for drop of STRIDER has just begun""] call BIS_fnc_logFormat;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Destroyed">*/
+                                class Destroyed
+                                {
+                                        itemno = 2;
+                                        priority = 10.000000;
+                                        to="Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"damage BIS_Strider == 1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_or_Winch">*/
+                                class Timeout_or_Winch
+                                {
+                                        itemno = 21;
+                                        priority = 5.000000;
+                                        to="Timeout_Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((time > _t + 600) and" \n
+                                         "(BIS_StriderTaken > 0))" \n
+                                         "" \n
+                                         "or " \n
+                                         "" \n
+                                         "(BIS_Heli getHitPointDamage ""hitWinch"" > 0.9)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Delivered">*/
+                                class Delivered
+                                {
+                                        itemno = 3;
+                                        priority = 5.000000;
+                                        to="Timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(BIS_Strider distance (getMarkerPos ""BIS_mrkStrider_Drop"") < 50) and" \n
+                                         "!(getSlingload BIS_Heli == BIS_Strider) and" \n
+                                         "(getPosATL BIS_Strider select 2 < 2)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Wrong_spot">*/
+                                class Wrong_spot
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="Hook_again";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(getSlingload BIS_Heli == BIS_Strider) and" \n
+                                         "(BIS_Strider distance (getMarkerPos ""BIS_mrkStrider_Drop"") >= 50)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Done">*/
+                class Done
+                {
+                        name = "Done";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"BIS_02_TaskDone = true;" \n
+                         "BIS_Strider enableRopeAttach false;" \n
+                         "BIS_Player addRating 1000;" \n
+                         "" \n
+                         "[""BIS_tskStriderDrop"",""Succeeded""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "sleep 5;" \n
+                         "" \n
+                         "BIS_Engineer assignAsCommander BIS_Strider;" \n
+                         "[BIS_Engineer] orderGetIn true;" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "{detach _x} forEach [BIS_Captive01,BIS_Captive02];" \n
+                         "{deleteVehicle _x} forEach " \n
+                         "	[" \n
+                         "		BIS_Captive01," \n
+                         "		BIS_Captive02," \n
+                         "		BIS_Mariner01," \n
+                         "		BIS_Mariner02," \n
+                         "		BIS_AmmoWatch01," \n
+                         "		BIS_AmmoWatch02," \n
+                         "		BIS_RescueBoat," \n
+                         "		BIS_Boat" \n
+                         "	];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Fail">*/
+                class Fail
+                {
+                        name = "Fail";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"// In case it is first dropped and then destroyed" \n
+                         "" \n
+                         "BIS_CargoDestroyed = true;" \n
+                         "BIS_Strider enableRopeAttach false;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "sleep 2.5;" \n
+                         "" \n
+                         "If (alive BIS_Player) Then" \n
+                         "	{" \n
+                         "	[""BIS_tskStriderLoad"",objNull] call BIS_fnc_taskSetDestination;" \n
+                         "	[""BIS_tskStriderDrop"",""Failed""] call BIS_fnc_missionTasks;" \n
+                         "	};" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Hook_again">*/
+                class Hook_again
+                {
+                        name = "Hook_again";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn {" \n
+                         "" \n
+                         "sleep 2;" \n
+                         "" \n
+                         "[""BIS_tskStriderLoad"",[BIS_Strider,true]] call BIS_fnc_taskSetDestination;" \n
+                         "[""BIS_tskStriderLoad"",""Current""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Destroyed">*/
+                                class Destroyed
+                                {
+                                        itemno = 2;
+                                        priority = 10.000000;
+                                        to="Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"damage BIS_Strider == 1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_or_Winch">*/
+                                class Timeout_or_Winch
+                                {
+                                        itemno = 21;
+                                        priority = 5.000000;
+                                        to="Timeout_Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((time > _t + 600) and" \n
+                                         "(BIS_StriderTaken > 0))" \n
+                                         "" \n
+                                         "or " \n
+                                         "" \n
+                                         "(BIS_Heli getHitPointDamage ""hitWinch"" > 0.9)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_or_Winch_1">*/
+                                class Timeout_or_Winch_1
+                                {
+                                        itemno = 20;
+                                        priority = 5.000000;
+                                        to="Timeout_Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((time > _t + 600) and" \n
+                                         "(BIS_StriderTaken == 0))" \n
+                                         "" \n
+                                         "or " \n
+                                         "" \n
+                                         "(BIS_Heli getHitPointDamage ""hitWinch"" > 0.9)" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Hooked">*/
+                                class Hooked
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="Confirmation";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"getSlingload BIS_Heli == BIS_Strider" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Timer">*/
+                class Timer
+                {
+                        name = "Timer";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"_t = time;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Destroyed">*/
+                                class Destroyed
+                                {
+                                        itemno = 2;
+                                        priority = 10.000000;
+                                        to="Fail";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"damage BIS_Strider == 1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout">*/
+                                class Timeout
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="Done";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 2" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Timeout_Fail">*/
+                class Timeout_Fail
+                {
+                        name = "Timeout_Fail";
+                        itemno = 23;
+                        init = /*%FSM<STATEINIT""">*/"BIS_Fail = true;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Done",
+                "Fail",
+                "Timeout_Fail",
+        };
+};
+/*%FSM</COMPILE>*/

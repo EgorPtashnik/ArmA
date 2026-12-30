@@ -1,0 +1,257 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1550.000000,-1250.000000,-1450.000000,-1200.000000,0.000000,"START"};
+item1[] = {"despawn_",2,250,-1375.000000,-1250.000000,-1275.000000,-1200.000000,0.000000,"despawn" \n ""};
+item2[] = {"players__away",4,218,-1375.000000,-1325.000000,-1275.000000,-1275.000000,5.000000,"players  away"};
+item3[] = {"players__close",4,218,-1375.000000,-1175.000000,-1275.000000,-1125.000000,0.000000,"players " \n "close"};
+item4[] = {"",7,210,-1216.500000,-1079.000000,-1208.500000,-1071.000122,0.000000,""};
+item5[] = {"",7,210,-1216.500000,-1304.000000,-1208.500000,-1296.000000,0.000000,""};
+item6[] = {"",7,210,-1504.000000,-1304.000000,-1496.000000,-1296.000000,0.000000,""};
+item7[] = {"End",1,250,-1550.000000,-1175.000000,-1450.000000,-1125.000000,0.000000,"End"};
+item8[] = {"",7,210,-1504.000000,-954.000000,-1496.000000,-946.000000,0.000000,""};
+item9[] = {"spawn_",2,4346,-1375.000000,-1100.000000,-1275.000000,-1050.000000,0.000000,"spawn" \n ""};
+item10[] = {"Boarded_in",4,218,-1375.000000,-975.000000,-1275.000000,-925.000000,0.000000,"Boarded in"};
+item11[] = {"_",4,218,-1675.000000,-1325.000000,-1575.000000,-1275.000000,0.000000,""};
+item12[] = {"",7,210,-1629.000000,-1154.000000,-1621.000000,-1146.000000,0.000000,""};
+item13[] = {"",7,210,-1418.425415,-1302.325806,-1410.425415,-1294.325806,0.000000,""};
+item14[] = {"",7,210,-1416.500000,-1016.499878,-1408.500000,-1008.500122,0.000000,""};
+item15[] = {"",7,210,-1329.000000,-1016.500000,-1321.000000,-1008.500000,0.000000,""};
+item16[] = {"ISPLAYER",4,218,-1550.000000,-1400.000000,-1450.000000,-1350.000000,10.000000,"ISPLAYER"};
+item17[] = {"",7,210,-1329.172241,-1273.647583,-1321.172241,-1265.647583,0.000000,""};
+item18[] = {"TERMINATE",1,250,-1550.000000,-1475.000000,-1450.000000,-1425.000000,0.000000,"TERMINATE"};
+link0[] = {0,6};
+link1[] = {1,3};
+link2[] = {2,17};
+link3[] = {3,9};
+link4[] = {4,5};
+link5[] = {5,2};
+link6[] = {6,11};
+link7[] = {6,13};
+link8[] = {6,16};
+link9[] = {8,7};
+link10[] = {9,4};
+link11[] = {9,15};
+link12[] = {10,8};
+link13[] = {11,12};
+link14[] = {12,7};
+link15[] = {13,2};
+link16[] = {13,14};
+link17[] = {14,15};
+link18[] = {15,10};
+link19[] = {16,18};
+link20[] = {17,1};
+globals[] = {0.000000,0,0,0,0,640,480,1,416,6316128,1,-1774.998657,-1020.289917,-765.675354,-1502.057861,642,707,1};
+window[] = {0,-1,-1,-1,-1,1035,156,1550,156,1,660};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_newGrp = _this select 0;" \n
+                         "_pos =  getpos (leader _newGrp);" \n
+                         "_count = 9;" \n
+                         "" \n
+                         "_irArr = [];" \n
+                         "_type = [];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "ISPLAYER">*/
+                                class ISPLAYER
+                                {
+                                        itemno = 16;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(leader _newGrp) in (call bis_fnc_listplayers)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "players__away">*/
+                                class players__away
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="despawn_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _pos < 500}) == -1" \n
+                                         "//&& " \n
+                                         "//((missionNamespace getVariable [""Reaper2"",objnull]) distance _pos > 500)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Boarded_in">*/
+                                class Boarded_in
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((units _newGrp) select {vehicle _x != _x}) == count ((units _newGrp) select {alive _x})"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "despawn_">*/
+                class despawn_
+                {
+                        name = "despawn_";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"_newGrp setvariable [""gear_array"",[]];" \n
+                         "_count = count ((units _newGrp) select {alive _x});" \n
+                         "_hvts = (units _newGrp) select {(_x getvariable [""HVT"",false]) || (_x getvariable [""VIP"",false])};" \n
+                         "//systemchat str _hvts;" \n
+                         "" \n
+                         "{" \n
+                         "	//if (!(player getvariable [""HVT"",false]) || !(player getvariable [""VIP"",false])) then {deletevehicle _x};" \n
+                         "	deletevehicle _x;" \n
+                         "	(_newGrp getvariable [""gear_array"",[]]) append [typeof _x];" \n
+                         "	if (_newGrp getvariable [""Alive"",0] == 0) then {_x call BIS_fnc_ambientAnim__terminate;};" \n
+                         "} foreach (((units _newGrp) - [leader _newGrp]) - _hvts);" \n
+                         "" \n
+                         "{deletevehicle _x} foreach _irArr;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players__close">*/
+                                class players__close
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="spawn_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _pos < 500}) != -1" \n
+                                         "//||" \n
+                                         "//((missionNamespace getVariable [""Reaper2"",objnull]) distance _pos < 500)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "End">*/
+                class End
+                {
+                        name = "End";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "spawn_">*/
+                class spawn_
+                {
+                        name = "spawn_";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"if ((lxRF_FOBs findif {_x distance _pos < 300}) == -1) then  //(_pos distance lxRF_FOB > 300)" \n
+                         "{" \n
+                         "	if !(_newGrp getvariable [""MEDEVAC"",false]) then " \n
+                         "	{" \n
+                         "		_smkType = selectrandom [""smokeShellGreen"",""smokeShellBlue""];" \n
+                         "		_newSmokePos = (leader _newGrp) getrelpos [5,360];" \n
+                         "   	_smk = _smkType createVehicle _newSmokePos;" \n
+                         "   	_irType = """";" \n
+                         "   	switch (side (leader _newGrp)) do" \n
+                         " 		{" \n
+                         "	 	  case lxRF_FriendlySide:" \n
+                         "    	  {" \n
+                         "      	   _irType = ""B_IRStrobe"";" \n
+                         "      	};" \n
+                         "     	 default {_irType = ""B_IRStrobe""};" \n
+                         "    	};" \n
+                         "    	_ir = _irType createVehicle _newSmokePos;" \n
+                         "		_irArr append  [_ir];" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "if (_count > 2) then " \n
+                         "{" \n
+                         "	for ""_i"" from 2 to _count  do" \n
+                         "	{" \n
+                         "		_type = selectrandom (_newGrp getvariable [""gear_array"",[]]);" \n
+                         "		//systemchat str (_newGrp getvariable [""gear_array"",[]]);" \n
+                         "		if (_newGrp getvariable [""gear_array"",[]] isequalto []) then {_type = selectrandom lxRF_friendlyUnits};" \n
+                         "		//systemchat str _type;" \n
+                         " 		_soldier = _newGrp createUnit [_type,_pos, [], 0, ""FORM""];" \n
+                         "		_newGrp setvariable [""gear_array"",(_newGrp getvariable [""gear_array"",[]]) - [_type]];" \n
+                         "		_soldier spawn fn_setUpSoldier;" \n
+                         "	};" \n
+                         "	" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players__away">*/
+                                class players__away
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="despawn_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _pos < 500}) == -1" \n
+                                         "//&& " \n
+                                         "//((missionNamespace getVariable [""Reaper2"",objnull]) distance _pos > 500)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Boarded_in">*/
+                                class Boarded_in
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((units _newGrp) select {vehicle _x != _x}) == count ((units _newGrp) select {alive _x})"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "End",
+                "TERMINATE",
+        };
+};
+/*%FSM</COMPILE>*/

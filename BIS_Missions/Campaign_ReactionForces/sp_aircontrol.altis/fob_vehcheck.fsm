@@ -1,0 +1,246 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, FOB_VehCheck">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1475.000000,-2175.000000,-1375.000000,-2125.000000,0.000000,"START"};
+item1[] = {"timer",4,218,-1475.000000,-2100.000000,-1375.000000,-2050.000000,0.000000,"timer"};
+item2[] = {"GETALL_FOB_VEHIC",2,250,-1475.000000,-2000.000000,-1375.000000,-1950.000000,0.000000,"GETALL" \n "FOB VEHICLES"};
+item3[] = {"NO_VEHICLES_",4,218,-1475.000000,-1900.000000,-1375.000000,-1850.000000,5.000000,"NO" \n "VEHICLES" \n ""};
+item4[] = {"ALL_FINE",4,218,-1625.000000,-1900.000000,-1525.000000,-1850.000000,1.000000,"ALL FINE"};
+item5[] = {"SPAWN__VEHICLE",2,4346,-1475.000000,-1800.000000,-1375.000000,-1750.000000,0.000000,"SPAWN " \n "VEHICLE"};
+item6[] = {"TIMER",2,250,-1625.000000,-1800.000000,-1525.000000,-1750.000000,0.000000,"TIMER"};
+item7[] = {"",7,210,-1279.000000,-1679.000000,-1271.000000,-1671.000000,0.000000,""};
+item8[] = {"",7,210,-1279.000000,-1979.000000,-1271.000000,-1971.000000,0.000000,""};
+item9[] = {"TIMER",4,218,-1400.000000,-1700.000000,-1300.000000,-1650.000000,0.000000,"TIMER"};
+item10[] = {"",7,210,-1579.000000,-1979.000000,-1571.000000,-1971.000000,0.000000,""};
+item11[] = {"",7,210,-1579.000000,-1679.000000,-1571.000000,-1671.000000,0.000000,""};
+item12[] = {"",7,210,-1429.000000,-1679.000000,-1421.000000,-1671.000000,0.000000,""};
+item13[] = {"",7,210,-1429.000000,-1579.000000,-1421.000000,-1571.000000,0.000000,""};
+item14[] = {"OUTRO",4,218,-1400.000000,-1600.000000,-1300.000000,-1550.000000,0.000000,"OUTRO"};
+item15[] = {"TERMINATE",1,250,-1275.000000,-1600.000000,-1175.000000,-1550.000000,0.000000,"TERMINATE"};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {2,10};
+link4[] = {3,5};
+link5[] = {4,6};
+link6[] = {5,12};
+link7[] = {6,11};
+link8[] = {7,8};
+link9[] = {8,2};
+link10[] = {9,7};
+link11[] = {10,4};
+link12[] = {11,12};
+link13[] = {12,9};
+link14[] = {12,13};
+link15[] = {13,14};
+link16[] = {14,15};
+globals[] = {0.000000,0,0,0,0,640,480,1,457,6316128,1,-1787.055664,-977.884155,-1352.881836,-2243.978760,724,808,1};
+window[] = {0,-1,-1,-1,-1,1006,26,1589,26,1,742};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "FOB_VehCheck";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="GETALL_FOB_VEHIC";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""DAY_STARTED"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "GETALL_FOB_VEHIC">*/
+                class GETALL_FOB_VEHIC
+                {
+                        name = "GETALL_FOB_VEHIC";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_RequiredAirAssets = [];" \n
+                         "_RequiredVehicles = [];" \n
+                         "_playersVeh = [];" \n
+                         "" \n
+                         "{" \n
+                         "	if (vehicle _x != _x) then {_playersVeh append [vehicle _x]};" \n
+                         "} foreach (call BIS_fnc_listplayers);" \n
+                         "" \n
+                         "{" \n
+                         "	_Helis = (((nearestObjects [_x, [""Air""], 300])-[missionNamespace getvariable [""lxRF_Falcon"",objnull]]-[missionNamespace getvariable [""Reaper2"",objnull]]) + _playersVeh) select {alive _x && canmove _x};" \n
+                         "	if (count _Helis > 0) then " \n
+                         "	{" \n
+                         "		{" \n
+                         "			_heli = _x;" \n
+                         "			if (_heli iskindof ""B_Heli_EC_02_RF"") then {_RequiredAirAssets append [_heli]};" \n
+                         "			if (_heli iskindof ""B_Heli_EC_03_RF"") then {_RequiredAirAssets append [_heli]};" \n
+                         "			if (_heli iskindof ""B_Heli_Transport_03_lxWS"") then {_RequiredAirAssets append [_heli]};" \n
+                         "			if (_heli iskindof ""B_Heli_Transport_03_unarmed_lxWS"") then {_RequiredAirAssets append [_heli]};" \n
+                         "		} foreach _Helis;" \n
+                         "	};" \n
+                         "" \n
+                         "	_Trucks = ((nearestObjects [_x, [""CAR""], 300]) + _playersVeh) select {alive _x && canmove _x};" \n
+                         "	if (count _Trucks > 0) then " \n
+                         "	{" \n
+                         "		{" \n
+                         "			if (_x iskindof ""B_Truck_01_flatbed_F"") then {_RequiredVehicles append [_x]};" \n
+                         "			if (_x iskindof ""B_Truck_01_covered_F"") then {_RequiredVehicles append [_x]};" \n
+                         "		} foreach _Trucks;" \n
+                         "	};" \n
+                         "} foreach lxRF_FOBs;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "NO_VEHICLES_">*/
+                                class NO_VEHICLES_
+                                {
+                                        itemno = 3;
+                                        priority = 5.000000;
+                                        to="SPAWN__VEHICLE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count _RequiredAirAssets == 0" \n
+                                         "||" \n
+                                         "count _RequiredVehicles == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ALL_FINE">*/
+                                class ALL_FINE
+                                {
+                                        itemno = 4;
+                                        priority = 1.000000;
+                                        to="TIMER";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count _RequiredAirAssets > 0" \n
+                                         "||" \n
+                                         "count _RequiredVehicles > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SPAWN__VEHICLE">*/
+                class SPAWN__VEHICLE
+                {
+                        name = "SPAWN__VEHICLE";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"_veh = """";" \n
+                         "" \n
+                         "if (count _RequiredAirAssets == 0) then " \n
+                         "{" \n
+                         "	_veh = ""B_Heli_EC_03_RF"";" \n
+                         "};" \n
+                         "if (count _RequiredVehicles == 0) then " \n
+                         "{" \n
+                         "	_veh = selectrandom [""B_Truck_01_flatbed_F"",""B_Truck_01_covered_F""];" \n
+                         "};" \n
+                         "" \n
+                         "//TODO: Choose FOB where is more player" \n
+                         "_displayName = [configFile >> ""CfgVehicles"" >> _veh] call BIS_fnc_displayName;" \n
+                         "[_veh,lxRF_FOB,objnull,0] spawn fn_ReqVeh;" \n
+                         "" \n
+                         "[format [localize ""STR_LXRF_M_AC_Not_VehRequest"",localize ""STR_LXRF_M_AC_HQ"",_displayName]] remoteexec [""systemchat"",0];" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         "_timer = time + 300;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "OUTRO">*/
+                                class OUTRO
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""lxrf_Outro"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TIMER">*/
+                                class TIMER
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="GETALL_FOB_VEHIC";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TIMER">*/
+                class TIMER
+                {
+                        name = "TIMER";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "_timer = time + 300;" \n
+                         "" \n
+                         "//systemchat ""all fine"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "OUTRO">*/
+                                class OUTRO
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""lxrf_Outro"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TIMER">*/
+                                class TIMER
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="GETALL_FOB_VEHIC";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+        };
+};
+/*%FSM</COMPILE>*/

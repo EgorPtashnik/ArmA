@@ -1,0 +1,38 @@
+__EXEC(\
+	_id = parsingnamespace getvariable ["Orange_Hub_ID",0];\
+	_id = _id max 0 min 5;\
+	_overviewLines = [\
+		[["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","str_a3_orange_hiker_004_ta_why_eod_0"]],\
+		[["STR_A3_Orange_Campaign_CfgIdentities_JOURNALIST_nameShort","STR_A3_orange_airdrop_005_oc_intro_JOURNALIST_0"]],\
+		[["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","STR_A3_orange_leaflets_006_oc_intro_EOD_3"]],\
+		[["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","STR_A3_orange_cluster_031_ta_air_strike_completed_EOD_0"]],\
+		[["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","STR_A3_orange_escape_005_oc_intro_EOD_0"]],\
+		[["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","STR_A3_orange_hub_hiker_fragments_007_mem_town_sign_EOD_2"]]\
+	] select _id;\
+	_overviewPicture = [\
+		"\a3\Missions_F_Orange\Data\Img\Orange_Hub_post_overview_ca.paa",\
+		"\a3\Missions_F_Orange\Data\Img\Orange_Hub_overview_ca.paa",\
+		"\a3\Missions_F_Orange\Data\Img\Orange_Hub_overview_ca.paa",\
+		"\a3\Missions_F_Orange\Data\Img\Orange_Hub_overview_ca.paa",\
+		"\a3\Missions_F_Orange\Data\Img\Orange_Hub_overview_ca.paa",\
+		"\a3\Missions_F_Orange\Data\Img\Orange_overview_ca.paa"\
+	] select _id;\
+	_ownsOrange = 571710 in getDLCs 1;\
+	_overviewPicture = ["\a3\Missions_F_Orange\Data\Img\Orange_Hub_post_overview_unowned_ca.paa",_overviewPicture] select _ownsOrange;\
+)
+
+#include "\A3\Missions_F_Orange\Campaign\description.inc"
+
+briefingName = $STR_A3_Orange_Hub_briefingName;
+onLoadName = $STR_A3_Orange_Hub_briefingName;
+overviewText = __EVAL(_overviewText);
+overviewPicture = __EVAL(_overviewPicture);
+overviewPictureUnowned = __EVAL(_overviewPicture);
+
+
+#include "cfgTaskDescriptions.inc"
+#include "cfgTaskTypes.inc"
+#include "cfgHints.inc"
+
+orangeSimpleMap = 1;
+onPauseScript = "onPauseScript.sqf";

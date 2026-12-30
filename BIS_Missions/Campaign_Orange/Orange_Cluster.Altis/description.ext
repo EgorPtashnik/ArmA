@@ -1,0 +1,91 @@
+#define SCENARIO Orange_Cluster
+#define SCENARIO_ID	3
+__EXEC(\
+	_overviewLines = [\
+		["STR_A3_Orange_Campaign_CfgIdentities_JOURNALIST_nameShort","str_a3_orange_cluster_004_hbo_hub_intro_journalist_0"]\
+	];\
+)
+
+#include "\A3\Missions_F_Orange\Campaign\description.inc"
+
+class CfgTaskDescriptions
+{
+	class BIS_castle
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_castle_title;
+		description = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_castle_description;
+	};
+	class BIS_alarm
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_alarm_title;
+		description[] = {
+			"%1%2",
+			OPTIONAL_TASK,
+			$STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_alarm_description
+		};
+	};
+	class BIS_overwatch
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_overwatch_title;
+		description = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_overwatch_description;
+	};
+	class BIS_recon
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_recon_title;
+		description = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_recon_description;
+	};
+	class BIS_cluster
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_cluster_title;
+		description[] = {
+			"%1 (%2). %3",
+			$STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_cluster_description1,
+			"<execute expression=""['Tactics','Supports'] call bis_fnc_openFieldManual;"">0-8</execute>",
+			$STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_cluster_description2
+		};
+	};
+	class BIS_clusterGarrison
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_clusterGarrison_title;
+		description = "";
+	};
+	class BIS_clusterTechnical
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_clusterTechnical_title;
+		description = "";
+	};
+	class BIS_clusterSniper
+	{
+		title = __EVAL("(" + localize "STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_clusterSniper_title" + ")");
+		description = OPTIONAL_TASK;
+	};
+	class BIS_clusterGunner
+	{
+		title = __EVAL("(" + localize "STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_clusterGunner_title" + ")");
+		description = OPTIONAL_TASK;
+	};
+	class BIS_clusterBarricade
+	{
+		title = __EVAL("(" + localize "STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_clusterBarricade_title" + ")");
+		description = OPTIONAL_TASK;
+	};
+	class BIS_clusterIDAP
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_clusterIDAP_title;
+		description = "";
+	};
+	class BIS_clusterIDAPWorker
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_clusterIDAPWorker_title;
+		description[] = {
+			"%1%2",
+			OPTIONAL_TASK,
+			$STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_clusterIDAPWorker_description
+		};
+	};
+	class BIS_exfil
+	{
+		title = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_exfil_title;
+		description = $STR_A3_Orange_Cluster_CfgTaskDescriptions_BIS_exfil_description;
+	};
+};

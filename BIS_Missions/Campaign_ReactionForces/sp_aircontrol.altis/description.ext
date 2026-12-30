@@ -1,0 +1,905 @@
+showMap = 1;
+showGPS = 0;
+briefing = 0;
+debriefing = 0;
+showRadio = 0;
+
+#include "MissionMeta.inc"
+#include "\lxRF\missions_rf\CfgHintsAC.inc"
+#include "\a3\ui_f\hpp\defineCommonGrids.inc"
+
+keys[] = {"lxRF_AirControlKey"};
+doneKeys[] = {"lxRF_AirControlKeyDone"};
+
+class Header
+{
+	gameType = Coop;
+	minPlayers = 1;
+	maxPlayers = 12;
+};
+
+class CfgCommunicationMenu
+{
+	class support_supply
+	{
+		text = $STR_LXRF_M_AC_SUP_Boxes;
+		submenu = "#USER:MENU_COMMS_1";
+		expression = "";
+		icon = "\lxrf\data_rf\img\ui\communicationmenu\request_supply_ca.paa";
+		cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
+		enable = "";
+		removeAfterExpressionCall = 0;
+	};
+
+	class support_Transport
+	{
+		text = $STR_LXRF_M_AC_SUP_Transport;
+		submenu = "";
+		expression = "[player,_pos] spawn fn_reqTrans";
+		icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\transport_ca.paa";//"\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\casheli_ca.paa";
+		cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
+		enable = "";
+		removeAfterExpressionCall = 0;
+	};
+	class RF_Supports
+	{
+		text = $STR_LXRF_M_AC_SUP_Supports;
+		submenu = "#USER:MENU_COMMS_3";
+		expression = "";
+		icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\attack_ca.paa";
+		cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
+		enable = "";
+		removeAfterExpressionCall = 0;
+	};
+	class SupportHeli
+	{
+		text = $STR_LXRF_M_AC_SUP_Heli;
+		submenu = "#USER:MENU_COMMS_2";
+		expression = "";
+		icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\call_ca.paa";//"\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\casheli_ca.paa";
+		cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
+		enable = "";
+		removeAfterExpressionCall = 0;
+	};
+	class SupportFT_RTB
+	{
+		text = $STR_LXRF_M_AC_3DH_FastTravel; //STR_LXRF_M_AC_SUP_R2_RTB
+		submenu = ""; //#USER:MENU_COMMS_4
+		expression = "[] spawn fn_OpenFT";
+		icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\transport_ca.paa";//"\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\casheli_ca.paa";
+		cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
+		enable = "";
+		removeAfterExpressionCall = 0;
+	};
+};
+
+class CfgSounds
+{
+	sounds[] = {};
+
+   #include "\lxrf\missions_rf\kb\AC\cfgSounds.inc"
+
+	class HeliD
+	{
+		name = "";
+		sound[] = {"@A3\sounds_f\ambient\battlefield\battlefield_heli1.wss", 10, 1};
+		titles[] = {};
+	};
+};
+
+class Params
+{
+	/*class lxRF_DLCweapons
+	{
+		title = $STR_A3_cfghints_premiumcontent0;
+		values[] = {0,1};
+		texts[] = {$STR_DISP_OPT_ENABLED,$STR_A3_OPTIONS_DISABLED};
+		default = 1;
+	};*/
+
+	/*class lxRF_EndGameParam
+	{
+		title = $STR_LXRF_M_AC_Params_EndGame;
+		values[] = {100,90,80,70,60,50};
+		texts[] = {"100 %","90 %","80 %","70 %","60 %","50 %"};
+		default = 100;
+	};*/
+
+	class lxRF_ViewDistance
+	{
+		title = $STR_A3_paramViewDistance_title;
+		values[] = {1600,2000,2250,2500,2750,3000,3250,3500,3750,4000,4250,4500,4750,5000};
+		texts[] = {"1600","2000","2250","2500","2750","3000","3250","3500","3750","4000","4250","4500","4750","5000"};
+		default = 2500;
+	};
+
+	class lxRF_StartGameParam
+	{
+		title = $STR_LXRF_M_AC_Params_InitialBases;
+		values[] = {0,5,10,15,20,25,30,40,50,60,70,80,90};
+		texts[] = {"0 %","5 %","10 %","15 %","20 %","25 %","30 %","40 %","50 %","60 %","70 %", "80 %", "90 %"};
+		default = 0;
+	};
+
+	class lxRF_EnableSave
+	{
+		title = $STR_LXRF_M_AC_Params_EnableSaving;
+		values[] = {1,0};
+		texts[] = {"$STR_ENABLED","$STR_DISABLED"};
+		default = 1;
+	};
+	class lxRF_OnlyPilots
+	{
+		title = $STR_LXRF_M_AC_Params_LimitPilots;
+		values[] = {1,0};
+		texts[] = {"$STR_ENABLED","$STR_DISABLED"};
+		default = 0;
+	};
+
+	class lxRF_EnFaction
+	{
+		title = $STR_A3_combatpatrol_params_19;
+		values[] = {0,1};
+		texts[] = {"$STR_A3_cfgfactionclasses_ind_f0","$STR_A3_cfgfactionclasses_opf_f0"};
+		default = 0;
+	};
+};
+
+class CfgDebriefing
+{
+	class END_WIN
+	{
+		title = $STR_LXRF_M_AC_End_Won_Title;
+		subtitle = $STR_LXRF_M_AC_End_Won_Subtitle;
+		description = "";
+	};
+
+	class END_FAIL
+	{
+		title = $STR_LXRF_M_AC_End_Failed_Title;
+		subtitle = $STR_LXRF_M_AC_End_Failed_Subtitle;
+		description = "";
+	};
+};
+
+#include "\a3\ui_f\hpp\defineCommonColors.inc"
+
+import RscStandardDisplay;
+import RscText;
+import RscListBox;
+import RscButtonMenuOK;
+import RscButtonMenuCancel;
+import RscPictureKeepAspect;
+import RscPicture;
+import RscBackground;
+import RscControlsGroupNoScrollbars;
+import RscEdit;
+import RscCombo;
+import RscButton;
+
+class lxRF_displayACLoad: RscStandardDisplay
+{
+	idd = -1;
+	class controlsBackground
+	{
+		class Black: RscBackground
+		{
+			x = safeZoneXAbs;
+			y = safeZoneY;
+			w = safeZoneWAbs;
+			h = safeZoneH;
+			colorBackground[] = {0,0,0,1};
+		};
+		class BG: RscPictureKeepAspect
+		{
+			idc = 100;
+			x = safeZoneXAbs-1;
+			y = safeZoneY;
+			w = safeZoneWAbs+2;
+			h = safeZoneH;
+			text = "\lxRF\missions_rf\data\img\overview_aircontrol_altis_ca.paa";
+			/*fade = 1;
+			onCommitted = "\
+				private _disp = ctrlParent (_this#0) ;\
+				private _next = _disp displayCtrl 2 ;\
+				if (_this#2 == 15) then {\
+					_this#0 ctrlSetPositionX (safeZoneX-1.1-(0.2/15)) ; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 1 ;\
+					_next ctrlSetPositionX (safeZoneX-0.9+(0.2/15)) ; _next ctrlCommit 0 ;\
+					_next ctrlSetPositionX (safeZoneX-0.9) ; _next ctrlSetFade 0 ; _next ctrlCommit 1 ;\
+					_next ctrlSetPositionX (safeZoneX-1.1) ; _next ctrlCommit 15 ;\
+				} ;\
+			";*/
+			colorText[] = {0.5,0.5,0.5,1};
+		};
+		/*class BG2: BG
+		{
+			text = "\lxRF\missions_rf\data\img\overview_cashpoint_malden_ca.paa";
+			idc = 2;
+			fade = 1;
+			onCommitted = "\
+				private _disp = ctrlParent (_this#0) ;\
+				private _next = _disp displayCtrl 3 ;\
+				if (_this#2 == 15) then {\
+					_this#0 ctrlSetPositionX (safeZoneX-1.1-(0.2/15)) ; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 1 ;\
+					_next ctrlSetPositionX (safeZoneX-0.9+(0.2/15)) ; _next ctrlCommit 0 ;\
+					_next ctrlSetPositionX (safeZoneX-0.9) ; _next ctrlSetFade 0 ; _next ctrlCommit 1 ;\
+					_next ctrlSetPositionX (safeZoneX-1.1) ; _next ctrlCommit 15 ;\
+				} ;\
+			";
+		};
+		class BG3: BG
+		{
+			text = "\lxRF\missions_rf\data\img\overview_fire_season_ca.paa";
+			idc = 3;
+			fade = 0;
+			onLoad = "_this#0 ctrlSetPositionX (safeZoneX-1.1); _this#0 ctrlCommit 15";
+			onCommitted = "\
+				private _disp = ctrlParent (_this#0) ;\
+				private _next = _disp displayCtrl 1 ;\
+				if (_this#2 == 15) then {\
+					_this#0 ctrlSetPositionX (safeZoneX-1.1-(0.2/15)) ; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 1 ;\
+					_next ctrlSetPositionX (safeZoneX-0.9+(0.2/15)) ; _next ctrlCommit 0 ;\
+					_next ctrlSetPositionX (safeZoneX-0.9) ; _next ctrlSetFade 0 ; _next ctrlCommit 1 ;\
+					_next ctrlSetPositionX (safeZoneX-1.1) ; _next ctrlCommit 15 ;\
+				} ;\
+			";
+		};*/
+		class BGSmoke: RscPicture
+		{
+			x = 1;
+			y = safeZoneY+safeZoneH*0.2;
+			w = safeZoneW*1.5;
+			h = safeZoneH*1.2;
+			text = "a3\missions_f_oldman\Data\img\Intro\TO_C01_5_4_mist.paa";
+			colorText[] = {0.5,0.5,0.5,0.9};
+			fade = 1;
+			onLoad = "_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0; _this#0 ctrlCommit 8";
+			onCommitted = "\
+				if (ctrlPosition (_this#0)#0 < 0.1) then {_this#0 ctrlSetPositionX -2; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 8*2} ;\
+				if (ctrlPosition (_this#0)#0 < -1.9) then {_this#0 ctrlSetPositionX 1; _this#0 ctrlCommit 1 ;} ;\
+				if (ctrlPosition (_this#0)#0 > 0.9) then {_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0 ; _this#0 ctrlCommit 8 ;} ;\
+			";
+		};
+		class BGSmoke2: BGSmoke
+		{
+			x = -2;
+			y = safeZoneY-safeZoneH*0.2;
+			w = safeZoneW*1.5 * 1.2;
+			h = safeZoneH*1.2 * 1.2;
+			colorText[] = {0.5,0.5,0.5,0.7};
+			onLoad = "_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0; _this#0 ctrlCommit 13";
+			onCommitted = "\
+				if (ctrlPosition (_this#0)#0 > -0.1) then {_this#0 ctrlSetPositionX 2; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 13} ;\
+				if (ctrlPosition (_this#0)#0 > 1.9) then {_this#0 ctrlSetPositionX -2; _this#0 ctrlCommit 1 ;} ;\
+				if (ctrlPosition (_this#0)#0 < -1.9) then {_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0 ; _this#0 ctrlCommit 13 ;} ;\
+			";
+		};
+		class BGSmoke3: BGSmoke
+		{
+			x = -2;
+			y = safeZoneY-safeZoneH*0.4;
+			w = safeZoneW*1.5 * 2;
+			h = safeZoneH*1.2 * 2;
+			colorText[] = {0.5,0.5,0.5,0.6};
+			onLoad = "_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0; _this#0 ctrlCommit 21";
+			onCommitted = "\
+				if (ctrlPosition (_this#0)#0 > -0.1) then {_this#0 ctrlSetPositionX 2; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 21} ;\
+				if (ctrlPosition (_this#0)#0 > 1.9) then {_this#0 ctrlSetPositionX -2; _this#0 ctrlCommit 1 ;} ;\
+				if (ctrlPosition (_this#0)#0 < -1.9) then {_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0 ; _this#0 ctrlCommit 21 ;} ;\
+			";
+		};
+		class BGSmoke4: BGSmoke3
+		{
+			x = 1;
+			colorText[] = {0.5,0.5,0.5,0.4};
+			onLoad = "_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0; _this#0 ctrlCommit 15";
+			onCommitted = "\
+				if (ctrlPosition (_this#0)#0 < 0.1) then {_this#0 ctrlSetPositionX -2; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 15*2} ;\
+				if (ctrlPosition (_this#0)#0 < -1.9) then {_this#0 ctrlSetPositionX 1; _this#0 ctrlCommit 1 ;} ;\
+				if (ctrlPosition (_this#0)#0 > 0.9) then {_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0 ; _this#0 ctrlCommit 15 ;} ;\
+			";
+		};
+		class BGNoise: RscPicture
+		{
+			x = safeZoneXAbs;
+			y = safeZoneY;
+			w = safeZoneWAbs;
+			h = safeZoneH;
+			text = "\a3\ui_f\data\IGUI\RscTitles\SplashArma3\arma3_splashNoise_ca.paa";
+		};
+		class BGVig: RscPicture
+		{
+			x = safeZoneXAbs;
+			y = safeZoneY;
+			w = safeZoneWAbs;
+			h = safeZoneH;
+			text = "\a3\ui_f\data\IGUI\RscTitles\HealthTextures\vignette_gs.paa";
+		};
+		class BGVig2: BGVig
+		{
+		};
+	};
+	class controls
+	{
+		class Title: RscText
+		{
+			style = 2;
+			x = 0;
+			y = 2*GUI_GRID_H;
+			w = 1;
+			h = 3*GUI_GRID_H;
+			sizeEx = 3*GUI_GRID_H;
+			text = "$STR_LXRF_M_AC_OnLoad_MP";
+			font = "PuristaMedium";
+			shadow = 0;
+		};
+		class Load: RscControlsGroupNoScrollbars
+		{
+			idc = 1001;
+			x = 0;
+			y = 0;
+			w = 1;
+			h = 1;
+			class controls
+			{
+				class Notification: RscText
+				{
+					style = 16+512;
+					x = 5.25*GUI_GRID_W;
+					y = (2+3.1)*GUI_GRID_H;
+					w = 1-(10+0.25)*GUI_GRID_W;
+					h = 5*GUI_GRID_H;
+					sizeEx = 1.0*GUI_GRID_H;
+					text = "$STR_LXRF_M_AC_MP_LoadScreen_Description";
+					shadow = 1;
+				};
+				class Timeout: Notification
+				{
+					style = 2;
+					idc = 511;
+					x = 0;
+					y = 1-(1.2*GUI_GRID_H);
+					w = 1;
+					h = 1.2*GUI_GRID_H;
+					sizeEx = 1.2*GUI_GRID_H;
+					text = "Timeout: 45";
+					font = "RobotoCondensedBold";
+				};
+				class DataTitle: RscText
+				{
+					x = 6*GUI_GRID_W;
+					y = (7+3.1)*GUI_GRID_H;
+					w = 1-12*GUI_GRID_W;
+					h = 1.0*GUI_GRID_H;
+					sizeEx = 1.0*GUI_GRID_H;
+					colorBackground[] = {0,0,0,1};
+					text = "$STR_LXRF_M_AC_MP_LoadScreen_DataTitle";
+					font = "PuristaLight";
+					shadow = 0;
+				};
+				class DataTitle2: DataTitle
+				{
+					y = (7+3.1+8)*GUI_GRID_H;
+					text = "$STR_LXRF_M_AC_MP_LoadScreen_DataTitle2";
+				};
+				class Data: RscListBox
+				{
+					idc = 10;
+					style = 16+512;
+					x = 6*GUI_GRID_W;
+					y = (7+3.1+1)*GUI_GRID_H;
+					w = 1-12*GUI_GRID_W;
+					h = 7*GUI_GRID_H;
+					colorBackground[] = {0,0,0,0.3};
+					shadow = 0;
+					font = "PuristaLight";
+					colorSelect[] = GUI_TITLETEXT_COLOR;
+					colorSelect2[] = GUI_TITLETEXT_COLOR;
+					colorSelectRight[] = GUI_TITLETEXT_COLOR;
+					colorSelect2Right[] = GUI_TITLETEXT_COLOR;
+					colorSelectBackground[] = {GUI_BCG_RGB,1};
+					colorSelectBackground2[] = {GUI_BCG_RGB,0.8};
+				};
+				class Data2: Data
+				{
+					idc = 11;
+					y = (7+3.1+9)*GUI_GRID_H;
+					h = 3*GUI_GRID_H;
+				};
+				class Load: RscButtonMenuOK
+				{
+					x = 1-((6+6)*GUI_GRID_W);
+					y = (7+3.1+12)*GUI_GRID_H;
+					w = 6*GUI_GRID_W;
+					text = "$STR_LXRF_M_AC_MP_LoadScreen_Load";
+				};
+				class Discard: RscButtonMenuCancel
+				{
+					x = (6*GUI_GRID_W);
+					y = (7+3.1+12)*GUI_GRID_H;
+					w = 6*GUI_GRID_W;
+					text = "$STR_LXRF_M_AC_MP_LoadScreen_Discard";
+				};
+			};
+		};
+		class ManageLoad: RscControlsGroupNoScrollbars
+		{
+			idc = 1002;
+			x = 0;
+			y = 0;
+			w = 1;
+			h = 1;
+			show = 0;
+			class controls
+			{
+				class BG: RscBackground
+				{
+					x = 6*GUI_GRID_W;
+					y = (2+3.1)*GUI_GRID_H;
+					w = 1-12*GUI_GRID_W;
+					h = 8*GUI_GRID_H;
+					colorBackground[] = {0,0,0,0.3};
+				};
+				class DataTitle: RscText
+				{
+					x = 6*GUI_GRID_W;
+					y = (2+3.1)*GUI_GRID_H;
+					w = 1-12*GUI_GRID_W;
+					h = 1.0*GUI_GRID_H;
+					sizeEx = 1.0*GUI_GRID_H;
+					colorBackground[] = {0,0,0,1};
+					text = "$STR_LXRF_M_AC_MP_LoadScreen_ManageSaveData";
+					font = "PuristaLight";
+					shadow = 0;
+				};
+				class Text: RscText
+				{
+					idc = 1020;
+					style = 16 + 512;
+					x = 6.5*GUI_GRID_W;
+					y = (3+3.1)*GUI_GRID_H;
+					w = 1-13*GUI_GRID_W;
+					h = 2*GUI_GRID_H;
+					sizeEx = 1*GUI_GRID_H;
+					text = "";
+					font = "RobotoCondensed";
+				};
+				class NicknameTitle: DataTitle
+				{
+					y = (5+3.2)*GUI_GRID_H;
+					text = "$STR_NAME";
+				};
+				class NicknameEdit: RscEdit
+				{
+					idc = 1021;
+					x = 6.5*GUI_GRID_W;
+					y = (6+3.3)*GUI_GRID_H;
+					w = 1-13*GUI_GRID_W;
+					h = 1*GUI_GRID_H;
+					sizeEx = 1*GUI_GRID_H;
+					text = "";
+					font = "RobotoCondensed";
+				};
+				class IconTitle: DataTitle
+				{
+					y = (7+3.4)*GUI_GRID_H;
+					text = "$STR_DISP_ARCMARK_ICON";
+				};
+				class IconEdit: RscCombo
+				{
+					idc = 1022;
+					x = 6.5*GUI_GRID_W;
+					y = (8+3.5)*GUI_GRID_H;
+					w = 1-13*GUI_GRID_W;
+					h = 1.25*GUI_GRID_H;
+					sizeEx = 1.25*GUI_GRID_H;
+					font = "RobotoCondensed";
+				};
+				class Apply: RscButtonMenuOK
+				{
+					idc = 1024;
+					x = 1-((6+6)*GUI_GRID_W);
+					y = (2+3.1+8)*GUI_GRID_H;
+					w = 6*GUI_GRID_W;
+					text = "$STR_UI_DEBUG_BUT_APPLY";
+				};
+				class Discard: RscButtonMenuCancel
+				{
+					idc = 1025;
+					x = (6*GUI_GRID_W);
+					y = (2+3.1+8)*GUI_GRID_H;
+					w = 6*GUI_GRID_W;
+					text = "$STR_A3_RSCDISPLAYLOGIN_BX_DISCARD";
+				};
+				class DeleteTitle: RscButton
+				{
+					idc = 1023;
+					style = 0x02 + 0xC0;
+					x = 6.5*GUI_GRID_W;
+					y = (17)*GUI_GRID_H;
+					w = 1-13*GUI_GRID_W;
+					h = 1*GUI_GRID_H;
+					text = "$STR_LXRF_M_AC_MP_LoadScreen_DeleteSave";
+					font = "PuristaLight";
+					tooltip = "$STR_LXRF_M_AC_MP_LoadScreen_ClickConfirm";
+					colorBackground[] = {0,0,0,0.8};
+					colorBackgroundActive[] = {GUI_BCG_RGB,1};
+					shadow = 0;
+				};
+			};
+		};
+	};
+};
+
+class RscTitles
+{
+	class lxRF_displayACWait: RscStandardDisplay
+	{
+		idd = -1;
+		duration = 10e10;
+		fadein = 0;
+		fadeout = 0;
+		onLoad = "localNamespace setVariable ['lxRF_displayACWait',_this#0]";
+		class controlsBackground
+		{
+			class Black: RscBackground
+			{
+				x = safeZoneXAbs;
+				y = safeZoneY;
+				w = safeZoneWAbs;
+				h = safeZoneH;
+				colorBackground[] = {0,0,0,1};
+			};
+			class BG: RscPictureKeepAspect
+			{
+				idc = 1;
+				x = safeZoneXAbs-1;
+				y = safeZoneY;
+				w = safeZoneWAbs+2;
+				h = safeZoneH;
+				text = "\lxRF\missions_rf\data\img\overview_aircontrol_altis_ca.paa";
+				/*fade = 1;
+				onCommitted = "\
+					private _disp = ctrlParent (_this#0) ;\
+					private _next = _disp displayCtrl 2 ;\
+					if (_this#2 == 15) then {\
+						_this#0 ctrlSetPositionX (safeZoneX-1.1-(0.2/15)) ; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 1 ;\
+						_next ctrlSetPositionX (safeZoneX-0.9+(0.2/15)) ; _next ctrlCommit 0 ;\
+						_next ctrlSetPositionX (safeZoneX-0.9) ; _next ctrlSetFade 0 ; _next ctrlCommit 1 ;\
+						_next ctrlSetPositionX (safeZoneX-1.1) ; _next ctrlCommit 15 ;\
+					} ;\
+				";*/
+				colorText[] = {0.5,0.5,0.5,1};
+			};
+			/*class BG2: BG
+			{
+				text = "\lxRF\missions_rf\data\img\overview_cashpoint_malden_ca.paa";
+				idc = 2;
+				fade = 1;
+				onCommitted = "\
+					private _disp = ctrlParent (_this#0) ;\
+					private _next = _disp displayCtrl 3 ;\
+					if (_this#2 == 15) then {\
+						_this#0 ctrlSetPositionX (safeZoneX-1.1-(0.2/15)) ; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 1 ;\
+						_next ctrlSetPositionX (safeZoneX-0.9+(0.2/15)) ; _next ctrlCommit 0 ;\
+						_next ctrlSetPositionX (safeZoneX-0.9) ; _next ctrlSetFade 0 ; _next ctrlCommit 1 ;\
+						_next ctrlSetPositionX (safeZoneX-1.1) ; _next ctrlCommit 15 ;\
+					} ;\
+				";
+			};
+			class BG3: BG
+			{
+				text = "\lxRF\missions_rf\data\img\overview_fire_season_ca.paa";
+				idc = 3;
+				fade = 0;
+				onLoad = "_this#0 ctrlSetPositionX (safeZoneX-1.1); _this#0 ctrlCommit 15";
+				onCommitted = "\
+					private _disp = ctrlParent (_this#0) ;\
+					private _next = _disp displayCtrl 1 ;\
+					if (_this#2 == 15) then {\
+						_this#0 ctrlSetPositionX (safeZoneX-1.1-(0.2/15)) ; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 1 ;\
+						_next ctrlSetPositionX (safeZoneX-0.9+(0.2/15)) ; _next ctrlCommit 0 ;\
+						_next ctrlSetPositionX (safeZoneX-0.9) ; _next ctrlSetFade 0 ; _next ctrlCommit 1 ;\
+						_next ctrlSetPositionX (safeZoneX-1.1) ; _next ctrlCommit 15 ;\
+					} ;\
+				";
+			};*/
+			class BGSmoke: RscPicture
+			{
+				x = 1;
+				y = safeZoneY+safeZoneH*0.2;
+				w = safeZoneW*1.5;
+				h = safeZoneH*1.2;
+				text = "a3\missions_f_oldman\Data\img\Intro\TO_C01_5_4_mist.paa";
+				colorText[] = {0.5,0.5,0.5,0.9};
+				fade = 1;
+				onLoad = "_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0; _this#0 ctrlCommit 8";
+				onCommitted = "\
+					if (ctrlPosition (_this#0)#0 < 0.1) then {_this#0 ctrlSetPositionX -2; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 8*2} ;\
+					if (ctrlPosition (_this#0)#0 < -1.9) then {_this#0 ctrlSetPositionX 1; _this#0 ctrlCommit 1 ;} ;\
+					if (ctrlPosition (_this#0)#0 > 0.9) then {_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0 ; _this#0 ctrlCommit 8 ;} ;\
+				";
+			};
+			class BGSmoke2: BGSmoke
+			{
+				x = -2;
+				y = safeZoneY-safeZoneH*0.2;
+				w = safeZoneW*1.5 * 1.2;
+				h = safeZoneH*1.2 * 1.2;
+				colorText[] = {0.5,0.5,0.5,0.7};
+				onLoad = "_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0; _this#0 ctrlCommit 13";
+				onCommitted = "\
+					if (ctrlPosition (_this#0)#0 > -0.1) then {_this#0 ctrlSetPositionX 2; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 13} ;\
+					if (ctrlPosition (_this#0)#0 > 1.9) then {_this#0 ctrlSetPositionX -2; _this#0 ctrlCommit 1 ;} ;\
+					if (ctrlPosition (_this#0)#0 < -1.9) then {_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0 ; _this#0 ctrlCommit 13 ;} ;\
+				";
+			};
+			class BGSmoke3: BGSmoke
+			{
+				x = -2;
+				y = safeZoneY-safeZoneH*0.4;
+				w = safeZoneW*1.5 * 2;
+				h = safeZoneH*1.2 * 2;
+				colorText[] = {0.5,0.5,0.5,0.6};
+				onLoad = "_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0; _this#0 ctrlCommit 21";
+				onCommitted = "\
+					if (ctrlPosition (_this#0)#0 > -0.1) then {_this#0 ctrlSetPositionX 2; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 21} ;\
+					if (ctrlPosition (_this#0)#0 > 1.9) then {_this#0 ctrlSetPositionX -2; _this#0 ctrlCommit 1 ;} ;\
+					if (ctrlPosition (_this#0)#0 < -1.9) then {_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0 ; _this#0 ctrlCommit 21 ;} ;\
+				";
+			};
+			class BGSmoke4: BGSmoke3
+			{
+				x = 1;
+				colorText[] = {0.5,0.5,0.5,0.4};
+				onLoad = "_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0; _this#0 ctrlCommit 15";
+				onCommitted = "\
+					if (ctrlPosition (_this#0)#0 < 0.1) then {_this#0 ctrlSetPositionX -2; _this#0 ctrlSetFade 1 ; _this#0 ctrlCommit 15*2} ;\
+					if (ctrlPosition (_this#0)#0 < -1.9) then {_this#0 ctrlSetPositionX 1; _this#0 ctrlCommit 1 ;} ;\
+					if (ctrlPosition (_this#0)#0 > 0.9) then {_this#0 ctrlSetPositionX 0; _this#0 ctrlSetFade 0 ; _this#0 ctrlCommit 15 ;} ;\
+				";
+			};
+			class BGNoise: RscPicture
+			{
+				x = safeZoneXAbs;
+				y = safeZoneY;
+				w = safeZoneWAbs;
+				h = safeZoneH;
+				text = "\a3\ui_f\data\IGUI\RscTitles\SplashArma3\arma3_splashNoise_ca.paa";
+			};
+			class BGVig: RscPicture
+			{
+				x = safeZoneXAbs;
+				y = safeZoneY;
+				w = safeZoneWAbs;
+				h = safeZoneH;
+				text = "\a3\ui_f\data\IGUI\RscTitles\HealthTextures\vignette_gs.paa";
+			};
+			class BGVig2: BGVig
+			{
+			};
+		};
+		class controls
+		{
+			class Title: RscText
+			{
+				style = 2;
+				x = 0;
+				y = 4*GUI_GRID_H;
+				w = 1;
+				h = 3*GUI_GRID_H;
+				sizeEx = 3*GUI_GRID_H;
+				text = "$STR_LXRF_M_AC_OnLoad_MP";
+				font = "PuristaMedium";
+				shadow = 0;
+			};
+			class Notification: RscText
+			{
+				idc = 10;
+				style = 2;
+				x = safeZoneX;
+				y = (4+3.1)*GUI_GRID_H;
+				w = safeZoneW;
+				h = 3*GUI_GRID_H;
+				sizeEx = 1.25*GUI_GRID_H;
+				text = "$STR_LXRF_M_AC_MP_LoadScreen_Wait_02";
+				shadow = 1;
+			};
+			class Timeout: Notification
+			{
+				style = 2;
+				idc = 511;
+				x = 0;
+				y = 1-(4.5*GUI_GRID_H);
+				w = 1;
+				h = 1.2*GUI_GRID_H;
+				sizeEx = 1.2*GUI_GRID_H;
+				text = "Timeout: 45";
+				font = "RobotoCondensedBold";
+			};
+			class loading: RscPictureKeepAspect
+			{
+				x = 0.5-4*GUI_GRID_W;
+				y = 0.5-((2)*GUI_GRID_H);
+				w = 8*GUI_GRID_W;
+				h = 8*GUI_GRID_H;
+				text = "lxRF\functions_rf\ui\data\loadingCircle_ca.paa";
+				onLoad = "_this#0 ctrlSetAngle [250000,0.5,0.5,false]; _this#0 ctrlCommit 2000";
+			};
+			class Note: Notification
+			{
+				idc = -1;
+				style = 2+16+512;
+				x = 0.5-16*GUI_GRID_W;
+				y = 0.5-((2-12)*GUI_GRID_H);
+				w = 32*GUI_GRID_W;
+				sizeEx = 0.75*GUI_GRID_H;
+				text = "$STR_LXRF_M_AC_MP_LoadScreen_NotePriority";
+			};
+		};
+	};
+	class lxRF_saveLoad_saveSuccessed: RscStandardDisplay
+	{
+		idd = -1;
+		duration = 4;
+		fadein = 0.25;
+		fadeout = 2;
+		class controls
+		{
+			class SaveIcon: RscPictureKeepAspect
+			{
+				idc = 1;
+				x = safeZoneX+safeZoneW-(2.25*GUI_GRID_W);
+				y = safeZoneY+safeZoneH-1.75*GUI_GRID_H;
+				w = 1.25*GUI_GRID_W;
+				h = 1.25*GUI_GRID_H;
+				text = "a3\3den\Data\Displays\Display3DEN\ToolBar\save_ca.paa";
+			};
+			class Notification: RscText
+			{
+				idc = 2;
+				style = 0;
+				x = safeZoneX+safeZoneW-(1*GUI_GRID_W);
+				y = safeZoneY+safeZoneH-1.75*GUI_GRID_H;
+				w = 100*GUI_GRID_W;
+				h = 1.25*GUI_GRID_H;
+				sizeEx = 1.25*GUI_GRID_H;
+				text = "$STR_LXRF_M_AC_MP_LoadScreen_Success";
+				font = "RobotoCondensedBold";
+				shadow = 0;
+				onLoad = "\
+					private _disp = ctrlParent (_this#0) ;\
+					private _icon = _disp displayCtrl 1 ;\
+					_icon ctrlSetPositionX ((ctrlPosition _icon#0)-(ctrlTextWidth (_this#0)));\
+					_icon ctrlCommit 0;\
+					(_this#0) ctrlSetPositionX ((ctrlPosition (_this#0)#0)-(ctrlTextWidth (_this#0)));\
+					(_this#0) ctrlCommit 0;\
+				";
+			};
+		};
+	};
+	class lxRF_saveLoad_loadFailed: RscStandardDisplay
+	{
+		idd = -1;
+		duration = 4;
+		fadein = 0.25;
+		fadeout = 2;
+		class controls
+		{
+			class SaveIcon: RscPictureKeepAspect
+			{
+				idc = 1;
+				x = safeZoneX+safeZoneW-(2.25*GUI_GRID_W);
+				y = safeZoneY+safeZoneH-1.75*GUI_GRID_H;
+				w = 1.25*GUI_GRID_W;
+				h = 1.25*GUI_GRID_H;
+				colorText[] = {IGUI_WARNING_RGB,1};
+				text = "a3\3den\Data\Displays\Display3DEN\ToolBar\save_ca.paa";
+			};
+			class Notification: RscText
+			{
+				idc = 2;
+				style = 0;
+				x = safeZoneX+safeZoneW-(1*GUI_GRID_W);
+				y = safeZoneY+safeZoneH-1.75*GUI_GRID_H;
+				w = 100*GUI_GRID_W;
+				h = 1.25*GUI_GRID_H;
+				sizeEx = 1.25*GUI_GRID_H;
+				text = "$STR_LXRF_M_AC_MP_LoadScreen_SaveCorrupted";
+				font = "RobotoCondensedBold";
+				shadow = 0;
+				colorText[] = {IGUI_WARNING_RGB,1};
+				onLoad = "\
+					private _disp = ctrlParent (_this#0) ;\
+					private _icon = _disp displayCtrl 1 ;\
+					_icon ctrlSetPositionX ((ctrlPosition _icon#0)-(ctrlTextWidth (_this#0)));\
+					_icon ctrlCommit 0;\
+					(_this#0) ctrlSetPositionX ((ctrlPosition (_this#0)#0)-(ctrlTextWidth (_this#0)));\
+					(_this#0) ctrlCommit 0;\
+				";
+			};
+		};
+	};
+};
+
+class lxRF_AirControl_MunitionPrices
+{
+	PylonRack_1Rnd_AAA_missiles = 50;     // ASRAAM
+	PylonMissile_1Rnd_LG_scalpel = 100;     // Scalpel
+	PylonRack_3Rnd_LG_scalpel = 300;     // Scalpel 3x
+	PylonRack_4Rnd_LG_scalpel = 400;     // Scalpel 4x
+	PylonRack_7Rnd_Rocket_04_HE_F = 50;     // Shrieker 7x HE
+	PylonRack_7Rnd_Rocket_04_AP_F = 50;     // Shrieker 7x AP
+	PylonRack_12Rnd_PG_missiles = 300;     // DAGR
+	PylonRack_12Rnd_missiles = 150;     // DAR
+	PylonMissile_1Rnd_Bomb_04_F = 200;     // GBU-12
+	PylonMissile_1Rnd_Mk82_F = 100;     // Mk82
+	PylonWeapon_300Rnd_20mm_shells = 75;     // Twin Cannon 20mm
+	PylonMissile_1Rnd_BombCluster_01_F = 400;     // CBU-85 Cluster x1
+	PylonMissile_1Rnd_BombCluster_03_F = 400;     // BL778 Cluster x1
+	PylonWeapon_860Rnd_127x99mm_shells_olive_RF = 100;     // Gatling 12.7 mm (Olive)
+	PylonWeapon_860Rnd_127x99mm_shells_black_RF = 100;     // Gatling 12.7 mm (Black)
+	PylonWeapon_860Rnd_127x99mm_shells_gray_RF = 100;     // Gatling 12.7 mm (Grey)
+	PylonWeapon_860Rnd_127x99mm_shells_sand_RF = 100;     // Gatling 12.7 mm (Sand)
+	PylonWeapon_1000Rnd_20x102mm_shells_olive_RF = 150;     // Cannon 20 mm (Olive)
+	PylonWeapon_1000Rnd_20x102mm_shells_black_RF = 150;     // Cannon 20 mm (Black)
+	PylonWeapon_1000Rnd_20x102mm_shells_gray_RF = 150;     // Cannon 20 mm (Grey)
+	PylonWeapon_1000Rnd_20x102mm_shells_sand_RF = 150;     // Cannon 20 mm (Sand)
+	PylonRack_19Rnd_PG_missiles_olive_RF = 450;     // DAGR x19 (Olive)
+	PylonRack_19Rnd_PG_missiles_black_RF = 450;     // DAGR x19 (Black)
+	PylonRack_19Rnd_PG_missiles_gray_RF = 450;     // DAGR x19 (Grey)
+	PylonRack_19Rnd_PG_missiles_sand_RF = 450;     // DAGR x19 (Sand)
+	PylonRack_19Rnd_missiles_olive_RF = 250;     // DAR x19 (Olive)
+	PylonRack_19Rnd_missiles_black_RF = 250;     // DAR x19 (Black)
+	PylonRack_19Rnd_missiles_gray_RF = 250;     // DAR x19 (Grey)
+	PylonRack_19Rnd_missiles_sand_RF = 250;     // DAR x19 (Sand)
+	PylonRack_16Rnd_Rocket_03_HE_olive_RF = 125;     // Tratnyr x16 HE (Olive)
+	PylonRack_16Rnd_Rocket_03_HE_gray_RF = 125;     // Tratnyr x16 HE (Grey)
+	PylonRack_16Rnd_Rocket_03_HE_black_RF = 125;     // Tratnyr x16 HE (Black)
+	PylonRack_16Rnd_Rocket_03_HE_blue_RF = 125;     // Tratnyr x16 HE (Blue)
+	PylonRack_16Rnd_Rocket_03_AP_olive_RF = 125;     // Tratnyr x16 AP (Olive)
+	PylonRack_16Rnd_Rocket_03_AP_gray_RF = 125;     // Tratnyr x16 AP (Grey)
+	PylonRack_16Rnd_Rocket_03_AP_black_RF = 125;     // Tratnyr x16 AP (Black)
+	PylonRack_16Rnd_Rocket_03_AP_blue_RF = 125;     // Tratnyr x16 AP (Blue)
+	PylonRack_1Rnd_LG_scalpel = 100;     // Scalpel
+	PylonMissile_1Rnd_AAA_missiles = 50;     // ASRAAM
+	PylonRack_1Rnd_Missile_AA_04_F = 75;     // Falchion-22
+	PylonRack_1Rnd_Missile_AGM_02_F = 125;     // Macer
+	PylonRack_3Rnd_Missile_AGM_02_F = 375;     // Macer 3x
+	PylonRack_Missile_AMRAAM_D_x1 = 75;     // AMRAAM D AA x1
+	PylonRack_Missile_AMRAAM_D_x2 = 150;     // AMRAAM D AA x2
+	PylonRack_Missile_BIM9X_x1 = 50;     // BIM 9X AA x1
+	PylonRack_Missile_BIM9X_x2 = 100;     // BIM 9X AA x2
+	PylonRack_Missile_AGM_02_x1 = 100;     // Macer II AGM x1
+	PylonMissile_Bomb_GBU12_x1 = 200;     // GBU 12 LGB x1
+	PylonRack_Missile_AGM_02_x2 = 250;     // Macer II AGM x2
+	PylonRack_Bomb_GBU12_x2 = 400;     // GBU 12 LGB x2
+	PylonRack_2Rnd_BombCluster_01_F = 800;     // CBU-85 Cluster x2
+	PylonRack_2Rnd_BombCluster_03_F = 800;     // BL778 Cluster x2
+	PylonRack_Missile_HARM_x1 = 125;     // AGM-88C HARM x1
+	PylonRack_Bomb_SDB_x4 = 600;     // GBU SDB x4
+	PylonMissile_Missile_BIM9X_x1 = 50;     // BIM 9X AA x1
+	PylonMissile_Missile_AMRAAM_D_INT_x1 = 100;     // AMRAAM D AA x1
+	PylonRack_20Rnd_Rocket_03_HE_F = 150;     // Tratnyr 20x HE
+	PylonRack_20Rnd_Rocket_03_AP_F = 150;     // Tratnyr 20x AP
+	PylonRack_19Rnd_Rocket_Skyfire = 250;     // Skyfire 19x
+	PylonRack_1Rnd_Missile_AA_03_F = 75;     // Sahr-3
+	PylonRack_1Rnd_Missile_AGM_01_F = 125;     // Sharur
+	PylonMissile_1Rnd_Bomb_03_F = 200;     // LOM-250G
+	PylonMissile_1Rnd_BombCluster_02_F = 400;     // RBK-500F Cluster x1
+	PylonRack_1Rnd_GAA_missiles = 75;     // Zephyr
+	PylonRack_Missile_AMRAAM_C_x1 = 75;     // AMRAAM C AA x1
+	PylonRack_Missile_AMRAAM_C_x2 = 150;     // AMRAAM C AA x2
+	PylonMissile_Missile_AGM_02_x2 = 250;     // Macer II AGM x2
+	PylonMissile_Missile_HARM_INT_x1 = 125;     // AGM-88C HARM x1
+	PylonWeapon_2000Rnd_65x39_belt = 75;     // Minigun 6.5 mm
+	PylonMissile_1Rnd_BombCluster_02_cap_F = 400;     // RBK-500F Cluster x1
+	PylonMissile_Missile_AA_R73_x1 = 50;     // R73 SR AA x1
+	PylonMissile_Missile_AA_R77_x1 = 75;     // R77 MR AA x1
+	PylonMissile_Missile_AGM_KH25_x1 = 125;     // KH25 AGM x1
+	PylonMissile_Bomb_KAB250_x1 = 200;     // KAB 250 LGB x1
+	PylonMissile_Missile_KH58_x1 = 125;     // KH58 ARM x1
+	PylonMissile_Missile_AA_R77_INT_x1 = 75;     // R77 MR AA x1
+	PylonMissile_Missile_AGM_KH25_INT_x1 = 125;     // KH25 AGM x1
+	PylonMissile_Missile_KH58_INT_x1 = 125;     // KH58 ARM x1
+};

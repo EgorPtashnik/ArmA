@@ -1,0 +1,291 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"start_",0,4346,-1375.000000,-950.000000,-1275.000000,-900.000000,0.000000,"start" \n ""};
+item1[] = {"",7,210,-1329.000000,-1329.000000,-1321.000000,-1321.000000,0.000000,""};
+item2[] = {"__isServer_",4,218,-1500.000000,-1350.000000,-1400.000000,-1300.000000,0.000000,"!isServer" \n ""};
+item3[] = {"_",1,250,-1500.000000,-1250.000000,-1400.000000,-1200.000000,0.000000,""};
+item4[] = {"active",4,218,-1300.000000,-1350.000000,-1200.000000,-1300.000000,0.000000,"active"};
+item5[] = {"spawn_AA",2,250,-1300.000000,-1425.000000,-1200.000000,-1375.000000,0.000000,"spawn" \n "AA"};
+item6[] = {"deactive_",4,218,-1300.000000,-1500.000000,-1200.000000,-1450.000000,0.000000,"deactive" \n ""};
+item7[] = {"Despawn_",2,250,-1175.000000,-1500.000000,-1075.000000,-1450.000000,0.000000,"Despawn" \n ""};
+item8[] = {"",7,210,-1129.000000,-1329.000000,-1121.000000,-1321.000000,0.000000,""};
+item9[] = {"AA_DISABLED_",4,218,-1075.000000,-1350.000000,-975.000000,-1300.000000,0.000000,"AA" \n "DISABLED" \n ""};
+item10[] = {"end_",1,250,-1075.000000,-1250.000000,-975.000000,-1200.000000,0.000000,"end" \n ""};
+item11[] = {"",7,210,-1329.000000,-1404.000000,-1321.000000,-1396.000000,0.000000,""};
+item12[] = {"",7,210,-1329.000000,-1516.500000,-1321.000000,-1508.500000,0.000000,""};
+item13[] = {"",7,210,-1029.000122,-1516.500000,-1021.000000,-1508.500000,0.000000,""};
+item14[] = {"ALL_BASES_FRIEND",4,218,-1225.000000,-1100.000000,-1125.000000,-1050.000000,10.000000,"ALL" \n "BASES FRIENDLY"};
+item15[] = {"disable_AA",1,250,-1225.000000,-1175.000000,-1125.000000,-1125.000000,0.000000,"disable" \n "AA"};
+item16[] = {"_",4,218,-1375.000000,-1025.000000,-1275.000000,-975.000000,0.000000,""};
+item17[] = {"__1",2,250,-1375.000000,-1100.000000,-1275.000000,-1050.000000,0.000000,""};
+item18[] = {"",7,210,-1329.000000,-1254.000000,-1321.000000,-1246.000000,0.000000,""};
+item19[] = {"_",4,218,-1225.000000,-1275.000000,-1125.000000,-1225.000000,0.000000,""};
+link0[] = {0,16};
+link1[] = {1,2};
+link2[] = {1,4};
+link3[] = {2,3};
+link4[] = {4,5};
+link5[] = {5,6};
+link6[] = {5,11};
+link7[] = {6,7};
+link8[] = {7,8};
+link9[] = {8,4};
+link10[] = {8,9};
+link11[] = {9,10};
+link12[] = {11,12};
+link13[] = {12,13};
+link14[] = {13,9};
+link15[] = {14,15};
+link16[] = {16,17};
+link17[] = {17,14};
+link18[] = {17,18};
+link19[] = {18,1};
+link20[] = {18,19};
+link21[] = {19,15};
+globals[] = {0.000000,0,0,0,0,640,480,1,434,6316128,1,-1735.226807,-730.709412,-610.915100,-1591.040283,906,884,1};
+window[] = {2,-1,-1,-1,-1,1009,130,1524,130,3,924};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "start_">*/
+                class start_
+                {
+                        name = "start_";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_trigger = _this;" \n
+                         "_logic = _this getvariable [""Logic"",objNull];" \n
+                         "_range = _logic getvariable [""Range"",3000];" \n
+                         "_aaSoldierClass = lxRF_aaSol;" \n
+                         "" \n
+                         "_markerAA = createMarker [format [""mrkBckAA_%1"",_logic], getpos _logic];" \n
+                         "_markerAA setMarkerShape ""ELLIPSE"";" \n
+                         "_markerAA setmarkerbrush ""FDiagonal"";" \n
+                         "_markerAA setMarkerColor ""ColorRed"";" \n
+                         "_markerAA setmarkeralpha 0.6;" \n
+                         "_markerAA setMarkerSize [_range, _range];" \n
+                         "" \n
+                         "_mrkAAtext = createMarker [format [""mrktextAA_%1"",_logic], getpos _logic];" \n
+                         "_mrkAAtext setmarkertype ""MinefieldAP"";" \n
+                         "_mrkAAtext setmarkertext localize ""STR_LXRF_M_AC_mrk_AA"";" \n
+                         "_mrkAAtext setMarkerSize [0.7, 0.7];" \n
+                         "_mrkAAtext setMarkerColor ""ColorRed"";" \n
+                         "" \n
+                         "_Bases = (synchronizedobjects _logic) select {(_x getvariable [""lxrf_hostile"",true])};" \n
+                         "//systemchat str _bases;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 10"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "spawn_AA">*/
+                class spawn_AA
+                {
+                        name = "spawn_AA";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"//systemchat ""spawn AA"";" \n
+                         "_currentAA = [];" \n
+                         "for ""_i"" from 0 to 2 do " \n
+                         "{" \n
+                         "	_posAA = [getpos _logic, 500, _range - 500, 3, 0, 30, 0] call BIS_fnc_findSafePos;" \n
+                         "	_grp = creategroup lxRF_enSide;" \n
+                         "	_aaSol = _grp createUnit [selectRandom _aaSoldierClass, _posAA, [], 0, ""FORM""];" \n
+                         "	_currentAA append [_aaSol];" \n
+                         "	_aasol setskill 1;" \n
+                         "	_aasol setskill [""spotDistance"",1];" \n
+                         "	[_aasol,_trigger,_range] spawn fn_revealAllHelos;" \n
+                         "" \n
+                         "	//_mrkAAguy = createMarker [format [""mrktextAA_%1"",_currentAA], getpos _aaSol];" \n
+                         "	//_mrkAAguy setmarkertype ""MinefieldAP"";" \n
+                         "	//_mrkAAguy setMarkerColor ""ColorRed"";" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "AA_DISABLED_">*/
+                                class AA_DISABLED_
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="end_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_logic getvariable [""AA_Disabled"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "deactive_">*/
+                                class deactive_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="Despawn_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_this getvariable [""Active"",false]);"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Despawn_">*/
+                class Despawn_
+                {
+                        name = "Despawn_";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"//systemchat ""despawnAA"";" \n
+                         "{deletevehicle _x} foreach _currentAA;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "AA_DISABLED_">*/
+                                class AA_DISABLED_
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="end_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_logic getvariable [""AA_Disabled"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "active">*/
+                                class active
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="spawn_AA";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_this getvariable [""Active"",false];"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "end_">*/
+                class end_
+                {
+                        name = "end_";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"_markerAA setMarkerColor ""ColorGrey"";" \n
+                         "_mrkAAtext setmarkertype ""hd_destroy_noShadow"";" \n
+                         "_mrkAAtext setMarkerColor ""ColorGrey"";" \n
+                         "" \n
+                         "{deletevehicle _x} foreach _currentAA;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "disable_AA">*/
+                class disable_AA
+                {
+                        name = "disable_AA";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"_markerAA setMarkerColor ""ColorGrey"";" \n
+                         "_mrkAAtext setmarkertype ""hd_destroy_noShadow"";" \n
+                         "_mrkAAtext setMarkerColor ""ColorGrey"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"_logic = _this getvariable [""Logic"",objNull];" \n
+                         "_Bases = (synchronizedobjects _logic) select {(_x getvariable [""lxrf_hostile"",true]) && !(_x getvariable [""AA_site"",false])};" \n
+                         "_frBases = (synchronizedobjects _logic) select {!(_x getvariable [""lxrf_hostile"",true])};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "ALL_BASES_FRIEND">*/
+                                class ALL_BASES_FRIEND
+                                {
+                                        itemno = 14;
+                                        priority = 10.000000;
+                                        to="disable_AA";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count _Bases == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__isServer_">*/
+                                class __isServer_
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "active">*/
+                                class active
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="spawn_AA";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_this getvariable [""Active"",false];"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="disable_AA";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_loadEnded != 1)" \n
+                                         "&&" \n
+                                         "count _frBases > 0 "/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="start_";
+        finalStates[] =
+        {
+                "_",
+                "end_",
+                "disable_AA",
+        };
+};
+/*%FSM</COMPILE>*/

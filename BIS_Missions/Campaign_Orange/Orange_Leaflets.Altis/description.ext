@@ -1,0 +1,102 @@
+#define SCENARIO Orange_Leaflets
+#define SCENARIO_ID	2
+__EXEC(\
+	_overviewLines = [\
+		["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","str_a3_orange_leaflets_004_hbo_hub_intro_eod_0"]\
+	];\
+)
+
+#include "\A3\Missions_F_Orange\Campaign\description.inc"
+
+orangeSimpleMap = 1;
+
+class CfgTaskDescriptions
+{
+	class BIS_leaflet
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_leaflet_title;
+		description = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_leaflet_description;
+	};
+	class BIS_barricade
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricade_title;
+		description[] = {
+			"%1<br />%2  %3  %4",
+			$STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricade_description,
+			"<img width='64' height='32' image='\A3\soft_f_gamma\Hatchback_01\Data\UI\car_CA.paa' />",
+			"<img width='64' height='32' image='\a3\Soft_F_Orange\Van_02\Data\UI\Van_02_vehicle_CA.paa' />",
+			"<img width='64' height='32' image='\A3\soft_f_gamma\SUV_01\Data\UI\SUV_01_CA.paa' />"
+		};
+	};
+	class BIS_barricadeEast
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricadeEast_title;
+		description = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricadeEast_description;
+	};
+	class BIS_barricadeWest
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricadeWest_title;
+		description = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricadeWest_description;
+	};
+	class BIS_barricadeVan
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricadeVan_title;
+		description = "";
+	};
+	class BIS_barricadeSUV
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricadeSUV_title;
+		description = "";
+	};
+	class BIS_barricadeHatchback
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricadeHatchback_title;
+		description = "";
+	};
+	class BIS_barricadeAmbulance
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_barricadeAmbulance_title;
+		description = "";
+	};
+	class BIS_takeMines
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_takeMines_title;
+		description = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_takeMines_description;
+	};
+	class BIS_placeMines
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_placeMines_title;
+		description[] = {
+			"%1<br /><br /><br />%2<br />%3<br /><br />%4<br />%5%6",
+			$STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_placeMines_description1,
+			$STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_placeMines_description2,
+			"<img width='80' height='80' image='\A3\Weapons_F\Data\UI\gear_mine_AT_CA.paa' />",
+			$STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_placeMines_description3,
+			"<img width='80' height='80' image='\A3\Weapons_F\Data\UI\gear_mine_AP_CA.paa' />",
+			"<img width='80' height='80' image='\A3\Weapons_F\Data\UI\gear_mine_AP_bouncing_CA.paa' />"
+		};
+	};
+	class BIS_placeMinesNearAT
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_placeMinesNearAT_title;
+		description[] = {
+			"%1%2",
+			OPTIONAL_TASK,
+			$STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_placeMinesNearAT_description
+		};
+	};
+	class BIS_quad
+	{
+		title = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_quad_title;
+		description = $STR_A3_Orange_Leaflets_CfgTaskDescriptions_BIS_quad_description;
+	};
+};
+class CfgLeaflets
+{
+	class Guer
+	{
+		text = $STR_A3_orange_cfgleaflets_aaf_special;
+		texture = "\a3\Missions_F_Orange\Data\Img\Orange_Leaflets\alt_guer_co.paa";
+		model = "\a3\Missions_F_Orange\Data\leaflet_oreokastro_f.p3d";
+	}
+};

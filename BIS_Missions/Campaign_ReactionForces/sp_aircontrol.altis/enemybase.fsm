@@ -1,0 +1,520 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1300.000000,-1675.000000,-1200.000000,-1625.000000,0.000000,"START"};
+item1[] = {"close_to_base",4,218,-1300.000000,-1475.000000,-1200.000000,-1425.000000,10.000000,"close to base"};
+item2[] = {"Base_visited___s",2,4346,-1300.000000,-1400.000000,-1200.000000,-1350.000000,0.000000,"Base" \n "visited - spawn"};
+item3[] = {"timer",4,218,-1400.000000,-1525.000000,-1300.000000,-1475.000000,0.000000,"timer"};
+item4[] = {"reset_timer",2,250,-1400.000000,-1600.000000,-1300.000000,-1550.000000,0.000000,"reset timer"};
+item5[] = {"AWAY",4,218,-1300.000000,-1200.000000,-1200.000000,-1150.000000,0.000000,"AWAY"};
+item6[] = {"",7,210,-1254.000000,-1504.000000,-1246.000000,-1496.000000,0.000000,""};
+item7[] = {"",7,210,-1254.000000,-1579.000000,-1246.000000,-1571.000000,0.000000,""};
+item8[] = {"DESPAWN",2,250,-1300.000000,-1125.000000,-1200.000000,-1075.000000,0.000000,"DESPAWN"};
+item9[] = {"",7,210,-1141.500000,-1104.000000,-1133.500000,-1096.000000,0.000000,""};
+item10[] = {"",7,210,-1141.500000,-1579.000000,-1133.500000,-1571.000000,0.000000,""};
+item11[] = {"",7,210,-1429.000000,-1341.500000,-1421.000000,-1333.500000,0.000000,""};
+item12[] = {"",7,210,-1579.000000,-1341.500000,-1571.000000,-1333.500000,0.000000,""};
+item13[] = {"",7,210,-1254.000000,-1341.500000,-1246.000000,-1333.500000,0.000000,""};
+item14[] = {"__600__",4,218,-1475.000000,-1325.000000,-1375.000000,-1275.000000,2.000000,"" \n "<600" \n "" \n ""};
+item15[] = {"__400_",4,218,-1625.000000,-1325.000000,-1525.000000,-1275.000000,0.000000,"<400" \n ""};
+item16[] = {"STALK_",2,250,-1625.000000,-1250.000000,-1525.000000,-1200.000000,0.000000,"STALK" \n ""};
+item17[] = {"MORTARS",2,250,-1475.000000,-1250.000000,-1375.000000,-1200.000000,0.000000,"MORTARS"};
+item18[] = {"",7,210,-1579.000000,-1179.000000,-1571.000000,-1171.000000,0.000000,""};
+item19[] = {"",7,210,-1429.000000,-1179.000000,-1421.000000,-1171.000000,0.000000,""};
+item20[] = {"",7,210,-1354.000000,-1179.000000,-1346.000000,-1171.000000,0.000000,""};
+item21[] = {"",7,210,-1354.000000,-1341.500000,-1346.000000,-1333.500000,0.000000,""};
+item22[] = {"NOT_SERVER",4,218,-1475.000000,-1725.000000,-1375.000000,-1675.000000,400.000000,"NOT SERVER"};
+item23[] = {"TERMINATE_",1,250,-1475.000000,-1800.000000,-1375.000000,-1750.000000,0.000000,"TERMINATE" \n ""};
+item24[] = {"",7,210,-1429.000000,-1654.000000,-1421.000000,-1646.000000,0.000000,""};
+item25[] = {"not_hostile_anym",4,218,-1750.000000,-1725.000000,-1650.000000,-1675.000000,200.000000,"not hostile" \n "anymore"};
+item26[] = {"",7,210,-1579.000000,-1654.000000,-1571.000000,-1646.000000,0.000000,""};
+item27[] = {"TERMINATE",1,250,-1625.000000,-1800.000000,-1525.000000,-1750.000000,0.000000,"TERMINATE"};
+item28[] = {"TERMINATE_1",1,250,-1750.000000,-1800.000000,-1650.000000,-1750.000000,0.000000,"TERMINATE"};
+item29[] = {"",7,210,-1704.000000,-1654.000000,-1696.000000,-1646.000000,0.000000,""};
+item30[] = {"",7,210,-1704.000000,-1341.500000,-1696.000000,-1333.500000,0.000000,""};
+item31[] = {"",7,210,-1246.810547,-1141.967285,-1238.810547,-1133.967285,0.000000,""};
+item32[] = {"",7,210,-1703.431519,-1581.894775,-1695.431519,-1573.894775,0.000000,""};
+link0[] = {0,7};
+link1[] = {0,24};
+link2[] = {1,2};
+link3[] = {2,13};
+link4[] = {3,4};
+link5[] = {4,7};
+link6[] = {4,32};
+link7[] = {5,31};
+link8[] = {6,1};
+link9[] = {6,3};
+link10[] = {7,6};
+link11[] = {8,9};
+link12[] = {9,10};
+link13[] = {10,7};
+link14[] = {11,12};
+link15[] = {11,14};
+link16[] = {12,15};
+link17[] = {12,30};
+link18[] = {13,5};
+link19[] = {13,21};
+link20[] = {14,17};
+link21[] = {15,16};
+link22[] = {16,18};
+link23[] = {17,19};
+link24[] = {18,19};
+link25[] = {19,20};
+link26[] = {20,5};
+link27[] = {20,21};
+link28[] = {21,11};
+link29[] = {22,23};
+link30[] = {24,22};
+link31[] = {24,26};
+link32[] = {25,28};
+link33[] = {26,29};
+link34[] = {29,25};
+link35[] = {30,32};
+link36[] = {31,8};
+link37[] = {32,29};
+globals[] = {0.000000,0,0,0,0,640,480,1,471,6316128,1,-1780.299683,-903.085938,-773.325317,-1847.912231,640,784,1};
+window[] = {0,-1,-1,-1,-1,1060,104,1496,104,1,658};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_t = time + 3;" \n
+                         "_conditionPass = nil;" \n
+                         "//_base = objNull;" \n
+                         "" \n
+                         "params [""_base""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "NOT_SERVER">*/
+                                class NOT_SERVER
+                                {
+                                        itemno = 22;
+                                        priority = 400.000000;
+                                        to="TERMINATE_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "not_hostile_anym">*/
+                                class not_hostile_anym
+                                {
+                                        itemno = 25;
+                                        priority = 200.000000;
+                                        to="TERMINATE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_base getvariable [""lxrf_hostile"",true])"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_to_base">*/
+                                class close_to_base
+                                {
+                                        itemno = 1;
+                                        priority = 10.000000;
+                                        to="Base_visited___s";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//((call BIS_fnc_listPlayers) findif {_x distance _base <= 1600}) != -1" \n
+                                         "!isnil ""_conditionPass""" \n
+                                         "&&" \n
+                                         "{!(_base getvariable [""lxrf_underattack"",false]) && !(_base getvariable [""BEL"",false])}" \n
+                                         "//((lxrf_Bases select {_x getvariable [""lxrf_hostile"",true] && !(_x getvariable [""lxrf_underattack"",false]) && !(_x getvariable [""BEL"",false])}) findif {player distance _x < 1500}) != -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="reset_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Base_visited___s">*/
+                class Base_visited___s
+                {
+                        name = "Base_visited___s";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"//_baseID = (lxrf_Bases select {_x getvariable [""lxrf_hostile"",true] && !(_x getvariable [""lxrf_underattack"",false]) && !(_x getvariable [""BEL"",false])}) findif {player distance _x < 1500};" \n
+                         "//_base = (lxrf_Bases select {_x getvariable [""lxrf_hostile"",true] && !(_x getvariable [""lxrf_underattack"",false]) && !(_x getvariable [""BEL"",false])}) select _baseID;" \n
+                         "" \n
+                         "_base setvariable [""BEL"",True,true];" \n
+                         "//_base setvariable [""Ret"",player, true];" \n
+                         "" \n
+                         "_deleteEnt = [];" \n
+                         "_grps = [];" \n
+                         "" \n
+                         "for ""_i"" from 0 to 1 do " \n
+                         "{" \n
+                         "	_grp = creategroup lxrf_enSide;" \n
+                         "	_pos = [getpos _base, 1, 300, 10, 0, 0.2, 0] call BIS_fnc_findSafePos;" \n
+                         "	_veh = [_pos, 0, selectrandom lxRF_enBaseVeh , lxrf_enSide] call BIS_fnc_spawnVehicle;" \n
+                         "	_deleteEnt append (units (_veh select 2));" \n
+                         "	_deleteEnt append [_veh select 0];" \n
+                         "	_grps append [_veh select 2];" \n
+                         "};" \n
+                         "" \n
+                         "/*if ((getpos player) select 2 > 10) then " \n
+                         "{" \n
+                         "	_grp = creategroup lxrf_enSide;" \n
+                         "	_pos = [getpos _base, 1, 200, 5, 0, 0.2, 0] call BIS_fnc_findSafePos;" \n
+                         "	_aa = _grp createUnit [""I_Soldier_AA_F"", _pos, [], 0, ""FORM""];" \n
+                         "	_deleteEnt append [_aa];" \n
+                         "	_grps append [group _aa];" \n
+                         "};*/" \n
+                         "" \n
+                         "// ""BEHIND ENEMY LINE BASE VISITED"";" \n
+                         "//systemchat str _base;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "not_hostile_anym">*/
+                                class not_hostile_anym
+                                {
+                                        itemno = 25;
+                                        priority = 200.000000;
+                                        to="TERMINATE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_base getvariable [""lxrf_hostile"",true])"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__600__">*/
+                                class __600__
+                                {
+                                        itemno = 14;
+                                        priority = 2.000000;
+                                        to="MORTARS";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {(_x distance _base < 600) && ((getpos _x) select 2)<10}) != -1" \n
+                                         "&&" \n
+                                         "isnil ""_defArti"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__400_">*/
+                                class __400_
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="STALK_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _base < 400}) != -1" \n
+                                         "&&" \n
+                                         "isnil ""_agressiveDefend"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AWAY">*/
+                                class AWAY
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="DESPAWN";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _base <= 1600}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "reset_timer">*/
+                class reset_timer
+                {
+                        name = "reset_timer";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"/*_bases = (lxrf_Bases select {_x getvariable [""lxrf_hostile"",true] && !(_x getvariable [""lxrf_underattack"",false]) && !(_x getvariable [""BEL"",false])});" \n
+                         "" \n
+                         "{" \n
+                         "	_player = _x;" \n
+                         "	if (_bases findif {_x distance _player < 1500} != -1) then " \n
+                         "	{" \n
+                         "		_conditionPass = true;" \n
+                         "		systemchat ""conditionpassed"";" \n
+                         "	};" \n
+                         "} foreach (call bis_fnc_listplayers);*/" \n
+                         "" \n
+                         "if (((call BIS_fnc_listPlayers) findif {_x distance _base <= 1600}) != -1) then {_conditionPass = true};" \n
+                         "" \n
+                         "_t = time + 3;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "not_hostile_anym">*/
+                                class not_hostile_anym
+                                {
+                                        itemno = 25;
+                                        priority = 200.000000;
+                                        to="TERMINATE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_base getvariable [""lxrf_hostile"",true])"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close_to_base">*/
+                                class close_to_base
+                                {
+                                        itemno = 1;
+                                        priority = 10.000000;
+                                        to="Base_visited___s";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//((call BIS_fnc_listPlayers) findif {_x distance _base <= 1600}) != -1" \n
+                                         "!isnil ""_conditionPass""" \n
+                                         "&&" \n
+                                         "{!(_base getvariable [""lxrf_underattack"",false]) && !(_base getvariable [""BEL"",false])}" \n
+                                         "//((lxrf_Bases select {_x getvariable [""lxrf_hostile"",true] && !(_x getvariable [""lxrf_underattack"",false]) && !(_x getvariable [""BEL"",false])}) findif {player distance _x < 1500}) != -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="reset_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DESPAWN">*/
+                class DESPAWN
+                {
+                        name = "DESPAWN";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"_base setvariable [""BEL"",false,true];" \n
+                         "_base setvariable [""Ret"",objNull, true];" \n
+                         "_conditionPass = nil;" \n
+                         "" \n
+                         "_deleteEverything = _deleteEnt select {_x distance _base < 1200};" \n
+                         "{deletevehicle _x} foreach _deleteEverything;" \n
+                         "//systemchat ""enemies in base despawned"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "close_to_base">*/
+                                class close_to_base
+                                {
+                                        itemno = 1;
+                                        priority = 10.000000;
+                                        to="Base_visited___s";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//((call BIS_fnc_listPlayers) findif {_x distance _base <= 1600}) != -1" \n
+                                         "!isnil ""_conditionPass""" \n
+                                         "&&" \n
+                                         "{!(_base getvariable [""lxrf_underattack"",false]) && !(_base getvariable [""BEL"",false])}" \n
+                                         "//((lxrf_Bases select {_x getvariable [""lxrf_hostile"",true] && !(_x getvariable [""lxrf_underattack"",false]) && !(_x getvariable [""BEL"",false])}) findif {player distance _x < 1500}) != -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="reset_timer";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "STALK_">*/
+                class STALK_
+                {
+                        name = "STALK_";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"_agressiveDefend = true;" \n
+                         "" \n
+                         "_players = (call BIS_fnc_listPlayers) select {(_x distance _base) < 400} ;" \n
+                         "_ranPlayer = selectrandom _players;" \n
+                         "//systemchat str _grps;" \n
+                         "" \n
+                         "{[_x, group _ranPlayer,15,100,{(leader group _x) distance _base > 700},2] spawn BIS_fnc_stalk;} foreach _grps;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "not_hostile_anym">*/
+                                class not_hostile_anym
+                                {
+                                        itemno = 25;
+                                        priority = 200.000000;
+                                        to="TERMINATE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_base getvariable [""lxrf_hostile"",true])"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__600__">*/
+                                class __600__
+                                {
+                                        itemno = 14;
+                                        priority = 2.000000;
+                                        to="MORTARS";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {(_x distance _base < 600) && ((getpos _x) select 2)<10}) != -1" \n
+                                         "&&" \n
+                                         "isnil ""_defArti"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__400_">*/
+                                class __400_
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="STALK_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _base < 400}) != -1" \n
+                                         "&&" \n
+                                         "isnil ""_agressiveDefend"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AWAY">*/
+                                class AWAY
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="DESPAWN";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _base <= 1600}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "MORTARS">*/
+                class MORTARS
+                {
+                        name = "MORTARS";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"_defArti = true;" \n
+                         "_players = ((call BIS_fnc_listPlayers) select {(_x distance _base) < 600});" \n
+                         "_ranPlayer = selectrandom _players;" \n
+                         "" \n
+                         "//--- maybe add check if player is too close - then no artilery" \n
+                         "[_ranPlayer, ""Sh_82mm_AMOS"", 100, 7, 7, {false}, 20, 250, 150] spawn BIS_fnc_fireSupportVirtual;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "not_hostile_anym">*/
+                                class not_hostile_anym
+                                {
+                                        itemno = 25;
+                                        priority = 200.000000;
+                                        to="TERMINATE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_base getvariable [""lxrf_hostile"",true])"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__600__">*/
+                                class __600__
+                                {
+                                        itemno = 14;
+                                        priority = 2.000000;
+                                        to="MORTARS";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {(_x distance _base < 600) && ((getpos _x) select 2)<10}) != -1" \n
+                                         "&&" \n
+                                         "isnil ""_defArti"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__400_">*/
+                                class __400_
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="STALK_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _base < 400}) != -1" \n
+                                         "&&" \n
+                                         "isnil ""_agressiveDefend"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AWAY">*/
+                                class AWAY
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="DESPAWN";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _base <= 1600}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE_">*/
+                class TERMINATE_
+                {
+                        name = "TERMINATE_";
+                        itemno = 23;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 27;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE_1">*/
+                class TERMINATE_1
+                {
+                        name = "TERMINATE_1";
+                        itemno = 28;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE_",
+                "TERMINATE",
+                "TERMINATE_1",
+        };
+};
+/*%FSM</COMPILE>*/

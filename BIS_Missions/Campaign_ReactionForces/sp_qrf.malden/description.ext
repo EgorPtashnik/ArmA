@@ -1,0 +1,58 @@
+showMap = 1;
+showGPS = 0;
+briefing = 1;
+debriefing = 0;
+showRadio = 0;
+
+#include "MissionMeta.inc"
+
+keys[] = {"lxRF_QRFKey"};
+doneKeys[] = {"lxRF_QRFKeyDone"};
+
+ReviveBleedOutDelay = 10e10;
+class Params
+{
+	class lxRF_Param_waves
+	{
+		title = $STR_LXRF_M_QRF_Params_1; //(how long you have to defend)
+		values[] = {15,20,25,30,40,45,60};
+		texts[] = {"15","20","25","30","40","45","60"};
+		default = 20;
+	};
+	class lxRF_Param_Time
+	{
+		title =  $STR_A3_cfgvehicles_modulestrategicmapmoduleopen_f_arguments_daytime_0;
+		values[] = {0,5};
+		texts[] = {$STR_A3_combatpatrol_params_4,$STR_A3_combatpatrol_params_6};
+		default = 0;
+	};
+	class lxRF_QRF_DLCweapons
+	{
+		title = $STR_A3_cfghints_premiumcontent0;
+		values[] = {0,1};
+		texts[] = {$STR_DISP_OPT_ENABLED,$STR_A3_OPTIONS_DISABLED};
+		default = 0;
+	};
+};
+
+class CfgDebriefing
+{
+	class End1
+	{
+		title = $STR_LXRF_M_QRF_Fail_Title;
+		subtitle = $STR_LXRF_M_QRF_Fail_Subtitle;
+		description = "";
+	};
+	class End2
+	{
+		title = $STR_LXRF_M_QRF_Finished_Title; //$STR_A3_showcase_infantry_mission_completed;
+		subtitle = $STR_LXRF_M_QRF_Finished_Subtitle;
+		description = "";
+	};
+};
+
+class CfgSounds
+{
+	sounds[] = {};
+   #include "\lxrf\missions_rf\kb\QRF\cfgSounds.inc"
+};

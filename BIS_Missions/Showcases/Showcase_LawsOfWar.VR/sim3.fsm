@@ -1,0 +1,542 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, VR Sim 3">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-50.000000,-750.000000,50.000000,-700.000000,0.000000,"Start"};
+item1[] = {"Sim_Ended",1,250,475.000000,-50.000000,575.000000,0.000000,0.000000,"Sim Ended"};
+item2[] = {"Ended_",4,218,350.000000,-50.000000,450.000000,0.000000,5.000000,"Ended?"};
+item3[] = {"Always",8,218,-50.000000,-675.000000,50.000000,-625.000000,0.000000,"Always"};
+item4[] = {"Intro",2,250,-50.000000,-600.000000,50.000000,-550.000000,0.000000,"Intro"};
+item5[] = {"Intro_Done_",4,218,-50.000000,-525.000000,50.000000,-475.000000,0.000000,"Intro Done?"};
+item6[] = {"Wait",2,250,-50.000000,-450.000000,50.000000,-400.000000,0.000000,"Wait"};
+item7[] = {"__s__Main_task_exists",4,218,-75.000000,-375.000000,75.000000,-325.000000,0.000000,"1s?" \n "Main task exists?"};
+item8[] = {"Task___Strike",2,4346,-50.000000,-300.000000,50.000000,-250.000000,0.000000,"Task - Strike"};
+item9[] = {"Strike_Done_",4,218,-50.000000,-225.000000,50.000000,-175.000000,0.000000,"Strike Done?"};
+item10[] = {"Wait_1",2,250,-50.000000,-150.000000,50.000000,-100.000000,0.000000,"Wait"};
+item11[] = {"__s_",4,218,-50.000000,-75.000000,50.000000,-25.000000,0.000000,"5s?"};
+item12[] = {"Strike_Done",2,250,-50.000000,0.000000,50.000000,50.000000,0.000000,"Strike Done"};
+item13[] = {"__s_",4,218,-50.000000,75.000000,50.000000,125.000000,0.000000,"5s?"};
+item14[] = {"Task___Observe",2,250,-50.000000,150.000000,50.000000,200.000000,0.000000,"Task - Observe"};
+item15[] = {"Ready_for_Results",4,218,-75.000000,225.000000,75.000000,275.000000,0.000000,"Ready for Results?"};
+item16[] = {"Results",2,250,-50.000000,300.000000,50.000000,350.000000,0.000000,"Results"};
+item17[] = {"Results_Done_",4,218,-50.000000,375.000000,50.000000,425.000000,0.000000,"Results Done?"};
+item18[] = {"Outro",2,250,-50.000000,450.000000,50.000000,500.000000,0.000000,"Outro"};
+item19[] = {"Outro_Done_",4,218,-50.000000,525.000000,50.000000,575.000000,0.000000,"Outro Done?"};
+item20[] = {"Sim_Finished",1,250,-50.000000,600.000000,50.000000,650.000000,0.000000,"Sim Finished"};
+link0[] = {0,2};
+link1[] = {0,3};
+link2[] = {2,1};
+link3[] = {3,4};
+link4[] = {4,2};
+link5[] = {4,5};
+link6[] = {5,6};
+link7[] = {6,2};
+link8[] = {6,7};
+link9[] = {7,8};
+link10[] = {8,2};
+link11[] = {8,9};
+link12[] = {9,10};
+link13[] = {10,2};
+link14[] = {10,11};
+link15[] = {11,12};
+link16[] = {12,2};
+link17[] = {12,13};
+link18[] = {13,14};
+link19[] = {14,2};
+link20[] = {14,15};
+link21[] = {15,16};
+link22[] = {16,2};
+link23[] = {16,17};
+link24[] = {17,18};
+link25[] = {18,2};
+link26[] = {18,19};
+link27[] = {19,20};
+globals[] = {0.000000,0,0,0,0,640,480,1,607,6316128,1,-216.483643,365.495483,-0.108276,-764.911865,764,1004,1};
+window[] = {2,-1,-1,-1,-1,1142,2076,3516,156,3,782};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "VR Sim 3";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Always">*/
+                                class Always
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Intro";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Sim_Ended">*/
+                class Sim_Ended
+                {
+                        name = "Sim_Ended";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"if !(isNil ""_commandInfantry"") then " \n
+                         "{" \n
+                         "	BIS_req synchronizeObjectsRemove [BIS_player];" \n
+                         "	BIS_player synchronizeObjectsRemove [BIS_req];" \n
+                         "	[BIS_player, _commandInfantry] call BIS_fnc_removeCommMenuItem;" \n
+                         "	BIS_supp_refresh = true;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Intro">*/
+                class Intro
+                {
+                        name = "Intro";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"private _handle = [] spawn " \n
+                         "{" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	private _anotherHandle = [""sim3_introduction"", ""showcase_lawsofwar"", [""showcase_lawsofwar_025_sim3_introduction_GUIDE_0"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "	waitUntil {scriptDone _anotherHandle};" \n
+                         "" \n
+                         "	[[""InternationalHumanitarianLaw"", ""Precaution""], 5, ""(BIS_endedSim != -1) || BIS_respawning"", nil, ""(BIS_endedSim != -1) || BIS_respawning""] call BIS_fnc_advHint;" \n
+                         "" \n
+                         "	_anotherHandle = [""sim3_introduction"", ""showcase_lawsofwar"", [""showcase_lawsofwar_025_sim3_introduction_GUIDE_1"", true], ""SIDE""] spawn BIS_fnc_kbTell;	waitUntil {scriptDone _anotherHandle};" \n
+                         "	waitUntil {scriptDone _anotherHandle};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Intro_Done_">*/
+                                class Intro_Done_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Wait";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _handle"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Wait">*/
+                class Wait
+                {
+                        name = "Wait";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"private _timeNow = time;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__s__Main_task_exists">*/
+                                class __s__Main_task_exists
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Task___Strike";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((time - _timeNow) > 1) " \n
+                                         "&& " \n
+                                         "([""BIS_sim3""] call BIS_fnc_taskExists)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Task___Strike">*/
+                class Task___Strike
+                {
+                        name = "Task___Strike";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"saveGame;" \n
+                         "" \n
+                         """BIS_sim3_airstrike"" call BIS_fnc_missionTasks;" \n
+                         """BIS_sim3_convoy1"" call BIS_fnc_missionTasks;" \n
+                         """BIS_sim3_convoy2"" call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "BIS_sim3_recruit1 selectWeapon ""Rangefinder"";" \n
+                         "" \n
+                         "BIS_req synchronizeObjectsAdd [BIS_player];" \n
+                         "BIS_player synchronizeObjectsAdd [BIS_req];" \n
+                         "private _commandInfantry = [BIS_player, ""Infantry""] call BIS_fnc_addCommMenuItem;" \n
+                         "" \n
+                         "[[""Tactics"", ""Supports""], 5, ""(BIS_endedSim != -1) || BIS_respawning"", nil, ""(BIS_endedSim != -1) || BIS_respawning""] call BIS_fnc_advHint;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Strike_Done_">*/
+                                class Strike_Done_
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Wait_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_sim3_vehicleDisabled1 && BIS_sim3_vehicleDisabled2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Wait_1">*/
+                class Wait_1
+                {
+                        name = "Wait_1";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"_timeNow = time;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__s_">*/
+                                class __s_
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="Strike_Done";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(time - _timeNow) > 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Strike_Done">*/
+                class Strike_Done
+                {
+                        name = "Strike_Done";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"private _handle = [""sim3_tasks"", ""showcase_lawsofwar"", [""showcase_lawsofwar_026_sim3_tasks_GUIDE_0"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "" \n
+                         "[[""InternationalHumanitarianLaw"", ""Proportionality""], 5, ""(BIS_endedSim != -1) || BIS_respawning"", nil, ""(BIS_endedSim != -1) || BIS_respawning""] call BIS_fnc_advHint;" \n
+                         "" \n
+                         "BIS_req synchronizeObjectsRemove [BIS_player];" \n
+                         "BIS_player synchronizeObjectsRemove [BIS_req];" \n
+                         "if (!BIS_sim3_patrol1_start) then {[BIS_player, _commandInfantry] call BIS_fnc_removeCommMenuItem};" \n
+                         "BIS_supp_refresh = true;" \n
+                         "" \n
+                         "//Terminate active supports" \n
+                         "{" \n
+                         "	if !(isNull _x) then " \n
+                         "	{" \n
+                         "		(group _x) setCombatMode ""BLUE"";" \n
+                         "		(driver _x) setVariable [""BIS_SUPP_supporting"", false];" \n
+                         "	};" \n
+                         "} forEach BIS_sim3_supportProviders;" \n
+                         "BIS_sim3_patrol1_end = true;" \n
+                         "" \n
+                         "[""BIS_sim3_airstrike"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "_timeNow = time;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__s_">*/
+                                class __s_
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="Task___Observe";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(time - _timeNow) > 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Task___Observe">*/
+                class Task___Observe
+                {
+                        name = "Task___Observe";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"""BIS_sim3_observe"" call BIS_fnc_missionTasks;" \n
+                         "BIS_startedOutroSim = true;" \n
+                         "" \n
+                         "BIS_sim3_hostilesKIA = {!(alive _x)} count BIS_sim3_hostiles;" \n
+                         "BIS_sim3_hostileVehiclesKIA = {!(alive _x)} count BIS_sim3_hostileVehicles;" \n
+                         "" \n
+                         "_timeNow = time;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Ready_for_Results">*/
+                                class Ready_for_Results
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Results";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((time - _timeNow) > 2) " \n
+                                         "&& " \n
+                                         "(scriptDone _handle)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Results">*/
+                class Results
+                {
+                        name = "Results";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"_handle = [] spawn " \n
+                         "{" \n
+                         "	private _anotherHandle = scriptNull;" \n
+                         "	" \n
+                         "	BIS_sim3_civiliansKIA = {!(alive _x)} count BIS_sim3_civilians;" \n
+                         "	if (BIS_sim3_civiliansKIA == 0) then " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_0"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "	}" \n
+                         "	else " \n
+                         "	{" \n
+                         "		if (BIS_sim3_civiliansKIA <= 4) then " \n
+                         "		{" \n
+                         "			_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_1"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		} " \n
+                         "		else " \n
+                         "		{" \n
+                         "			_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_2"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		};" \n
+                         "	};" \n
+                         "	waitUntil {scriptDone _anotherHandle};" \n
+                         "	" \n
+                         "	BIS_sim3_civilianVehiclesKIA = {!(alive _x)} count BIS_sim3_civilianVehicles;" \n
+                         "	if (BIS_sim3_civilianVehiclesKIA > 0) then " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_3"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	};" \n
+                         "" \n
+                         "	if (""Infantry"" in BIS_sim3_supportTypes) then " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_4"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	};" \n
+                         "	" \n
+                         "	if (""I_Mortar_01_F"" in BIS_sim3_supportTypes) then " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_5"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	};" \n
+                         "	" \n
+                         "	if (""I_Heli_light_03_dynamicLoadout_F"" in BIS_sim3_supportTypes) then " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_6"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	};" \n
+                         "	" \n
+                         "	if (""I_UAV_02_dynamicLoadout_F"" in BIS_sim3_supportTypes) then " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_7"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	};" \n
+                         "	" \n
+                         "	if ((""I_Plane_Fighter_03_dynamicLoadout_F"" in BIS_sim3_supportTypes) || (""I_Plane_Fighter_04_F"" in BIS_sim3_supportTypes)) then " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_8"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	};" \n
+                         "	" \n
+                         "	if (((""I_Plane_Fighter_03_Cluster_F"" in BIS_sim3_supportTypes) || (""I_Plane_Fighter_04_Cluster_F"" in BIS_sim3_supportTypes)) && BIS_sim3_usedCluster) then " \n
+                         "	{" \n
+                         "		[[""Weapons"", ""UXO""], 5, ""(BIS_endedSim != -1) || BIS_respawning"", nil, ""(BIS_endedSim != -1) || BIS_respawning""] call BIS_fnc_advHint;" \n
+                         "" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_9"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	} " \n
+                         "	else " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_10"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	};" \n
+                         "	_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_11"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "	waitUntil {scriptDone _anotherHandle};" \n
+                         "	" \n
+                         "	if (!BIS_sim3_convoy_safe) then " \n
+                         "	{" \n
+                         "		_anotherHandle = [""sim3_op1"", ""showcase_lawsofwar"", [""showcase_lawsofwar_027_sim3_op1_GUIDE_12"", true], ""SIDE""] spawn BIS_fnc_kbTell;" \n
+                         "		waitUntil {scriptDone _anotherHandle};" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Results_Done_">*/
+                                class Results_Done_
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="Outro";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _handle"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Outro">*/
+                class Outro
+                {
+                        name = "Outro";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_sim3_observe"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "_handle = [""sim3_outro"", ""showcase_lawsofwar"", nil, ""SIDE""] spawn BIS_fnc_kbTell;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Ended_">*/
+                                class Ended_
+                                {
+                                        itemno = 2;
+                                        priority = 5.000000;
+                                        to="Sim_Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_startedSim != 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Outro_Done_">*/
+                                class Outro_Done_
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="Sim_Finished";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _handle"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Sim_Finished">*/
+                class Sim_Finished
+                {
+                        name = "Sim_Finished";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/"if ((BIS_sim3_civiliansKIA + BIS_sim3_civilianVehiclesKIA) == 0) then {BIS_noCollateralSim3 = true;} else {BIS_noCollateralSim3 = false;};" \n
+                         "" \n
+                         "[0, 0, 0, [3]] execVM ""endSim.sqf"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Sim_Ended",
+                "Sim_Finished",
+        };
+};
+/*%FSM</COMPILE>*/

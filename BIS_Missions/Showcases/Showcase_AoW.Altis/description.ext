@@ -1,0 +1,60 @@
+#include "cfgIdentities.inc"
+
+dev = "Kydoimos";
+author = $STR_A3_Bohemia_Interactive;
+onLoadName = $STR_A3_Showcase_AoW_Mission_Name;
+briefingName = $STR_A3_Showcase_AoW_Mission_Name;
+onLoadMission = $STR_A3_Showcase_AoW_Mission_Desc;
+overviewText = $STR_A3_Showcase_AoW_Mission_Desc;
+overviewPicture = "a3\missions_f_aow\data\img\Showcase_aow_overview_ca.paa";
+
+doneKeys[] = {"BIS_Showcase_AoW.Altis_done"};
+
+briefing = 0;
+
+class CfgDebriefing
+{
+	class End1 
+	{
+        title = $STR_A3_Showcase_AoW_Debriefing_Title;
+        description = "";
+		picture = ""; 
+	};
+};
+
+class CfgWorlds
+{
+	class Altis
+	{
+		author = $STR_A3_Bohemia_Interactive;
+		description = $STR_A3_Showcase_AoW_Loadscreen_Amsterdam; // World name
+		pictureMap = "A3\missions_f_aow\data\img\loadscreen\pictureMap_ca.paa"; // Background map
+		pictureShot = "A3\missions_f_aow\data\img\loadscreen\pictureMap_ca.paa"; // Default overview picture
+		loadingTexts[]=
+		{
+			$STR_A3_Showcase_AoW_Loadscreen_Text_01,
+			$STR_A3_Showcase_AoW_Loadscreen_Text_02,
+			$STR_A3_Showcase_AoW_Loadscreen_Text_03,
+			$STR_A3_Showcase_AoW_Loadscreen_Text_04,
+			$STR_A3_Showcase_AoW_Loadscreen_Text_05
+		};
+	};
+};
+
+class cfgSFX
+{
+	class Ambient_Museum_Base_Loop
+	{
+		sound0[] = {"@A3\Sounds_F_AoW\SFX\Showcase_AoW\Ambient_Museum_Base_Loop", db-10, 1.0, 1000, 1, 0,0,0};
+		sounds[] = {sound0};
+		empty[] = {"", 0, 0, 0, 0, 0, 0, 0};
+	};
+};
+
+class CfgVehicles
+{
+	class Ambient_Museum_Base_Loop_SFX 
+	{
+		sound = "Ambient_Museum_Base_Loop";
+	};
+};

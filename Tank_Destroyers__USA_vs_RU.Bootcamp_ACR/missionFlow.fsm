@@ -5,7 +5,7 @@ item0[] = {"Start",0,250,-75.000000,-425.000000,25.000000,-375.000000,0.000000,"
 item1[] = {"_",8,218,-75.000000,-350.000000,25.000000,-300.000000,0.000000,""};
 item2[] = {"Mission_Setup",2,250,-200.000000,-350.000000,-100.000000,-300.000000,0.000000,"Mission" \n "Setup"};
 item3[] = {"_",8,218,-75.000000,-300.000000,25.000000,-250.000000,0.000000,""};
-item4[] = {"Variables__Scripts",2,250,-200.000000,-300.000000,-100.000000,-250.000000,0.000000,"Variables," \n "Scripts," \n "etc..."};
+item4[] = {"Variables__Scripts",2,4346,-200.000000,-300.000000,-100.000000,-250.000000,0.000000,"Variables," \n "Scripts," \n "etc..."};
 item5[] = {"Mission_Started",4,218,-75.000000,-225.000000,25.000000,-175.000000,0.000000,"Mission" \n "Started"};
 item6[] = {"Insertion",2,250,-75.000000,-125.000000,25.000000,-75.000000,0.000000,"Insertion"};
 item7[] = {"Insertion_Done",4,218,-75.000000,-25.000000,25.000000,25.000000,0.000000,"Insertion" \n "Done"};
@@ -14,11 +14,14 @@ item9[] = {"Near_Nebratka",4,218,-250.000000,75.000000,-150.000000,125.000000,0.
 item10[] = {"Both_Tasks_Done",4,218,-75.000000,175.000000,25.000000,225.000000,0.000000,"Both Tasks" \n "Done and near" \n "airport"};
 item11[] = {"Near_Belma",4,218,100.000000,75.000000,200.000000,125.000000,0.000000,"Near" \n "Belma"};
 item12[] = {"Start_Airport",2,250,-75.000000,275.000000,25.000000,325.000000,0.000000,"Start Airport"};
-item13[] = {"Enemy_armor_KIA",4,218,-75.000000,725.000000,25.000000,775.000000,0.000000,"Enemy armor" \n "KIA"};
-item14[] = {"Mission_Complete",1,250,-75.000000,825.000000,25.000000,875.000000,0.000000,"Mission" \n "Completed"};
-item15[] = {"_",4,218,-75.000000,375.000000,25.000000,425.000000,0.000000,""};
-item16[] = {"__st_Wave",2,250,175.000000,275.000000,275.000000,325.000000,0.000000,"1st" \n "Wave"};
-item17[] = {"____FAKE____",9,0,0.000000,0.000000,0.000000,0.000000,0.000000,"____FAKE____"};
+item13[] = {"Enemy_armor_KIA",4,218,-75.000000,800.000000,25.000000,850.000000,0.000000,"Enemy armor" \n "KIA"};
+item14[] = {"Mission_Complete",1,250,-75.000000,875.000000,25.000000,925.000000,0.000000,"Mission" \n "Completed"};
+item15[] = {"Returned_to_Airp",4,218,-75.000000,350.000000,25.000000,400.000000,0.000000,"Returned to" \n "Airport"};
+item16[] = {"__nd_Wave",2,250,-75.000000,575.000000,25.000000,625.000000,0.000000,"2nd" \n "Wave"};
+item17[] = {"__nd_Wave_1",2,250,-75.000000,725.000000,25.000000,775.000000,0.000000,"3nd" \n "Wave"};
+item18[] = {"__st_Wave",2,250,-75.000000,425.000000,25.000000,475.000000,0.000000,"1st" \n "Wave"};
+item19[] = {"Wait_90sec",4,218,-75.000000,650.000000,25.000000,700.000000,0.000000,"Wait" \n "90sec"};
+item20[] = {"Wait_60sec",4,218,-75.000000,500.000000,25.000000,550.000000,0.000000,"Wait" \n "60sec"};
 link0[] = {0,1};
 link1[] = {1,2};
 link2[] = {2,3};
@@ -35,10 +38,14 @@ link12[] = {10,12};
 link13[] = {11,8};
 link14[] = {12,15};
 link15[] = {13,14};
-link16[] = {17,13};
-link17[] = {15,17};
-globals[] = {0.000000,0,0,0,0,640,480,1,195,6316128,1,-828.440247,932.489685,1133.367065,-584.434570,1919,1872,1};
-window[] = {2,-1,-1,-1,-1,1154,304,1744,304,3,1946};
+link16[] = {15,18};
+link17[] = {16,19};
+link18[] = {17,13};
+link19[] = {18,20};
+link20[] = {19,17};
+link21[] = {20,16};
+globals[] = {0.000000,0,0,0,0,640,480,1,200,6316128,1,-471.783600,364.969727,310.290588,-505.969086,1919,1872,1};
+window[] = {2,-1,-1,-1,-1,1306,456,1896,456,3,1946};
 *//*%FSM</HEAD>*/
 class FSM
 {
@@ -107,7 +114,7 @@ class FSM
                          "// Units Setup" \n
                          "//********************" \n
                          "// Limit speed for vehicles" \n
-                         "{_x limitSpeed 30} forEach [EP_BTR_1, EP_BTR_2, EP_BMP_1, EP_BMP_2, EP_T90, EP_IFV, EP_ATV];" \n
+                         "{_x limitSpeed 30} forEach [EP_BTR_1, EP_BTR_2, EP_IFV, EP_ATV];" \n
                          "" \n
                          "// Airport units stopped" \n
                          "{doStop _x} forEach units EP_AirportGuards;" \n
@@ -116,12 +123,6 @@ class FSM
                          "// Stop player units on start" \n
                          "{if (_x != player) then {doStop _x}} forEach units group player;" \n
                          "" \n
-                         "" \n
-                         "" \n
-                         "//********************" \n
-                         "// Initial Tasks" \n
-                         "//********************" \n
-                         "{_x call BIS_fnc_missionTasks} forEach [""Task_Belma"", ""Task_Nebratka""];" \n
                          "" \n
                          ""/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
@@ -156,7 +157,16 @@ class FSM
                          "EP_Belma = false;" \n
                          "" \n
                          "// True when Airport is activated" \n
-                         "EP_Airport = false"/*%FSM</STATEINIT""">*/;
+                         "EP_Airport = false;" \n
+                         "" \n
+                         "// Wait for 7 minutes after mission start to add task to search Gamma" \n
+                         "spawn {" \n
+                         "	sleep 420;" \n
+                         "" \n
+                         "	if (!EP_Airport) then {" \n
+                         "		execFSM ""scripts\EP_Gamma.fsm"";" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -255,7 +265,9 @@ class FSM
                 {
                         name = "Start_Airport";
                         itemno = 12;
-                        init = /*%FSM<STATEINIT""">*/"spawn {" \n
+                        init = /*%FSM<STATEINIT""">*/"EP_WaveVehicles = [];" \n
+                         "" \n
+                         "spawn {" \n
                          "	waitUntil {sleep 1; !EP_commsRunning};" \n
                          "	""Task_Airport"" call BIS_fnc_missionTasks;" \n
                          "	savegame;" \n
@@ -263,14 +275,14 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "_">*/
-                                class _
+                                /*%FSM<LINK "Returned_to_Airp">*/
+                                class Returned_to_Airp
                                 {
                                         itemno = 15;
                                         priority = 0.000000;
-                                        to="____FAKE____";
+                                        to="__st_Wave";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(player distance2D markerPos ""EP_Airport"") < 100"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
@@ -282,20 +294,27 @@ class FSM
                 {
                         name = "Mission_Complete";
                         itemno = 14;
-                        init = /*%FSM<STATEINIT""">*/"""Win"" call BIS_fnc_endMission;"/*%FSM</STATEINIT""">*/;
+                        init = /*%FSM<STATEINIT""">*/"spawn {" \n
+                         "	sleep 10;" \n
+                         "	[""Task_Defend"", ""SUCCEEDED""] call BIS_fnc_missionTasks;	" \n
+                         "		" \n
+                         "	sleep 5;" \n
+                         "	""Win"" call BIS_fnc_endMission;" \n
+                         "" \n
+                         "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
                         };
                 };
                 /*%FSM</STATE>*/
-                /*%FSM<STATE "__st_Wave">*/
-                class __st_Wave
+                /*%FSM<STATE "__nd_Wave">*/
+                class __nd_Wave
                 {
-                        name = "__st_Wave";
+                        name = "__nd_Wave";
                         itemno = 16;
                         init = /*%FSM<STATEINIT""">*/"[" \n
-                         "	2," \n
+                         "	3," \n
                          "	[" \n
                          "		""Aegis_O_R_APC_Tracked_02_30mm_lxWS"", " \n
                          " 	 	""Aegis_O_R_APC_Tracked_02_30mm_lxWS"", " \n
@@ -305,15 +324,33 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
+                                /*%FSM<LINK "Wait_90sec">*/
+                                class Wait_90sec
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__nd_Wave_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 90"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
                         };
                 };
                 /*%FSM</STATE>*/
-                /*%FSM<STATE "____FAKE____">*/
-                class ____FAKE____
+                /*%FSM<STATE "__nd_Wave_1">*/
+                class __nd_Wave_1
                 {
-                        name = "____FAKE____";
+                        name = "__nd_Wave_1";
                         itemno = 17;
-                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        init = /*%FSM<STATEINIT""">*/"[" \n
+                         "	3," \n
+                         "	[" \n
+                         "		""Aegis_O_R_APC_Tracked_02_30mm_lxWS"", " \n
+                         " 	 	""qav_T90A"", " \n
+                         " 	 	""qav_T90A""" \n
+                         "	]" \n
+                         "] execVM ""scripts\EP_SpawnWave.sqf"";"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -324,7 +361,52 @@ class FSM
                                         priority = 0.000000;
                                         to="Mission_Complete";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"_opforVehicles findIf {alive _x || canMove _x} == -1"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_WaveVehicles findIf {alive _x || canMove _x} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__st_Wave">*/
+                class __st_Wave
+                {
+                        name = "__st_Wave";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/"EP_Airport = true;" \n
+                         "[""Task_Airport"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         """Task_Defend"" call BIS_fnc_missionTasks;" \n
+                         """EP_OpforAttack"" setMarkerAlpha 1;" \n
+                         "[" \n
+                         "	2," \n
+                         "	[" \n
+                         "		""Aegis_O_R_APC_Tracked_02_30mm_lxWS"", " \n
+                         " 	 	""Aegis_O_R_APC_Tracked_02_30mm_lxWS""" \n
+                         "	]" \n
+                         "] execVM ""scripts\EP_SpawnWave.sqf"";" \n
+                         "" \n
+                         "private _t = time;" \n
+                         "" \n
+                         "spawn {" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	savegame;" \n
+                         "" \n
+                         "	sleep 3;" \n
+                         "" \n
+                         "	playMusic ""Music_Battle_Alien_Loop_01"";" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Wait_60sec">*/
+                                class Wait_60sec
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="__nd_Wave";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 60"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/

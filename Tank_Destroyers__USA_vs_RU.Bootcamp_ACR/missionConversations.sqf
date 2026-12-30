@@ -9,13 +9,12 @@ case "Comms_Nebratka_Start": {
 case "Comms_Nebratka_Success": {
     private _comms = [[[name leader player, leader player], "HQ, прием. Вывели БТР противника из строя. Жду указаний.", 4]];
     switch true do {
-        case !(["Task_Belma"] call BIS_fnc_taskExists): {
+        case !(["Task_Belma"] call BIS_fnc_taskCompleted): {
             _comms pushBack ["HQ", "Отлично. Направляйтесь к деревне Бельма на востоке. Наши отряды связаны боем с пехотой противника. Возможно появление техники. Конец связи.", 3]
         };
-        case !(["Task_Airport"] call BIS_fnc_taskExists): {
+        default {
             _comms pushBack ["HQ", "Хорошая работа. Продвигайтесь в сторону аэропорта. Вблизи обнаружены множественные единицы бронетехники. Поторопитесь! Конец связи.", 3]
         };
-        default {_comms pushBack ["HQ", "Принято, ожидайте.", 3]};
     };
 
     [_comms] call EP_fnc_comms;
@@ -40,13 +39,12 @@ case "Comms_Belma_Start": {
 case "Comms_Belma_Success": {
     private _comms = [[[name leader player, leader player], "HQ, прием. БТР подбит. Жду указаний.", 4]];
     switch true do {
-        case !(["Task_Nebratka"] call BIS_fnc_taskExists): {
+        case !(["Task_Nebratka"] call BIS_fnc_taskCompleted): {
             _comms pushBack ["HQ", "Отлично. Направляйтесь к Небратке на западе. Наша пехота вступила в контакт с противником. Необходимо поддержать их ПТ оружием. Конец связи.", 3]
         };
-        case !(["Task_Airport"] call BIS_fnc_taskExists): {
+        default {
             _comms pushBack ["HQ", "Хорошая работа. Продвигайтесь в сторону аэропорта. Вблизи обнаружены множественные единицы бронетехники. Поторопитесь! Конец связи.", 3]
         };
-        default {_comms pushBack ["HQ", "Принято, ожидайте.", 3]};
     };
 
     [_comms] call EP_fnc_comms;
@@ -56,4 +54,21 @@ case "Comms_Belma_Fail": {
     [[
         ["HQ", "Коготь, HQ. Наш БТР вывели из строя. Немедленно уезжаейте из района пока он не добрался до вас!", 2]
     ]] call EP_fnc_comms;
+};
+
+
+
+case "Comms_Gamma_Start": {
+    [[
+        ["HQ", "Коготь, Штаб. В секторе Гамма обнаружено неизвестное присутствие...", 2],
+        ["HQ", "Проверьте сектор на наличие отрядов противника. Последнее, что мы хотим это подпустить врага к нам в тыл. Как приняли?", 4],
+        [[name leader player, leader player], "Четко и ясно, HQ. Задачу понял. Конец связи.", 5]
+    ]] call EP_fnc_comms;
+};
+
+case "Comms_Combat": {
+    [[
+        [[name leader player, leader player], "КОНТАКТ!", 10],
+        [[name leader player, leader player], "HQ, говорит Коготь. В районе сектора Гамма обнаружен отряд спецназа противника. Ведем бой! Конец связи.", 2]
+    ], false] call EP_fnc_comms;
 };

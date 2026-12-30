@@ -1,0 +1,422 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,4346,-1375.000000,-1975.000000,-1275.000000,-1925.000000,0.000000,"START"};
+item1[] = {"far_away_",4,218,-1525.000000,-1825.000000,-1425.000000,-1775.000000,0.000000,"far away" \n ""};
+item2[] = {"notes",2,250,-1217.388306,-2115.372314,-1127.388184,-2065.372314,0.000000,"notes"};
+item3[] = {"__server_",4,218,-1375.000000,-2150.000000,-1275.000000,-2100.000000,10.000000,"!server" \n ""};
+item4[] = {"TERMINATE",1,250,-1500.000000,-2150.000000,-1400.000000,-2100.000000,0.000000,"TERMINATE"};
+item5[] = {"END",1,250,-1400.000000,-1750.000000,-1300.000000,-1700.000000,0.000000,"END"};
+item6[] = {"close",4,218,-1775.000000,-1900.000000,-1675.000000,-1850.000000,1.000000,"close"};
+item7[] = {"SPAWN_AIs",2,250,-1775.000000,-1825.000000,-1675.000000,-1775.000000,0.000000,"SPAWN" \n "AIs"};
+item8[] = {"",7,210,-1729.000000,-1954.000000,-1721.000000,-1946.000000,0.000000,""};
+item9[] = {"",7,210,-1479.000000,-1954.000000,-1471.000000,-1946.000000,0.000000,""};
+item10[] = {"DESPAWN_AIs",2,250,-1525.000000,-1900.000000,-1425.000000,-1850.000000,0.000000,"DESPAWN" \n "AIs"};
+item11[] = {"end",4,218,-1400.000000,-1825.000000,-1300.000000,-1775.000000,10.000000,"end"};
+item12[] = {"",7,210,-1354.000000,-1879.000000,-1346.000000,-1871.000000,0.000000,""};
+item13[] = {"end_1",4,218,-1775.000000,-1750.000000,-1675.000000,-1700.000000,0.000000,"end"};
+item14[] = {"no_amb_pos",4,218,-1775.000000,-2150.000000,-1675.000000,-2100.000000,10.000000,"no amb pos"};
+item15[] = {"_",4,218,-1225.000000,-1900.000000,-1125.000000,-1850.000000,5.000000,""};
+item16[] = {"END_1",1,250,-1225.000000,-1750.000000,-1125.000000,-1700.000000,0.000000,"END"};
+item17[] = {"",7,210,-1816.500000,-1954.000000,-1808.500000,-1946.000000,0.000000,""};
+item18[] = {"",7,210,-1816.500000,-1729.000000,-1808.500000,-1721.000000,0.000000,""};
+link0[] = {0,3};
+link1[] = {0,9};
+link2[] = {1,10};
+link3[] = {3,4};
+link4[] = {6,7};
+link5[] = {7,1};
+link6[] = {7,13};
+link7[] = {8,6};
+link8[] = {8,14};
+link9[] = {8,17};
+link10[] = {9,8};
+link11[] = {10,9};
+link12[] = {10,12};
+link13[] = {11,5};
+link14[] = {12,11};
+link15[] = {12,15};
+link16[] = {13,5};
+link17[] = {14,4};
+link18[] = {15,16};
+link19[] = {17,18};
+link20[] = {18,13};
+globals[] = {0.000000,0,0,0,0,640,480,1,448,6316128,1,-1845.770020,-919.169495,-1288.222290,-2308.637695,642,707,1};
+window[] = {0,-1,-1,-1,-1,1087,208,1602,208,1,660};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_fob = _this select 0;" \n
+                         "_pos = getpos _fob;" \n
+                         "" \n
+                         "_fob setvariable [""ambLife"",true];" \n
+                         "" \n
+                         "_ambSoldiers = [];" \n
+                         "_grpArr = [];" \n
+                         "" \n
+                         "_ambLayerName = format [""FOB_ambPos_%1"",_fob];" \n
+                         "_lxRF_ambPosts = (getMissionLayerEntities _ambLayerName); " \n
+                         "" \n
+                         "DAY_ENDS = FALSE;" \n
+                         "" \n
+                         "_animList = " \n
+                         "[" \n
+                         "	""HubBriefing_ext_Contact""," \n
+                         "	""HubBriefing_lookAround1""," \n
+                         "	""HubBriefing_lookAround2""," \n
+                         "	""HubBriefing_loop""," \n
+                         "	""HubBriefing_scratch""," \n
+                         "	""HubBriefing_stretch""," \n
+                         "	""HubBriefing_talkAround""," \n
+                         "	""HubBriefing_think""," \n
+                         "	""HubStandingUB_idle1"", " \n
+                         "	""HubStandingUB_idle3""," \n
+                         "	""HubStandingUC_move2""," \n
+                         "	""passenger_flatground_4_Idle_Unarmed_Idling""," \n
+                         "	//""HubSittingChairUB_idle1""," \n
+                         "	""UnaErcPoslechVelitele1""," \n
+                         "	""UnaErcPoslechVelitele2""," \n
+                         "	""UnaErcPoslechVelitele3""," \n
+                         "	""UnaErcPoslechVelitele4""" \n
+                         "];" \n
+                         "" \n
+                         "//systemchat format [""%1"",(_this select 0) getvariable ""name""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "no_amb_pos">*/
+                                class no_amb_pos
+                                {
+                                        itemno = 14;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count _lxRF_ambPosts == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__server_">*/
+                                class __server_
+                                {
+                                        itemno = 3;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 6;
+                                        priority = 1.000000;
+                                        to="SPAWN_AIs";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _pos < 500}) != -1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "end">*/
+                                class end
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"DAY_ENDS"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "notes">*/
+                class notes
+                {
+                        name = "notes";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"/*" \n
+                         "HubBriefing_ext_Contact" \n
+                         "HubBriefing_lookAround1" \n
+                         "HubBriefing_lookAround2" \n
+                         "HubBriefing_loop" \n
+                         "HubBriefing_scratch" \n
+                         "HubBriefing_stretch" \n
+                         "HubBriefing_talkAround" \n
+                         "HubBriefing_think" \n
+                         "HubStandingUB_idle1 " \n
+                         "HubStandingUB_idle2" \n
+                         "HubStandingUB_idle3" \n
+                         "HubStandingUC_move2" \n
+                         "" \n
+                         "HubBriefing_pointRight , left" \n
+                         "" \n
+                         "" \n
+                         "HubSittingAtTableU_idle3 // pc gaming" \n
+                         "" \n
+                         "" \n
+                         "HubSittingChairB_idle1 (-3)" \n
+                         "HubSittingChairB_move1" \n
+                         "" \n
+                         "HubSittingChairUA_idle1" \n
+                         "HubSittingChairUA_move1" \n
+                         "" \n
+                         "" \n
+                         "HubSittingChairUB_idle1" \n
+                         "" \n
+                         "" \n
+                         "HubWave_move2" \n
+                         "" \n
+                         "InBaseMoves_HandsBehindBack1 (2)" \n
+                         "" \n
+                         "InBaseMoves_Lean1" \n
+                         "" \n
+                         "InBaseMoves_repairVehiclePne" \n
+                         "" \n
+                         """passenger_flatground_4_Idle_Unarmed_Idling""" \n
+                         "" \n
+                         "" \n
+                         "UnaErcPoslechVelitele1 - 4*/"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"DAY_ENDS = FALSE;" \n
+                         "{deletevehicle _x} foreach _ambSoldiers;" \n
+                         "{deletegroup _x} foreach _grpArr;" \n
+                         "" \n
+                         "_fob setvariable [""ambLife"",false];" \n
+                         "" \n
+                         "//systemchat format [""%1: termination"",(_this select 0) getvariable ""name""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SPAWN_AIs">*/
+                class SPAWN_AIs
+                {
+                        name = "SPAWN_AIs";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"//B_Survivor_F" \n
+                         "_positions = _lxRF_ambPosts select 0;" \n
+                         "if (count _lxRF_ambPosts == 0) then {_positions = []};" \n
+                         "" \n
+                         "_class = ""B_Soldier_Repair_RF"";" \n
+                         "_countStatic = 2;" \n
+                         "if (_fob getvariable [""RW_C"",false]) then {_class = ""B_Deck_Crew_F""; _countStatic= 4};" \n
+                         "" \n
+                         "" \n
+                         "if (count _positions > 0) then  " \n
+                         "{" \n
+                         "" \n
+                         "if (date select 3 > 6 && date select 3 < 20) then " \n
+                         "{" \n
+                         "_grp = grpNull;" \n
+                         "for ""_i"" from 0 to _countStatic do " \n
+                         "{" \n
+                         "	_pos = selectrandom _positions;" \n
+                         "	_positions = _positions - [_pos];" \n
+                         "	_realpos = getPosATL _pos;" \n
+                         "	if (_fob getvariable [""RW_C"",false]) then {_realpos = getPosASL _pos;};" \n
+                         "	_grp = creategroup lxRF_friendlySide;" \n
+                         "	_repairman = _grp createUnit [_class, _realPos, [], 0, ""FORM""];" \n
+                         "	_repairman setdir getdir _pos;" \n
+                         "	_grp setformdir getdir _pos;" \n
+                         "	_repairman setbehaviour ""CARELESS"";" \n
+                         "	_repairman setspeedmode ""LIMITED"";" \n
+                         "	_ambSoldiers append [_repairman];" \n
+                         "	_repairman disableAI ""ANIM"";" \n
+                         "	_anim = selectrandom _animList;" \n
+                         "	_grpArr append [_grp];" \n
+                         "	if (""HubBriefing"" in _anim) then " \n
+                         "	{" \n
+                         "		[_repairMan] spawn fn_ranAnims} else " \n
+                         "	{" \n
+                         "		[_repairman, _anim] remoteExec [""switchmove"", 0, false];" \n
+                         "	};" \n
+                         "};" \n
+                         "};" \n
+                         "" \n
+                         "_grpWalk = grpNull;" \n
+                         "if !(_fob getvariable [""RW_C"",false]) then " \n
+                         "{" \n
+                         "for ""_i"" from 0 to 1 do " \n
+                         "{" \n
+                         "	_pos = selectrandom _positions;" \n
+                         "	_positions = _positions - [_pos];" \n
+                         "	_grpWalk = creategroup lxRF_friendlySide;" \n
+                         "	_repairman = _grpWalk createUnit [_class, getpos _pos, [], 0, ""FORM""];" \n
+                         "	_repairman setdir getdir _pos;" \n
+                         "	_repairman setbehaviour ""CARELESS"";" \n
+                         "	_repairman setspeedmode ""LIMITED"";" \n
+                         "	_repairman setunitpos ""UP"";" \n
+                         "	_ambSoldiers append [_repairman];" \n
+                         "	_grpArr append [_grpWalk];" \n
+                         "" \n
+                         "	for ""_i"" from 0 to 4 do " \n
+                         "	{" \n
+                         "		_NewPos = [_pos, 1, 50, 3, 0, 20, 0] call BIS_fnc_findSafePos;" \n
+                         "		if (_i == 4) then {_NewPos = _pos};" \n
+                         "      private _wp = _grpWalk addWaypoint [_NewPos, 10, _i];" \n
+                         "      if (_i == 4) then {_wp setWaypointType ""CYCLE""};" \n
+                         "	};" \n
+                         "};" \n
+                         "};" \n
+                         "};" \n
+                         "" \n
+                         "//systemchat format [""%1: spawning"",(_this select 0) getvariable ""name""];" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "end">*/
+                                class end
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"DAY_ENDS"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "far_away_">*/
+                                class far_away_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="DESPAWN_AIs";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _pos < 500}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DESPAWN_AIs">*/
+                class DESPAWN_AIs
+                {
+                        name = "DESPAWN_AIs";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"{deletevehicle _x} foreach _ambSoldiers;" \n
+                         "{deletegroup _x} foreach _grpArr;" \n
+                         "//systemchat format [""%1: despawn"",(_this select 0) getvariable ""name""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "no_amb_pos">*/
+                                class no_amb_pos
+                                {
+                                        itemno = 14;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count _lxRF_ambPosts == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "end">*/
+                                class end
+                                {
+                                        itemno = 11;
+                                        priority = 10.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"DAY_ENDS"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 15;
+                                        priority = 5.000000;
+                                        to="END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_fob getvariable [""lxrf_Hostile"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 6;
+                                        priority = 1.000000;
+                                        to="SPAWN_AIs";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _pos < 500}) != -1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "end_1">*/
+                                class end_1
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"DAY_ENDS"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END_1">*/
+                class END_1
+                {
+                        name = "END_1";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"_fob setvariable [""ambLife"",false];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+                "END",
+                "END_1",
+        };
+};
+/*%FSM</COMPILE>*/

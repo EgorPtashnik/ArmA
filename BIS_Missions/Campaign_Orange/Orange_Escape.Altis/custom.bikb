@@ -1,0 +1,18 @@
+class Sentences
+{
+	class Custom 
+	{
+		text = "";//"%Param";
+		speech[]={%Param};
+		class Arguments
+		{
+			class Param {type = "simple";};
+		};
+	};
+};
+
+class Arguments{};
+class Special {};
+
+startWithVocal[] = {};
+startWithConsonant[] = {};

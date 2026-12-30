@@ -1,0 +1,958 @@
+/*%FSM<COMPILE "C:\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"ready_",4,218,-1250.000000,-525.000000,-1150.000000,-475.000000,0.000000,"ready?"};
+item1[] = {"START",0,250,-1250.000000,-925.000000,-1150.000000,-875.000000,0.000000,"START"};
+item2[] = {"timer",4,218,-1250.000000,-275.000000,-1150.000000,-225.000000,0.000000,"timer"};
+item3[] = {"_",4,218,-1450.000000,-925.000000,-1350.000000,-875.000000,1.000000,""};
+item4[] = {"END",1,250,-1600.000000,-925.000000,-1500.000000,-875.000000,0.000000,"END"};
+item5[] = {"create__defend_t",2,250,-1250.000000,-375.000000,-1150.000000,-325.000000,0.000000,"create " \n "defend task"};
+item6[] = {"VO",2,250,-1825.000000,-425.000000,-1725.000000,-375.000000,0.000000,"VO"};
+item7[] = {"wave_spawn_",2,250,-1250.000000,-175.000000,-1150.000000,-125.000000,0.000000,"wave spawn" \n ""};
+item8[] = {"final_wave",4,218,-1425.000000,-425.000000,-1325.000000,-375.000000,0.000000,"final wave"};
+item9[] = {"all_dead",4,218,-1575.000000,-275.000000,-1475.000000,-225.000000,0.000000,"all dead"};
+item10[] = {"make_next_wave_h",2,250,-1425.000000,-275.000000,-1325.000000,-225.000000,0.000000,"make next wave" \n "harder"};
+item11[] = {"timer",4,218,-1425.000000,-175.000000,-1325.000000,-125.000000,0.000000,"timer"};
+item12[] = {"_",2,250,-1575.000000,-175.000000,-1475.000000,-125.000000,0.000000,""};
+item13[] = {"__1",2,250,-1575.000000,-425.000000,-1475.000000,-375.000000,0.000000,""};
+item14[] = {"",7,210,-1379.000000,-329.000000,-1371.000000,-321.000000,0.000000,""};
+item15[] = {"",7,210,-1529.000000,-54.000000,-1521.000000,-46.000000,0.000000,""};
+item16[] = {"",7,210,-1104.000000,-54.000000,-1096.000000,-46.000000,0.000000,""};
+item17[] = {"",7,210,-1104.000000,-354.000000,-1096.000000,-346.000000,0.000000,""};
+item18[] = {"",7,210,-1530.515625,-332.048096,-1522.515625,-324.048096,0.000000,""};
+item19[] = {"",7,210,-1754.000000,-329.000000,-1746.000000,-321.000000,0.000000,""};
+item20[] = {"",7,210,-1754.000000,-54.000000,-1746.000000,-46.000000,0.000000,""};
+item21[] = {"players_dead",4,218,-1800.000000,-250.000000,-1700.000000,-200.000000,0.000000,"players" \n "dead"};
+item22[] = {"FAIL",1,250,-2050.000000,-250.000000,-1950.000000,-200.000000,0.000000,"FAIL"};
+item23[] = {"",7,210,-1204.000000,-54.000000,-1196.000000,-46.000000,0.000000,""};
+item24[] = {"_",4,218,-2050.000000,-375.000000,-1950.000000,-325.000000,0.000000,""};
+item25[] = {"__1",4,218,-1250.000000,-850.000000,-1150.000000,-800.000000,0.000000,""};
+item26[] = {"VOTING_MENU_",2,250,-1250.000000,-750.000000,-1150.000000,-700.000000,0.000000,"VOTING" \n "MENU" \n ""};
+item27[] = {"",7,210,-1729.000000,-729.000000,-1721.000000,-721.000000,0.000000,""};
+item28[] = {"__2",2,250,-2050.000000,-525.000000,-1950.000000,-475.000000,0.000000,""};
+item29[] = {"MP",4,218,-1375.000000,-750.000000,-1275.000000,-700.000000,0.000000,"MP"};
+item30[] = {"SP",4,218,-1375.000000,-675.000000,-1275.000000,-625.000000,0.000000,"SP"};
+item31[] = {"__3",2,250,-1500.000000,-750.000000,-1400.000000,-700.000000,0.000000,""};
+item32[] = {"__4",2,250,-1500.000000,-675.000000,-1400.000000,-625.000000,0.000000,""};
+item33[] = {"_",4,218,-1675.000000,-750.000000,-1575.000000,-700.000000,0.000000,""};
+item34[] = {"__1",4,218,-1675.000000,-675.000000,-1575.000000,-625.000000,0.000000,""};
+item35[] = {"",7,210,-1729.000000,-654.000000,-1721.000000,-646.000000,0.000000,""};
+item36[] = {"",7,210,-1729.000000,-704.000000,-1721.000000,-696.000000,0.000000,""};
+item37[] = {"results",2,250,-2050.000000,-725.000000,-1950.000000,-675.000000,0.000000,"results"};
+item38[] = {"_",8,218,-2050.000000,-600.000000,-1950.000000,-550.000000,0.000000,""};
+item39[] = {"",7,210,-1204.000000,-654.000000,-1196.000000,-646.000000,0.000000,""};
+item40[] = {"_",4,218,-1675.000000,-600.000000,-1575.000000,-550.000000,0.000000,""};
+item41[] = {"__5",2,250,-1800.000000,-600.000000,-1700.000000,-550.000000,0.000000,""};
+item42[] = {"",7,210,-1454.000000,-579.000000,-1446.000000,-571.000000,0.000000,""};
+item43[] = {"_",4,218,-1700.000000,-425.000000,-1600.000000,-375.000000,0.000000,""};
+item44[] = {"",7,210,-2004.000000,-416.499969,-1996.000000,-408.500031,0.000000,""};
+item45[] = {"_",4,218,-1825.000000,-500.000000,-1725.000000,-450.000000,0.000000,""};
+item46[] = {"END_1",1,4346,-1675.000000,-500.000000,-1575.000000,-450.000000,0.000000,"END"};
+item47[] = {"SP__HVT",4,218,-1875.000000,-175.000000,-1775.000000,-125.000000,0.000000,"SP" \n "!HVT"};
+item48[] = {"",7,210,-1829.000000,-329.000000,-1821.000000,-321.000000,0.000000,""};
+item49[] = {"",7,210,-1829.000000,-54.000000,-1821.000000,-46.000000,0.000000,""};
+item50[] = {"",7,210,-2004.000000,-154.000000,-1996.000000,-146.000000,0.000000,""};
+item51[] = {"",7,210,-1779.000000,-354.000000,-1771.000000,-346.000000,0.000000,""};
+item52[] = {"",7,210,-1829.000000,-354.000000,-1821.000000,-346.000000,0.000000,""};
+item53[] = {"SP_ALL_DEAD",4,218,-1975.000000,-125.000000,-1875.000000,-75.000000,0.000000,"SP" \n "ALL DEAD"};
+item54[] = {"",7,210,-1929.000000,-54.000000,-1921.000122,-46.000000,0.000000,""};
+item55[] = {"",7,210,-1928.999878,-329.000000,-1921.000000,-321.000000,0.000000,""};
+item56[] = {"",7,210,-1929.000000,-354.000000,-1921.000122,-346.000000,0.000000,""};
+item57[] = {"",7,210,-2004.000000,-104.000000,-1996.000000,-96.000000,0.000000,""};
+item58[] = {"",7,210,-2103.728271,-416.988892,-2095.728271,-408.988892,0.000000,""};
+item59[] = {"",7,210,-2094.962646,-298.028137,-2086.962646,-290.028137,0.000000,""};
+link0[] = {0,5};
+link1[] = {1,3};
+link2[] = {1,25};
+link3[] = {2,7};
+link4[] = {3,4};
+link5[] = {5,2};
+link6[] = {5,17};
+link7[] = {6,45};
+link8[] = {6,51};
+link9[] = {7,11};
+link10[] = {7,23};
+link11[] = {8,13};
+link12[] = {9,10};
+link13[] = {10,2};
+link14[] = {10,14};
+link15[] = {11,12};
+link16[] = {12,9};
+link17[] = {12,15};
+link18[] = {13,18};
+link19[] = {13,43};
+link20[] = {14,8};
+link21[] = {14,18};
+link22[] = {15,20};
+link23[] = {16,23};
+link24[] = {17,16};
+link25[] = {18,19};
+link26[] = {19,21};
+link27[] = {19,48};
+link28[] = {20,21};
+link29[] = {20,49};
+link30[] = {21,22};
+link31[] = {23,15};
+link32[] = {24,22};
+link33[] = {25,26};
+link34[] = {26,29};
+link35[] = {26,39};
+link36[] = {27,36};
+link37[] = {28,0};
+link38[] = {28,44};
+link39[] = {28,58};
+link40[] = {29,31};
+link41[] = {30,32};
+link42[] = {31,33};
+link43[] = {32,34};
+link44[] = {32,42};
+link45[] = {33,27};
+link46[] = {34,35};
+link47[] = {35,36};
+link48[] = {36,37};
+link49[] = {37,38};
+link50[] = {38,28};
+link51[] = {39,30};
+link52[] = {40,41};
+link53[] = {41,38};
+link54[] = {42,40};
+link55[] = {43,6};
+link56[] = {44,24};
+link57[] = {45,46};
+link58[] = {47,50};
+link59[] = {48,47};
+link60[] = {48,55};
+link61[] = {49,47};
+link62[] = {49,54};
+link63[] = {50,22};
+link64[] = {51,52};
+link65[] = {52,48};
+link66[] = {52,56};
+link67[] = {53,57};
+link68[] = {54,53};
+link69[] = {55,53};
+link70[] = {56,55};
+link71[] = {57,50};
+link72[] = {58,59};
+link73[] = {59,21};
+globals[] = {0.000000,0,0,0,0,640,480,1,294,6316128,1,-2178.597656,-1303.868164,50.501953,-983.775330,784,927,1};
+window[] = {2,-1,-1,-1,-1,905,26,1420,26,3,802};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"missionnamespace setvariable [""Atatckers"",[]];" \n
+                         "missionNamespace setvariable [""wave_units"",2];" \n
+                         "_MatchPoit = ""lxRF_Param_waves"" call BIS_fnc_getParamValue;" \n
+                         "" \n
+                         "lxRF_Locs = [RF_Loc_A,RF_Loc_B,RF_Loc_C];//,RF_Loc_C,RF_Loc_D,RF_Loc_E" \n
+                         "PublicVariable ""lxRF_Locs"";" \n
+                         "" \n
+                         "ReviveBleedOutDelay = 10e10;" \n
+                         "PublicVariable ""ReviveBleedOutDelay"";" \n
+                         "lxRF_Waves = 0;" \n
+                         "publicVariable ""lxRF_Waves"";" \n
+                         "lxRF_DefaultSkill = 0.25;" \n
+                         "_time = time;" \n
+                         "_timebreak = 40;" \n
+                         "" \n
+                         "_LastStand_time = ""lxRF_Param_Time"" call BIS_fnc_getParamValue;" \n
+                         "if !(ismultiplayer) then {_LastStand_time = selectrandom [0,0,5];};" \n
+                         "skiptime _LastStand_time;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 3;
+                                        priority = 1.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 25;
+                                        priority = 0.000000;
+                                        to="VOTING_MENU_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "create__defend_t">*/
+                class create__defend_t
+                {
+                        name = "create__defend_t";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"_players = call BIS_fnc_listPlayers; //[aP_0,aP_1,aP_2,aP_3];" \n
+                         "" \n
+                         "private _finaltime = (_MatchPoit *60);" \n
+                         "[_finaltime] spawn fn_countdown;" \n
+                         "_etaQRF = [date, 900] call BIS_fnc_calculateDateTime; " \n
+                         "" \n
+                         "[""rf_moveTask"",""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "deletemarker ""mrk_center"";" \n
+                         "[west, ""rf_moveDedend"", [localize ""STR_LXRF_M_QRF_TaskDescription_Defend"",format [localize ""STR_LXRF_M_QRF_TaskTitle_Defend"",_MatchPoit], getpos _hvt], _hvt ,""created"", 2, true,""defend"",FALSE] call BIS_fnc_taskCreate;" \n
+                         "//systemchat str _MatchPoit;" \n
+                         "//format ["""",_etaQRF select 3,_etaQRF select 4]" \n
+                         "private _time = time + 2;" \n
+                         "" \n
+                         "lxRF_VIPsecured = TRUE;" \n
+                         "PublicVariable ""lxRF_VIPsecured"";" \n
+                         "//playmusic ""AmbientTrack01_RF"";" \n
+                         "" \n
+                         "if !(IsMultiplayer) then {0=[] spawn {sleep 3;savegame; sleep 7; [[""Weapons"", ""RC40_RF""], nil, nil, 30, nil, nil, false] spawn BIS_fnc_advHint;}};" \n
+                         "" \n
+                         "[[""AmbientTrack01_RF"",""AmbientTrack02a_RF""],0.6,18] remoteexec [""fn_MusicFade"",0,true];" \n
+                         "" \n
+                         "[""70_HQ_QRF_EnemyAttacking""] remoteexec [""BIS_fnc_missionConversations"",0]; "/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_dead">*/
+                                class players_dead
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((count ((call bis_fnc_listplayers) select {lifestate _x isEqualTo ""INCAPACITATED"" or !alive _x}) isEqualTo count (call bis_fnc_listplayers))" \n
+                                         "||" \n
+                                         "!(alive _hvt))" \n
+                                         "&&" \n
+                                         "ismultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP__HVT">*/
+                                class SP__HVT
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "!(alive _hvt)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP_ALL_DEAD">*/
+                                class SP_ALL_DEAD
+                                {
+                                        itemno = 53;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "count ((units group ((call bis_fnc_listPlayers) select 0)) select {(alive _x)}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="wave_spawn_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "VO">*/
+                class VO
+                {
+                        name = "VO";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 15;" \n
+                         "" \n
+                         "0  = [] spawn " \n
+                         "{" \n
+                         "	sleep 2.5;" \n
+                         "	[""65_HQ_QRF_Extraction""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	sleep 3;" \n
+                         "	[""rf_moveSurvive"",""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "SP__HVT">*/
+                                class SP__HVT
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "!(alive _hvt)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP_ALL_DEAD">*/
+                                class SP_ALL_DEAD
+                                {
+                                        itemno = 53;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "count ((units group ((call bis_fnc_listPlayers) select 0)) select {(alive _x)}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 45;
+                                        priority = 0.000000;
+                                        to="END_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "wave_spawn_">*/
+                class wave_spawn_
+                {
+                        name = "wave_spawn_";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"[_finalLoc] spawn fn_spawnWave;" \n
+                         "private _time = time + 10;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_dead">*/
+                                class players_dead
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((count ((call bis_fnc_listplayers) select {lifestate _x isEqualTo ""INCAPACITATED"" or !alive _x}) isEqualTo count (call bis_fnc_listplayers))" \n
+                                         "||" \n
+                                         "!(alive _hvt))" \n
+                                         "&&" \n
+                                         "ismultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP__HVT">*/
+                                class SP__HVT
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "!(alive _hvt)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP_ALL_DEAD">*/
+                                class SP_ALL_DEAD
+                                {
+                                        itemno = 53;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "count ((units group ((call bis_fnc_listPlayers) select 0)) select {(alive _x)}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "make_next_wave_h">*/
+                class make_next_wave_h
+                {
+                        name = "make_next_wave_h";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "//--- clear attacker pool" \n
+                         "//--- set timer" \n
+                         "private _time = time + _timebreak;" \n
+                         "_timebreak = _timebreak + 2.6;" \n
+                         "//--- set current wave" \n
+                         "lxRF_Waves = lxRF_Waves + 1;" \n
+                         "publicVariable ""lxRF_Waves"";" \n
+                         "lxRF_DefaultSkill = lxRF_DefaultSkill + 0.05;" \n
+                         "" \n
+                         "//--- make it harder " \n
+                         "missionNamespace setvariable [""wave_units"",((missionNamespace getvariable [""wave_units"",2])+1) min 10];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "final_wave">*/
+                                class final_wave
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//count (missionnamespace getvariable ""Atatckers"" select {alive _x}) == 0 " \n
+                                         "//&&" \n
+                                         "!isnil ""lxRF_Reinf"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "players_dead">*/
+                                class players_dead
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((count ((call bis_fnc_listplayers) select {lifestate _x isEqualTo ""INCAPACITATED"" or !alive _x}) isEqualTo count (call bis_fnc_listplayers))" \n
+                                         "||" \n
+                                         "!(alive _hvt))" \n
+                                         "&&" \n
+                                         "ismultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP__HVT">*/
+                                class SP__HVT
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "!(alive _hvt)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP_ALL_DEAD">*/
+                                class SP_ALL_DEAD
+                                {
+                                        itemno = 53;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "count ((units group ((call bis_fnc_listPlayers) select 0)) select {(alive _x)}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="wave_spawn_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"_timeFailSafe = time + 200;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_dead">*/
+                                class players_dead
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((count ((call bis_fnc_listplayers) select {lifestate _x isEqualTo ""INCAPACITATED"" or !alive _x}) isEqualTo count (call bis_fnc_listplayers))" \n
+                                         "||" \n
+                                         "!(alive _hvt))" \n
+                                         "&&" \n
+                                         "ismultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP__HVT">*/
+                                class SP__HVT
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "!(alive _hvt)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP_ALL_DEAD">*/
+                                class SP_ALL_DEAD
+                                {
+                                        itemno = 53;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "count ((units group ((call bis_fnc_listPlayers) select 0)) select {(alive _x)}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "all_dead">*/
+                                class all_dead
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="make_next_wave_h";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (missionnamespace getvariable ""Atatckers"" select {alive _x}) < 9" \n
+                                         "||" \n
+                                         "time >= _timeFailSafe"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 13;
+                        init = /*%FSM<STATEINIT""">*/"private _time = time + 5;" \n
+                         "" \n
+                         "//[_prefix] remoteexec [""fn_locationDone"",0];" \n
+                         "" \n
+                         "" \n
+                         "//[""rf_moveDedend"",""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_dead">*/
+                                class players_dead
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((count ((call bis_fnc_listplayers) select {lifestate _x isEqualTo ""INCAPACITATED"" or !alive _x}) isEqualTo count (call bis_fnc_listplayers))" \n
+                                         "||" \n
+                                         "!(alive _hvt))" \n
+                                         "&&" \n
+                                         "ismultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP__HVT">*/
+                                class SP__HVT
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "!(alive _hvt)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP_ALL_DEAD">*/
+                                class SP_ALL_DEAD
+                                {
+                                        itemno = 53;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!ismultiplayer" \n
+                                         "&&" \n
+                                         "count ((units group ((call bis_fnc_listPlayers) select 0)) select {(alive _x)}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 43;
+                                        priority = 0.000000;
+                                        to="VO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (missionnamespace getvariable ""Atatckers"" select {alive _x}) <= 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FAIL">*/
+                class FAIL
+                {
+                        name = "FAIL";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/"[""rf_moveDedend"",""FAILED""] call BIS_fnc_taskSetState;" \n
+                         "[[""End1"", false, true,true], ""BIS_fnc_endMission"", true, true] call BIS_fnc_MP;" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "VOTING_MENU_">*/
+                class VOTING_MENU_
+                {
+                        name = "VOTING_MENU_";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 60;" \n
+                         "//_ehID = addMusicEventHandler [""MusicStop"", ""if !(isnil 'lxRF_VIPsecured') then {PlayMusic 'AmbientTrack02_RF';} else {PlayMusic 'AmbientTrack01_RF';}"";];" \n
+                         "//_ehID = setMusicEventHandler [""MusicStop"", ""if !(isnil 'lxRF_VIPsecured') then {PlayMusic 'AmbientTrack02_RF'}""];" \n
+                         "//playmusic ""AmbientTrack02_RF"";" \n
+                         "//_ehID = addMusicEventHandler [""MusicStop"", {if (isnil 'lxRF_VIPsecured') then {PlayMusic 'AmbientTrack02_RF'} else {PlayMusic 'AmbientTrack01_RF'}}];" \n
+                         "//_ehID = addMusicEventHandler [""MusicStop"", {if (isnil 'lxRF_VIPsecured') then {PlayMusic 'AmbientTrack02_RF'}}];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "SP">*/
+                                class SP
+                                {
+                                        itemno = 30;
+                                        priority = 0.000000;
+                                        to="__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsMultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MP">*/
+                                class MP
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isMultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 28;
+                        init = /*%FSM<STATEINIT""">*/"Voting_Done = true;" \n
+                         "PublicVariable ""Voting_Done"";" \n
+                         "" \n
+                         "[_finalLoc] call fn_hvt;" \n
+                         "_hvt = missionnamespace getvariable [""HVT"",objnull];" \n
+                         "" \n
+                         "_time = time + 5;" \n
+                         "" \n
+                         "//--- spawn initial convo" \n
+                         "0 = [_finalLoc] spawn " \n
+                         "{" \n
+                         "	params [""_finalLoc""];" \n
+                         "	[""00_HQ_in""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	_conv = """";" \n
+                         "	sleep 1;" \n
+                         " 	switch (_finalLoc getvariable [""MissionHvt"",""Officer""]) do" \n
+                         "    {" \n
+                         "        case ""Officer"":" \n
+                         "        {" \n
+                         "            _conv = ""05_HQ_in_officer"";" \n
+                         "        };" \n
+                         "" \n
+                         "        case ""General"":" \n
+                         "        {" \n
+                         "				_conv = ""10_HQ_in_general"";" \n
+                         "        };" \n
+                         "        case ""Civil"":" \n
+                         "        {" \n
+                         "				_conv = ""20_HQ_in_civil"";" \n
+                         "        };" \n
+                         "        case ""Journalist"":" \n
+                         "        {" \n
+                         "				_conv = ""15_HQ_in_journalist"";" \n
+                         "        };" \n
+                         "        case ""Pilot"":" \n
+                         "        {" \n
+                         "				_conv = ""25_HQ_in_pilot"";" \n
+                         "        };" \n
+                         "" \n
+                         "        default" \n
+                         "        {" \n
+                         "" \n
+                         "        };" \n
+                         "    };" \n
+                         "" \n
+                         "	[_conv] remoteexec [""BIS_fnc_missionConversations"",0]; " \n
+                         "	//[""30_HQ_out""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	//[""35_HQ_out_2""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "};" \n
+                         "" \n
+                         "/*" \n
+                         "// Moved into missionConversations" \n
+                         "if !(ismultiplayer) then " \n
+                         "{" \n
+                         "	0 = [] spawn " \n
+                         "	{" \n
+                         "		sleep 10;" \n
+                         "		[['Multiplayer', 'Teamswitch'], 15] spawn BIS_fnc_advHint;" \n
+                         "	};" \n
+                         "};" \n
+                         "*/"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > (_time + 500)" \n
+                                         "||" \n
+                                         "!(alive _hvt)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "players_dead">*/
+                                class players_dead
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((count ((call bis_fnc_listplayers) select {lifestate _x isEqualTo ""INCAPACITATED"" or !alive _x}) isEqualTo count (call bis_fnc_listplayers))" \n
+                                         "||" \n
+                                         "!(alive _hvt))" \n
+                                         "&&" \n
+                                         "ismultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ready_">*/
+                                class ready_
+                                {
+                                        itemno = 0;
+                                        priority = 0.000000;
+                                        to="create__defend_t";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time" \n
+                                         "&&" \n
+                                         "((call BIS_fnc_listPlayers) findif {_x distance _hvt < 50}) != -1" \n
+                                         "&&" \n
+                                         "count (Allunits select {side _x == east && alive _x}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 31;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 33;
+                                        priority = 0.000000;
+                                        to="results";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time" \n
+                                         "||" \n
+                                         "(" \n
+                                         "(call bis_fnc_listplayers) findif {_x getvariable [""MyVote"",objnull] isEqualTo objnull } == -1" \n
+                                         "&&" \n
+                                         "((call bis_fnc_listplayers) findif {!(_x getvariable [""VoteConfirmed"",false])} == -1)" \n
+                                         ") "/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__4">*/
+                class __4
+                {
+                        name = "__4";
+                        itemno = 32;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 40;
+                                        priority = 0.000000;
+                                        to="__5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""VS_Skipped_ESC"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 34;
+                                        priority = 0.000000;
+                                        to="results";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call bis_fnc_listplayers) findif {!(_x getvariable [""VoteConfirmed"",false])} == -1)" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "results">*/
+                class results
+                {
+                        name = "results";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/"_poinsArr = [];" \n
+                         "for ""_i"" from 0 to ((count lxRF_Locs)-1) do " \n
+                         "{" \n
+                         "	_poinsArr append [(lxRF_Locs select _i) getvariable [""Votes"",0]];" \n
+                         "};" \n
+                         "" \n
+                         "_poinsArr sort false;" \n
+                         "" \n
+                         "_mostVotes = lxRF_Locs select {_x getvariable [""Votes"",0] == _poinsArr select 0};" \n
+                         "_finalLoc = selectrandom _mostVotes;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__5">*/
+                class __5
+                {
+                        name = "__5";
+                        itemno = 41;
+                        init = /*%FSM<STATEINIT""">*/"_finalloc = selectrandom lxRF_Locs;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END_1">*/
+                class END_1
+                {
+                        name = "END_1";
+                        itemno = 46;
+                        init = /*%FSM<STATEINIT""">*/"activateKey ""lxRF_QRFKeyDone"";" \n
+                         "" \n
+                         "[[""END2"", true, true,true], ""BIS_fnc_endMission"", true, true] call BIS_fnc_MP;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "END",
+                "FAIL",
+                "END_1",
+        };
+};
+/*%FSM</COMPILE>*/

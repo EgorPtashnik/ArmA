@@ -50,6 +50,7 @@ private _vehSpawnPos = ["EP_VehSpawn_1", "EP_VehSpawn_2", "EP_VehSpawn_3"] call 
 
 	// Create vehicle
 	private _veh = _x createVehicle _pos;
+	_veh limitSpeed 30;
 	_group addVehicle _veh;
 
 	// Create crew

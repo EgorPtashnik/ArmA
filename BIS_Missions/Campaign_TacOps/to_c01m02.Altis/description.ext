@@ -1,0 +1,107 @@
+//enableCampaignSystems = 1;
+
+dev = "C.J";
+author = $STR_A3_Bohemia_Interactive;
+briefingName = $STR_A3_to_c01m02_Mission_Name;
+onLoadName = $STR_A3_to_c01m02_Mission_Name;
+onLoadMission = $STR_A3_to_c01m02_OverviewText;
+overviewText = "";
+overviewPicture = "A3\Missions_F_Tacops\data\img\campaign1_m2_ca.paa";
+briefing = 0;
+
+class CfgFunctions
+{
+	class A3_Missions_F_Tacops
+    {
+        tag = "BIS";
+		project = "arma3";
+
+		#include "\A3\Missions_F_Tacops\cfgFunctions.inc"
+    };
+};
+
+class CfgDebriefing
+{
+    class End1
+    {
+        title = $STR_A3_to_c01m02_MissionCompleted;
+        subtitle = $STR_A3_to_MissionEndSubtitle_Sniper;
+        description = $STR_A3_to_MissionEndSubtitle_Sniper_Description;
+        pictureBackground = "";
+        //picture = "b_inf";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class End2
+    {
+        title = $STR_A3_to_c01m02_MissionCompleted;
+        subtitle = $STR_A3_to_MissionEndSubtitle_Infantry;
+        description = $STR_A3_to_MissionEndSubtitle_Infantry_Description;
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class End3
+    {
+        title = $STR_A3_to_c01m02_MissionCompleted;
+        subtitle = $STR_A3_to_MissionEndSubtitle_MechInfantry;
+        description = $STR_A3_to_MissionEndSubtitle_MechInfantry_Description;
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class Fail1
+    {
+        title = $STR_A3_to_c01m02_MissionFailed;
+        subtitle = $STR_A3_to_MissionEndSubtitle_Infantry_Fail;
+        description = $STR_A3_to_MissionEndSubtitle_Infantry_Fail_Description;
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class Fail2
+    {
+        title = $STR_A3_to_c01m02_MissionFailed;
+        subtitle = $STR_A3_to_MissionEndSubtitle_Sniper_Fail;
+        description = $STR_A3_to_MissionEndSubtitle_Sniper_Fail_Description;
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class Fail3
+    {
+        title = $STR_A3_to_c01m02_MissionFailed;
+        subtitle = $STR_A3_to_MissionEndSubtitle_MechInfantry_Fail;
+        description = $STR_A3_to_MissionEndSubtitle_MechInfantry_Fail_Description;
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class Fail4
+    {
+        title = $STR_A3_to_c01m02_MissionFailed;
+        subtitle = $STR_A3_TO_C01_War_Crime;
+        description = "";
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+};
+
+class CfgCommunicationMenu
+{
+    class BIS_MortarSupport
+    {
+        text = $STR_A3_to_c01m02_SU_MortarStrike;
+        submenu = ""; // Submenu opened upon activation (expression is ignored when submenu is not empty.)
+        expression = "[_pos] spawn fnc_MortarSupport;"; // Code executed upon activation
+        icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\mortar_ca.paa";
+        cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa"; // Custom cursor displayed when the item is selected
+        enable = "1"; // Simple expression condition for enabling the item
+        removeAfterExpressionCall = 1; // 1 to remove the item after calling
+    };
+
+    class BIS_StartOperation
+    {
+        text = $STR_A3_to_c01m02_SU_StartOperation;
+        submenu = ""; // Submenu opened upon activation (expression is ignored when submenu is not empty.)
+        expression = "[] spawn fnc_StartOperation"; // Code executed upon activation
+        icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\call_ca.paa";
+        cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa"; // Custom cursor displayed when the item is selected
+        enable = "1"; // Simple expression condition for enabling the item
+        removeAfterExpressionCall = 1; // 1 to remove the item after calling
+    };
+};

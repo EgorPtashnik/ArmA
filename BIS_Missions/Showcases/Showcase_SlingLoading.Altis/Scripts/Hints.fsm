@@ -1,0 +1,328 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, Hints">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-40.000000,-190.000000,50.000000,-140.000000,0.000000,"Start"};
+item1[] = {"In_Heli",4,218,-40.000000,-50.000000,50.000000,0.000000,0.000000,"In" \n "Heli"};
+item2[] = {"Sling_load",2,250,-40.000000,20.000000,50.000000,70.000000,0.000000,"Sling load"};
+item3[] = {"Near_LZ",4,218,-40.000000,510.000000,50.000000,560.000000,0.000000,"Near LZ"};
+item4[] = {"END",1,250,-40.000000,790.000000,50.000000,840.000000,0.000000,"END"};
+item5[] = {"Dead_or_heli_KO",4,218,70.000000,580.000000,160.000000,630.000000,5.000000,"Dead or" \n "heli KO"};
+item6[] = {"",7,210,110.999977,741.000000,119.000023,749.000000,0.000000,""};
+item7[] = {"Close_or_timeout",4,218,-40.000000,90.000000,50.000000,140.000000,0.000000,"Close or" \n "timeout"};
+item8[] = {"Close_or_timeout",4,218,-40.000000,230.000000,50.000000,280.000000,0.000000,"Close or" \n "timeout"};
+item9[] = {"Hook_cargo",2,250,-40.000000,300.000000,50.000000,350.000000,0.000000,"Hook" \n "cargo"};
+item10[] = {"Sling_load_assis",2,250,-40.000000,160.000000,50.000000,210.000000,0.000000,"Sling load" \n "assistant"};
+item11[] = {"Cargo_taken",4,218,-40.000000,370.000000,50.000000,420.000000,0.000000,"Cargo" \n "taken"};
+item12[] = {"Unhook_cargo",2,250,-40.000000,440.000000,50.000000,490.000000,0.000000,"Unhook" \n "cargo"};
+item13[] = {"",7,210,110.999992,321.000000,119.000000,329.000000,0.000000,""};
+item14[] = {"",7,210,111.000000,181.000000,119.000000,189.000000,0.000000,""};
+item15[] = {"",7,210,110.999992,41.000000,119.000000,49.000000,0.000000,""};
+item16[] = {"",7,210,0.999996,-99.000000,9.000004,-91.000000,0.000000,""};
+item17[] = {"",7,210,110.999992,461.000000,119.000000,469.000000,0.000000,""};
+item18[] = {"",7,210,0.999983,741.000000,9.000017,749.000000,0.000000,""};
+item19[] = {"",7,210,110.999992,-99.000000,119.000000,-91.000000,0.000000,""};
+item20[] = {"Sling_load_camer",2,250,-40.000000,580.000000,50.000000,630.000000,0.000000,"Sling load" \n "camera"};
+item21[] = {"_",8,218,-40.000000,650.000000,50.000000,700.000000,0.000000,""};
+link0[] = {0,16};
+link1[] = {1,2};
+link2[] = {2,7};
+link3[] = {2,15};
+link4[] = {3,20};
+link5[] = {5,6};
+link6[] = {6,18};
+link7[] = {7,10};
+link8[] = {8,9};
+link9[] = {9,11};
+link10[] = {9,13};
+link11[] = {10,8};
+link12[] = {10,14};
+link13[] = {11,12};
+link14[] = {12,3};
+link15[] = {12,17};
+link16[] = {13,17};
+link17[] = {14,13};
+link18[] = {15,14};
+link19[] = {16,1};
+link20[] = {16,19};
+link21[] = {17,5};
+link22[] = {18,4};
+link23[] = {19,15};
+link24[] = {20,5};
+link25[] = {20,21};
+link26[] = {21,18};
+globals[] = {10.000000,1,0,0,0,640,480,1,34,6316128,1,-694.947754,739.616333,852.763062,-201.432037,1403,1031,1};
+window[] = {2,-1,-1,-32000,-32000,1050,200,1640,200,3,1421};
+*//*%FSM</HEAD>*/
+class FSM
+{
+  fsmName = "Hints";
+  class States
+  {
+    /*%FSM<STATE "Start">*/
+    class Start
+    {
+      name = "Start";
+      itemno = 0;
+      init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Dead_or_heli_KO">*/
+        class Dead_or_heli_KO
+        {
+          itemno = 5;
+          priority = 5.000000;
+          to="END";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"!(alive BIS_Player) or" \n
+           "!(canMove BIS_Heli)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+        /*%FSM<LINK "In_Heli">*/
+        class In_Heli
+        {
+          itemno = 1;
+          priority = 0.000000;
+          to="Sling_load";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"vehicle BIS_Player == BIS_Heli" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Sling_load">*/
+    class Sling_load
+    {
+      name = "Sling_load";
+      itemno = 2;
+      init = /*%FSM<STATEINIT""">*/"_t = time;" \n
+       "" \n
+       "[] spawn {" \n
+       "" \n
+       "sleep 7.5;" \n
+       "" \n
+       "If ((alive BIS_Player) and (canMove BIS_Heli)) Then " \n
+       "	{" \n
+       "		_null = [[""Slingloading"", ""SlingLoad""], nil, nil, 45, nil, nil, TRUE] spawn BIS_fnc_advHint;" \n
+       "	};" \n
+       "};" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Dead_or_heli_KO">*/
+        class Dead_or_heli_KO
+        {
+          itemno = 5;
+          priority = 5.000000;
+          to="END";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"!(alive BIS_Player) or" \n
+           "!(canMove BIS_Heli)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+        /*%FSM<LINK "Close_or_timeout">*/
+        class Close_or_timeout
+        {
+          itemno = 7;
+          priority = 0.000000;
+          to="Sling_load_assis";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"(BIS_Heli distance BIS_Ammo < 1750) or" \n
+           "(time > _t + 50)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "END">*/
+    class END
+    {
+      name = "END";
+      itemno = 4;
+      init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Hook_cargo">*/
+    class Hook_cargo
+    {
+      name = "Hook_cargo";
+      itemno = 9;
+      init = /*%FSM<STATEINIT""">*/"If (slingLoadAssistantShown) " \n
+       "        Then" \n
+       "                {_null = [[""Slingloading"", ""CargoHook""], nil, nil, 1e4, ""getSlingload BIS_Heli == BIS_Ammo"", nil, FALSE] spawn BIS_fnc_advHint;}" \n
+       "        Else" \n
+       "                {_null = [[""Slingloading"", ""CargoHook""], nil, nil, 1e4, ""getSlingload BIS_Heli == BIS_Ammo"", nil, TRUE] spawn BIS_fnc_advHint;};" \n
+       "" \n
+       "" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Dead_or_heli_KO">*/
+        class Dead_or_heli_KO
+        {
+          itemno = 5;
+          priority = 5.000000;
+          to="END";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"!(alive BIS_Player) or" \n
+           "!(canMove BIS_Heli)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+        /*%FSM<LINK "Cargo_taken">*/
+        class Cargo_taken
+        {
+          itemno = 11;
+          priority = 0.000000;
+          to="Unhook_cargo";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"(getSlingload BIS_Heli == BIS_Ammo) and" \n
+           "(BIS_Heli distance getMarkerPos ""BIS_mrkAmmo_Drop"" < 1500)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Sling_load_assis">*/
+    class Sling_load_assis
+    {
+      name = "Sling_load_assis";
+      itemno = 10;
+      init = /*%FSM<STATEINIT""">*/"_t = time;" \n
+       "" \n
+       "_null = [[""Slingloading"", ""SlingLoadManager""], nil, nil, 30, nil, nil, TRUE] spawn BIS_fnc_advHint;" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Dead_or_heli_KO">*/
+        class Dead_or_heli_KO
+        {
+          itemno = 5;
+          priority = 5.000000;
+          to="END";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"!(alive BIS_Player) or" \n
+           "!(canMove BIS_Heli)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+        /*%FSM<LINK "Close_or_timeout">*/
+        class Close_or_timeout
+        {
+          itemno = 8;
+          priority = 0.000000;
+          to="Hook_cargo";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"(BIS_Heli distance BIS_Ammo < 250) or" \n
+           "(time > _t + 45)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Unhook_cargo">*/
+    class Unhook_cargo
+    {
+      name = "Unhook_cargo";
+      itemno = 12;
+      init = /*%FSM<STATEINIT""">*/"_null = [[""Slingloading"", ""CargoUnhook""], nil, nil, 30, nil, nil, TRUE] spawn BIS_fnc_advHint;" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Dead_or_heli_KO">*/
+        class Dead_or_heli_KO
+        {
+          itemno = 5;
+          priority = 5.000000;
+          to="END";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"!(alive BIS_Player) or" \n
+           "!(canMove BIS_Heli)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+        /*%FSM<LINK "Near_LZ">*/
+        class Near_LZ
+        {
+          itemno = 3;
+          priority = 0.000000;
+          to="Sling_load_camer";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"(getSlingload BIS_Heli == BIS_Ammo) and" \n
+           "(BIS_Heli distance getMarkerPos ""BIS_mrkAmmo_Drop"" < 150)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Sling_load_camer">*/
+    class Sling_load_camer
+    {
+      name = "Sling_load_camer";
+      itemno = 20;
+      init = /*%FSM<STATEINIT""">*/"_null = [[""Slingloading"", ""SlingLoadCamera""], nil, nil, 30, nil, nil, TRUE] spawn BIS_fnc_advHint;" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Dead_or_heli_KO">*/
+        class Dead_or_heli_KO
+        {
+          itemno = 5;
+          priority = 5.000000;
+          to="END";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"!(alive BIS_Player) or" \n
+           "!(canMove BIS_Heli)" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+        /*%FSM<LINK "_">*/
+        class _
+        {
+          itemno = 21;
+          priority = 0.000000;
+          to="END";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+  };
+  initState="Start";
+  finalStates[] =
+  {
+    "END",
+  };
+};
+/*%FSM</COMPILE>*/

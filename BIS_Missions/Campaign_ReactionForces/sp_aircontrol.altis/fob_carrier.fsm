@@ -1,0 +1,265 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, FOB_Carrier">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1375.000000,-1975.000000,-1275.000000,-1925.000000,0.000000,"START"};
+item1[] = {"far_away_",4,218,-1525.000000,-1825.000000,-1425.000000,-1775.000000,0.000000,"far away" \n ""};
+item2[] = {"notes",2,250,-1217.388306,-2115.372314,-1127.388184,-2065.372314,0.000000,"notes"};
+item3[] = {"__server_",4,218,-1375.000000,-2050.000000,-1275.000000,-2000.000000,10.000000,"!server" \n ""};
+item4[] = {"TERMINATE",1,250,-1525.000000,-2050.000000,-1425.000000,-2000.000000,0.000000,"TERMINATE"};
+item5[] = {"_",2,250,-1525.000000,-1900.000000,-1425.000000,-1850.000000,0.000000,""};
+item6[] = {"close",4,218,-1775.000000,-1900.000000,-1675.000000,-1850.000000,0.000000,"close"};
+item7[] = {"SPAWN_AIs",2,4346,-1775.000000,-1825.000000,-1675.000000,-1775.000000,0.000000,"SPAWN" \n "AIs"};
+item8[] = {"",7,210,-1729.000000,-1954.000000,-1721.000000,-1946.000000,0.000000,""};
+item9[] = {"",7,210,-1479.000000,-1954.000000,-1471.000000,-1946.000000,0.000000,""};
+link0[] = {0,3};
+link1[] = {0,9};
+link2[] = {1,5};
+link3[] = {3,4};
+link4[] = {5,9};
+link5[] = {6,7};
+link6[] = {7,1};
+link7[] = {8,6};
+link8[] = {9,8};
+globals[] = {0.000000,0,0,0,0,640,480,1,441,6316128,1,-1836.550415,-928.389343,-1298.375732,-2298.484619,642,706,1};
+window[] = {0,-1,-1,-1,-1,1008,130,1524,130,1,660};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "FOB_Carrier";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "_carrier = _this select 0;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__server_">*/
+                                class __server_
+                                {
+                                        itemno = 3;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="SPAWN_AIs";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _carrier < 5000}) != -1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "notes">*/
+                class notes
+                {
+                        name = "notes";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"/*" \n
+                         "HubBriefing_ext_Contact" \n
+                         "HubBriefing_lookAround1" \n
+                         "HubBriefing_lookAround2" \n
+                         "HubBriefing_loop" \n
+                         "HubBriefing_scratch" \n
+                         "HubBriefing_stretch" \n
+                         "HubBriefing_talkAround" \n
+                         "HubBriefing_think" \n
+                         "HubStandingUB_idle1 " \n
+                         "HubStandingUB_idle2" \n
+                         "HubStandingUB_idle3" \n
+                         "HubStandingUC_move2" \n
+                         "" \n
+                         "HubBriefing_pointRight , left" \n
+                         "" \n
+                         "" \n
+                         "HubSittingAtTableU_idle3 // pc gaming" \n
+                         "" \n
+                         "" \n
+                         "HubSittingChairB_idle1 (-3)" \n
+                         "HubSittingChairB_move1" \n
+                         "" \n
+                         "HubSittingChairUA_idle1" \n
+                         "HubSittingChairUA_move1" \n
+                         "" \n
+                         "" \n
+                         "HubSittingChairUB_idle1" \n
+                         "" \n
+                         "" \n
+                         "HubWave_move2" \n
+                         "" \n
+                         "InBaseMoves_HandsBehindBack1 (2)" \n
+                         "" \n
+                         "InBaseMoves_Lean1" \n
+                         "" \n
+                         "InBaseMoves_repairVehiclePne" \n
+                         "" \n
+                         """passenger_flatground_4_Idle_Unarmed_Idling""" \n
+                         "" \n
+                         "" \n
+                         "UnaErcPoslechVelitele1 - 4*/"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"{deletevehicle _x} foreach _objToDelete;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "close">*/
+                                class close
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="SPAWN_AIs";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _carrier < 5000}) != -1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SPAWN_AIs">*/
+                class SPAWN_AIs
+                {
+                        name = "SPAWN_AIs";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"//Land_Destroyer_01_base_F" \n
+                         "//B_Boat_Armed_01_minigun_F" \n
+                         "" \n
+                         "_objToDelete = [];" \n
+                         "//--- BB" \n
+                         "/*for ""_i"" from 0 to 2 do " \n
+                         "{" \n
+                         "	_pos = [_carrier, 600, 1000, 200, 1, 0.2, 0] call BIS_fnc_findSafePos;" \n
+                         "	_destroyer = createVehicle [""Land_Destroyer_01_base_F"",_pos,[],0,""None""];" \n
+                         "	_destroyer setPosASL [getPosASL _destroyer select 0, getPosASL _destroyer select 1, 0];" \n
+                         "	//_destroyer setPosWorld ASLToATL _pos; " \n
+                         "	_randir = selectrandom [-20,-10,-5,5,10,20];" \n
+                         "	_destroyer setdir ((getdir _carrier) + _ranDir);" \n
+                         "	[_destroyer] call BIS_fnc_Carrier01PosUpdate; " \n
+                         "	_objToDelete append [_destroyer];" \n
+                         "};*/" \n
+                         "" \n
+                         "for ""_i"" from 0 to 1 do " \n
+                         "{" \n
+                         "	_pos = [_carrier, 600, 1000, 100, 1, 0.2, 0] call BIS_fnc_findSafePos;" \n
+                         "	_veh = [_pos, 0, selectrandom [""B_Boat_Armed_01_minigun_F""] , lxRF_FriendlySide] call BIS_fnc_spawnVehicle;" \n
+                         "	_objToDelete append [_veh select 0];" \n
+                         "	_objToDelete append (_veh select 1);" \n
+                         "" \n
+                         "	for ""_i"" from 0 to 3 do" \n
+                         "	{" \n
+                         "		_wpPos = [(_veh select 0), 100, 500, 100, 1, 1, 0] call BIS_fnc_findSafePos;" \n
+                         "		_wp = (_veh select 2) addWaypoint [_wpPos,_i];" \n
+                         "		if (_i == 3) then {_wp setWaypointType ""CYCLE""};" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "_lxRF_catapultPosts = (getMissionLayerEntities ""CatapultPoses"") select 0;" \n
+                         " " \n
+                         "for ""_i"" from 0 to 3 do " \n
+                         "{" \n
+                         "	_pos = _lxRF_catapultPosts select _i;" \n
+                         "" \n
+                         "	//_realpos = getPosATL _pos;" \n
+                         "	_realpos = getPosASL _pos;" \n
+                         "	_grpNAV = creategroup lxRF_friendlySide;" \n
+                         "	_repairman = _grpNAV createUnit [""B_Deck_Crew_F"", _realPos, [], 0, ""FORM""];" \n
+                         "	_repairman setdir getdir _pos;" \n
+                         "	_grpNAV setformdir getdir _pos;" \n
+                         "	_repairman setbehaviour ""CARELESS"";" \n
+                         "	_repairman setspeedmode ""LIMITED"";" \n
+                         "	_objToDelete append [_repairman];" \n
+                         "	_repairman disableAI ""TARGET""; _repairman disableAI ""AUTOTARGET"";" \n
+                         " 	_repairman disableAI ""MOVE""; _repairman enableAI ""anim"";" \n
+                         " 	_repairman setbehaviour ""CARELESS"";" \n
+                         "	if (_i > 0)  then " \n
+                         "	{" \n
+                         "		removevest _repairman;" \n
+                         "		_repairman addvest ""V_DeckCrew_green_F"";" \n
+                         "	};" \n
+                         "	if (_i == 0) then {missionnamespace setvariable [""N_Shooter"",_repairman,true];[_repairman,""Acts_JetsShooterIdle""] remoteexec [""switchMove"",0]};" \n
+                         "	if (_i == 1) then {missionnamespace setvariable [""N_AID_2"",_repairman,true];[_repairman,""Acts_JetsCrewaidL_idle""] remoteexec [""switchMove"",0]};" \n
+                         "	if (_i == 2) then {missionnamespace setvariable [""N_AID_1"",_repairman,true];[_repairman,""Acts_JetsCrewaidF_idle""] remoteexec [""switchMove"",0]};" \n
+                         "	if (_i == 3) then {missionnamespace setvariable [""N_AID_3"",_repairman,true];[_repairman,""Acts_JetsCrewaidR_idle""] remoteexec [""switchMove"",0]};" \n
+                         "};" \n
+                         "" \n
+                         "_ranDefences = [""B_SAM_System_01_F"",""B_AAA_System_01_F""];" \n
+                         "_lxRF_carrierDefences = (getMissionLayerEntities ""CarrierDefences"") select 0;" \n
+                         "for ""_i"" from 0 to ((count _lxRF_carrierDefences)-1) do " \n
+                         "{" \n
+                         "	if (_i == 6) then {_ranDefences = [""B_SAM_System_02_F""];};" \n
+                         "	_pos = _lxRF_carrierDefences select _i;" \n
+                         "	_realPos = getPosASL _pos;" \n
+                         "	_turret = createVehicle [selectrandom _ranDefences,_realPos, [], 0, ""NONE""];" \n
+                         "	_turret setposasl _realPos;" \n
+                         "	_turret setdir getdir _pos;" \n
+                         "	_objToDelete append [_turret];" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "/*" \n
+                         "call{west reportRemoteTarget [lxrf_fob, 3000];  " \n
+                         "lxrf_fob confirmSensorTarget [west, true];  " \n
+                         "lxRF_VLS fireAtTarget [lxrf_fob, ""weapon_vls_01""];}*/"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "far_away_">*/
+                                class far_away_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _carrier < 5000}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,310 @@
+/*%FSM<COMPILE "C:\bis\FSMEditor\scriptedFSM.cfg, subTaskFlow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-17.423523,-275.881378,72.576477,-225.881195,0.000000,"Start"};
+item1[] = {"NO_Missiles",4,218,-148.682068,-54.940369,-58.682068,-4.940369,0.000000,"NO" \n "Missiles"};
+item2[] = {"comm",1,4346,-151.325623,64.530914,-61.325592,114.530899,0.000000,"comm"};
+item3[] = {"will_do",4,218,97.500946,-54.834686,187.500946,-4.834686,0.000000,"will do"};
+item4[] = {"comm_1",2,250,99.282227,65.125061,189.282242,115.125061,0.000000,"comm"};
+item5[] = {"NO__Missiles",4,218,-34.930473,172.618439,55.069519,222.618439,0.000000,"NO" \n " Missiles"};
+item6[] = {"target_gone",4,218,99.281700,176.181580,189.281708,226.181580,0.000000,"target gone"};
+item7[] = {"too_long",4,218,238.839325,176.181488,328.839325,226.181488,0.000000,"too long"};
+item8[] = {"comm_2",1,250,-151.662582,483.417419,-61.662552,533.417358,0.000000,"comm"};
+item9[] = {"comm_3",1,250,99.742279,281.840057,189.742310,331.840027,0.000000,"comm"};
+item10[] = {"comm_4",1,250,238.462799,283.206757,328.462830,333.206726,0.000000,"comm"};
+item11[] = {"delay",2,250,-34.059582,283.465607,55.940430,333.465607,0.000000,"delay"};
+item12[] = {"target_gone",4,218,97.721207,384.516388,187.721207,434.516388,0.000000,"target gone"};
+item13[] = {"target_still__th",4,218,-148.424988,386.979645,-58.424988,436.979645,0.000000,"target still " \n "there"};
+item14[] = {"comm_finished",4,218,-17.616516,-194.960724,72.383484,-144.960724,0.000000,"comm finished"};
+item15[] = {"add_hint__and_ta",2,250,-21.000580,-113.238831,68.999435,-63.238831,0.000000,"add hint " \n "and task"};
+link0[] = {0,14};
+link1[] = {1,2};
+link2[] = {3,4};
+link3[] = {4,5};
+link4[] = {4,6};
+link5[] = {4,7};
+link6[] = {5,11};
+link7[] = {6,9};
+link8[] = {7,10};
+link9[] = {11,12};
+link10[] = {11,13};
+link11[] = {12,9};
+link12[] = {13,8};
+link13[] = {14,15};
+link14[] = {15,1};
+link15[] = {15,3};
+globals[] = {0.000000,0,0,0,0,640,480,1,38,6316128,1,-531.691406,453.236938,952.914429,-134.949097,909,1004,1};
+window[] = {2,-1,-1,-32000,-32000,901,52,1492,52,3,927};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "subTaskFlow";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"""11_TA_TD_DestroyAA"" spawn BIS_fnc_missionConversations;" \n
+                         "_openingCommDone = time + 15;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "comm_finished">*/
+                                class comm_finished
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="add_hint__and_ta";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_openingCommDone < time;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm">*/
+                class comm
+                {
+                        name = "comm";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn" \n
+                         "{" \n
+                         "	sleep 20;" \n
+                         "	""13_TA_TD_DestroyAAnoAmmoCanceled"" spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	//failed task" \n
+                         "	[""BIS_destroyAAOptional"", ""CANCELED""] call BIS_fnc_taskSetState;" \n
+                         "	detach BIS_laser;" \n
+                         "	BIS_laser setPos [1,1,1];" \n
+                         "	_nic = [BIS_Tigris,""Sh_155mm_AMOS"",300,10,0,50,{alive BIS_Tigris}] execVM ""BIS_artilleryStrike.sqf"";" \n
+                         "	sleep 20;" \n
+                         "	BIS_Tigris setDamage 1;" \n
+                         "}" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm_1">*/
+                class comm_1
+                {
+                        name = "comm_1";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn" \n
+                         "{" \n
+                         "	""12_TA_TD_DestroyAAConfirmed"" spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	//force to open displays" \n
+                         "	_leftDisplay = setInfoPanel [""VehicleSystemsDisplayManagerComponentLeft"",""TransportFeedDisplayComponent""];" \n
+                         "	_rightDisplay = setInfoPanel [""VehicleSystemsDisplayManagerComponentRight"",""SensorsDisplayComponent""];" \n
+                         "" \n
+                         "	//give player hint, how to use Maruk" \n
+                         "	_null = [[""Weapons"", ""LOAL""], 30,nil,nil,nil,true,true] spawn BIS_fnc_advHint;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "target_gone">*/
+                                class target_gone
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="comm_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_Tigris"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "too_long">*/
+                                class too_long
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="comm_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_timeToCancelTask < time;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "NO__Missiles">*/
+                                class NO__Missiles
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="delay";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(BIS_AFV magazineTurretAmmo [""4Rnd_120mm_LG_cannon_missiles"",[0]]) == 0 and alive BIS_Tigris"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm_2">*/
+                class comm_2
+                {
+                        name = "comm_2";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"""14_TA_TD_DestroyAAmised"" spawn BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "//failed task" \n
+                         "[""BIS_destroyAAOptional"", ""FAILED""] call BIS_fnc_taskSetState;" \n
+                         "" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	detach BIS_laser;" \n
+                         "	BIS_laser setPos [1,1,1];" \n
+                         "	_nic = [BIS_Tigris,""Sh_155mm_AMOS"",100,10,0,50,{alive BIS_Tigris}] execVM ""BIS_artilleryStrike.sqf"";" \n
+                         "	_null = [[""Common"", ""Panels""], 15] spawn BIS_fnc_advHint;" \n
+                         "	sleep 10;" \n
+                         "	BIS_Tigris setDamage 1;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm_3">*/
+                class comm_3
+                {
+                        name = "comm_3";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"detach BIS_laser;" \n
+                         "BIS_laser setPos [1,1,1];" \n
+                         "" \n
+                         "[] spawn" \n
+                         "" \n
+                         "{" \n
+                         "	sleep 3;" \n
+                         "" \n
+                         "	//task done" \n
+                         "	[""BIS_destroyAAOptional"", ""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	""15_TA_TD_DestoyAAdone"" spawn BIS_fnc_missionConversations;" \n
+                         "	_null = [[""Common"", ""Panels""], 15] spawn BIS_fnc_advHint;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "comm_4">*/
+                class comm_4
+                {
+                        name = "comm_4";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"""31_TA_TD_PlayerIgnoreAA"" spawn BIS_fnc_missionConversations;" \n
+                         "//failed task" \n
+                         "[""BIS_destroyAAOptional"", ""FAILED""] call BIS_fnc_taskSetState;" \n
+                         "" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	detach BIS_laser;" \n
+                         "	BIS_laser setPos [1,1,1];" \n
+                         "	_null = [[""Common"", ""Panels""], 15] spawn BIS_fnc_advHint;" \n
+                         "	_nic = [BIS_Tigris,""Sh_155mm_AMOS"",50,10,0,50,{alive BIS_Tigris}] execVM ""BIS_artilleryStrike.sqf"";" \n
+                         "	sleep 10;" \n
+                         "	BIS_Tigris setDamage 1;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "delay">*/
+                class delay
+                {
+                        name = "delay";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/"_subTaskDelay = time + 30;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "target_still__th">*/
+                                class target_still__th
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="comm_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _subTaskDelay"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "target_gone">*/
+                                class target_gone
+                                {
+                                        itemno = 12;
+                                        priority = 0.000000;
+                                        to="comm_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_Tigris"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "add_hint__and_ta">*/
+                class add_hint__and_ta
+                {
+                        name = "add_hint__and_ta";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"//-------------------- TASK ----------------------------- OPTIONAL" \n
+                         """BIS_destroyAAOptional"" call BIS_fnc_missionTasks;" \n
+                         "//-------------------- TASK ----------------------------- OPTIONAL" \n
+                         "_timeToCancelTask = time + 180;" \n
+                         "" \n
+                         "//reveal target" \n
+                         "BIS_laser = ""LaserTargetW"" createVehicle (getPos BIS_Tigris);" \n
+                         "BIS_laser attachTo [BIS_Tigris, [0,0,1]];" \n
+                         "west reportRemoteTarget [BIS_laser,3600];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "will_do">*/
+                                class will_do
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="comm_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(BIS_AFV magazineTurretAmmo [""4Rnd_120mm_LG_cannon_missiles"",[0]]) != 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "NO_Missiles">*/
+                                class NO_Missiles
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="comm";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(BIS_AFV magazineTurretAmmo [""4Rnd_120mm_LG_cannon_missiles"",[0]]) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "comm",
+                "comm_2",
+                "comm_3",
+                "comm_4",
+        };
+};
+/*%FSM</COMPILE>*/

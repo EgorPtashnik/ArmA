@@ -1,0 +1,699 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, Attackers">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,75.000000,-225.000000,175.000000,-175.000000,0.000000,"Start"};
+item1[] = {"Continue",8,218,75.000000,-150.000000,175.000000,-100.000000,0.000000,"Continue"};
+item2[] = {"End",1,250,225.000000,-225.000000,325.000000,-175.000000,0.000000,"End"};
+item3[] = {"Moved",4,218,-75.000000,225.000000,25.000000,275.000000,5.000000,"Moved"};
+item4[] = {"Decide",2,250,75.000000,-75.000000,175.000000,-25.000000,0.000000,"Decide"};
+item5[] = {"Player_fired",4,218,75.000000,375.000000,175.000000,425.000000,2.000000,"Player fired"};
+item6[] = {"Next_WP",8,218,150.000000,0.000000,250.000000,50.000000,0.000000,"Next WP"};
+item7[] = {"Next_WP",2,250,150.000000,75.000000,250.000000,125.000000,0.000000,"Next WP"};
+item8[] = {"Teammate_KIA",4,218,75.000000,300.000000,175.000000,350.000000,1.000000,"Teammate" \n "KIA"};
+item9[] = {"Wait",2,250,225.000000,300.000000,325.000000,350.000000,0.000000,"Wait"};
+item10[] = {"Dead",4,218,225.000000,150.000000,325.000000,200.000000,10.000000,"Dead"};
+item11[] = {"Wait",4,218,375.000000,300.000000,475.000000,350.000000,0.000000,"Wait"};
+item12[] = {"",7,210,421.000000,246.000000,429.000000,254.000000,0.000000,""};
+item13[] = {"Restore",4,218,-300.000000,-150.000000,-200.000000,-100.000000,1.000000,"Restore"};
+item14[] = {"",7,210,-29.000000,-54.000000,-21.000000,-46.000000,0.000000,""};
+item15[] = {"Continue",4,218,75.000000,150.000000,175.000000,200.000000,0.000000,"Continue"};
+item16[] = {"Move",2,250,75.000000,225.000000,175.000000,275.000000,0.000000,"Move"};
+item17[] = {"Restore",2,250,-300.000000,75.000000,-200.000000,125.000000,0.000000,"Restore"};
+item18[] = {"Finished",4,218,0.000000,0.000000,100.000000,50.000000,10.000000,"Finished"};
+item19[] = {"Suppress",2,250,225.000000,375.000000,325.000000,425.000000,0.000000,"Suppress"};
+item20[] = {"Wait",4,218,375.000000,375.000000,475.000000,425.000000,0.000000,"Wait"};
+item21[] = {"Repeat",2,250,0.000000,75.000000,100.000000,125.000000,0.000000,"Repeat"};
+item22[] = {"Derp",4,218,-75.000000,300.000000,25.000000,350.000000,4.000000,"Derp"};
+item23[] = {"Underp",2,4346,-200.000000,300.000000,-100.000000,350.000000,0.000000,"Underp"};
+item24[] = {"Retreat",4,218,-75.000000,375.000000,25.000000,425.000000,6.000000,"Retreat"};
+item25[] = {"Retreat",2,250,-200.000000,375.000000,-100.000000,425.000000,0.000000,"Retreat"};
+item26[] = {"",7,210,-154.000000,471.000031,-146.000000,479.000000,0.000000,""};
+item27[] = {"",7,210,521.000061,471.000000,529.000000,479.000000,0.000000,""};
+item28[] = {"",7,210,521.000000,171.000000,529.000000,179.000000,0.000000,""};
+item29[] = {"",7,210,-254.000000,171.000000,-246.000000,179.000000,0.000000,""};
+item30[] = {"",7,210,-253.999969,396.000000,-246.000031,404.000000,0.000000,""};
+item31[] = {"",7,210,-254.000000,321.000000,-246.000000,329.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,13};
+link2[] = {1,4};
+link3[] = {3,14};
+link4[] = {4,6};
+link5[] = {4,18};
+link6[] = {5,19};
+link7[] = {6,7};
+link8[] = {7,10};
+link9[] = {7,15};
+link10[] = {8,9};
+link11[] = {9,5};
+link12[] = {9,10};
+link13[] = {9,11};
+link14[] = {10,2};
+link15[] = {11,12};
+link16[] = {12,16};
+link17[] = {13,17};
+link18[] = {14,4};
+link19[] = {15,16};
+link20[] = {16,3};
+link21[] = {16,5};
+link22[] = {16,8};
+link23[] = {16,10};
+link24[] = {16,22};
+link25[] = {16,24};
+link26[] = {17,29};
+link27[] = {18,21};
+link28[] = {19,20};
+link29[] = {20,12};
+link30[] = {21,15};
+link31[] = {22,23};
+link32[] = {23,31};
+link33[] = {24,25};
+link34[] = {25,22};
+link35[] = {25,26};
+link36[] = {25,30};
+link37[] = {26,27};
+link38[] = {27,28};
+link39[] = {28,10};
+link40[] = {29,15};
+link41[] = {30,29};
+link42[] = {31,29};
+globals[] = {0.000000,0,0,0,0,640,480,1,48,6316128,1,-556.913330,484.167969,612.285400,-462.157471,1061,1095,1};
+window[] = {2,-1,-1,-1,-1,905,26,1379,26,3,1079};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Attackers";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"// _leader, _destination, _target, _units" \n
+                         "" \n
+                         "_leader = _this select 0;" \n
+                         "_target = _this select 1;" \n
+                         "" \n
+                         "_leader setskill 0.42;" \n
+                         "" \n
+                         "_group = group _leader;" \n
+                         "_leader setvariable [""bis_speaker"",speaker _leader];" \n
+                         "_speaker = speaker _leader;" \n
+                         "_wp = _target;" \n
+                         "_wpPrio = -1;" \n
+                         "_wps = [];" \n
+                         "_wpRestore = _leader getvariable [""bis_wp"",objnull];" \n
+                         "_wpRetreat = selectrandom [" \n
+                         "	bis_retreat," \n
+                         "	bis_retreat_1," \n
+                         "	bis_retreat_2," \n
+                         "	bis_retreat_3," \n
+                         "	bis_retreat_4" \n
+                         "];" \n
+                         "_waitTime = 5 + random 25;" \n
+                         "_suppressDuration = 5 + random 10;" \n
+                         "_suppressDelay = 1 + random 2;" \n
+                         "_retreatLimit = 2;" \n
+                         "_retreat = false;" \n
+                         "_reveal = false;" \n
+                         "" \n
+                         "if (isnil {_leader getvariable ""bis_fsminit""}) then {" \n
+                         "	_leader setvariable [""bis_fsminit"",true];" \n
+                         "	_leader setspeedmode ""limited"";" \n
+                         "	_leader allowfleeing 0;" \n
+                         "	_leader addeventhandler [" \n
+                         "		""hitpart""," \n
+                         "		{" \n
+                         "			_data = _this select 0;" \n
+                         "			if (((_data select 6) select 4) == ""APERSMineDispenser_Mine_Ammo"") then {" \n
+                         "				(group (_data select 0)) setvariable [""bis_deadTime"",time];" \n
+                         "			};" \n
+                         "		}" \n
+                         "	];" \n
+                         "	_group setvariable [""bis_deadTime"",-1000];" \n
+                         "" \n
+                         "	//--- Grenadier" \n
+                         "	if (random 1 > 0.8 && _leader != bis_brother) then {" \n
+                         "		_loadout = getunitloadout _leader;" \n
+                         "		_leader setvariable [""bis_loadout"",+_loadout];" \n
+                         "" \n
+                         "		//--- Remove loaded weapon mags" \n
+                         "		for ""_i"" from 0 to 2 do {" \n
+                         "			if (count (_loadout select _i) > 0) then {" \n
+                         "				(_loadout select _i) set [4,[]];" \n
+                         "			};" \n
+                         "		};" \n
+                         "		//--- Remove equipment items" \n
+                         "		for ""_i"" from 3 to 5 do {" \n
+                         "			if (count (_loadout select _i) > 0) then {" \n
+                         "				(_loadout select _i) set [1,[]];" \n
+                         "			};" \n
+                         "		};" \n
+                         "		_leader setunitloadout _loadout;" \n
+                         "		_leader addmagazine ""HandGrenade"";" \n
+                         "		_leader addeventhandler [" \n
+                         "			""fired""," \n
+                         "			{" \n
+                         "				_leader = _this select 0;" \n
+                         "				_leader setunitloadout (_leader getvariable ""bis_loadout"");" \n
+                         "				_leader removeeventhandler [""fired"",_thiseventhandler];" \n
+                         "" \n
+                         "				//--- Major's behavior" \n
+                         "				(_this select 6) spawn {" \n
+                         "					scriptname ""Attackers: Grenade"";" \n
+                         "					sleep random 1;" \n
+                         "					bis_boss groupradio ""SentIncomingGrenade"";" \n
+                         "					bis_boss setunitpos ""down"";" \n
+                         "					waituntil {isnull _this};" \n
+                         "					sleep (1 + random 1);" \n
+                         "					bis_boss setunitpos ""middle"";" \n
+                         "				};" \n
+                         "			}" \n
+                         "		];" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Restore">*/
+                                class Restore
+                                {
+                                        itemno = 13;
+                                        priority = 1.000000;
+                                        to="Restore";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnull _wpRestore"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Continue">*/
+                                class Continue
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Decide";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "End">*/
+                class End
+                {
+                        name = "End";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_leader setvariable [""bis_state"",""End""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Decide">*/
+                class Decide
+                {
+                        name = "Decide";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_wpPrio = round direction _wp;" \n
+                         "_wps = (synchronizedobjects _wp) select {(round direction _x) >= _wpPrio};" \n
+                         "_time = 0;" \n
+                         "" \n
+                         "//[""DONE"",_leader,_wp,_wps] call bis_fnc_log;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Finished">*/
+                                class Finished
+                                {
+                                        itemno = 18;
+                                        priority = 10.000000;
+                                        to="Repeat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count _wps == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Next_WP">*/
+                                class Next_WP
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="Next_WP";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Next_WP">*/
+                class Next_WP
+                {
+                        name = "Next_WP";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"_wp = selectrandom _wps;" \n
+                         "_leader setvariable [""bis_wp"",_wp];" \n
+                         "_reveal = _reveal || round direction _wp >= 2;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Dead">*/
+                                class Dead
+                                {
+                                        itemno = 10;
+                                        priority = 10.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_leader setvariable [""bis_lastUpdate"",time];" \n
+                                         "" \n
+                                         "!alive _leader" \n
+                                         "||" \n
+                                         "{lifestate _leader == ""INCAPACITATED""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Continue">*/
+                                class Continue
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Move";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Wait">*/
+                class Wait
+                {
+                        name = "Wait";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"_leader disableai ""path"";" \n
+                         "" \n
+                         "_leader setvariable [""bis_state"",""Wait""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Dead">*/
+                                class Dead
+                                {
+                                        itemno = 10;
+                                        priority = 10.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_leader setvariable [""bis_lastUpdate"",time];" \n
+                                         "" \n
+                                         "!alive _leader" \n
+                                         "||" \n
+                                         "{lifestate _leader == ""INCAPACITATED""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Player_fired">*/
+                                class Player_fired
+                                {
+                                        itemno = 5;
+                                        priority = 2.000000;
+                                        to="Suppress";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_randomSuppress" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	time > bis_playerFireTime + _suppressDelay" \n
+                                         "	&&" \n
+                                         "	{" \n
+                                         "		time < bis_playerFireTime + _suppressDelay + _suppressDuration" \n
+                                         "		&&" \n
+                                         "		{" \n
+                                         "			count magazines _leader > 1 //--- Ignore grenadiers" \n
+                                         "			&&" \n
+                                         "			{" \n
+                                         "				count units _leader >= 4" \n
+                                         "				&&" \n
+                                         "				{player in list bis_churchArea_0 || player in list bis_churchArea_1}" \n
+                                         "			};" \n
+                                         "		}" \n
+                                         "	}" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Wait">*/
+                                class Wait
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="Move";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= (_group getvariable [""bis_deadTime"",0]) + _waitTime;"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Move">*/
+                class Move
+                {
+                        name = "Move";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"_leader enableai ""path"";" \n
+                         "_leader setcombatmode ""yellow"";" \n
+                         "_leader dotarget objnull;" \n
+                         "//_leader moveto (_wp getpos [random 2,random 360]);" \n
+                         "_leader dofsm [""moveTo.fsm"",_wp getpos [random 2,random 360],objnull];" \n
+                         "if (_reveal) then {" \n
+                         "	_leader reveal player;" \n
+                         "	_leader lookat position player;" \n
+                         "};" \n
+                         "/*" \n
+                         "if (speaker _leader == ""novoice"") then {" \n
+                         "	_scriptSpeaker = [_leader,_speaker] spawn {" \n
+                         "		sleep 0.1;" \n
+                         "		(_this select 0) setspeaker (_this select 1);" \n
+                         "	};" \n
+                         "};" \n
+                         "*/" \n
+                         "_time = time + 1;" \n
+                         "" \n
+                         "_waitTime = 5 + random 35;" \n
+                         "_suppressDuration = 5 + random 10;" \n
+                         "_suppressDelay = 1 + random 2;" \n
+                         "_randomSuppress = random 1 > 0;//0.5;" \n
+                         "" \n
+                         "_leader setvariable [""bis_state"",""Move""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Dead">*/
+                                class Dead
+                                {
+                                        itemno = 10;
+                                        priority = 10.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_leader setvariable [""bis_lastUpdate"",time];" \n
+                                         "" \n
+                                         "!alive _leader" \n
+                                         "||" \n
+                                         "{lifestate _leader == ""INCAPACITATED""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Retreat">*/
+                                class Retreat
+                                {
+                                        itemno = 24;
+                                        priority = 6.000000;
+                                        to="Retreat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!_retreat" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	count units _leader <= _retreatLimit" \n
+                                         "	||" \n
+                                         "	{lifestate _leader == ""injured""}" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Moved">*/
+                                class Moved
+                                {
+                                        itemno = 3;
+                                        priority = 5.000000;
+                                        to="Decide";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"unitready _leader" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	time > _time" \n
+                                         "	&&" \n
+                                         "	{!_retreat}" \n
+                                         "}" \n
+                                         "//||" \n
+                                         "//{!_retreat && {count units _leader <= _retreatLimit}}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Derp">*/
+                                class Derp
+                                {
+                                        itemno = 22;
+                                        priority = 4.000000;
+                                        to="Underp";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_expPos = (expecteddestination _leader) param [0,[0,0,0]];" \n
+                                         "_expPos distance _wp > 100 && {(_expPos select 2) < 100}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Player_fired">*/
+                                class Player_fired
+                                {
+                                        itemno = 5;
+                                        priority = 2.000000;
+                                        to="Suppress";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_randomSuppress" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	time > bis_playerFireTime + _suppressDelay" \n
+                                         "	&&" \n
+                                         "	{" \n
+                                         "		time < bis_playerFireTime + _suppressDelay + _suppressDuration" \n
+                                         "		&&" \n
+                                         "		{" \n
+                                         "			count magazines _leader > 1 //--- Ignore grenadiers" \n
+                                         "			&&" \n
+                                         "			{" \n
+                                         "				count units _leader >= 4" \n
+                                         "				&&" \n
+                                         "				{player in list bis_churchArea_0 || player in list bis_churchArea_1}" \n
+                                         "			};" \n
+                                         "		}" \n
+                                         "	}" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Teammate_KIA">*/
+                                class Teammate_KIA
+                                {
+                                        itemno = 8;
+                                        priority = 1.000000;
+                                        to="Wait";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"random 1 > 0.95" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	time < (_group getvariable [""bis_deadTime"",0]) + _waitTime" \n
+                                         "	&&" \n
+                                         "	{_leader distance bis_church < 40}" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Restore">*/
+                class Restore
+                {
+                        name = "Restore";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"_wp = _wpRestore;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Continue">*/
+                                class Continue
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Move";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Suppress">*/
+                class Suppress
+                {
+                        name = "Suppress";
+                        itemno = 19;
+                        init = /*%FSM<STATEINIT""">*/"_pos = if (player distance _leader < 7) then {" \n
+                         "	_pos = player getpos [random 3,random 360];" \n
+                         "	_pos set [2,1 + random 1];" \n
+                         "	agltoasl _pos" \n
+                         "} else {" \n
+                         "	_point = [" \n
+                         "		[" \n
+                         "			bis_suppress," \n
+                         "			bis_suppress_1," \n
+                         "			bis_suppress_2," \n
+                         "			bis_suppress_3," \n
+                         "			bis_suppress_4," \n
+                         "			bis_suppress_5," \n
+                         "			bis_suppress_6," \n
+                         "			bis_suppress_7" \n
+                         "		]," \n
+                         "		_leader" \n
+                         "	] call bis_fnc_nearestPosition;" \n
+                         "	getposasl _point" \n
+                         "};" \n
+                         "" \n
+                         "//--- doXXX commands erase doFSM, restart afterwards" \n
+                         "_leader dosuppressivefire _pos;" \n
+                         "_leader setvehicleammo 1;" \n
+                         "_leader disableai ""path"";" \n
+                         "" \n
+                         "_leader setvariable [""bis_state"",""Suppress""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Wait">*/
+                                class Wait
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="Move";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= bis_playerFireTime + _suppressDelay + _suppressDuration"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Repeat">*/
+                class Repeat
+                {
+                        name = "Repeat";
+                        itemno = 21;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Continue">*/
+                                class Continue
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Move";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Underp">*/
+                class Underp
+                {
+                        name = "Underp";
+                        itemno = 23;
+                        init = /*%FSM<STATEINIT""">*/"/*" \n
+                         "AIs sometimes try to move to weird positions far from the church." \n
+                         "Detect it and send them back. SetCombatMode erases their movement." \n
+                         "*/" \n
+                         "" \n
+                         "[_leader,""Correct"",expecteddestination _leader,(expecteddestination _leader select 0) distance _wp] call bis_fnc_log;" \n
+                         "" \n
+                         "leader _leader setspeaker ""novoice"";" \n
+                         "_leader setcombatmode ""blue"";" \n
+                         "" \n
+                         "_time = time + 0.1;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Continue">*/
+                                class Continue
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Move";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Retreat">*/
+                class Retreat
+                {
+                        name = "Retreat";
+                        itemno = 25;
+                        init = /*%FSM<STATEINIT""">*/"_retreat = true;" \n
+                         "_wp = _wpRetreat;" \n
+                         "_leader setunitpos ""middle"";" \n
+                         "_leader setvariable [""bis_wp"",_wp];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Dead">*/
+                                class Dead
+                                {
+                                        itemno = 10;
+                                        priority = 10.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_leader setvariable [""bis_lastUpdate"",time];" \n
+                                         "" \n
+                                         "!alive _leader" \n
+                                         "||" \n
+                                         "{lifestate _leader == ""INCAPACITATED""}" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Derp">*/
+                                class Derp
+                                {
+                                        itemno = 22;
+                                        priority = 4.000000;
+                                        to="Underp";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_expPos = (expecteddestination _leader) param [0,[0,0,0]];" \n
+                                         "_expPos distance _wp > 100 && {(_expPos select 2) < 100}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Continue">*/
+                                class Continue
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Move";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "End",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,1150 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1250.000000,-1500.000000,-1150.000000,-1450.000000,0.000000,"START"};
+item1[] = {"defenders__dead",4,218,-1375.000000,-1075.000000,-1275.000000,-1025.000000,20.000000,"defenders " \n "dead"};
+item2[] = {"attackers_dead",4,218,-1100.000000,-1075.000000,-1000.000000,-1025.000000,20.000000,"attackers" \n "dead"};
+item3[] = {"refil_from_garrison",2,250,-1371.481567,-1007.036682,-1271.481567,-957.036743,0.000000,"refil from" \n "garrison pool"};
+item4[] = {"retreat",2,250,-950.000000,-1525.000000,-850.000000,-1475.000000,0.000000,"retreat"};
+item5[] = {"timer",4,218,-1375.000000,-925.000000,-1275.000000,-875.000000,0.000000,"timer"};
+item6[] = {"empty",2,250,-1550.000000,-925.000000,-1450.000000,-875.000000,0.000000,"empty"};
+item7[] = {"",7,210,-1504.000000,-1054.000000,-1496.000000,-1046.000000,0.000000,""};
+item8[] = {"cleared",4,218,-1550.000000,-1175.000000,-1450.000000,-1125.000000,1.000000,"cleared"};
+item9[] = {"END",2,250,-1550.000000,-1525.000000,-1450.000000,-1475.000000,0.000000,"END"};
+item10[] = {"refil_from_pool",2,250,-1100.000000,-1000.000000,-1000.000000,-950.000000,0.000000,"refil from pool"};
+item11[] = {"_",4,218,-1100.000000,-925.000000,-1000.000000,-875.000000,0.000000,""};
+item12[] = {"empty_1",2,250,-950.000000,-925.000000,-850.000000,-875.000000,0.000000,"empty"};
+item13[] = {"repealed",4,218,-950.000000,-1175.000000,-850.000000,-1125.000000,1.000000,"repealed"};
+item14[] = {"",7,210,-904.000000,-1054.000000,-896.000000,-1046.000122,0.000000,""};
+item15[] = {"",7,210,-1204.000000,-1104.000000,-1196.000000,-1096.000000,0.000000,""};
+item16[] = {"",7,210,-1204.000000,-1054.000000,-1196.000000,-1046.000000,0.000000,""};
+item17[] = {"",7,210,-1504.000000,-1104.000000,-1496.000000,-1096.000000,0.000000,""};
+item18[] = {"",7,210,-903.999939,-1104.000000,-896.000061,-1096.000000,0.000000,""};
+item19[] = {"__isServer",4,218,-1400.000000,-1500.000000,-1300.000000,-1450.000000,0.000000,"!isServer"};
+item20[] = {"end_1",1,250,-1400.000000,-1400.000000,-1300.000000,-1350.000000,0.000000,"end"};
+item21[] = {"",7,210,-1504.000000,-816.500000,-1496.000000,-808.500000,0.000000,""};
+item22[] = {"",7,210,-1504.000000,-754.000000,-1496.000000,-746.000000,0.000000,""};
+item23[] = {"",7,210,-816.500000,-754.000000,-808.500000,-746.000000,0.000000,""};
+item24[] = {"",7,210,-904.000000,-816.500000,-896.000000,-808.500000,0.000000,""};
+item25[] = {"_",4,218,-1800.000000,-1225.000000,-1700.000000,-1175.000000,1.000000,""};
+item26[] = {"",7,210,-1630.089966,-1221.949707,-1622.089966,-1213.949707,0.000000,""};
+item27[] = {"",7,210,-816.500000,-1154.000000,-808.500000,-1146.000000,0.000000,""};
+item28[] = {"players_away",8,218,-1250.000000,-1575.000000,-1150.000000,-1525.000000,0.000000,"players away"};
+item29[] = {"end_2",1,250,-1550.000000,-1675.000000,-1450.000000,-1625.000000,0.000000,"end"};
+item30[] = {"",7,210,-1504.000000,-1554.000000,-1496.000000,-1546.000000,0.000000,""};
+item31[] = {"",7,210,-904.000000,-1554.000000,-896.000000,-1546.000000,0.000000,""};
+item32[] = {"players_away",4,218,-1400.000000,-1675.000000,-1300.000000,-1625.000000,0.000000,"players away"};
+item33[] = {"_",2,4346,-1250.000000,-1675.000000,-1150.000000,-1625.000000,0.000000,""};
+item34[] = {"_",4,218,-1250.000000,-1400.000000,-1150.000000,-1350.000000,0.000000,""};
+item35[] = {"not_enough__atta",4,218,-1100.000000,-1325.000000,-1000.000000,-1275.000000,0.000000,"not enough " \n "attackers"};
+item36[] = {"not_enough__defenders",4,218,-1475.000000,-1325.000000,-1375.000000,-1275.000000,0.000000,"not enough " \n "defenders" \n ""};
+item37[] = {"create_task",2,250,-1250.000000,-1325.000000,-1150.000000,-1275.000000,0.000000,"create task"};
+item38[] = {"ADD_TIME__MP_",2,250,-950.000000,-1250.000000,-850.000000,-1200.000000,0.000000,"ADD TIME (MP)"};
+item39[] = {"",7,210,-904.000000,-1304.000000,-896.000000,-1296.000000,0.000000,""};
+item40[] = {"",7,210,-778.999939,-1304.000000,-771.000000,-1296.000000,0.000000,""};
+item41[] = {"SP",4,218,-950.000000,-1400.000000,-850.000000,-1350.000000,20.000000,"SP"};
+item42[] = {"MP",4,218,-825.000000,-1400.000000,-725.000000,-1350.000000,20.000000,"MP"};
+item43[] = {"",7,210,-779.000000,-1504.000000,-771.000000,-1496.000000,0.000000,""};
+item44[] = {"",7,210,-1054.000000,-1504.000000,-1045.999878,-1496.000000,0.000000,""};
+item45[] = {"",7,210,-1429.000000,-1504.000000,-1421.000000,-1496.000000,0.000000,""};
+item46[] = {"ADD_TIME__MP__1",2,250,-1550.000000,-1250.000000,-1450.000000,-1200.000000,0.000000,"ADD TIME (MP)"};
+item47[] = {"",7,210,-1504.000000,-1304.000000,-1496.000000,-1296.000000,0.000000,""};
+item48[] = {"SP",4,218,-1550.000000,-1400.000000,-1450.000000,-1350.000000,20.000000,"SP"};
+item49[] = {"",7,210,-1629.000000,-1304.000000,-1621.000000,-1296.000000,0.000000,""};
+item50[] = {"MP",4,218,-1675.000000,-1400.000000,-1575.000000,-1350.000000,20.000000,"MP"};
+item51[] = {"",7,210,-1629.000000,-1504.000000,-1621.000000,-1496.000000,0.000000,""};
+item52[] = {"MP_ENEMY_ATTACK",4,218,-700.000000,-1400.000000,-600.000000,-1350.000000,20.000000,"MP" \n "ENEMY ATTACK"};
+item53[] = {"",7,210,-654.000000,-1304.000000,-646.000000,-1296.000000,0.000000,""};
+item54[] = {"",7,210,-654.000000,-1504.000000,-646.000000,-1496.000000,0.000000,""};
+item55[] = {"MP_ENEMY_DEF",4,218,-1800.000000,-1400.000000,-1700.000000,-1350.000000,20.000000,"MP" \n "ENEMY DEF"};
+item56[] = {"",7,210,-1754.000000,-1304.000000,-1746.000000,-1296.000000,0.000000,""};
+item57[] = {"",7,210,-1754.000000,-1504.000000,-1746.000000,-1496.000000,0.000000,""};
+item58[] = {"",7,210,-754.000000,-704.000000,-746.000000,-696.000000,0.000000,""};
+item59[] = {"",7,210,-1616.500000,-704.000000,-1608.500000,-696.000000,0.000000,""};
+item60[] = {"",7,210,-1202.395752,-1225.136475,-1194.395752,-1217.136475,0.000000,""};
+item61[] = {"_",4,218,-800.000000,-1225.000000,-700.000000,-1175.000000,1.000000,""};
+item62[] = {"",7,210,-1704.000000,-654.000000,-1696.000000,-646.000000,0.000000,""};
+item63[] = {"",7,210,-629.000000,-654.000000,-621.000000,-646.000000,0.000000,""};
+item64[] = {"",7,210,-704.000000,-1266.500000,-696.000000,-1258.500000,0.000000,""};
+item65[] = {"",7,210,-1591.500000,-816.500000,-1583.500000,-808.500000,0.000000,""};
+item66[] = {"",7,210,-1591.500000,-1154.000000,-1583.500000,-1146.000000,0.000000,""};
+link0[] = {0,19};
+link1[] = {0,34};
+link2[] = {1,3};
+link3[] = {2,10};
+link4[] = {3,5};
+link5[] = {4,31};
+link6[] = {5,6};
+link7[] = {6,7};
+link8[] = {6,21};
+link9[] = {7,1};
+link10[] = {7,17};
+link11[] = {8,46};
+link12[] = {9,30};
+link13[] = {10,11};
+link14[] = {11,12};
+link15[] = {12,14};
+link16[] = {12,24};
+link17[] = {13,38};
+link18[] = {14,2};
+link19[] = {14,18};
+link20[] = {15,16};
+link21[] = {16,1};
+link22[] = {16,2};
+link23[] = {17,8};
+link24[] = {17,15};
+link25[] = {18,13};
+link26[] = {18,15};
+link27[] = {19,20};
+link28[] = {21,22};
+link29[] = {21,65};
+link30[] = {22,23};
+link31[] = {23,27};
+link32[] = {24,21};
+link33[] = {25,62};
+link34[] = {26,46};
+link35[] = {27,13};
+link36[] = {28,33};
+link37[] = {30,28};
+link38[] = {31,28};
+link39[] = {32,29};
+link40[] = {33,32};
+link41[] = {34,37};
+link42[] = {35,44};
+link43[] = {36,45};
+link44[] = {37,35};
+link45[] = {37,36};
+link46[] = {37,60};
+link47[] = {38,39};
+link48[] = {38,60};
+link49[] = {38,61};
+link50[] = {39,40};
+link51[] = {39,41};
+link52[] = {40,42};
+link53[] = {40,53};
+link54[] = {41,4};
+link55[] = {42,43};
+link56[] = {43,4};
+link57[] = {44,4};
+link58[] = {45,9};
+link59[] = {46,25};
+link60[] = {46,47};
+link61[] = {46,60};
+link62[] = {47,48};
+link63[] = {47,49};
+link64[] = {48,9};
+link65[] = {49,50};
+link66[] = {49,56};
+link67[] = {50,51};
+link68[] = {51,9};
+link69[] = {52,54};
+link70[] = {53,52};
+link71[] = {54,43};
+link72[] = {55,57};
+link73[] = {56,55};
+link74[] = {57,51};
+link75[] = {58,59};
+link76[] = {59,26};
+link77[] = {60,15};
+link78[] = {61,58};
+link79[] = {62,63};
+link80[] = {63,64};
+link81[] = {64,38};
+link82[] = {65,66};
+link83[] = {66,8};
+globals[] = {0.000000,0,0,0,0,640,480,1,432,6316128,1,-1887.947632,-546.235840,-527.470825,-1734.328613,585,707,1};
+window[] = {0,-1,-1,-1,-1,1087,208,1602,208,1,603};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_defenders = _this select 0;" \n
+                         "_attackers = _this select 1;" \n
+                         "_defBase = _this select 2;" \n
+                         "_attBase = _this select 3;" \n
+                         "" \n
+                         "[_defBase] spawn fn_defReward;" \n
+                         "" \n
+                         "_attSoldiers = _attackers select {vehicle _x == _x};" \n
+                         "_attSpawnPos = getpos (selectrandom _attSoldiers);" \n
+                         "_defBase setvariable [""lxRF_UnderAttack"",true,true];" \n
+                         "_defBase setvariable [""lxRF_attackingBase"",_attBase,true];" \n
+                         "_attBase setvariable [""lxRF_Attacking"",true,true];" \n
+                         "_attBase setvariable [""lxRF_attackingBase"",_defBase,true];" \n
+                         "_attBase setvariable [""attackers_Out"",_attackers,true];" \n
+                         "" \n
+                         "_rotation = [_defBase,_attSpawnPos ] call BIS_fnc_relativeDirTo;" \n
+                         "_defpos = _defbase getrelpos [-500,_rotation + selectrandom [-20,-10,-0,10,20]];" \n
+                         "_defSpawnPos = [_defpos, 1, 100, 3, 0, 20, 0,lxrf_BL_Areas] call BIS_fnc_findSafePos;" \n
+                         "" \n
+                         "_defpos2 = _defbase getrelpos [-1000,_rotation + selectrandom [-20,-10,-0,10,20]];" \n
+                         "_defSpawnPos2 = [_defpos2, 1, 300, 10, 0, 20, 0,lxrf_BL_Areas] call BIS_fnc_findSafePos;" \n
+                         "" \n
+                         "_attQRFpos = _defbase getrelpos [1000,_rotation + selectrandom [-20,-10,-0,10,20]];" \n
+                         "_attQRFspawn = [_attQRFpos, 1, 300, 10, 0, 20, 0,lxrf_BL_Areas] call BIS_fnc_findSafePos;" \n
+                         "" \n
+                         "_qrfA = nil;" \n
+                         "_qrfD = nil;" \n
+                         "" \n
+                         "_attside = lxRF_FriendlySide;" \n
+                         "_defSide = lxRF_enSide;" \n
+                         "_tskDesc = """";" \n
+                         "_tskTitle = """";" \n
+                         "_base = objnull;" \n
+                         "_tskIcon = """";" \n
+                         "_color = """";" \n
+                         "_convo = """";" \n
+                         "" \n
+                         "_FT_object = objnull;" \n
+                         "" \n
+                         "_friendlyAttack = false;" \n
+                         "if (_defBase getVariable [""lxRF_Hostile"",true]) then" \n
+                         "{	_friendlyAttack = true;" \n
+                         "	_attside = lxRF_FriendlySide;" \n
+                         "	_defSide = lxRF_enSide;" \n
+                         "	//_dummyGroup = creategroup lxRF_enSide;" \n
+                         "	_tskDesc = format [localize ""STR_LXRF_M_AC_TaskDescription_SupportAttack"",format [""<marker name = 'lxRF_mrk%1'>"",_defBase],""</marker>""];" \n
+                         "	_tskTitle = localize ""STR_LXRF_M_AC_TaskTitle_SupportAttack""; 	" \n
+                         "	_base =_defBase;" \n
+                         "	_tskIcon = ""attack"";" \n
+                         "	_color = ""ColorKhaki"";" \n
+                         "	_logicCenter = createCenter sideLogic;" \n
+                         "	_logicGroup = createGroup _logicCenter;" \n
+                         "	_FT_object = _logicGroup createUnit [""Logic"", _attSpawnPos, [], 0, ""NONE""];" \n
+                         "	lxrf_FT_arr append [_FT_object];" \n
+                         "	PublicVariable ""lxrf_FT_arr"";" \n
+                         "	_convo = ""275_ATTACK"";" \n
+                         "} else {" \n
+                         "	_friendlyAttack = false;" \n
+                         "	_attside = lxRF_enSide;" \n
+                         "	_defSide = lxRF_FriendlySide;" \n
+                         "	//_dummyGroup = createGroup lxRF_FriendlySide;" \n
+                         "	_tskDesc = format [localize ""STR_LXRF_M_AC_TaskDescription_Defend"",format [""<marker name = 'lxRF_mrk%1'>"",_defBase],""</marker>""];" \n
+                         "	_tskTitle = localize ""STR_LXRF_M_AC_TaskTitle_Defend"";" \n
+                         "	_base =_defBase;" \n
+                         "	_tskIcon = ""defend"";" \n
+                         "	_color = ""ColorOpfor"";" \n
+                         "	lxrf_FT_arr append [_base];" \n
+                         "	_FT_object = _base;" \n
+                         "	PublicVariable ""lxrf_FT_arr"";" \n
+                         "	_convo = ""280_DEFEND"";" \n
+                         "};" \n
+                         "" \n
+                         "// create attack marker" \n
+                         "_attMarker = createMarker [format [""AttPoint_%1_%2"",_defBase,time], _attSpawnPos];" \n
+                         "_attMarker setMarkerType (selectrandom [""Contact_arrowSmall1"",""Contact_arrowSmall2""]);//""loc_Ambush"";" \n
+                         "_attMarker setmarkercolor _color;" \n
+                         "_attMarker setMarkerSize [1.5, 1.5];" \n
+                         "_attMarker setMarkerAlpha 1;" \n
+                         "_attMarker setMarkerDir (_rotation - 180);//(_rotation + 90);" \n
+                         "" \n
+                         "_time = time + 5;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 34;
+                                        priority = 0.000000;
+                                        to="create_task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__isServer">*/
+                                class __isServer
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="end_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "refil_from_garrison">*/
+                class refil_from_garrison
+                {
+                        name = "refil_from_garrison";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"_pos = [_defBase, 1, 100, 3, 0, 20, 0,lxrf_BL_Areas] call BIS_fnc_findSafePos;" \n
+                         "_defGroup = createGroup _defSide;" \n
+                         "" \n
+                         "_remain = ((_defBase getvariable [""Garrison"",[]]) min 8);" \n
+                         "_artBase = (lxRF_ArtilleryBases select {_x distance _defBase < 6000});" \n
+                         "" \n
+                         "_unitPool = if (_friendlyAttack) then {lxRF_enUnits} else {lxRF_friendlyUnits};" \n
+                         "_DefMotPool = 0;" \n
+                         "_qrfD = nil;" \n
+                         "if (_remain >= 8 && isnil ""_qrfD"") then" \n
+                         "{" \n
+                         "	_DefMotPool = _DefMotPool  + 1;" \n
+                         "	if (_DefMotPool > 1) then {_qrfD = true};" \n
+                         "	[_unitPool,_defside,_defSpawnPos2,_defBase,_defenders] spawn fn_motorizedQRF;" \n
+                         "	_defBase setvariable [""garrison"",(_defBase getVariable [""Garrison"",0]) - 8];" \n
+                         "" \n
+                         "	if (count _artBase > 0) then" \n
+                         "	{" \n
+                         "		_final = selectrandom _artBase;" \n
+                         "		[selectrandom _artBase,_defbase,true] spawn fn_artiBarage;" \n
+                         "	};" \n
+                         "	//--- add another group if enough defenders" \n
+                         "	if ((_defBase getVariable [""Garrison"",0]) > 8) then " \n
+                         "	{" \n
+                         "		_defpos = _defSpawnPos;" \n
+                         "		_nearPlayers = (call BIS_fnc_ListPlayers) findif {_x distance _defbase < 300};" \n
+                         "		//--- spawn defenders in base if players area away" \n
+                         "		if ( _nearPlayers == -1) then {_defpos = _defbase;};" \n
+                         "		_ExtraDefGroup = createGroup _defSide;" \n
+                         "		for ""_i"" from 1 to (_remain min 8) do" \n
+                         "		{" \n
+                         "	   	_soldier = _ExtraDefGroup createUnit [selectrandom _unitPool, _defpos, [], 0, ""FORM""];" \n
+                         "			_defenders append [_soldier];" \n
+                         "			(_defBase getvariable [""Defenders"",[]]) append [_soldier];" \n
+                         "		};" \n
+                         "		_defBase setvariable [""garrison"",(_defBase getVariable [""Garrison"",0]) - 8];" \n
+                         "		[_ExtraDefGroup] spawn fn_groupOrbat;" \n
+                         "		[_ExtraDefGroup,(_defbase getvariable [""DumGrp"",grpNull]),35,100] spawn BIS_fnc_Stalk;" \n
+                         "	};" \n
+                         "} else {" \n
+                         "	for ""_i"" from 1 to (_remain min 8) do" \n
+                         "	{" \n
+                         "	   _soldier = _defGroup createUnit [selectrandom _unitPool, _defSpawnPos, [], 0, ""FORM""];" \n
+                         "		_defenders append [_soldier];" \n
+                         "		(_defBase getvariable [""Defenders"",[]]) append [_soldier];" \n
+                         "	};" \n
+                         "	if !(_friendlyAttack) then" \n
+                         "	{" \n
+                         "		_defGroup enableIRLasers true;" \n
+                         "		{" \n
+                         "			_ran = selectrandom [1,2];" \n
+                         "			if (_ran == 2) then {_x enableGunLights ""forceon""} foreach (units _defGroup);" \n
+                         "		};" \n
+                         "	};" \n
+                         "	_defGroup deleteGroupWhenEmpty true;" \n
+                         "	[_defGroup] spawn fn_groupOrbat;" \n
+                         "	[_defGroup,(_defbase getvariable [""DumGrp"",grpNull]),35,200] spawn BIS_fnc_Stalk;" \n
+                         "" \n
+                         "	_defBase setvariable [""garrison"",(_defBase getVariable [""Garrison"",0]) - (_remain min 8)];" \n
+                         "	_defBase setvariable [""Supplies"",(_defBase getvariable [""Supplies"",0]) - (_remain min 8)*2];" \n
+                         "	_defBase setvariable [""Wounded"",(_defBase getVariable [""Wounded"",0]) + (selectrandom [0,1,1,2,2,3,4])];" \n
+                         "	if ( _remain <= 6) then" \n
+                         "	{" \n
+                         "		if (count _artBase > 0) then" \n
+                         "		{" \n
+                         "			_final = selectrandom _artBase;" \n
+                         "			[selectrandom _artBase,_defbase,true] spawn fn_artiBarage;" \n
+                         "		};" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "{" \n
+                         "	_def = _x;" \n
+                         "	{" \n
+                         "		_att = _x;" \n
+                         "		{" \n
+                         "			_def reveal [_att,4];" \n
+                         "		} foreach (_attackers select {alive _x});" \n
+                         "	}" \n
+                         "} foreach _defenders;" \n
+                         "" \n
+                         "_flareType = ""F_40mm_Red""; " \n
+                         "_flare = _flareType createVehicle [getPos _defBase select 0, getPos _defBase select 1,180];" \n
+                         "_flare setVelocity [0,0,-10];" \n
+                         "" \n
+                         "_time = time + 5;" \n
+                         "" \n
+                         "_defBase setvariable [""fState"",""POOL DEF""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="empty";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "retreat">*/
+                class retreat
+                {
+                        name = "retreat";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_defBase setVariable [""attCount"",0];" \n
+                         "" \n
+                         "_qrfA = nil;" \n
+                         "" \n
+                         "// set task as canceled " \n
+                         "if (_friendlyAttack) then " \n
+                         "{" \n
+                         "	// friendly attackers killed" \n
+                         "	[format ['att%1_%2',_defBase,_timeID],""CANCELED""] call BIS_fnc_taskSetState;" \n
+                         "	[""275_ATTACK_LOST""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	missionnamespace setvariable [""tskF"",(missionnamespace getvariable [""tskF"",0]) +1,true];" \n
+                         "} else {" \n
+                         "	// enemy attack repeled" \n
+                         "	[format ['att%1_%2',_defBase,_timeID],""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	[""280_DEFEND_WON""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	missionnamespace setvariable [""tskD"",(missionnamespace getvariable [""tskD"",0]) +1,true];" \n
+                         "};" \n
+                         "" \n
+                         "_defbase setvariable [""Garrison"",(_defbase getvariable ""Garrison"") + count (_defenders select {alive _x}),true];" \n
+                         "_defbase setvariable [""Wounded"",(_defbase getvariable ""Wounded"") + selectrandom [1,2,2,3,3,4,5],true];" \n
+                         "_defbase setvariable [""Morale"",(_defbase getvariable [""Morale"",0]) + 20,true];" \n
+                         "" \n
+                         "_players = call BIS_fnc_listPlayers;" \n
+                         "" \n
+                         "lxRF_TasksDone = lxRF_TasksDone + 1;" \n
+                         "" \n
+                         "lxRF_FT_Arr = lxRF_FT_Arr - [_FT_object];" \n
+                         "PublicVariable ""lxRF_FT_Arr"";" \n
+                         "if !(_FT_object in lxRF_bases) then {deletevehicle _FT_object;};" \n
+                         "" \n
+                         "" \n
+                         "_defBase setvariable [""fState"",""RETREAT""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_away">*/
+                                class players_away
+                                {
+                                        itemno = 28;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "empty">*/
+                class empty
+                {
+                        name = "empty";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"_defBase setvariable [""fState"",""EMPTY DEF""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "attackers_dead">*/
+                                class attackers_dead
+                                {
+                                        itemno = 2;
+                                        priority = 20.000000;
+                                        to="refil_from_pool";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) < 9" \n
+                                         "&& " \n
+                                         "(_defBase getvariable [""attCount"",0]) > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"count (_attackers select {alive _x}) <= 8"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "defenders__dead">*/
+                                class defenders__dead
+                                {
+                                        itemno = 1;
+                                        priority = 20.000000;
+                                        to="refil_from_garrison";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) < 12" \n
+                                         "&&" \n
+                                         "(_defBase getvariable [""Garrison"",0] > 0)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "repealed">*/
+                                class repealed
+                                {
+                                        itemno = 13;
+                                        priority = 1.000000;
+                                        to="ADD_TIME__MP_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_defBase getvariable [""attCount"",0] <= 0" \n
+                                         "&&" \n
+                                         "count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) <3" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cleared">*/
+                                class cleared
+                                {
+                                        itemno = 8;
+                                        priority = 1.000000;
+                                        to="ADD_TIME__MP__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_defBase getvariable [""Garrison"",0] <= 0" \n
+                                         "&&" \n
+                                         "count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) <3" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"//hint format [""%1 base seized"",_defBase];" \n
+                         "_qrfD= nil;" \n
+                         "_convo = """";" \n
+                         "" \n
+                         "//--- settask as completed" \n
+                         "if (_friendlyAttack) then " \n
+                         "{	// all enemy defenders killed" \n
+                         "	[format ['att%1_%2',_defBase,_timeID],""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "	//--- set base as not hostile" \n
+                         "	_defBase setvariable [""lxRF_Hostile"",false,true];" \n
+                         "	[""275_ATTACK_WON""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	missionnamespace setvariable [""tskD"",(missionnamespace getvariable [""tskD"",0]) +1,true];" \n
+                         "} else " \n
+                         "{	// all friendly defenders killed" \n
+                         "	[format ['att%1_%2',_defBase,_timeID],""FAILED""] call BIS_fnc_taskSetState;" \n
+                         "		// set base as not hostile" \n
+                         "	_defBase setvariable [""lxRF_Hostile"",true,true];" \n
+                         "	[""280_DEFEND_LOST""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "	missionnamespace setvariable [""tskF"",(missionnamespace getvariable [""tskF"",0]) +1,true];" \n
+                         "};" \n
+                         "// refresh marker" \n
+                         "[_defBase] spawn fn_updateBaseMarker;" \n
+                         "" \n
+                         "// store survived attackers as current garrison" \n
+                         "_survived = count (_attackers select {alive _x});" \n
+                         "_wounded = floor ((count (_attackers select {!(alive _x)}))/3);" \n
+                         "_defBase setvariable [""Garrison"",_survived,true];" \n
+                         "// add some wounded soldiers after sucessfull attack" \n
+                         "_defbase setvariable [""Wounded"",_wounded,true]; // (12- _suvived)" \n
+                         "_attBase setvariable [""Morale"",(_attBase getvariable [""Morale"",0]) + 20,true];" \n
+                         "_defBase setvariable [""Supplies"",(_defBase getvariable [""Supplies"",0]) + 50,true];" \n
+                         "" \n
+                         "_players = call BIS_fnc_listPlayers;" \n
+                         "" \n
+                         "lxRF_TasksDone = lxRF_TasksDone + 1;" \n
+                         "" \n
+                         "//if !(_FT_object in lxrf_Bases) then " \n
+                         "//{	//---removes Fast Travel Point" \n
+                         "	//lxRF_FT_Arr deleteat (lxRF_FT_Arr find _FT_object);" \n
+                         "	lxRF_FT_Arr = lxRF_FT_Arr - [_FT_object];" \n
+                         "	PublicVariable ""lxRF_FT_Arr"";" \n
+                         "	if !(_FT_object in lxRF_bases) then {deletevehicle _FT_object;};" \n
+                         "//};" \n
+                         "" \n
+                         "" \n
+                         "_defBase setvariable [""fState"",""END""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_away">*/
+                                class players_away
+                                {
+                                        itemno = 28;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "refil_from_pool">*/
+                class refil_from_pool
+                {
+                        name = "refil_from_pool";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"if !(_friendlyAttack) then " \n
+                         "{" \n
+                         "	[_defBase, ""Sh_82mm_AMOS"", 300, 4, (3 + (random 4)), {false}, 20, 250, 150] spawn BIS_fnc_fireSupportVirtual;" \n
+                         "};" \n
+                         "" \n
+                         "_remain = (_defBase getVariable [""attCount"",0]);" \n
+                         "_pos = [_attSpawnPos, 1, 100, 3, 0, 20, 0,lxrf_BL_Areas] call BIS_fnc_findSafePos;" \n
+                         "_attGroup = createGroup _attside;" \n
+                         "" \n
+                         "_unitPool = if (_friendlyAttack) then {lxRF_friendlyUnits} else {lxRF_enUnits};" \n
+                         "_artBase = (lxRF_ArtilleryBases select {_x distance _defBase < 6000});" \n
+                         "_AtmotQRF = 0;" \n
+                         "_qrfA = nil;" \n
+                         "if (_remain >= 8 && isnil ""_qrfA"") then " \n
+                         "{" \n
+                         "	_AtmotQRF = _AtmotQRF + 1;" \n
+                         "	if (_AtmotQRF > 1) then {_qrfA = true};" \n
+                         "	[_unitPool,_attside,_attQRFspawn,_defBase,_attackers] spawn fn_motorizedQRF;" \n
+                         "	_defBase setvariable [""attCount"",(_defBase getVariable [""attCount"",0]) - 8];" \n
+                         "" \n
+                         "	if (count _artBase > 0) then " \n
+                         "	{" \n
+                         "		_final = selectrandom _artBase;" \n
+                         "		[selectrandom _artBase,_defbase,true] spawn fn_artiBarage;" \n
+                         "	};" \n
+                         "	//--- create another group if enough attackers in pool" \n
+                         "	if ((_defBase getVariable [""attCount"",0]) > 8) then " \n
+                         "	{" \n
+                         "		_ExtraAttGroup = createGroup _attside;" \n
+                         "		for ""_i"" from 1 to 8 do" \n
+                         "		{" \n
+                         "	  		_soldier = _ExtraAttGroup createUnit [selectrandom _unitPool, _pos, [], 0, ""FORM""];" \n
+                         "			_attackers append [_soldier];	" \n
+                         "		};" \n
+                         "		[_ExtraAttGroup] spawn fn_groupOrbat;" \n
+                         "		_defBase setvariable [""attCount"",(_defBase getVariable [""attCount"",0]) - 8];" \n
+                         "		[_ExtraAttGroup,(_defbase getvariable [""DumGrp"",grpNull]),35,200] spawn BIS_fnc_Stalk;" \n
+                         "		if (_friendlyAttack) then " \n
+                         "		{" \n
+                         "			_ExtraAttGroup enableIRLasers true;" \n
+                         "			{" \n
+                         "				_ran = selectrandom [1,2];" \n
+                         "				if (_ran == 2) then {_x enableGunLights ""forceon""} foreach (units _ExtraAttGroup);" \n
+                         "			};" \n
+                         "		};" \n
+                         "	};" \n
+                         "} else {" \n
+                         "	for ""_i"" from 1 to (_remain min 12) do" \n
+                         "	{" \n
+                         "	   _soldier = _attGroup createUnit [selectrandom _unitPool, _pos, [], 0, ""FORM""];" \n
+                         "		_attackers append [_soldier];	" \n
+                         "	};" \n
+                         "	_attGroup deleteGroupWhenEmpty true;" \n
+                         "	[_attGroup] spawn fn_groupOrbat;" \n
+                         "	if (_friendlyAttack) then " \n
+                         "	{" \n
+                         "		_attGroup enableIRLasers true;" \n
+                         "		{" \n
+                         "			_ran = selectrandom [1,2];" \n
+                         "			if (_ran == 2) then {_x enableGunLights ""forceon""} foreach (units _attGroup);" \n
+                         "		};" \n
+                         "	};" \n
+                         "" \n
+                         "	[_attGroup,(_defbase getvariable [""DumGrp"",grpNull]),35,200] spawn BIS_fnc_Stalk;" \n
+                         "" \n
+                         "	_defBase setvariable [""attCount"",(_defBase getVariable [""attCount"",0]) - (_remain min 12)];" \n
+                         "	_attBase setvariable [""Supplies"",(_attBase getvariable [""Supplies"",0]) - (_remain min 12)*0.5];" \n
+                         "	_attBase setvariable [""Wounded"",(_attBase getVariable [""Wounded"",0]) + (selectrandom [0,1,1,2,2,3,4])];" \n
+                         "	if (true && _remain <= 6) then " \n
+                         "	{" \n
+                         "		if (count _artBase > 0) then " \n
+                         "		{" \n
+                         "			_final = selectrandom _artBase;" \n
+                         "			[selectrandom _artBase,_defbase,true] spawn fn_artiBarage;" \n
+                         "		};" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "_time = time + 5;" \n
+                         "" \n
+                         "_defBase setvariable [""fState"",""POOL ATT""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="empty_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "empty_1">*/
+                class empty_1
+                {
+                        name = "empty_1";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"_defBase setvariable [""fState"",""EMPTY ATT""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "defenders__dead">*/
+                                class defenders__dead
+                                {
+                                        itemno = 1;
+                                        priority = 20.000000;
+                                        to="refil_from_garrison";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) < 12" \n
+                                         "&&" \n
+                                         "(_defBase getvariable [""Garrison"",0] > 0)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "attackers_dead">*/
+                                class attackers_dead
+                                {
+                                        itemno = 2;
+                                        priority = 20.000000;
+                                        to="refil_from_pool";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) < 9" \n
+                                         "&& " \n
+                                         "(_defBase getvariable [""attCount"",0]) > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"count (_attackers select {alive _x}) <= 8"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "repealed">*/
+                                class repealed
+                                {
+                                        itemno = 13;
+                                        priority = 1.000000;
+                                        to="ADD_TIME__MP_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_defBase getvariable [""attCount"",0] <= 0" \n
+                                         "&&" \n
+                                         "count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) <3" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cleared">*/
+                                class cleared
+                                {
+                                        itemno = 8;
+                                        priority = 1.000000;
+                                        to="ADD_TIME__MP__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_defBase getvariable [""Garrison"",0] <= 0" \n
+                                         "&&" \n
+                                         "count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) <3" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "end_1">*/
+                class end_1
+                {
+                        name = "end_1";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "end_2">*/
+                class end_2
+                {
+                        name = "end_2";
+                        itemno = 29;
+                        init = /*%FSM<STATEINIT""">*/"{deletevehicle _x} foreach (_defbase getvariable [""Defenders"",[]]);" \n
+                         "{deletevehicle _x} foreach (_defbase getvariable [""Attackers"",[]]);" \n
+                         "" \n
+                         "" \n
+                         "_defBase setvariable [""Defenders"",[],true];" \n
+                         "_defBase setvariable [""Attackers"",[],true];" \n
+                         "" \n
+                         "//_deleteVeh = vehicles select {_x distance _defbase < 800 && (count ((crew _x)select {alive _x})> 0)};" \n
+                         "[_defbase,800] spawn fn_deleteArea;" \n
+                         "" \n
+                         "{deletevehicle _x} foreach _attackers;" \n
+                         "{deletevehicle _x} foreach _defenders;" \n
+                         "//{Deletevehicle _x} foreach _deleteVeh;" \n
+                         "" \n
+                         "//[format [""att%1_%2"",_defBase,_timeID],lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "" \n
+                         "if !(_defBase getvariable [""lxRF_Hostile"",true]) then " \n
+                         "{	//--- this will remove distance check-and spawning enemies when player enter en-base (which is now friendly)" \n
+                         "	[_defBase] execFSM ""EnemyBase.fsm"";" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 33;
+                        init = /*%FSM<STATEINIT""">*/"Deletemarker _attMarker;" \n
+                         "" \n
+                         "_defBase setvariable [""lxRF_UnderAttack"",false,true];" \n
+                         "_attBase setvariable [""lxRF_Attacking"",false,true];" \n
+                         "" \n
+                         "if !(ismultiplayer) then " \n
+                         "{" \n
+                         "	0 = [] spawn {sleep 5;SAVEGAME};" \n
+                         "} else {" \n
+                         "	""save"" remoteexec [""fn_ACSaveLoad"",0];" \n
+                         "};" \n
+                         "" \n
+                         "//--- 0 friendly bases - evac starts!" \n
+                         "if (count (lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true])}) == 0)  then " \n
+                         "{" \n
+                         "	[""285_OPERATION_FAILED""] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "" \n
+                         "	[lxRF_FriendlySide,""lxRF_EVAC""," \n
+                         "	[" \n
+                         "  		format [localize ""STR_LXRF_M_AC_TaskDescription_Evac"",""<marker name = 'mrk_evac_point'>"",""</marker>""]," \n
+                         "   	format [localize ""STR_LXRF_M_AC_TaskTitle_Evac""]," \n
+                         "   	nil" \n
+                         "	], EVAC_Fail ,true, 2, true,""wait"",true] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "	[EVAC_Fail] execFsm ""Ends\Evac.fsm"";" \n
+                         "};" \n
+                         "" \n
+                         "{deletevehicle _x} foreach (units (_defbase getvariable [""DumGrp"",grpNull]));" \n
+                         "deleteGroup (_defbase getvariable [""DumGrp"",grpNull]);//(_defbase getvariable [""DumGrp"",grpNull]);" \n
+                         "" \n
+                         "//_opRep = call fn_OpRep;" \n
+                         "//lxRF_opRep setvariable [""text2"",format [""%1 %2"",_opREP,""%""],true];" \n
+                         "" \n
+                         "//---- FOB service markers" \n
+                         "[_defBase] spawn fn_servicesCheck;" \n
+                         "" \n
+                         "[] remoteexec [""fn_BrStats"",lxRF_FriendlySide,true];	" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_away">*/
+                                class players_away
+                                {
+                                        itemno = 32;
+                                        priority = 0.000000;
+                                        to="end_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(call BIS_fnc_listPlayers) findif {_x distance _defbase < 1000} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "create_task">*/
+                class create_task
+                {
+                        name = "create_task";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/"_timeID = time + 1;" \n
+                         "[lxRF_FriendlySide, [format [""att%1_%2"",_defBase,_timeID]]," \n
+                         "[" \n
+                         "	_tskDesc," \n
+                         "	_tskTitle," \n
+                         "	nil" \n
+                         "], _base ,false, 2, true,_tskIcon,FALSE] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "if (time > lxRF_noVOtime) then " \n
+                         "{" \n
+                         "	[_convo] remoteexec [""BIS_fnc_missionConversations"",0];" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "//_artBase = (lxRF_ArtilleryBases select {_x distance _defBase < 6000});" \n
+                         "_artBase = lxRF_ArtilleryBases;" \n
+                         "if (count _artBase > 0 ) then " \n
+                         "{" \n
+                         "	_final = selectrandom _artBase;" \n
+                         "	[selectrandom _artBase,_defbase,true] spawn fn_artiBarage;" \n
+                         "};" \n
+                         "" \n
+                         "//_flareType = ""F_40mm_Red""; " \n
+                         "//_flare = _flareType createVehicle [getPos _defBase select 0, getPos _defBase select 1,120];" \n
+                         "" \n
+                         "_ambFights = (synchronizedobjects _defBase) select {_x getvariable [""ambFight"",false]};" \n
+                         "if (count _ambFights > 0 ) then " \n
+                         "{" \n
+                         "	//_ambFight = selectrandom _ambFights;" \n
+                         "	[_ambFights,_defBase] spawn fn_ambFight;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "defenders__dead">*/
+                                class defenders__dead
+                                {
+                                        itemno = 1;
+                                        priority = 20.000000;
+                                        to="refil_from_garrison";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) < 12" \n
+                                         "&&" \n
+                                         "(_defBase getvariable [""Garrison"",0] > 0)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "attackers_dead">*/
+                                class attackers_dead
+                                {
+                                        itemno = 2;
+                                        priority = 20.000000;
+                                        to="refil_from_pool";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) < 9" \n
+                                         "&& " \n
+                                         "(_defBase getvariable [""attCount"",0]) > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"count (_attackers select {alive _x}) <= 8"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "not_enough__defenders">*/
+                                class not_enough__defenders
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_defBase getvariable [""Garrison"",0] <= 0)" \n
+                                         "&&" \n
+                                         "count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) < 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "not_enough__atta">*/
+                                class not_enough__atta
+                                {
+                                        itemno = 35;
+                                        priority = 0.000000;
+                                        to="retreat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_defBase getvariable [""attCount"",0]) <= 0" \n
+                                         "&& " \n
+                                         "count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) < 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "ADD_TIME__MP_">*/
+                class ADD_TIME__MP_
+                {
+                        name = "ADD_TIME__MP_";
+                        itemno = 38;
+                        init = /*%FSM<STATEINIT""">*/"_additionalTimerATT = time + 300;" \n
+                         "" \n
+                         "_defBase setvariable [""fState"",""ADD TIME ATT""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "SP">*/
+                                class SP
+                                {
+                                        itemno = 41;
+                                        priority = 20.000000;
+                                        to="retreat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsMultiplayer" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MP">*/
+                                class MP
+                                {
+                                        itemno = 42;
+                                        priority = 20.000000;
+                                        to="retreat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isMultiplayer" \n
+                                         "&&" \n
+                                         "time > _additionalTimerATT" \n
+                                         "&&" \n
+                                         "(((call BIS_fnc_listplayers) findif {_x distance _defBase < 900}) == -1) " \n
+                                         "&& " \n
+                                         "_friendlyAttack"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MP_ENEMY_ATTACK">*/
+                                class MP_ENEMY_ATTACK
+                                {
+                                        itemno = 52;
+                                        priority = 20.000000;
+                                        to="retreat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isMultiplayer" \n
+                                         "&&" \n
+                                         "!_friendlyAttack"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "defenders__dead">*/
+                                class defenders__dead
+                                {
+                                        itemno = 1;
+                                        priority = 20.000000;
+                                        to="refil_from_garrison";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) < 12" \n
+                                         "&&" \n
+                                         "(_defBase getvariable [""Garrison"",0] > 0)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "attackers_dead">*/
+                                class attackers_dead
+                                {
+                                        itemno = 2;
+                                        priority = 20.000000;
+                                        to="refil_from_pool";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) < 9" \n
+                                         "&& " \n
+                                         "(_defBase getvariable [""attCount"",0]) > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"count (_attackers select {alive _x}) <= 8"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 61;
+                                        priority = 1.000000;
+                                        to="ADD_TIME__MP__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_defBase getvariable [""Garrison"",0] <= 0" \n
+                                         "&&" \n
+                                         "count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) <3" \n
+                                         "&& " \n
+                                         "_friendlyAttack"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "ADD_TIME__MP__1">*/
+                class ADD_TIME__MP__1
+                {
+                        name = "ADD_TIME__MP__1";
+                        itemno = 46;
+                        init = /*%FSM<STATEINIT""">*/"_additionalTimerDef = time + 300;" \n
+                         "" \n
+                         "_defBase setvariable [""fState"",""ADD TIME DEF""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "attackers_dead">*/
+                                class attackers_dead
+                                {
+                                        itemno = 2;
+                                        priority = 20.000000;
+                                        to="refil_from_pool";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) < 9" \n
+                                         "&& " \n
+                                         "(_defBase getvariable [""attCount"",0]) > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"count (_attackers select {alive _x}) <= 8"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SP">*/
+                                class SP
+                                {
+                                        itemno = 48;
+                                        priority = 20.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsMultiplayer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MP">*/
+                                class MP
+                                {
+                                        itemno = 50;
+                                        priority = 20.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isMultiplayer" \n
+                                         "&&" \n
+                                         "time > _additionalTimerDef" \n
+                                         "&&" \n
+                                         "((call BIS_fnc_listplayers) findif {_x distance _defBase < 900}) == -1" \n
+                                         "&&" \n
+                                         "!_friendlyAttack"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MP_ENEMY_DEF">*/
+                                class MP_ENEMY_DEF
+                                {
+                                        itemno = 55;
+                                        priority = 20.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"IsMultiplayer" \n
+                                         "&&" \n
+                                         "_friendlyAttack"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "defenders__dead">*/
+                                class defenders__dead
+                                {
+                                        itemno = 1;
+                                        priority = 20.000000;
+                                        to="refil_from_garrison";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count ((_defBase getvariable [""Defenders"",[]]) select {alive _x}) < 12" \n
+                                         "&&" \n
+                                         "(_defBase getvariable [""Garrison"",0] > 0)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 25;
+                                        priority = 1.000000;
+                                        to="ADD_TIME__MP_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_defBase getvariable [""attCount"",0] <= 0" \n
+                                         "&&" \n
+                                         "count ((_defBase getvariable [""Attackers"",[]]) select {alive _x}) <3" \n
+                                         "&& " \n
+                                         "!_friendlyAttack" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "end_1",
+                "end_2",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,179 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1375.000000,-1350.000000,-1275.000000,-1300.000000,0.000000,"START"};
+item1[] = {"TIME_",4,218,-1375.000000,-1250.000000,-1275.000000,-1200.000000,0.000000,"TIME" \n ""};
+item2[] = {"WEAPON_DELVIERY",1,4346,-1375.000000,-1125.000000,-1285.000000,-1075.000000,0.000000,"WEAPON" \n "DELVIERY" \n ""};
+item3[] = {"everything_delivered",4,218,-1225.000000,-1350.000000,-1125.000000,-1300.000000,9.000000,"everything" \n "delivered" \n ""};
+item4[] = {"TERMINATE",1,250,-1075.000000,-1350.000000,-975.000000,-1300.000000,0.000000,"TERMINATE"};
+item5[] = {"not_server",4,218,-1525.000000,-1350.000000,-1425.000000,-1300.000000,10.000000,"not server"};
+item6[] = {"TERMINATE_1",1,250,-1525.000000,-1250.000000,-1425.000000,-1200.000000,0.000000,"TERMINATE"};
+link0[] = {0,1};
+link1[] = {0,3};
+link2[] = {0,5};
+link3[] = {1,2};
+link4[] = {3,4};
+link5[] = {5,6};
+globals[] = {0.000000,0,0,0,0,640,480,1,437,6316128,1,-1543.459473,-998.962036,-767.452026,-1640.056885,541,867,1};
+window[] = {0,-1,-1,-1,-1,1068,208,1626,29,1,559};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_weaponDeliveryPool = [lxRF_W_tier0,lxRF_W_tier1,lxRF_W_tier2,lxRF_W_tier3,lxRF_W_tier4,lxRF_W_tierRest];" \n
+                         "_itemDeliveryPool = [lxRF_I_tier0,lxRF_I_tier1,lxRF_I_tier2,lxRF_I_tier3,lxRF_I_tier4,lxRF_I_tierRest];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "not_server">*/
+                                class not_server
+                                {
+                                        itemno = 5;
+                                        priority = 10.000000;
+                                        to="TERMINATE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "everything_delivered">*/
+                                class everything_delivered
+                                {
+                                        itemno = 3;
+                                        priority = 9.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(missionnamespace getvariable [""lxrf_curDay"",0]) > count _weaponDeliveryPool"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TIME_">*/
+                                class TIME_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="WEAPON_DELVIERY";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "WEAPON_DELVIERY">*/
+                class WEAPON_DELVIERY
+                {
+                        name = "WEAPON_DELVIERY";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_curDay = (missionnamespace getvariable [""lxrf_curDay"",0]);" \n
+                         "_weapsDispl = [];" \n
+                         "_weapon = """";" \n
+                         "_weapsText = ""<br/>"";// + """"" \n
+                         "_itemsText = """";" \n
+                         "_finalText = """";" \n
+                         "_statisticsText = ""<br/>"";" \n
+                         "if (_curDay <= count _weaponDeliveryPool) then " \n
+                         "{" \n
+                         "_curPool = _weaponDeliveryPool select _curDay;" \n
+                         "for ""_i"" from 0 to ((count _curPool)-1) do " \n
+                         "{" \n
+                         "	_weapon = _curPool select _i;" \n
+                         "	[lxrf_armoryBox, _weapon, true, true] call BIS_fnc_addVirtualWeaponCargo;" \n
+                         "};" \n
+                         "if (_curDay <= count _itemDeliveryPool) then " \n
+                         "{" \n
+                         "	_curItemPool =_itemDeliveryPool select _curDay;" \n
+                         "	if (count _curItemPool > 0) then " \n
+                         "	{" \n
+                         "		for ""_i"" from 0 to ((count _curItemPool)-1) do " \n
+                         "		{" \n
+                         "			_item = _curItemPool select _i;" \n
+                         "			[lxrf_armoryBox, _item, true, true] call BIS_fnc_addVirtualItemCargo;" \n
+                         "		};" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "if (_curDay < count _weaponDeliveryPool) then " \n
+                         "{" \n
+                         "_nextdaypoolIndex = _curDay + 1;" \n
+                         "if (_nextdaypoolIndex <= count _weaponDeliveryPool) then " \n
+                         "{" \n
+                         "	_weapsText = _weapsText +  format [""<font color='#BDB76C'>%1</font>"",localize ""STR_LXRF_M_AC_DiaryDeliveryWeapons""]+ ""<br/>"";" \n
+                         "	_nextDayPool = _weaponDeliveryPool select _nextdaypoolIndex;" \n
+                         "	for ""_i"" from 0 to ((count _nextDayPool)-1) do " \n
+                         "	{" \n
+                         "		_weapon = _nextDayPool select _i;" \n
+                         "		_displayName = gettext (configfile >> ""CfgWeapons"" >> _weapon >> ""displayName""); //toupper " \n
+                         "		_weapsText = _weapsText + _displayName + ""<br/>"";" \n
+                         "	};" \n
+                         "" \n
+                         "	if (_nextdaypoolIndex < count _itemDeliveryPool) then " \n
+                         "	{" \n
+                         "		if (count (_itemDeliveryPool select _nextDayPoolIndex) > 0) then " \n
+                         "		{" \n
+                         "			_itemsText = ""<br/>"" + format [""<font color='#BDB76C'>%1</font>"",localize ""STR_LXRF_M_AC_DiaryDeliveryItems""]   + ""<br/>"";" \n
+                         "			_nextDayItemPool = _itemDeliveryPool select _nextdaypoolIndex;" \n
+                         "			for ""_i"" from 0 to ((count _nextDayItemPool)-1) do " \n
+                         "			{" \n
+                         "				_item = _nextDayItemPool select _i;" \n
+                         "				_displayName = gettext (configfile >> ""CfgWeapons"" >> _item >> ""displayName"");" \n
+                         "				_itemsText = _itemsText + _displayName + ""<br/>"";" \n
+                         "			};" \n
+                         "		};" \n
+                         "	};" \n
+                         "	_finalText = _weapsText + _itemsText;" \n
+                         "" \n
+                         "	_nextDayDate = [date, 86400] call BIS_fnc_calculateDateTime;" \n
+                         "" \n
+                         "	[_finalText,_nextDayDate] remoteexec [""fn_brWeaps"",lxRF_FriendlySide,true];" \n
+                         "};" \n
+                         "};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE_1">*/
+                class TERMINATE_1
+                {
+                        name = "TERMINATE_1";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "WEAPON_DELVIERY",
+                "TERMINATE",
+                "TERMINATE_1",
+        };
+};
+/*%FSM</COMPILE>*/

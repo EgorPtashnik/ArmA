@@ -1,0 +1,268 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Bohemia Interactive\Tools\FSM Editor Personal Edition\scriptedFSM.cfg, Navigating">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-40.000000,-530.000000,50.000000,-480.000000,0.000000,"Start"};
+item1[] = {"Nearby",4,218,-40.000000,-40.000000,50.000000,10.000000,0.000000,"Nearby"};
+item2[] = {"Nearby",4,218,-40.000000,-460.000000,50.000000,-410.000000,0.000000,"Nearby"};
+item3[] = {"Navigating",2,250,-40.000000,-390.000000,50.000000,-340.000000,0.000000,"Navigating"};
+item4[] = {"Far",4,218,-150.000000,-390.000000,-60.000000,-340.000000,0.000000,"Far"};
+item5[] = {"Stop",2,250,-150.000000,-460.000000,-60.000000,-410.000000,0.000000,"Stop"};
+item6[] = {"Cargo_taken",4,218,-40.000000,-320.000000,50.000000,-270.000000,0.000000,"Cargo" \n "taken"};
+item7[] = {"Stop_1",2,250,-40.000000,-250.000000,50.000000,-200.000000,0.000000,"Stop"};
+item8[] = {"Navigating_1",2,250,-40.000000,30.000000,50.000000,80.000000,0.000000,"Navigating"};
+item9[] = {"Far",4,218,-150.000000,30.000000,-60.000000,80.000000,0.000000,"Far"};
+item10[] = {"Stop_2",2,250,-150.000000,-40.000000,-60.000000,10.000000,0.000000,"Stop"};
+item11[] = {"Cargo_dropped",4,218,-40.000000,100.000000,50.000000,150.000000,0.000000,"Cargo" \n "dropped"};
+item12[] = {"END",1,250,-40.000000,170.000000,50.000000,220.000000,0.000000,"END"};
+item13[] = {"Ready",4,218,-40.000000,-180.000000,50.000000,-130.000000,0.000000,"Ready"};
+item14[] = {"Good",2,250,-40.000000,-110.000000,50.000000,-60.000000,0.000000,"Good"};
+link0[] = {0,2};
+link1[] = {1,8};
+link2[] = {2,3};
+link3[] = {3,4};
+link4[] = {3,6};
+link5[] = {4,5};
+link6[] = {5,2};
+link7[] = {6,7};
+link8[] = {7,13};
+link9[] = {8,9};
+link10[] = {8,11};
+link11[] = {9,10};
+link12[] = {10,1};
+link13[] = {11,12};
+link14[] = {13,14};
+link15[] = {14,1};
+globals[] = {10.000000,1,0,0,0,640,480,1,57,6316128,1,-605.741211,584.017029,226.257446,-545.729553,1404,911,1};
+window[] = {2,-1,-1,-1,-1,1025,175,1615,175,3,1422};
+*//*%FSM</HEAD>*/
+class FSM
+{
+  fsmName = "Navigating";
+  class States
+  {
+    /*%FSM<STATE "Start">*/
+    class Start
+    {
+      name = "Start";
+      init = /*%FSM<STATEINIT""">*/"_heli = _this select 0;" \n
+       "_navigator1 = _this select 1;" \n
+       "_navigator2 = _this select 2;" \n
+       "_cargo = _this select 3;" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Nearby">*/
+        class Nearby
+        {
+          priority = 0.000000;
+          to="Navigating";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"_heli distance _cargo < 150" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Navigating">*/
+    class Navigating
+    {
+      name = "Navigating";
+      init = /*%FSM<STATEINIT""">*/"// condition for turning - until the cargo is hooked" \n
+       "" \n
+       "_navigator1 playMove ""Acts_NavigatingChopper_Loop"";" \n
+       "" \n
+       "_startNavigator = " \n
+       "	[" \n
+       "		_heli," \n
+       "		_navigator1," \n
+       "		_cargo," \n
+       "		0" \n
+       "	] execVM ""Scripts\Navigator.sqf"";" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Cargo_taken">*/
+        class Cargo_taken
+        {
+          priority = 0.000000;
+          to="Stop_1";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"_heli distance _cargo < 15" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+        /*%FSM<LINK "Far">*/
+        class Far
+        {
+          priority = 0.000000;
+          to="Stop";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"_heli distance _cargo > 175" \n
+           "" \n
+           "// or dropped the cargo far away" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Stop">*/
+    class Stop
+    {
+      name = "Stop";
+      init = /*%FSM<STATEINIT""">*/"_navigator1 playMove ""Acts_NavigatingChopper_Out"";" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Nearby">*/
+        class Nearby
+        {
+          priority = 0.000000;
+          to="Navigating";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"_heli distance _cargo < 150" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Stop_1">*/
+    class Stop_1
+    {
+      name = "Stop_1";
+      init = /*%FSM<STATEINIT""">*/"_navigator1 playMove ""Acts_NavigatingChopper_Out"";" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Ready">*/
+        class Ready
+        {
+          priority = 0.000000;
+          to="Good";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"unitReady _navigator1" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Navigating_1">*/
+    class Navigating_1
+    {
+      name = "Navigating_1";
+      init = /*%FSM<STATEINIT""">*/"_navigator2 playMove ""Acts_NavigatingChopper_Loop"";" \n
+       "" \n
+       "_endNavigator = " \n
+       "	[" \n
+       "		_heli," \n
+       "		_navigator2," \n
+       "		_cargo," \n
+       "		1" \n
+       "	] execVM ""Scripts\Navigator.sqf"";" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Cargo_dropped">*/
+        class Cargo_dropped
+        {
+          priority = 0.000000;
+          to="END";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"_heli distance _cargo > 20" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+        /*%FSM<LINK "Far">*/
+        class Far
+        {
+          priority = 0.000000;
+          to="Stop_2";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"_heli distance _navigator2 > 175" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Stop_2">*/
+    class Stop_2
+    {
+      name = "Stop_2";
+      init = /*%FSM<STATEINIT""">*/"_navigator2 playMove ""Acts_NavigatingChopper_Out"";" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Nearby">*/
+        class Nearby
+        {
+          priority = 0.000000;
+          to="Navigating_1";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"_heli distance _navigator2 < 150" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "END">*/
+    class END
+    {
+      name = "END";
+      init = /*%FSM<STATEINIT""">*/"_navigator2 playMove ""Acts_NavigatingChopper_Out"";" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+      };
+    };
+    /*%FSM</STATE>*/
+    /*%FSM<STATE "Good">*/
+    class Good
+    {
+      name = "Good";
+      init = /*%FSM<STATEINIT""">*/"_navigator1 playMove ""Acts_PercMstpSlowWrflDnon_handup1"";" \n
+       ""/*%FSM</STATEINIT""">*/;
+      precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+      class Links
+      {
+        /*%FSM<LINK "Nearby">*/
+        class Nearby
+        {
+          priority = 0.000000;
+          to="Navigating_1";
+          precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+          condition=/*%FSM<CONDITION""">*/"_heli distance _navigator2 < 150" \n
+           ""/*%FSM</CONDITION""">*/;
+          action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+        };
+        /*%FSM</LINK>*/
+      };
+    };
+    /*%FSM</STATE>*/
+  };
+  initState="Start";
+  finalStates[] =
+  {
+    "END",
+  };
+};
+/*%FSM</COMPILE>*/

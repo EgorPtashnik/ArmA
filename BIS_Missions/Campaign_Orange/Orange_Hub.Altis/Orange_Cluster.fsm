@@ -1,0 +1,331 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, Hub: Cluster">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Init",2,250,-100.000000,-25.000000,0.000000,25.000000,0.000000,"Init"};
+item1[] = {"Picked_up",4,218,-100.000000,50.000000,0.000000,100.000000,0.000000,"Picked up"};
+item2[] = {"Exit",2,4346,-100.000000,125.000000,0.000000,175.000000,0.000000,"Exit"};
+item3[] = {"Start",0,250,-100.000000,-325.000000,0.000000,-275.000000,0.000000,"Start"};
+item4[] = {"Init",4,218,-100.000000,-100.000000,0.000000,-50.000000,1.000000,"Init"};
+item5[] = {"Aftermath",8,218,-100.000000,-400.000000,0.000000,-350.000000,0.000000,"Aftermath"};
+item6[] = {"End",2,250,-100.000000,-475.000000,0.000000,-425.000000,0.000000,"End"};
+item7[] = {"Clear_explosives",8,218,100.000000,-325.000000,200.000000,-275.000000,0.000000,"Clear explosives"};
+item8[] = {"Clear_explosives",2,250,225.000000,-325.000000,325.000000,-275.000000,0.000000,"Clear explosives"};
+item9[] = {"Cleared",4,218,350.000000,-325.000000,450.000000,-275.000000,0.000000,"Cleared"};
+item10[] = {"Cleared",1,250,475.000000,-325.000000,575.000000,-275.000000,0.000000,"Cleared"};
+item11[] = {"Current",4,218,-100.000000,-250.000000,0.000000,-200.000000,1.000000,"Current"};
+item12[] = {"Memory_Out",2,250,-100.000000,-175.000000,0.000000,-125.000000,0.000000,"Memory Out"};
+item13[] = {"cheat1",4,218,-225.000000,-25.000000,-125.000000,25.000000,1.000000,"cheat1"};
+item14[] = {"cheat1",2,250,-225.000000,50.000000,-125.000000,100.000000,0.000000,"cheat1"};
+link0[] = {0,1};
+link1[] = {0,13};
+link2[] = {1,2};
+link3[] = {2,7};
+link4[] = {3,5};
+link5[] = {3,11};
+link6[] = {4,0};
+link7[] = {5,6};
+link8[] = {6,7};
+link9[] = {7,8};
+link10[] = {8,9};
+link11[] = {9,10};
+link12[] = {11,12};
+link13[] = {12,4};
+link14[] = {13,14};
+link15[] = {14,1};
+globals[] = {0.000000,0,0,0,0,640,480,1,74,6316128,1,-291.283203,471.874329,140.098755,-512.825317,1080,1095,1};
+window[] = {2,-1,-1,-1,-1,1165,286,1531,286,3,1098};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Hub: Cluster";
+        class States
+        {
+                /*%FSM<STATE "Init">*/
+                class Init
+                {
+                        name = "Init";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"player disableUAVConnectability [bis_deliveryDrone,true]; //--- Disable connection again because inventory changed" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "	waituntil {time > 1};" \n
+                         "" \n
+                         "	//--- Reveal the nearest mine" \n
+                         "	playerside revealmine ((position player) nearestObject ""MineBase"");" \n
+                         "" \n
+                         "	//--- Wait a bit so the notification always appears" \n
+                         "	[" \n
+                         "		""BIS_toolkit""," \n
+                         "		true," \n
+                         "		""BIS_toolkit""," \n
+                         "		[bis_deliveryDrone,true]," \n
+                         "		true," \n
+                         "		nil," \n
+                         "		true," \n
+                         "		nil," \n
+                         "		""radio""" \n
+                         "	] call bis_fnc_setTask;" \n
+                         "};" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 13;
+                                        priority = 1.000000;
+                                        to="cheat1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Picked_up">*/
+                                class Picked_up
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Exit";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{_x == ""Toolkit""} count items player > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Exit">*/
+                class Exit
+                {
+                        name = "Exit";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_toolkit"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "" \n
+                         "[""Toolkit_Equipped""] spawn bis_fnc_missionConversations;" \n
+                         "" \n
+                         "[] spawn bis_orange_fnc_savegame;" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         "//--- Stairs UXO" \n
+                         "bis_stairsUXO = (position bis_triggerStairsUXO nearobjects [""UXO1_Ammo_Base_F"",5]) param [0,objnull];" \n
+                         "bis_kbMineDisabled = false;" \n
+                         "bis_kbUXODisabled = false;" \n
+                         "/*" \n
+                         "inGameUISetEventHandler [" \n
+                         "	""Action""," \n
+                         "	""" \n
+                         "		if ((_this select 3) == 'DeactivateMine') then {" \n
+                         "			[] spawn {" \n
+                         "				sleep 1;" \n
+                         "				if (!bis_kbUXODisabled && {!mineactive bis_stairsUXO}) then {" \n
+                         "					['UXO_Disabled'] spawn bis_fnc_missionConversations;" \n
+                         "					bis_kbUXODisabled = true;" \n
+                         "					bis_kbMineDisabled = true;" \n
+                         "				} else {" \n
+                         "					if (!bis_kbMineDisabled) then {	" \n
+                         "						['Mine_Disabled'] spawn bis_fnc_missionConversations;" \n
+                         "						bis_kbMineDisabled = true;" \n
+                         "					};" \n
+                         "				};" \n
+                         "			};" \n
+                         "		};" \n
+                         "		false" \n
+                         "	""" \n
+                         "];" \n
+                         "*/" \n
+                         "[[""Weapons"",""Disarm""]] call bis_fnc_advHint;" \n
+                         "" \n
+                         "//--- Reveal next memory fragment after timeout" \n
+                         "[[""Timeout"",[bis_orange_escape_trigger]]] spawn bis_orange_fnc_memoryFragment;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Clear_explosives">*/
+                                class Clear_explosives
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Clear_explosives";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"_isCurrent = _this select 0;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Current">*/
+                                class Current
+                                {
+                                        itemno = 11;
+                                        priority = 1.000000;
+                                        to="Memory_Out";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_isCurrent"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Aftermath">*/
+                                class Aftermath
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!_isCurrent"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "End">*/
+                class End
+                {
+                        name = "End";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"player additem ""Toolkit"";" \n
+                         "" \n
+                         "//--- Force remove stairs UXO" \n
+                         "[] spawn {" \n
+                         "	sleep 0.1;" \n
+                         "	_uxo = (position BIS_S10) nearestObject ""UXO1_Ammo_Base_F"";" \n
+                         "	deletevehicle _uxo;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Clear_explosives">*/
+                                class Clear_explosives
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Clear_explosives";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Clear_explosives">*/
+                class Clear_explosives
+                {
+                        name = "Clear_explosives";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"[" \n
+                         "	""BIS_clearExplosives""," \n
+                         "	true," \n
+                         "	""BIS_clearExplosives""," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	count allmines > 0," \n
+                         "	nil," \n
+                         "	""mine""" \n
+                         "] call bis_fnc_setTask;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Cleared">*/
+                                class Cleared
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Cleared";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{mineactive _x} count allmines == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Cleared">*/
+                class Cleared
+                {
+                        name = "Cleared";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_clearExplosives"",""SUCCEEDED"",true] call bis_fnc_taskSetState;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Memory_Out">*/
+                class Memory_Out
+                {
+                        name = "Memory_Out";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"_script = [" \n
+                         "	bis_cam_cluster_internal," \n
+                         "	bis_cam_cluster_external," \n
+                         "	10," \n
+                         "	{" \n
+                         "		[""orange_cluster_out""] spawn bis_fnc_missionConversations;" \n
+                         "		playsound [""Orange_UtilityDrone_Approach"",true];" \n
+                         "	}," \n
+                         "	0.4" \n
+                         "] spawn bis_orange_fnc_memoryOut;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Init">*/
+                                class Init
+                                {
+                                        itemno = 4;
+                                        priority = 1.000000;
+                                        to="Init";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptdone _script"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat1">*/
+                class cheat1
+                {
+                        name = "cheat1";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"player additem ""Toolkit"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Picked_up">*/
+                                class Picked_up
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Exit";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{_x == ""Toolkit""} count items player > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Cleared",
+        };
+};
+/*%FSM</COMPILE>*/

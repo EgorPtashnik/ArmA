@@ -1,0 +1,1579 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, Orange_AirDrop">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-75.000000,-350.000000,25.000000,-300.000000,0.000000,"Start"};
+item1[] = {"Continue",8,218,-75.000000,-125.000000,25.000000,-75.000000,0.000000,"Continue"};
+item2[] = {"Loop",2,250,-75.000000,-50.000000,25.000000,0.000000,0.000000,"Loop"};
+item3[] = {"Position_marked",4,218,-75.000000,25.000000,25.000000,75.000000,0.000000,"Position" \n "marked"};
+item4[] = {"Evaluate",2,250,-75.000000,100.000000,25.000000,150.000000,0.000000,"Evaluate"};
+item5[] = {"Correct",8,218,-75.000000,175.000000,25.000000,225.000000,0.000000,"Correct"};
+item6[] = {"Incorrect",4,218,50.000000,100.000000,150.000000,150.000000,1.000000,"Incorrect"};
+item7[] = {"Return",2,250,50.000000,25.000000,150.000000,75.000000,0.000000,"Return"};
+item8[] = {"Plane",2,250,-75.000000,250.000000,25.000000,300.000000,0.000000,"Plane"};
+item9[] = {"Arrived",4,218,-75.000000,625.000000,25.000000,675.000000,0.000000,"Arrived"};
+item10[] = {"Drop",2,4346,-75.000000,700.000000,25.000000,750.000000,0.000000,"Drop"};
+item11[] = {"All_out",4,218,-75.000000,775.000000,25.000000,825.000000,0.000000,"All out"};
+item12[] = {"Find",2,250,-75.000000,850.000000,25.000000,900.000000,0.000000,"Find"};
+item13[] = {"cheat1",4,218,-200.000000,-50.000000,-100.000000,0.000000,1.000000,"cheat1"};
+item14[] = {"cheat1__Pre_drop",2,250,-200.000000,25.000000,-100.000000,75.000000,0.000000,"cheat1" \n "(Pre-drop)"};
+item15[] = {"Found_all",4,218,-75.000000,925.000000,25.000000,975.000000,0.000000,"Found all"};
+item16[] = {"What_next",2,250,-75.000000,1000.000000,25.000000,1050.000000,0.000000,"What next"};
+item17[] = {"FIA_defeated",4,218,-75.000000,1225.000000,25.000000,1275.000000,1.000000,"FIA" \n "defeated"};
+item18[] = {"Delay",2,250,-75.000000,1750.000000,25.000000,1800.000000,0.000000,"Delay"};
+item19[] = {"cheat9",4,218,-750.000000,-50.000000,-650.000000,0.000000,9.000000,"cheat9"};
+item20[] = {"cheat9__Bad_pos",2,250,-750.000000,25.000000,-650.000000,75.000000,0.000000,"cheat9" \n "(Bad pos)"};
+item21[] = {"Failed",4,218,50.000000,850.000000,150.000000,900.000000,0.000000,"Failed"};
+item22[] = {"Failed",1,250,175.000000,850.000000,275.000000,900.000000,0.000000,"Failed"};
+item23[] = {"FIA_alive",8,218,50.000000,1075.000000,150.000000,1125.000000,0.000000,"FIA" \n "alive"};
+item24[] = {"Outro_End",4,218,-75.000000,1975.000000,25.000000,2025.000000,0.000000,"Outro End"};
+item25[] = {"End",1,250,-75.000000,2050.000000,25.000000,2100.000000,0.000000,"End"};
+item26[] = {"Neutralize",2,250,50.000000,1150.000000,150.000000,1200.000000,0.000000,"Neutralize"};
+item27[] = {"Approaching",4,218,-75.000000,475.000000,25.000000,525.000000,0.000000,"Approaching"};
+item28[] = {"Open_ramp",2,250,-75.000000,550.000000,25.000000,600.000000,0.000000,"Open ramp"};
+item29[] = {"Play_filler",4,218,50.000000,-50.000000,150.000000,0.000000,0.000000,"Play" \n "filler"};
+item30[] = {"Filler_conversat",2,250,50.000000,-125.000000,150.000000,-75.000000,0.000000,"Filler" \n "conversation"};
+item31[] = {"Intro_End",4,218,-75.000000,-275.000000,25.000000,-225.000000,0.000000,"Intro End"};
+item32[] = {"Init",2,250,-75.000000,-200.000000,25.000000,-150.000000,0.000000,"Init"};
+item33[] = {"cheat3",4,218,-450.000000,-50.000000,-350.000000,0.000000,2.000000,"cheat3"};
+item34[] = {"cheat3__FIA_killed",2,250,-450.000000,1225.000000,-350.000000,1275.000000,0.000000,"cheat3" \n "(FIA killed)"};
+item35[] = {"Conversation_don",4,218,-75.000000,325.000000,25.000000,375.000000,0.000000,"Conversation" \n "done"};
+item36[] = {"Send_plane",2,250,-75.000000,400.000000,25.000000,450.000000,0.000000,"Send plane"};
+item37[] = {"Smoke",4,218,50.000000,550.000000,150.000000,600.000000,1.000000,"Smoke"};
+item38[] = {"Smoke",2,250,50.000000,625.000000,150.000000,675.000000,0.000000,"Smoke"};
+item39[] = {"Flare",2,250,-75.000000,1600.000000,25.000000,1650.000000,0.000000,"Flare"};
+item40[] = {"Flare_fired",4,218,-75.000000,1675.000000,25.000000,1725.000000,0.000000,"Flare fired"};
+item41[] = {"Delay",4,218,-75.000000,1825.000000,25.000000,1875.000000,0.000000,"Delay"};
+item42[] = {"Outro",2,250,-75.000000,1900.000000,25.000000,1950.000000,0.000000,"Outro"};
+item43[] = {"Delay_1",2,250,-75.000000,1450.000000,25.000000,1500.000000,0.000000,"Delay"};
+item44[] = {"Delay",4,218,-75.000000,1525.000000,25.000000,1575.000000,0.000000,"Delay"};
+item45[] = {"No_flare",4,218,50.000000,1525.000000,150.000000,1575.000000,1.000000,"No flare"};
+item46[] = {"No_flare",2,250,50.000000,1750.000000,150.000000,1800.000000,0.000000,"No flare"};
+item47[] = {"cheat4",4,218,-575.000000,-50.000000,-475.000000,0.000000,3.000000,"cheat4"};
+item48[] = {"cheat4__Outro_",2,250,-575.000000,25.000000,-475.000000,75.000000,0.000000,"cheat4" \n "(Outro)"};
+item49[] = {"Wait",2,250,-75.000000,1300.000000,25.000000,1350.000000,0.000000,"Wait"};
+item50[] = {"Finished_speakin",4,218,-75.000000,1375.000000,25.000000,1425.000000,0.000000,"Finished" \n "speaking"};
+item51[] = {"cheat2",4,218,-325.000000,-50.000000,-225.000000,0.000000,0.000000,"cheat2"};
+item52[] = {"cheat2__Post_drop",2,250,-325.000000,625.000000,-225.000000,675.000000,0.000000,"cheat2" \n "(Post-drop)"};
+item53[] = {"____FAKE____",9,544,0.000000,2640357124980353700000000000000000.000000,0.000000,2640357124980353700000000000000000.000000,0.000000,"____FAKE____"};
+link0[] = {0,13};
+link1[] = {0,19};
+link2[] = {0,31};
+link3[] = {0,33};
+link4[] = {0,47};
+link5[] = {0,51};
+link6[] = {1,2};
+link7[] = {2,3};
+link8[] = {2,13};
+link9[] = {2,19};
+link10[] = {2,29};
+link11[] = {2,33};
+link12[] = {2,47};
+link13[] = {2,51};
+link14[] = {3,4};
+link15[] = {4,5};
+link16[] = {5,8};
+link17[] = {6,7};
+link18[] = {7,3};
+link19[] = {7,29};
+link20[] = {8,35};
+link21[] = {9,10};
+link22[] = {10,11};
+link23[] = {11,12};
+link24[] = {12,15};
+link25[] = {12,21};
+link26[] = {13,14};
+link27[] = {14,3};
+link28[] = {15,16};
+link29[] = {16,17};
+link30[] = {16,23};
+link31[] = {17,49};
+link32[] = {18,41};
+link33[] = {19,20};
+link34[] = {20,3};
+link35[] = {21,22};
+link36[] = {23,26};
+link37[] = {24,25};
+link38[] = {26,17};
+link39[] = {27,28};
+link40[] = {28,9};
+link41[] = {28,37};
+link42[] = {29,30};
+link43[] = {30,1};
+link44[] = {31,32};
+link45[] = {32,1};
+link46[] = {33,34};
+link47[] = {34,17};
+link48[] = {35,36};
+link49[] = {36,27};
+link50[] = {37,38};
+link51[] = {38,9};
+link52[] = {39,40};
+link53[] = {39,45};
+link54[] = {40,18};
+link55[] = {41,42};
+link56[] = {42,24};
+link57[] = {43,44};
+link58[] = {43,45};
+link59[] = {44,39};
+link60[] = {45,46};
+link61[] = {46,41};
+link62[] = {47,48};
+link63[] = {48,33};
+link64[] = {49,50};
+link65[] = {50,43};
+link66[] = {51,52};
+link67[] = {52,9};
+link68[] = {53,6};
+globals[] = {0.000000,0,0,0,0,640,480,1,61,6316128,1,-697.888550,358.826172,1074.063843,-145.835510,926,1095,1};
+window[] = {2,-1,-1,-1,-1,1087,208,1453,208,3,944};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Orange_AirDrop";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_dropCandidates = [" \n
+                         "	bis_drop_1," \n
+                         "	bis_drop_2," \n
+                         "	bis_drop_3," \n
+                         "	bis_drop_4," \n
+                         "	bis_drop_5" \n
+                         "];" \n
+                         "bis_cargo = [" \n
+                         "	bis_cargo_1," \n
+                         "	bis_cargo_2," \n
+                         "	bis_cargo_3," \n
+                         "	bis_cargo_4" \n
+                         "];" \n
+                         "BIS_smokePositions = [];" \n
+                         "BIS_fillerTime = time;" \n
+                         "bis_airDropState = 0;" \n
+                         "bis_mapOpened = false;" \n
+                         "" \n
+                         "_timeoutFIAMax = 30;" \n
+                         "" \n
+                         "{" \n
+                         "	bis_plane setVehicleCargo _x;" \n
+                         "} foreach bis_cargo;" \n
+                         "" \n
+                         "_fillers = [""Filler1"",""Filler2"",""Filler3""];" \n
+                         "" \n
+                         "bis_getOut = false;" \n
+                         "player addeventhandler [" \n
+                         "	""getoutman""," \n
+                         "	{" \n
+                         "		if !(bis_getOut) then {" \n
+                         "			bis_getOut = true;" \n
+                         "			[[""Command"",""Quick""],nil,nil,nil,nil,nil,nil,true] call bis_fnc_advHint;" \n
+                         "			// ToDo: Remove EH once the bug is fixed" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "bis_car addeventhandler [" \n
+                         "	""getin""," \n
+                         "	{" \n
+                         "		[[""Vehicle"",""Driving""]] call bis_orange_fnc_beginnerHint;" \n
+                         "		[""GetInCar""] spawn bis_fnc_missionConversations;" \n
+                         "		(_this select 0) removeeventhandler [""getin"",_thisEventHandler];" \n
+                         "	}" \n
+                         "];" \n
+                         "bis_car addeventhandler [" \n
+                         "	""hitpart""," \n
+                         "	{" \n
+                         "		if (!canmove (_this select 0 select 0) && vehicle player == bis_car && alive player) then {" \n
+                         "			[""CarWrecked""] spawn bis_fnc_missionConversations;" \n
+                         "			(_this select 0 select 0) removeeventhandler [""hitpart"",_thisEventHandler];" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "//--- Hint to get out" \n
+                         "[] spawn {" \n
+                         "	scriptname ""MissionFlow: Get Out Hint"";" \n
+                         "	waituntil {" \n
+                         "		sleep 0.1;" \n
+                         "		_veh = vehicle player;" \n
+                         "		bis_getOut || {_veh != player && {vectormagnitude velocity _veh < 1 && {!(vehicle player inarea bis_start)}}}" \n
+                         "	};" \n
+                         "	if !(bis_getOut) then {" \n
+                         "		[[""Vehicle"",""Exit""]] call bis_orange_fnc_beginnerHint;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "/*" \n
+                         "{" \n
+                         "	_x addeventhandler [" \n
+                         "		""killed""," \n
+                         "		{" \n
+                         "			if (side player == sideEnemy) exitwith {};" \n
+                         "			if (isnil ""BIS_firstBlood"") then {" \n
+                         "				[""SubordinateKIA""] call bis_fnc_missionConversations;" \n
+                         "				BIS_firstBlood = spawn;" \n
+                         "			};" \n
+                         "			if ({alive _x} count units player == 1) then {" \n
+                         "				[""GroupKIA""] spawn bis_fnc_missionConversations;" \n
+                         "			};" \n
+                         "		}" \n
+                         "	];" \n
+                         "} foreach (units player - [player]);" \n
+                         "*/"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat9">*/
+                                class cheat9
+                                {
+                                        itemno = 19;
+                                        priority = 9.000000;
+                                        to="cheat9__Bad_pos";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat9"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat4">*/
+                                class cheat4
+                                {
+                                        itemno = 47;
+                                        priority = 3.000000;
+                                        to="cheat4__Outro_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat3">*/
+                                class cheat3
+                                {
+                                        itemno = 33;
+                                        priority = 2.000000;
+                                        to="cheat3__FIA_killed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 13;
+                                        priority = 1.000000;
+                                        to="cheat1__Pre_drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat2">*/
+                                class cheat2
+                                {
+                                        itemno = 51;
+                                        priority = 0.000000;
+                                        to="cheat2__Post_drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Intro_End">*/
+                                class Intro_End
+                                {
+                                        itemno = 31;
+                                        priority = 0.000000;
+                                        to="Init";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"bis_orange_cameraDone"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Loop">*/
+                class Loop
+                {
+                        name = "Loop";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat9">*/
+                                class cheat9
+                                {
+                                        itemno = 19;
+                                        priority = 9.000000;
+                                        to="cheat9__Bad_pos";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat9"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat4">*/
+                                class cheat4
+                                {
+                                        itemno = 47;
+                                        priority = 3.000000;
+                                        to="cheat4__Outro_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat3">*/
+                                class cheat3
+                                {
+                                        itemno = 33;
+                                        priority = 2.000000;
+                                        to="cheat3__FIA_killed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 13;
+                                        priority = 1.000000;
+                                        to="cheat1__Pre_drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Play_filler">*/
+                                class Play_filler
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="Filler_conversat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > BIS_fillerTime + 30" \n
+                                         "&&" \n
+                                         "count _fillers > 0" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	!(player in list bis_start)" \n
+                                         "	&&" \n
+                                         "	{player in list _x} count _dropCandidates == 0" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "cheat2">*/
+                                class cheat2
+                                {
+                                        itemno = 51;
+                                        priority = 0.000000;
+                                        to="cheat2__Post_drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Position_marked">*/
+                                class Position_marked
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//BIS_smokePositions = BIS_smokePositions - [objnull];" \n
+                                         "//count BIS_smokePositions >= 2" \n
+                                         "" \n
+                                         "bis_airDropState > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Evaluate">*/
+                class Evaluate
+                {
+                        name = "Evaluate";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"//_posStart = BIS_smokePositions select 0;" \n
+                         "//_posEnd = BIS_smokePositions select 1;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Correct">*/
+                                class Correct
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Plane";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Return">*/
+                class Return
+                {
+                        name = "Return";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"BIS_smokePositions = [];" \n
+                         "bis_car addmagazinecargo [""SmokeShellOrange"",2];" \n
+                         "" \n
+                         "if !(BIS_airDropPos inarea ""bis_fnc_moduleCoverMap_border"") then {" \n
+                         "	if (isnil ""BIS_markedBadAO"") then {" \n
+                         "		[""MarkedBadAO""] call bis_fnc_missionConversations;" \n
+                         "		BIS_markedBadAO = true;" \n
+                         "	};" \n
+                         "} else {" \n
+                         "	if (isnil ""BIS_markedBad"") then {" \n
+                         "		[""MarkedBad""] call bis_fnc_missionConversations;" \n
+                         "		BIS_markedBad = true;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "//""Air drop cannot be called in here!<br /><br />Find more smoke shells in the car."" call bis_orange_fnc_designHint;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Play_filler">*/
+                                class Play_filler
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="Filler_conversat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > BIS_fillerTime + 30" \n
+                                         "&&" \n
+                                         "count _fillers > 0" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	!(player in list bis_start)" \n
+                                         "	&&" \n
+                                         "	{player in list _x} count _dropCandidates == 0" \n
+                                         "}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Position_marked">*/
+                                class Position_marked
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//BIS_smokePositions = BIS_smokePositions - [objnull];" \n
+                                         "//count BIS_smokePositions >= 2" \n
+                                         "" \n
+                                         "bis_airDropState > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Plane">*/
+                class Plane
+                {
+                        name = "Plane";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"_dis = 1e10;" \n
+                         "_disOld = _dis;" \n
+                         "" \n
+                         "[""BIS_mark"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "[""BIS_drop"",""SUCCEEDED"",false] call bis_fnc_taskSetState;" \n
+                         "{" \n
+                         "	_state = if (BIS_airDropPos distance _x < 300) then {""SUCCEEDED""} else {""CANCELED""};" \n
+                         "	[vehiclevarname _x,_state,false] call bis_fnc_taskSetState;" \n
+                         "} foreach _dropCandidates;" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_wait""," \n
+                         "	true," \n
+                         "	""BIS_wait""," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	1," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""wait""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "_kb = if (cheat1 || cheat9) then {" \n
+                         "	scriptnull" \n
+                         "} else {" \n
+                         "	if ({BIS_airDropPos distance _x < 200} count _dropCandidates > 0) then {" \n
+                         "		[""Marked""] spawn bis_fnc_missionConversations;" \n
+                         "	} else {" \n
+                         "		[""MarkedCustom""] spawn bis_fnc_missionConversations;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Conversation_don">*/
+                                class Conversation_don
+                                {
+                                        itemno = 35;
+                                        priority = 0.000000;
+                                        to="Send_plane";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptdone _kb || cheat1 || cheat2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Drop">*/
+                class Drop
+                {
+                        name = "Drop";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"//--- Air drop" \n
+                         "//bis_plane setVehicleCargo objnull;" \n
+                         "" \n
+                         "//--- Send enemies" \n
+                         "bis_grpEnemy = if (leader bis_grpEnemy_1 distance BIS_airDropPos < leader bis_grpEnemy_2 distance BIS_airDropPos) then {bis_grpEnemy_1} else {bis_grpEnemy_2};" \n
+                         "bis_gunner = (units bis_grpEnemy select {gunner vehicle _x == _x}) select 0;" \n
+                         "bis_gunnerVeh = vehicle bis_gunner;" \n
+                         "//bis_gunner = gunner vehicle leader bis_grpEnemy;" \n
+                         "" \n
+                         "_timeoutFIA = 1000000 / ((BIS_airDropPos distance leader bis_grpEnemy) max 750 min 2250)^1.4;" \n
+                         "//--- WP Wait" \n
+                         "_wp1 = bis_grpEnemy addwaypoint [position leader bis_grpEnemy,0];" \n
+                         "_wp1 setwaypointtimeout [_timeoutFIA,_timeoutFIA,_timeoutFIA];" \n
+                         "//--- WP Move" \n
+                         "_wp2 = bis_grpEnemy addwaypoint [BIS_airDropPos,0];" \n
+                         "_wp2 setwaypointtype ""UNLOAD"";" \n
+                         "//_wp2 setwaypointcompletionradius 250;" \n
+                         "_wp2 setwaypointstatements [" \n
+                         "	""count BIS_cargoToDo == 0""," \n
+                         "	""" \n
+                         "		{" \n
+                         "			if (count BIS_cargoToDo > 0) then {" \n
+                         "				_x domove position (selectrandom BIS_cargoToDo);" \n
+                         "			} else {" \n
+                         "				_x domove position player;" \n
+                         "			};" \n
+                         "			if (driver vehicle _x == _x && {typeof vehicle _x == 'O_G_Offroad_01_F'}) then {" \n
+                         "				vehicle _x setfuel 0;" \n
+                         "				unassignvehicle _x;" \n
+                         "				[_x] ordergetin false;" \n
+                         "			};" \n
+                         "		} foreach thislist;" \n
+                         "	""" \n
+                         "];" \n
+                         "//--- WP Finish" \n
+                         "_wp3 = bis_grpEnemy addwaypoint [position player,0];" \n
+                         "_wp3 waypointattachvehicle player;" \n
+                         "_wp3 setwaypointtype ""DESTROY"";" \n
+                         "_wp3 setwaypointstatements [""bis_grpEnemy reveal player; false"",""""];" \n
+                         "" \n
+                         "{" \n
+                         "	_x setskill [""aimingAccuracy"",0.07];" \n
+                         "} foreach units bis_grpEnemy;" \n
+                         "" \n
+                         "//--- Conversations about FIA" \n
+                         "BIS_FIAKIA_announced = false;" \n
+                         "[] spawn {" \n
+                         "	scriptname ""MissionFlow: FIA announcements"";" \n
+                         "" \n
+                         "	//--- FIA spotted" \n
+                         "	waituntil {{player knowsabout vehicle _x > 1} count units bis_grpEnemy > 0};" \n
+                         "	[""FIA""] call bis_fnc_missionConversations;" \n
+                         "	[[""Weapons"",""UGL""]] call bis_fnc_advHint;" \n
+                         "" \n
+                         "	//--- FIA killed" \n
+                         "	_time = time;" \n
+                         "	waituntil {{alive _x} count units bis_grpEnemy == 0};" \n
+                         "	[""FIA_KIA""] call bis_fnc_missionConversations;" \n
+                         "	BIS_FIAKIA_announced = true;" \n
+                         "};" \n
+                         "" \n
+                         "//--- Technical shoot at player's vehicle" \n
+                         "[] spawn {" \n
+                         "	scriptname ""MissionFlow: FIA anti-vehicle"";" \n
+                         "	_weapon = currentWeapon bis_gunnerVeh;" \n
+                         "	waituntil {bis_gunnerVeh distance player < 300};" \n
+                         "	waituntil {" \n
+                         "		bis_gunnerVeh dotarget vehicle player;" \n
+                         "		if (vehicle player != player) then {" \n
+                         "			bis_gunnerVeh dowatch vehicle player;" \n
+                         "			bis_gunnerVeh dotarget vehicle player;" \n
+                         "			if (" \n
+                         "				bis_gunnerVeh aimedattarget [vehicle player,_weapon] > 0" \n
+                         "			) then {" \n
+                         "				for ""_i"" from 0 to random 10 do {" \n
+                         "					bis_gunnerVeh fireattarget [vehicle player,_weapon];" \n
+                         "					sleep 0.25;" \n
+                         "				};" \n
+                         "			};" \n
+                         "		};" \n
+                         "		sleep 0.1;" \n
+                         "		BIS_FIAKIA_announced || {!alive gunner bis_gunnerVeh}" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_wait""," \n
+                         "	nil," \n
+                         "	nil," \n
+                         "	[objnull,false]" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "BIS_cargoToDo = BIS_cargo;" \n
+                         "" \n
+                         "if (!BIS_airDropSmoke) then {[""BIS_smoke"",""CANCELED""] call bis_fnc_taskSetState;};" \n
+                         "" \n
+                         "[""AirDrop""] spawn bis_fnc_missionConversations;" \n
+                         "[] spawn bis_orange_fnc_savegame;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "All_out">*/
+                                class All_out
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="Find";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count getVehicleCargo bis_plane == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Find">*/
+                class Find
+                {
+                        name = "Find";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_wait"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_find""," \n
+                         "	true," \n
+                         "	""BIS_find""," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	1," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""search""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "{" \n
+                         "	[" \n
+                         "		[vehiclevarname _x,""BIS_find""]," \n
+                         "		true," \n
+                         "		vehiclevarname _x," \n
+                         "		nil," \n
+                         "		false," \n
+                         "		1," \n
+                         "		false," \n
+                         "		nil," \n
+                         "		""airdrop""" \n
+                         "	] call bis_fnc_setTask;" \n
+                         "" \n
+                         "	_x execvm ""cargo.sqf"";" \n
+                         "} foreach bis_cargo;" \n
+                         "" \n
+                         "//[""AirDropDone""] call bis_fnc_missionConversations;" \n
+                         "" \n
+                         "//--- Close ramp" \n
+                         "[] spawn {" \n
+                         "	sleep 5;" \n
+                         "	bis_plane animatedoor [""Door_1_source"",0];" \n
+                         "};" \n
+                         "" \n
+                         "//""To investigate a crate, get near it and activate an action. If the crate is destroyed due to sloped terrain, simply getting closer will mark the task as completed."" call bis_orange_fnc_designHint;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Failed">*/
+                                class Failed
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="Failed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{_x getvariable ['BIS_destroyed',false]} count BIS_cargo == count BIS_cargo"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Found_all">*/
+                                class Found_all
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="What_next";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_cargoToDo = bis_cargo select {!(_x getvariable ['BIS_inspected',false])};" \n
+                                         "" \n
+                                         "count BIS_cargoToDo == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat1__Pre_drop">*/
+                class cheat1__Pre_drop
+                {
+                        name = "cheat1__Pre_drop";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"_logic = selectrandom _dropCandidates;" \n
+                         "player setpos position _logic;" \n
+                         "bis_car setpos (_logic getpos [10,0]);" \n
+                         "" \n
+                         "player setVariable [""BIS_SUPP_request"",[]];" \n
+                         "([triggerarea _logic select 2,45] call bis_fnc_roundDir) spawn {" \n
+                         "	sleep 0.1;" \n
+                         "	BIS_airDropDir = _this;" \n
+                         "};" \n
+                         "" \n
+                         "/*" \n
+                         "BIS_smokePositions = [" \n
+                         "	position _logic," \n
+                         "	_logic getpos [50,triggerarea _logic select 2]" \n
+                         "];" \n
+                         "{" \n
+                         "	createvehicle [""SmokeShellOrange"",_x,[],0,""can_collide""];" \n
+                         "} foreach BIS_smokePositions;" \n
+                         "*/" \n
+                         "" \n
+                         "cheat0 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Position_marked">*/
+                                class Position_marked
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//BIS_smokePositions = BIS_smokePositions - [objnull];" \n
+                                         "//count BIS_smokePositions >= 2" \n
+                                         "" \n
+                                         "bis_airDropState > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "What_next">*/
+                class What_next
+                {
+                        name = "What_next";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_find"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "" \n
+                         "_defend = false;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FIA_defeated">*/
+                                class FIA_defeated
+                                {
+                                        itemno = 17;
+                                        priority = 1.000000;
+                                        to="Wait";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{alive _x} count units bis_grpEnemy == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FIA_alive">*/
+                                class FIA_alive
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="Neutralize";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Delay">*/
+                class Delay
+                {
+                        name = "Delay";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 10;" \n
+                         "" \n
+                         "[""BIS_flare"",""SUCCEEDED"",true] call bis_fnc_taskSetState;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Delay">*/
+                                class Delay
+                                {
+                                        itemno = 41;
+                                        priority = 0.000000;
+                                        to="Outro";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat9__Bad_pos">*/
+                class cheat9__Bad_pos
+                {
+                        name = "cheat9__Bad_pos";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/"_logic = bis_drop_bad;" \n
+                         "player setpos position _logic;" \n
+                         "bis_car setpos (_logic getpos [10,0]);" \n
+                         "" \n
+                         "/*" \n
+                         "BIS_smokePositions = [" \n
+                         "	position _logic," \n
+                         "	_logic getpos [50,triggerarea _logic select 2]" \n
+                         "];" \n
+                         "" \n
+                         "{" \n
+                         "	createvehicle [""SmokeShellOrange"",_x,[],0,""can_collide""];" \n
+                         "} foreach BIS_smokePositions;" \n
+                         "*/" \n
+                         "" \n
+                         "cheat0 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Position_marked">*/
+                                class Position_marked
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//BIS_smokePositions = BIS_smokePositions - [objnull];" \n
+                                         "//count BIS_smokePositions >= 2" \n
+                                         "" \n
+                                         "bis_airDropState > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Failed">*/
+                class Failed
+                {
+                        name = "Failed";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/"[""end2"",false] call bis_fnc_endmission;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "End">*/
+                class End
+                {
+                        name = "End";
+                        itemno = 25;
+                        init = /*%FSM<STATEINIT""">*/"bis_orange_airdrop_decision = if ({_x getvariable ['BIS_destroyed',false]} count BIS_cargo > 0) then {0} else {1};" \n
+                         "savevar ""bis_orange_airdrop_decision"";" \n
+                         "" \n
+                         "[" \n
+                         "	[""OrangeCampaignAirDropDecisionA"",""OrangeCampaignAirDropDecisionB""]," \n
+                         "	bis_orange_airdrop_decision" \n
+                         "] call bis_orange_fnc_setDecisionStat;" \n
+                         "" \n
+                         "[""Orange_Hub"",nil,0] call bis_fnc_endmission;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Neutralize">*/
+                class Neutralize
+                {
+                        name = "Neutralize";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/"[" \n
+                         "	""BIS_defend""," \n
+                         "	true," \n
+                         "	""BIS_defend""," \n
+                         "	nil," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""defend""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "player reveal leader bis_grpEnemy;" \n
+                         "" \n
+                         "_defend = true;" \n
+                         "" \n
+                         "//--- Decrease cargo marker size to make searching for crates easier" \n
+                         "{" \n
+                         "	_marker = vehiclevarname _x;" \n
+                         "	_markerSize = (markersize _marker select 0) / 2;" \n
+                         "	_marker setmarkersize [_markerSize,_markerSize];" \n
+                         "} foreach bis_cargo;" \n
+                         "" \n
+                         "[""FIA_KIA_Continue""] spawn bis_fnc_missionConversations;" \n
+                         "" \n
+                         "//""You should have encountered enemies by now. If not, you would be informed they're on the way."" call bis_orange_fnc_designHint;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FIA_defeated">*/
+                                class FIA_defeated
+                                {
+                                        itemno = 17;
+                                        priority = 1.000000;
+                                        to="Wait";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{alive _x} count units bis_grpEnemy == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Open_ramp">*/
+                class Open_ramp
+                {
+                        name = "Open_ramp";
+                        itemno = 28;
+                        init = /*%FSM<STATEINIT""">*/"bis_plane animatedoor [""Door_1_source"",1];" \n
+                         "" \n
+                         "[""Smoke""] call bis_fnc_missionConversations;" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_smoke""," \n
+                         "	true," \n
+                         "	""BIS_smoke""," \n
+                         "	nil," \n
+                         "	nil," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""smoke""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "[[""Weapons"",""Smokes""]] call bis_fnc_advHint;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Smoke">*/
+                                class Smoke
+                                {
+                                        itemno = 37;
+                                        priority = 1.000000;
+                                        to="Smoke";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_airDropSmoke"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Arrived">*/
+                                class Arrived
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"/*" \n
+                                         "_disOld = _dis;" \n
+                                         "_dis = BIS_airDropPos distance bis_plane;" \n
+                                         "_dis > _disOld" \n
+                                         "*/" \n
+                                         "bis_airDropState == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Filler_conversat">*/
+                class Filler_conversat
+                {
+                        name = "Filler_conversat";
+                        itemno = 30;
+                        init = /*%FSM<STATEINIT""">*/"_conversation = _fillers select 0;" \n
+                         "_fillers deleteat 0;" \n
+                         "" \n
+                         "[_conversation] spawn bis_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Continue">*/
+                                class Continue
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Loop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Init">*/
+                class Init
+                {
+                        name = "Init";
+                        itemno = 32;
+                        init = /*%FSM<STATEINIT""">*/"/*" \n
+                         "player addeventhandler [" \n
+                         "	""fired""," \n
+                         "	{" \n
+                         "		_ammo = _this select 4;" \n
+                         "		_projectile = _this select 6;" \n
+                         "		if (_ammo == ""SmokeShellOrange"") then {" \n
+                         "			_projectile spawn {" \n
+                         "				_projectile = _this;" \n
+                         "				waituntil {vectorMagnitude velocity _projectile < 0.1};" \n
+                         "				BIS_smokePositions pushback position _projectile;" \n
+                         "			};" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "*/" \n
+                         "addmissioneventhandler [""map"",{}];" \n
+                         "addmissioneventhandler [" \n
+                         "	""map""," \n
+                         "	{" \n
+                         "		if (player in list bis_start) then {" \n
+                         "			bis_mapOpened = true;" \n
+                         "			[""Map""] spawn bis_fnc_missionConversations;" \n
+                         "		};" \n
+                         "		removemissioneventhandler [""map"",_thiseventhandler];" \n
+                         "	}" \n
+                         "];" \n
+                         "" \n
+                         "[[""Navigation"",""Map""]] call bis_fnc_advHint;" \n
+                         "[] spawn {" \n
+                         "	waituntil {abs speed player > 0.1 || bis_mapOpened};" \n
+                         "	if (bis_mapOpened) exitwith {};" \n
+                         "	[""TakeControl""] spawn bis_fnc_missionConversations;" \n
+                         "	0 fademusic 0.15;" \n
+                         "	playmusic ""LeadTrack01_F_EPA"";" \n
+                         "};" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_mark""," \n
+                         "	true," \n
+                         "	""BIS_mark""," \n
+                         "	nil," \n
+                         "	false," \n
+                         "	1," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	""radio""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "[" \n
+                         "	""BIS_drop""," \n
+                         "	true," \n
+                         "	""BIS_drop""," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	1," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""map""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "_speechList = [""alpha"",""bravo"",""charlie"",""delta"",""echo""];" \n
+                         "{" \n
+                         "	[" \n
+                         "		[vehiclevarname _x,""BIS_drop""]," \n
+                         "		true," \n
+                         "		//""BIS_dropCandidate""," \n
+                         "		//["""",format [""Air Drop %1"",mapgridposition _x]]," \n
+                         "		["""",[_foreachindex + 1] call BIS_fnc_phoneticalWord]," \n
+                         "		position _x," \n
+                         "		false," \n
+                         "		nil," \n
+                         "		false," \n
+                         "		nil," \n
+                         "		[_foreachindex + 1,true] call BIS_fnc_phoneticalWord" \n
+                         "	] call bis_fnc_setTask;" \n
+                         "" \n
+                         "	[_x,_speechList select _foreachindex,(_foreachindex + 1) call bis_fnc_phoneticalWord] call bis_orange_fnc_createLocationWithDubbing;" \n
+                         "} foreach _dropCandidates;" \n
+                         "" \n
+                         "//--- Goat killer!" \n
+                         "bis_goatKilled = false;" \n
+                         "{" \n
+                         "	_x addeventhandler [" \n
+                         "		""killed""," \n
+                         "		{" \n
+                         "			if !(bis_goatKilled) then {" \n
+                         "				if ((_this select 0) == (_this select 1)) then { //--- Only for road kills, no shooting" \n
+                         "					bis_goatKilled = true;" \n
+                         "					[""GoatKilled""] spawn bis_fnc_missionConversations;" \n
+                         "				};" \n
+                         "			};" \n
+                         "		}" \n
+                         "	];" \n
+                         "} foreach (entities ""Goat_Random_F"");" \n
+                         "" \n
+                         "//""Situation: It's around the time Bootcamp took place, and you're a NATO soldier training local AAF forces. Far in Altian hills, you're tasked with coordinating an air drop of humanitarian supplies. The scenario is open, you can pick any location within AO."" call bis_orange_fnc_designHint;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Continue">*/
+                                class Continue
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Loop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat3__FIA_killed">*/
+                class cheat3__FIA_killed
+                {
+                        name = "cheat3__FIA_killed";
+                        itemno = 34;
+                        init = /*%FSM<STATEINIT""">*/"_logic = selectrandom _dropCandidates;" \n
+                         "player setpos position _logic;" \n
+                         "bis_car setpos (_logic getpos [10,0]);" \n
+                         "" \n
+                         "bis_grpEnemy = bis_grpEnemy_1;" \n
+                         "{" \n
+                         "	_x setdamage 1;" \n
+                         "} foreach (units bis_grpEnemy);" \n
+                         "_defend = false;" \n
+                         "" \n
+                         "cheat0 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FIA_defeated">*/
+                                class FIA_defeated
+                                {
+                                        itemno = 17;
+                                        priority = 1.000000;
+                                        to="Wait";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{alive _x} count units bis_grpEnemy == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Send_plane">*/
+                class Send_plane
+                {
+                        name = "Send_plane";
+                        itemno = 36;
+                        init = /*%FSM<STATEINIT""">*/"bis_plane enablesimulation true;" \n
+                         "bis_plane hideobject false;" \n
+                         "" \n
+                         "[" \n
+                         "	""BIS_wait""," \n
+                         "	nil," \n
+                         "	nil," \n
+                         "	[bis_plane,true]" \n
+                         "] call bis_fnc_setTask;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Approaching">*/
+                                class Approaching
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="Open_ramp";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_airDropPos distance bis_plane < 2500"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Smoke">*/
+                class Smoke
+                {
+                        name = "Smoke";
+                        itemno = 38;
+                        init = /*%FSM<STATEINIT""">*/"[""BIS_smoke"",""SUCCEEDED""] call bis_fnc_taskSetState;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Arrived">*/
+                                class Arrived
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"/*" \n
+                                         "_disOld = _dis;" \n
+                                         "_dis = BIS_airDropPos distance bis_plane;" \n
+                                         "_dis > _disOld" \n
+                                         "*/" \n
+                                         "bis_airDropState == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Flare">*/
+                class Flare
+                {
+                        name = "Flare";
+                        itemno = 39;
+                        init = /*%FSM<STATEINIT""">*/"[" \n
+                         "	""BIS_flare""," \n
+                         "	true," \n
+                         "	""BIS_flare""," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	nil," \n
+                         "	""exit""" \n
+                         "] call bis_fnc_setTask;" \n
+                         "" \n
+                         "//--- Load flare magazine" \n
+                         "if (currentMuzzle player != ""GL_3GL_F"") then {" \n
+                         "	_loadout = getunitloadout player;" \n
+                         "	_primaryWeapon = _loadout select 0;" \n
+                         "	_gl = (_primaryWeapon select 5) param [0,""""];" \n
+                         "	if (_gl != ""UGL_FlareWhite_F"") then {" \n
+                         "		_primaryWeapon set [5,[""UGL_FlareWhite_F"",1]];" \n
+                         "		player setunitloadout _loadout;" \n
+                         "		player addmagazine _gl;" \n
+                         "		player removemagazine ""UGL_FlareWhite_F"";" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "//--- Check if the flare was fired" \n
+                         "bis_flare = false;" \n
+                         "bis_flareBad = false;" \n
+                         "player addeventhandler [" \n
+                         "	""fired""," \n
+                         "	{" \n
+                         "		params [""_unit"",""_weapon"",""_muzzle"",""_mode"",""_ammo"",""_magazine"",""_projectile""];" \n
+                         "		if (_ammo iskindof ""FlareBase"") then {" \n
+                         "			_projectile spawn {" \n
+                         "				_posZ = position _this select 2;" \n
+                         "				waituntil {" \n
+                         "					sleep 0.1;" \n
+                         "					_posZOld = _posZ;" \n
+                         "					_posZ = position _this select 2;" \n
+                         "					_posZ < _posZOld" \n
+                         "				};" \n
+                         "				if (_posZ > 50) then {" \n
+                         "					_this say3D [""SN_Flare_Fired_4"",1000,1];" \n
+                         "					if !(bis_flare) then {" \n
+                         "						bis_flare = true;" \n
+                         "						[""FlareGood""] call bis_fnc_missionConversations;" \n
+                         "					};" \n
+                         "				} else {" \n
+                         "					if !(bis_flareBad) then {" \n
+                         "						bis_flareBad = true;" \n
+                         "						[""FlareBad""] call bis_fnc_missionConversations;" \n
+                         "					};" \n
+                         "				};" \n
+                         "			};" \n
+                         "		};" \n
+                         "	}" \n
+                         "];" \n
+                         "[""Flare""] call bis_fnc_missionConversations;" \n
+                         "" \n
+                         "if (_defend) then {" \n
+                         "	[""BIS_defend"",""SUCCEEDED"",true] call bis_fnc_taskSetState;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "No_flare">*/
+                                class No_flare
+                                {
+                                        itemno = 45;
+                                        priority = 1.000000;
+                                        to="No_flare";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"if ({_x == ""UGL_FlareWhite_F""} count (magazines player + primaryweaponmagazine player) == 0) then {" \n
+                                         "	_noFlareTime = _noFlareTime + (1 / diag_fps);" \n
+                                         "} else {" \n
+                                         "	_noFlareTime = 0;" \n
+                                         "};" \n
+                                         "" \n
+                                         "primaryweapon player != ""arifle_MX_GL_F""" \n
+                                         "||" \n
+                                         "_noFlareTime > 3" \n
+                                         "||" \n
+                                         "cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Flare_fired">*/
+                                class Flare_fired
+                                {
+                                        itemno = 40;
+                                        priority = 0.000000;
+                                        to="Delay";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"bis_flare"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Outro">*/
+                class Outro
+                {
+                        name = "Outro";
+                        itemno = 42;
+                        init = /*%FSM<STATEINIT""">*/"_script = [] execvm ""outro.sqf"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Outro_End">*/
+                                class Outro_End
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptdone _script"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Delay_1">*/
+                class Delay_1
+                {
+                        name = "Delay_1";
+                        itemno = 43;
+                        init = /*%FSM<STATEINIT""">*/"bis_windStr = 0.3;" \n
+                         "5 setwindstr bis_windStr;" \n
+                         "" \n
+                         "//--- Add a flare (only when not looking into inventory)" \n
+                         "if (isnull (finddisplay 602)) then {player addmagazine ""UGL_FlareWhite_F"";};" \n
+                         "" \n
+                         "_time = time + 5;" \n
+                         "_noFlareTime = 0;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "No_flare">*/
+                                class No_flare
+                                {
+                                        itemno = 45;
+                                        priority = 1.000000;
+                                        to="No_flare";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"if ({_x == ""UGL_FlareWhite_F""} count (magazines player + primaryweaponmagazine player) == 0) then {" \n
+                                         "	_noFlareTime = _noFlareTime + (1 / diag_fps);" \n
+                                         "} else {" \n
+                                         "	_noFlareTime = 0;" \n
+                                         "};" \n
+                                         "" \n
+                                         "primaryweapon player != ""arifle_MX_GL_F""" \n
+                                         "||" \n
+                                         "_noFlareTime > 3" \n
+                                         "||" \n
+                                         "cheat4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Delay">*/
+                                class Delay
+                                {
+                                        itemno = 44;
+                                        priority = 0.000000;
+                                        to="Flare";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "No_flare">*/
+                class No_flare
+                {
+                        name = "No_flare";
+                        itemno = 46;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 5;" \n
+                         "if (cheat3) then {_time = time;};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Delay">*/
+                                class Delay
+                                {
+                                        itemno = 41;
+                                        priority = 0.000000;
+                                        to="Outro";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat4__Outro_">*/
+                class cheat4__Outro_
+                {
+                        name = "cheat4__Outro_";
+                        itemno = 48;
+                        init = /*%FSM<STATEINIT""">*/"cheat3 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat3">*/
+                                class cheat3
+                                {
+                                        itemno = 33;
+                                        priority = 2.000000;
+                                        to="cheat3__FIA_killed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Wait">*/
+                class Wait
+                {
+                        name = "Wait";
+                        itemno = 49;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Finished_speakin">*/
+                                class Finished_speakin
+                                {
+                                        itemno = 50;
+                                        priority = 0.000000;
+                                        to="Delay_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(bis_eod call bis_fnc_kbIsSpeaking)" \n
+                                         "||" \n
+                                         "cheat3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "cheat2__Post_drop">*/
+                class cheat2__Post_drop
+                {
+                        name = "cheat2__Post_drop";
+                        itemno = 52;
+                        init = /*%FSM<STATEINIT""">*/"_logic = selectrandom _dropCandidates;" \n
+                         "player setpos position _logic;" \n
+                         "bis_car setpos (_logic getpos [10,0]);" \n
+                         "" \n
+                         "bis_plane enablesimulation true;" \n
+                         "bis_plane setvehiclecargo objnull;" \n
+                         "bis_airDropState = 2;" \n
+                         "BIS_airDropPos = position _logic;" \n
+                         "BIS_airDropSmoke = false;" \n
+                         "_logic spawn {" \n
+                         "	waituntil {count getVehicleCargo bis_plane == 0};" \n
+                         "	{" \n
+                         "		_x setpos (_this getpos [(_foreachindex + 1) * 50,direction _this]);" \n
+                         "	} foreach bis_cargo;" \n
+                         "};" \n
+                         "_timeoutFIAMax = 0;" \n
+                         "" \n
+                         "cheat0 = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Arrived">*/
+                                class Arrived
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"/*" \n
+                                         "_disOld = _dis;" \n
+                                         "_dis = BIS_airDropPos distance bis_plane;" \n
+                                         "_dis > _disOld" \n
+                                         "*/" \n
+                                         "bis_airDropState == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "____FAKE____">*/
+                class ____FAKE____
+                {
+                        name = "____FAKE____";
+                        itemno = 53;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Incorrect">*/
+                                class Incorrect
+                                {
+                                        itemno = 6;
+                                        priority = 1.000000;
+                                        to="Return";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"/*" \n
+                                         "!(_posStart inarea ""bis_fnc_moduleCoverMap_border"")" \n
+                                         "||" \n
+                                         "(_posStart inarea ""bis_blacklist"")" \n
+                                         "*/" \n
+                                         "" \n
+                                         "false"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Failed",
+                "End",
+        };
+};
+/*%FSM</COMPILE>*/

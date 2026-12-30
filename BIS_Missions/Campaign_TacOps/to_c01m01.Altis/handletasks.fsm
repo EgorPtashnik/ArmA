@@ -1,0 +1,1719 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, handleTasks">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"__START",0,250,-500.000000,-1150.000000,-400.000000,-1100.000000,0.000000,"#START"};
+item1[] = {"CAPTIVES_",4,218,-675.000000,-625.000000,-575.000000,-575.000000,0.000000,"CAPTIVES" \n ""};
+item2[] = {"GMG",4,218,-675.000000,-700.000000,-575.000000,-650.000000,0.000000,"GMG"};
+item3[] = {"HMG_",4,218,-675.000000,-775.000000,-575.000000,-725.000000,0.000000,"HMG" \n ""};
+item4[] = {"AT",4,218,-675.000000,-850.000000,-575.000000,-800.000000,0.000000,"AT"};
+item5[] = {"APC2_",4,218,-675.000000,-1000.000000,-575.000000,-950.000000,0.000000,"APC2" \n ""};
+item6[] = {"APC1_",4,218,-675.000000,-1075.000000,-575.000000,-1025.000000,0.000000,"APC1" \n ""};
+item7[] = {"APC_3",4,218,-675.000000,-925.000000,-575.000000,-875.000000,0.000000,"APC 3"};
+item8[] = {"MORTARS_",4,218,-675.000000,-550.000000,-575.000000,-500.000000,0.000000,"MORTARS" \n ""};
+item9[] = {"TASK",2,250,-800.000000,-1075.000000,-700.000000,-1025.000000,0.000000,"TASK"};
+item10[] = {"TASK_1",2,250,-800.000000,-1000.000000,-700.000000,-950.000000,0.000000,"TASK"};
+item11[] = {"TASK_2",2,250,-800.000000,-925.000000,-700.000000,-875.000000,0.000000,"TASK"};
+item12[] = {"TASK_3",2,250,-800.000000,-850.000000,-700.000000,-800.000000,0.000000,"TASK"};
+item13[] = {"TASK_4",2,4346,-800.000000,-700.000000,-700.000000,-650.000000,0.000000,"TASK"};
+item14[] = {"TASK_5",2,250,-800.000000,-775.000000,-700.000000,-725.000000,0.000000,"TASK"};
+item15[] = {"TASK_6",2,250,-800.000000,-625.000000,-700.000000,-575.000000,0.000000,"TASK"};
+item16[] = {"TASK_7",2,250,-800.000000,-550.000000,-700.000000,-500.000000,0.000000,"TASK"};
+item17[] = {"",7,210,-841.500000,-829.000000,-833.500000,-821.000000,0.000000,""};
+item18[] = {"",7,210,-541.500000,-1129.000000,-533.500000,-1121.000000,0.000000,""};
+item19[] = {"",7,210,-841.500000,-529.000000,-833.500000,-521.000000,0.000000,""};
+item20[] = {"",7,210,-541.500000,-1054.000000,-533.500000,-1046.000000,0.000000,""};
+item21[] = {"",7,210,-841.500000,-904.000000,-833.500000,-896.000000,0.000000,""};
+item22[] = {"",7,210,-841.500000,-979.000000,-833.500000,-971.000000,0.000000,""};
+item23[] = {"",7,210,-841.500000,-1054.000000,-833.500000,-1046.000000,0.000000,""};
+item24[] = {"",7,210,-841.500000,-1129.000000,-833.500061,-1121.000000,0.000000,""};
+item25[] = {"",7,210,-541.500000,-979.000000,-533.500000,-971.000000,0.000000,""};
+item26[] = {"",7,210,-841.500000,-754.000000,-833.500000,-746.000000,0.000000,""};
+item27[] = {"",7,210,-841.500000,-679.000000,-833.500000,-671.000000,0.000000,""};
+item28[] = {"",7,210,-841.500000,-604.000000,-833.500000,-596.000000,0.000000,""};
+item29[] = {"",7,210,-841.500000,-829.000000,-833.500000,-821.000000,0.000000,""};
+item30[] = {"",7,210,-541.500000,-904.000000,-533.500000,-896.000000,0.000000,""};
+item31[] = {"",7,210,-541.500000,-829.000000,-533.500000,-821.000000,0.000000,""};
+item32[] = {"",7,210,-541.500000,-754.000000,-533.500000,-746.000000,0.000000,""};
+item33[] = {"",7,210,-541.500000,-679.000000,-533.500000,-671.000000,0.000000,""};
+item34[] = {"",7,210,-541.500000,-604.000000,-533.500000,-596.000000,0.000000,""};
+item35[] = {"",7,210,-541.500000,-529.000000,-533.500000,-521.000000,0.000000,""};
+item36[] = {"Done_",4,218,-475.000000,-550.000000,-375.000000,-500.000000,0.000000,"Done?"};
+item37[] = {"__END_",1,250,-475.000000,-625.000000,-375.000000,-575.000000,0.000000,"#END" \n ""};
+item38[] = {"CAPT__DEATH",4,218,-675.000000,-475.000000,-575.000000,-425.000000,0.000000,"CAPT." \n "DEATH"};
+item39[] = {"TASK_FAILED",2,250,-800.000000,-475.000000,-700.000000,-425.000000,0.000000,"TASK" \n "FAILED"};
+item40[] = {"",7,210,-541.500000,-454.000000,-533.500000,-446.000000,0.000000,""};
+item41[] = {"",7,210,-841.500000,-454.000000,-833.500000,-446.000000,0.000000,""};
+link0[] = {0,18};
+link1[] = {1,15};
+link2[] = {2,13};
+link3[] = {3,14};
+link4[] = {4,12};
+link5[] = {5,10};
+link6[] = {6,9};
+link7[] = {7,11};
+link8[] = {8,16};
+link9[] = {9,23};
+link10[] = {10,22};
+link11[] = {11,21};
+link12[] = {12,29};
+link13[] = {13,27};
+link14[] = {14,26};
+link15[] = {15,28};
+link16[] = {16,19};
+link17[] = {18,20};
+link18[] = {19,28};
+link19[] = {20,6};
+link20[] = {20,25};
+link21[] = {21,22};
+link22[] = {22,23};
+link23[] = {23,24};
+link24[] = {24,18};
+link25[] = {25,5};
+link26[] = {25,30};
+link27[] = {26,29};
+link28[] = {27,26};
+link29[] = {28,27};
+link30[] = {29,21};
+link31[] = {30,7};
+link32[] = {30,31};
+link33[] = {31,4};
+link34[] = {31,32};
+link35[] = {32,3};
+link36[] = {32,33};
+link37[] = {33,2};
+link38[] = {33,34};
+link39[] = {34,1};
+link40[] = {34,35};
+link41[] = {35,8};
+link42[] = {35,36};
+link43[] = {35,40};
+link44[] = {36,37};
+link45[] = {38,39};
+link46[] = {39,41};
+link47[] = {40,38};
+link48[] = {41,19};
+globals[] = {0.000000,0,0,0,0,640,480,1,466,6316128,1,-963.343445,-138.641357,-277.480225,-1118.764771,746,761,1};
+window[] = {0,-1,-1,-1,-1,1219,2206,3588,286,1,764};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "handleTasks";
+        class States
+        {
+                /*%FSM<STATE "__START">*/
+                class __START
+                {
+                        name = "__START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK">*/
+                class TASK
+                {
+                        name = "TASK";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"APC1_detected = true;" \n
+                         "APC1_seen = true;" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_AT_0""," \n
+                         "	[" \n
+                         "		""""," \n
+                         "		localize ""STR_A3_to_c01m01_Task_DestroyAPC_Title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	[BIS_APC1,true]," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	""Destroy""," \n
+                         "	false" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "if (!ARMORED_ATTACK) then " \n
+                         "{" \n
+                         "	BIS_RevealedPoints = BIS_RevealedPoints + 1;" \n
+                         "	if (isnil ""SpotedAPCFirsttime"") then " \n
+                         "	{" \n
+                         "		[""ta_moira_detected_a""] spawn BIS_fnc_missionConversations;" \n
+                         "		SpotedAPCFirsttime = TRUE;" \n
+                         "	} else {" \n
+                         "		[""ta_moira_detected_b""] spawn BIS_fnc_missionConversations;" \n
+                         "	};" \n
+                         "	" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK_1">*/
+                class TASK_1
+                {
+                        name = "TASK_1";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"APC2_detected = true;" \n
+                         "APC2_seen = true;" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_AT_1""," \n
+                         "	[" \n
+                         "		""""," \n
+                         "		localize ""STR_A3_to_c01m01_Task_DestroyAPC_Title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	[BIS_APC2,true]," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	""Destroy""," \n
+                         "	false" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "if (!ARMORED_ATTACK) then " \n
+                         "{" \n
+                         "	BIS_RevealedPoints = BIS_RevealedPoints + 1;" \n
+                         "	if (isnil ""SpotedAPCFirsttime"") then " \n
+                         "	{" \n
+                         "		[""ta_moira_detected_a""] spawn BIS_fnc_missionConversations;" \n
+                         "		SpotedAPCFirsttime = TRUE;" \n
+                         "	} else {" \n
+                         "		[""ta_moira_detected_b""] spawn BIS_fnc_missionConversations;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK_2">*/
+                class TASK_2
+                {
+                        name = "TASK_2";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/"APC3_detected = true;" \n
+                         "APC3_seen = true;" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_AT_2""," \n
+                         "	[" \n
+                         "		""""," \n
+                         "		localize ""STR_A3_to_c01m01_Task_DestroyAPC_Title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	[BIS_APC3,true]," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	true," \n
+                         "	""Destroy""," \n
+                         "	false" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "if (!ARMORED_ATTACK) then " \n
+                         "{" \n
+                         "	BIS_RevealedPoints = BIS_RevealedPoints + 1;" \n
+                         "	[""ta_gorgon_detected""] spawn BIS_fnc_missionConversations;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK_3">*/
+                class TASK_3
+                {
+                        name = "TASK_3";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"At_detected = true;" \n
+                         "at_seen = true;" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_AT_4""," \n
+                         "	[" \n
+                         "		""""," \n
+                         "		localize ""STR_A3_to_c01m01_Task_ClearPosition_Title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	[BIS_DefPos1,true]," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	!ARMORED_ATTACK," \n
+                         "	""Kill""," \n
+                         "	false" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "if (!ARMORED_ATTACK) then " \n
+                         "{" \n
+                         "	BIS_RevealedPoints = BIS_RevealedPoints + 1;" \n
+                         "	if (behaviour BIS_DefPos1 != ""combat"" && behaviour BIS_DefPos1_1 != ""combat"") then " \n
+                         "	{" \n
+                         "		[""ta_mg_detected_c""] spawn BIS_fnc_missionConversations;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK_4">*/
+                class TASK_4
+                {
+                        name = "TASK_4";
+                        itemno = 13;
+                        init = /*%FSM<STATEINIT""">*/"gmg_detected = true;" \n
+                         "gmg_seen = true;" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_AT_6""," \n
+                         "	[" \n
+                         "		""""," \n
+                         "		localize ""STR_A3_to_c01m01_Task_ClearPosition_Title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	[BIS_DefPos3,true]," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	!ARMORED_ATTACK," \n
+                         "	""Kill""," \n
+                         "	false" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "if (!ARMORED_ATTACK) then " \n
+                         "{" \n
+                         "	BIS_RevealedPoints = BIS_RevealedPoints + 1;" \n
+                         "	if (behaviour BIS_defPos3 != ""combat"" && behaviour BIS_defPos3_1 != ""combat"" && behaviour BIS_defPos3_2 != ""combat"") then " \n
+                         "	{" \n
+                         "		[""ta_mg_detected_a""] spawn BIS_fnc_missionConversations;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK_5">*/
+                class TASK_5
+                {
+                        name = "TASK_5";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"hmg_detected = true;" \n
+                         "hmg_seen = true;" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_AT_5""," \n
+                         "	[" \n
+                         "		""""," \n
+                         "		localize ""STR_A3_to_c01m01_Task_ClearPosition_Title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	[BIS_DefPos2,true]," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	!ARMORED_ATTACK,//TRUE" \n
+                         "	""Kill""," \n
+                         "	false" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "if (!ARMORED_ATTACK) then " \n
+                         "{" \n
+                         "	BIS_RevealedPoints = BIS_RevealedPoints + 1;" \n
+                         "	if (behaviour BIS_DefPos2 != ""combat"" && behaviour BIS_DefPos2_1 != ""combat"") then " \n
+                         "	{" \n
+                         "		[""ta_mg_detected_b""] spawn BIS_fnc_missionConversations;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK_6">*/
+                class TASK_6
+                {
+                        name = "TASK_6";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"Captive_detected = true;" \n
+                         "captive_seen = true;" \n
+                         "" \n
+                         "if (!ARMORED_ATTACK) then " \n
+                         "{" \n
+                         "	BIS_RevealedPoints = BIS_RevealedPoints + 1;" \n
+                         "	if !([""BIS_AT_3""] call BIS_fnc_taskState == ""CREATED"") then " \n
+                         "	{" \n
+                         "		if (player distance BIS_Rescue > 100) then " \n
+                         "		{" \n
+                         "			[""ta_captives_detected""] spawn BIS_fnc_missionConversations;" \n
+                         "		} else " \n
+                         "		{" \n
+                         "			[""ta_captives_detected_close""] spawn BIS_fnc_missionConversations;" \n
+                         "			tolh_captives_close = true;" \n
+                         "		};" \n
+                         "	} " \n
+                         "	else " \n
+                         "	{" \n
+                         "		[""ta_mg_detected_c""] spawn BIS_fnc_missionConversations;" \n
+                         "	};" \n
+                         "} else {" \n
+                         "	if (player distance BIS_Rescue < 100) then " \n
+                         "	{" \n
+                         "		[""ta_captives_detected_close""] spawn BIS_fnc_missionConversations;" \n
+                         "		tolh_captives_close = true;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "// Set task find lost squad to succeeded even if player didnt found survivor" \n
+                         "if !([""BIS_Task_00""] call BIS_fnc_taskState == ""Succeeded"") then " \n
+                         "{" \n
+                         "	[""BIS_Task_00"", ""Succeeded""] call BIS_fnc_taskSetState;" \n
+                         "	BIS_survivor setdamage 1;" \n
+                         "};" \n
+                         "" \n
+                         "if (count (bis_objectsRescue select {_x iskindof ""MAN"" && alive _x}) != 0) then " \n
+                         "{" \n
+                         "	[" \n
+                         "		player," \n
+                         "		""BIS_AT_3""," \n
+                         "		[" \n
+                         "			localize ""STR_A3_to_c01m01_Task_Captives_A_Description""," \n
+                         "			localize ""STR_A3_to_c01m01_Task_Captives_A_Title""," \n
+                         "			nil" \n
+                         "		]," \n
+                         "		[BIS_Rescue,true]," \n
+                         "		false," \n
+                         "		nil," \n
+                         "		!ARMORED_ATTACK," \n
+                         "		""Help""," \n
+                         "		false" \n
+                         "	] call BIS_fnc_taskCreate;" \n
+                         "} else {" \n
+                         "	[""BIS_AT_3"",""Canceled""] call BIS_fnc_taskSetState;" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK_7">*/
+                class TASK_7
+                {
+                        name = "TASK_7";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"Mortars_detected = true;" \n
+                         "mortars_seen = true;" \n
+                         "[" \n
+                         "	player," \n
+                         "	""BIS_Task_04""," \n
+                         "	[" \n
+                         "		format [localize ""STR_A3_to_c01m01_Task_04_Description"",""</marker>"",""<marker name = 'Bis_Mortars_mrk'>""]," \n
+                         "		localize ""STR_A3_to_c01m01_Task_04_Title""," \n
+                         "		nil" \n
+                         "	]," \n
+                         "	getmarkerpos ""BIS_Mortars_mrk""," \n
+                         "	false," \n
+                         "	nil," \n
+                         "	!ARMORED_ATTACK," \n
+                         "	""Defend""," \n
+                         "	false" \n
+                         "] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "if (!ARMORED_ATTACK && isnil ""BIS_firstMortarsShots"") then " \n
+                         "{" \n
+                         "	BIS_RevealedPoints = BIS_RevealedPoints + 1;" \n
+                         "	[""ta_mortars_detected""] spawn BIS_fnc_missionConversations;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__END_">*/
+                class __END_
+                {
+                        name = "__END_";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TASK_FAILED">*/
+                class TASK_FAILED
+                {
+                        name = "TASK_FAILED";
+                        itemno = 39;
+                        init = /*%FSM<STATEINIT""">*/"tolh_rescueFail = true;" \n
+                         "[""BIS_AT_3"", ""Failed""] call BIS_fnc_taskSetState;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "GMG">*/
+                                class GMG
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="TASK_4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""gmg_detected"" && isnil ""gmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC2_">*/
+                                class APC2_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TASK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC2_detected"" && isnil ""APC2_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC2 > 1.5 && isnil ""APC2_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC_3">*/
+                                class APC_3
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="TASK_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC3_detected"" && isnil ""APC3_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC3 > 1.5 && isnil ""APC3_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AT">*/
+                                class AT
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="TASK_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""At_detected"" && isnil ""At_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "HMG_">*/
+                                class HMG_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="TASK_5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""hmg_detected"" && isnil ""hmg_seen""" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APC1_">*/
+                                class APC1_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""APC1_detected"" && isnil ""APC1_seen""" \n
+                                         "||" \n
+                                         "player knowsabout BIS_APC1 > 1.5 && isnil ""APC1_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPTIVES_">*/
+                                class CAPTIVES_
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="TASK_6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Captive_detected"" && isnil ""captive_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MORTARS_">*/
+                                class MORTARS_
+                                {
+                                        itemno = 8;
+                                        priority = 0.000000;
+                                        to="TASK_7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Mortars_detected"" && isnil ""mortars_seen"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Done_">*/
+                                class Done_
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="__END_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_end_tasks"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CAPT__DEATH">*/
+                                class CAPT__DEATH
+                                {
+                                        itemno = 38;
+                                        priority = 0.000000;
+                                        to="TASK_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(profilenamespace getvariable ""TO_Captives"") &&" \n
+                                         "{count ([BIS_Rescue,BIS_Captive,BIS_Rescue_2,BIS_Rescue_3] select {alive _x}) == 0 &&" \n
+                                         "isnil ""tolh_rescueFail""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="__START";
+        finalStates[] =
+        {
+                "__END_",
+        };
+};
+/*%FSM</COMPILE>*/

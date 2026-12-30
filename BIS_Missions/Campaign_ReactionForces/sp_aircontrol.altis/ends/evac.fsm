@@ -1,0 +1,107 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"EVAC_START",0,250,-1350.000000,-1800.000000,-1250.000000,-1750.000000,0.000000,"EVAC" \n "START"};
+item1[] = {"AllPlayer_at_EVAC",4,218,-1350.000000,-1700.000000,-1250.000000,-1650.000000,0.000000,"AllPlayer" \n "at EVAC" \n ""};
+item2[] = {"MISSION_ENDS_",1,250,-1350.000000,-1600.000000,-1250.000000,-1550.000000,0.000000,"MISSION" \n "ENDS" \n ""};
+item3[] = {"NOT_SERVER",4,218,-1500.000000,-1800.000000,-1400.000000,-1750.000000,4110.000000,"NOT SERVER"};
+item4[] = {"_",1,250,-1500.000000,-1900.000000,-1400.000000,-1850.000000,0.000000,""};
+item5[] = {"TIMER_",4,218,-1200.000000,-1700.000000,-1100.000000,-1650.000000,0.000000,"TIMER" \n ""};
+item6[] = {"",7,210,-1154.000000,-1779.000000,-1146.000000,-1771.000000,0.000000,""};
+item7[] = {"",7,210,-1154.000000,-1579.000000,-1146.000000,-1571.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,3};
+link2[] = {0,6};
+link3[] = {1,2};
+link4[] = {3,4};
+link5[] = {5,7};
+link6[] = {6,5};
+link7[] = {7,2};
+globals[] = {0.000000,0,0,0,0,640,480,1,436,6316128,1,-1609.189087,-824.051575,-1192.381836,-2057.011475,642,707,1};
+window[] = {0,-1,-1,-1,-1,983,104,1498,104,1,660};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "EVAC_START">*/
+                class EVAC_START
+                {
+                        name = "EVAC_START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"params [""_evacPos""];" \n
+                         """mrk_evac_point"" setmarkerpos getpos _evacPos;" \n
+                         "_timer = time + 300;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "NOT_SERVER">*/
+                                class NOT_SERVER
+                                {
+                                        itemno = 3;
+                                        priority = 4110.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "TIMER_">*/
+                                class TIMER_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="MISSION_ENDS_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AllPlayer_at_EVAC">*/
+                                class AllPlayer_at_EVAC
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="MISSION_ENDS_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(call bis_fnc_listplayers) findif {(_x distance _evacPos >= 300)} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "MISSION_ENDS_">*/
+                class MISSION_ENDS_
+                {
+                        name = "MISSION_ENDS_";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"[[""END_FAIL"", false, true,true], ""BIS_fnc_endMission"", true, true] call BIS_fnc_MP;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="EVAC_START";
+        finalStates[] =
+        {
+                "MISSION_ENDS_",
+                "_",
+        };
+};
+/*%FSM</COMPILE>*/

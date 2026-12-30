@@ -1,0 +1,258 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, Hub: Air Drop">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-100.000000,-175.000000,0.000000,-125.000000,0.000000,"Start"};
+item1[] = {"Wait",4,218,-100.000000,50.000000,0.000000,100.000000,0.000000,"Wait"};
+item2[] = {"Bulldoze_",2,250,-100.000000,125.000000,0.000000,175.000000,0.000000,"Bulldoze!"};
+item3[] = {"Bulldozed",4,218,-100.000000,200.000000,0.000000,250.000000,0.000000,"Bulldozed"};
+item4[] = {"End",1,250,-100.000000,275.000000,0.000000,325.000000,0.000000,"End"};
+item5[] = {"Current",4,218,-100.000000,-100.000000,0.000000,-50.000000,1.000000,"Current"};
+item6[] = {"Memory_Out",2,250,-100.000000,-25.000000,0.000000,25.000000,0.000000,"Memory Out"};
+item7[] = {"Aftermath",8,218,-100.000000,-250.000000,0.000000,-200.000000,0.000000,"Aftermath"};
+item8[] = {"In_himself",2,4346,-175.000000,-475.000000,-75.000000,-425.000000,0.000000,"In himself"};
+item9[] = {"UAV",4,218,-100.000000,-550.000000,0.000000,-500.000000,0.000000,"UAV"};
+item10[] = {"In_UAV",2,250,-25.000000,-475.000000,75.000000,-425.000000,0.000000,"In UAV"};
+item11[] = {"Player",4,218,-100.000000,-400.000000,0.000000,-350.000000,0.000000,"Player"};
+item12[] = {"Aftermath",2,250,-100.000000,-325.000000,0.000000,-275.000000,0.000000,"Aftermath"};
+link0[] = {0,5};
+link1[] = {0,7};
+link2[] = {1,2};
+link3[] = {2,3};
+link4[] = {3,4};
+link5[] = {5,6};
+link6[] = {6,1};
+link7[] = {7,12};
+link8[] = {8,9};
+link9[] = {9,10};
+link10[] = {10,11};
+link11[] = {11,8};
+link12[] = {12,11};
+globals[] = {0.000000,0,0,0,0,640,480,1,69,6316128,1,-503.485474,327.593201,79.424377,-838.368347,968,1095,1};
+window[] = {2,-1,-1,-1,-1,1035,156,1401,156,3,986};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Hub: Air Drop";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_isCurrent = _this select 0;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Current">*/
+                                class Current
+                                {
+                                        itemno = 5;
+                                        priority = 1.000000;
+                                        to="Memory_Out";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_isCurrent"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Aftermath">*/
+                                class Aftermath
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Aftermath";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 0.1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Bulldoze_">*/
+                class Bulldoze_
+                {
+                        name = "Bulldoze_";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"//[false,false] call bis_orange_fnc_switchPeriodEnable;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bulldozed">*/
+                                class Bulldozed
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptdone _unitPlay"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "End">*/
+                class End
+                {
+                        name = "End";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"bis_orange_airdrop_bulldozer domove position bis_orange_airdrop_bulldozer;" \n
+                         "bis_orange_airdrop_bulldozer setfuel 0;" \n
+                         "bis_orange_airdrop_bulldozer animatesource [""MovePlow"",0];" \n
+                         "{bis_orange_airdrop_bulldozer deletevehiclecrew _x;} foreach crew bis_orange_airdrop_bulldozer;" \n
+                         "" \n
+                         "true call bis_orange_fnc_showMemoryFragments;" \n
+                         "" \n
+                         "//true call bis_orange_fnc_switchPeriodEnable;" \n
+                         "" \n
+                         "[""Road_Cleared""] spawn bis_fnc_missionConversations;" \n
+                         "" \n
+                         "[] spawn bis_orange_fnc_savegame;" \n
+                         "" \n
+                         "//--- Reveal next memory fragment after timeout" \n
+                         "[[""Timeout"",[bis_orange_leaflets_trigger]]] spawn bis_orange_fnc_memoryFragment;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Memory_Out">*/
+                class Memory_Out
+                {
+                        name = "Memory_Out";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"bis_orange_airdrop_bulldozer engineon true;" \n
+                         "bis_driver = bis_orange_airdrop_driver;" \n
+                         "" \n
+                         "_script = [" \n
+                         "	bis_cam_airdrop_internal," \n
+                         "	bis_cam_airdrop_external," \n
+                         "	12," \n
+                         "	{" \n
+                         "		[""orange_airdrop_out""] spawn bis_fnc_missionConversations;" \n
+                         "	}" \n
+                         "] spawn bis_orange_fnc_memoryOut;" \n
+                         "" \n
+                         "//--- Bulldoze" \n
+                         "_unitPlay = [] spawn {" \n
+                         "	_data = call compile preprocessfilelinenumbers ""UnitPlay\bulldozerMines.sqf"";" \n
+                         "	[bis_orange_airdrop_bulldozer,_data] call bis_fnc_unitplay;" \n
+                         "	bis_orange_airdrop_bulldozer domove ((_data select (count _data - 1)) select 1);" \n
+                         "};" \n
+                         "" \n
+                         "false call bis_orange_fnc_showMemoryFragments;" \n
+                         "bis_orange_airdrop_bulldozer animatesource [""MovePlow"",1,true];" \n
+                         "" \n
+                         "false call bis_orange_fnc_showMemoryFragments;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Wait">*/
+                                class Wait
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Bulldoze_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptdone _script"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "In_himself">*/
+                class In_himself
+                {
+                        name = "In_himself";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"bis_showHud set [1,false];" \n
+                         "showhud bis_showHud;" \n
+                         "" \n
+                         "//--- Enable all mines outside of the minefield again" \n
+                         "{" \n
+                         "	_x enablesimulation true;" \n
+                         "} foreach (allmines select {!ishidden _x && !(_x inarea bis_orange_leaflets_minefield)});"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "UAV">*/
+                                class UAV
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="In_UAV";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cameraon != player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "In_UAV">*/
+                class In_UAV
+                {
+                        name = "In_UAV";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"bis_showHud set [1,true];" \n
+                         "showhud bis_showHud;" \n
+                         "" \n
+                         "//--- Disable all mines outside of the minefield," \n
+                         "//--- so player cannot activate them by landing nearby" \n
+                         "{" \n
+                         "	_x enablesimulation false;" \n
+                         "} foreach (allmines select {!ishidden _x && !(_x inarea bis_orange_leaflets_minefield)});"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Player">*/
+                                class Player
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="In_himself";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cameraon == player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Aftermath">*/
+                class Aftermath
+                {
+                        name = "Aftermath";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"{" \n
+                         "	deletevehicle _x;" \n
+                         "} foreach (getMissionLayerEntities ""RoadMines"" select 0);"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Player">*/
+                                class Player
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="In_himself";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cameraon == player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "End",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,406 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, RecceAPC">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-700.000000,-1175.000000,-600.000000,-1125.000000,0.000000,"START"};
+item1[] = {"Combat_mode",4,218,-575.000000,-1000.000000,-475.000000,-950.000000,0.000000,"Combat" \n "mode"};
+item2[] = {"Mortar__ambushed",4,218,-450.000000,-900.000000,-350.000000,-850.000000,0.000000,"Mortar " \n "ambushed"};
+item3[] = {"Orino_attacked",4,218,-700.000000,-1000.000000,-600.000000,-950.000000,0.000000,"Orino" \n "attacked"};
+item4[] = {"Destroyed_",4,218,-875.000000,-1000.000000,-775.000000,-950.000000,0.000000,"Destroyed" \n ""};
+item5[] = {"guard_ORINO",2,250,-625.000000,-900.000000,-525.000000,-850.000000,0.000000,"guard" \n "ORINO"};
+item6[] = {"guard_Mortar_sit",2,250,-450.000000,-800.000000,-350.000000,-750.000000,0.000000,"guard" \n "Mortar site"};
+item7[] = {"",7,210,-654.000000,-929.000000,-646.000000,-921.000000,0.000000,""};
+item8[] = {"END",1,250,-875.000000,-1175.000000,-775.000000,-1125.000000,0.000000,"END"};
+item9[] = {"",7,210,-529.000000,-929.000000,-521.000000,-921.000000,0.000000,""};
+item10[] = {"",7,210,-579.000000,-929.000000,-571.000000,-921.000000,0.000000,""};
+item11[] = {"",7,210,-654.000000,-1041.500000,-646.000000,-1033.500000,0.000000,""};
+item12[] = {"",7,210,-729.000000,-1041.500000,-721.000000,-1033.500000,0.000000,""};
+item13[] = {"",7,210,-529.000000,-1041.500000,-521.000000,-1033.500000,0.000000,""};
+item14[] = {"",7,210,-404.000000,-1041.500000,-396.000000,-1033.500000,0.000000,""};
+item15[] = {"",7,210,-729.000000,-979.000000,-721.000000,-971.000000,0.000000,""};
+item16[] = {"",7,210,-729.000000,-879.000000,-721.000000,-871.000000,0.000000,""};
+item17[] = {"",7,210,-729.000000,-779.000000,-721.000000,-771.000000,0.000000,""};
+item18[] = {"Player_IN",4,218,-875.000000,-925.000000,-775.000000,-875.000000,0.000000,"Player IN"};
+item19[] = {"",7,210,-754.000000,-904.000000,-746.000000,-896.000000,0.000000,""};
+item20[] = {"",7,210,-754.000000,-979.000000,-746.000000,-971.000000,0.000000,""};
+item21[] = {"Follow",1,250,-875.000000,-825.000000,-775.000000,-775.000000,0.000000,"Follow"};
+item22[] = {"",7,210,-279.000000,-1041.500000,-271.000000,-1033.500000,0.000000,""};
+item23[] = {"nest_ambushed",4,4314,-325.000000,-1000.000000,-225.000000,-950.000000,0.000000,"nest" \n "ambushed"};
+item24[] = {"send_Mora",2,250,-325.000000,-800.000000,-225.000000,-750.000000,0.000000,"send" \n "Mora"};
+item25[] = {"",7,210,-203.999985,-1091.500000,-196.000015,-1083.500000,0.000000,""};
+item26[] = {"",7,210,-654.000000,-1091.500000,-646.000000,-1083.500000,0.000000,""};
+item27[] = {"",7,210,-204.000000,-779.000000,-196.000000,-771.000000,0.000000,""};
+link0[] = {0,26};
+link1[] = {1,9};
+link2[] = {2,6};
+link3[] = {3,7};
+link4[] = {4,8};
+link5[] = {5,2};
+link6[] = {5,16};
+link7[] = {6,17};
+link8[] = {7,10};
+link9[] = {9,10};
+link10[] = {10,5};
+link11[] = {11,3};
+link12[] = {11,12};
+link13[] = {11,13};
+link14[] = {12,15};
+link15[] = {13,1};
+link16[] = {13,14};
+link17[] = {14,2};
+link18[] = {14,22};
+link19[] = {15,20};
+link20[] = {16,15};
+link21[] = {17,16};
+link22[] = {18,21};
+link23[] = {19,18};
+link24[] = {20,4};
+link25[] = {20,19};
+link26[] = {22,23};
+link27[] = {23,24};
+link28[] = {24,27};
+link29[] = {25,26};
+link30[] = {26,11};
+link31[] = {27,25};
+globals[] = {0.000000,0,0,0,0,640,480,1,510,6316128,1,-872.593933,-88.310730,-481.503662,-1281.556641,746,761,1};
+window[] = {0,-1,-1,-1,-1,959,26,1408,26,1,764};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "RecceAPC";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Combat_mode">*/
+                                class Combat_mode
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="guard_ORINO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"behaviour leader BIS_E_APC3 == ""COMBAT"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Mortar__ambushed">*/
+                                class Mortar__ambushed
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="guard_Mortar_sit";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"MORTAR_ATTACKED || !isnil ""MORTAR_SECURED"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Destroyed_">*/
+                                class Destroyed_
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_APC3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Player_IN">*/
+                                class Player_IN
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="Follow";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player == BIS_APC3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "nest_ambushed">*/
+                                class nest_ambushed
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="send_Mora";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""test85"" && {isnil ""test86""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Orino_attacked">*/
+                                class Orino_attacked
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="guard_ORINO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"ORIONO_ATTACKED || BIS_WEST_DISTRACTED // && ??"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "guard_ORINO">*/
+                class guard_ORINO
+                {
+                        name = "guard_ORINO";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"BIS_APC3C AssignAsCommander BIS_APC3;" \n
+                         "BIS_APC3G AssignAsGunner BIS_APC3;" \n
+                         "BIS_APC3D AssignAsDriver BIS_APC3;" \n
+                         "[BIS_APC3D,BIS_APC3C,BIS_APC3G] OrderGetIn TRUE;" \n
+                         "BIS_APC3D setbehaviour ""COMBAT"";" \n
+                         "BIS_E_APC3 setbehaviour ""COMBAT"";" \n
+                         "0 = [] spawn " \n
+                         "{" \n
+                         "	waituntil {count (crew BIS_APC3) == 3};" \n
+                         "	_wp1 = BIS_E_APC3 addwaypoint [getmarkerpos ""mrk_Defend_1"",0];" \n
+                         "	_wp1 setwaypointtype ""MOVE"";" \n
+                         "	_wp2 = BIS_E_APC3 addwaypoint [getmarkerpos ""mrk_Defend_2"" ,0];" \n
+                         "	_wpC = BIS_E_APC3 addwaypoint [waypointposition _wp1,0];" \n
+                         "	_wpC setwaypointtype ""CYCLE"";" \n
+                         "" \n
+                         "	_wp1A = Group BIS_APC3D addwaypoint [getmarkerpos ""mrk_Defend_1"",0];" \n
+                         "	_wp1A setwaypointtype ""MOVE"";" \n
+                         "	_wp2A = Group BIS_APC3D addwaypoint [getmarkerpos ""mrk_Defend_2"" ,0];" \n
+                         "	_wpCA = Group BIS_APC3D addwaypoint [waypointposition _wp1A,0];" \n
+                         "	_wpCA setwaypointtype ""CYCLE"";" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Destroyed_">*/
+                                class Destroyed_
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_APC3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Player_IN">*/
+                                class Player_IN
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="Follow";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player == BIS_APC3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Mortar__ambushed">*/
+                                class Mortar__ambushed
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="guard_Mortar_sit";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"MORTAR_ATTACKED || !isnil ""MORTAR_SECURED"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "guard_Mortar_sit">*/
+                class guard_Mortar_sit
+                {
+                        name = "guard_Mortar_sit";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"BIS_APC3C AssignAsCommander BIS_APC3;" \n
+                         "BIS_APC3G AssignAsGunner BIS_APC3;" \n
+                         "BIS_APC3D AssignAsDriver BIS_APC3;" \n
+                         "[BIS_APC3D,BIS_APC3C,BIS_APC3G] OrderGetIn TRUE;" \n
+                         "BIS_APC3D setbehaviour ""COMBAT"";" \n
+                         "BIS_E_APC3 setbehaviour ""COMBAT"";" \n
+                         "" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	while {(count (waypoints BIS_E_APC3)) > 0} do" \n
+                         "	{" \n
+                         "  		deleteWaypoint ((waypoints BIS_E_APC3) select 0);" \n
+                         "		deleteWaypoint ((waypoints group BIS_APC3D) select 0);" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "[] spawn " \n
+                         "{" \n
+                         "	waituntil {count (crew BIS_APC3) == 3};" \n
+                         "	sleep 50;" \n
+                         "	while {alive BIS_APC3} do " \n
+                         "	{" \n
+                         "		_waypoint = [getpos player, 10, 70, 3, 0, 20, 0] call BIS_fnc_findSafePos;" \n
+                         "		BIS_E_APC3 addwaypoint [_waypoint,0];" \n
+                         "		group BIS_APC3D addwaypoint [_waypoint,0];" \n
+                         "		sleep 35;" \n
+                         "	};" \n
+                         "	//[BIS_E_APC3,group player,35,100,{false},2] spawn BIS_fnc_stalk;" \n
+                         "	//[Group BIS_APC3D,group player,35,100,{false},2] spawn BIS_fnc_stalk;" \n
+                         "	//if !(ARMORED_ATTACK) then {ARMORED_ATTACK = TRUE};" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         " if (BIS_Orino_Pool >5 && !MORTAR_ATTACKED) then {execVM ""searchers.sqf"";};" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Player_IN">*/
+                                class Player_IN
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="Follow";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player == BIS_APC3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Destroyed_">*/
+                                class Destroyed_
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_APC3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Follow">*/
+                class Follow
+                {
+                        name = "Follow";
+                        itemno = 21;
+                        init = /*%FSM<STATEINIT""">*/"if (canmove BIS_APC2) exitwith " \n
+                         "{" \n
+                         "	[BIS_E_APC2,group player,10,100,{false},2] spawn BIS_fnc_stalk;" \n
+                         "};" \n
+                         "" \n
+                         "if (canmove BIS_APC1) exitwith " \n
+                         "{" \n
+                         "	[BIS_E_APC1,group player,10,100,{false},2] spawn BIS_fnc_stalk;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "send_Mora">*/
+                class send_Mora
+                {
+                        name = "send_Mora";
+                        itemno = 24;
+                        init = /*%FSM<STATEINIT""">*/"test86 = true;" \n
+                         "[BIS_E_APC2,group player,35,100,{false},2] spawn BIS_fnc_stalk;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Combat_mode">*/
+                                class Combat_mode
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="guard_ORINO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"behaviour leader BIS_E_APC3 == ""COMBAT"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Mortar__ambushed">*/
+                                class Mortar__ambushed
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="guard_Mortar_sit";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"MORTAR_ATTACKED || !isnil ""MORTAR_SECURED"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Destroyed_">*/
+                                class Destroyed_
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive BIS_APC3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Player_IN">*/
+                                class Player_IN
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="Follow";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player == BIS_APC3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "nest_ambushed">*/
+                                class nest_ambushed
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="send_Mora";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""test85"" && {isnil ""test86""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Orino_attacked">*/
+                                class Orino_attacked
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="guard_ORINO";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"ORIONO_ATTACKED || BIS_WEST_DISTRACTED // && ??"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "END",
+                "Follow",
+        };
+};
+/*%FSM</COMPILE>*/

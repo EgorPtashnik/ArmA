@@ -1,0 +1,741 @@
+/*%FSM<COMPILE "C:\BIS\FSMEditor\scriptedFSM.cfg, TransportReinforcements">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-40.000000,-210.000000,50.000000,-160.000000,0.000000,"Start"};
+item1[] = {"Heli_landed",4,218,-40.000000,-70.000000,50.000000,-20.000000,0.000000,"Heli" \n "landed"};
+item2[] = {"Get_in",2,250,-40.000000,0.000000,50.000000,50.000000,0.000000,"Get" \n "in"};
+item3[] = {"All_in",4,218,-40.000000,70.000000,50.000000,120.000000,0.000000,"All in"};
+item4[] = {"Take_off",2,250,-40.000000,140.000000,50.000000,190.000000,0.000000,"Take off"};
+item5[] = {"Landed_at_base",4,218,-40.000000,210.000000,50.000000,260.000000,0.000000,"Landed" \n "at base"};
+item6[] = {"Get_out",2,250,-40.000000,280.000000,50.000000,330.000000,0.000000,"Get out"};
+item7[] = {"Got_out",4,218,-40.000000,350.000000,50.000000,400.000000,0.000000,"Got out"};
+item8[] = {"Task_DONE",2,250,-40.000000,420.000000,50.000000,470.000000,0.000000,"Task" \n "DONE"};
+item9[] = {"_",8,218,-40.000000,490.000000,50.000000,540.000000,0.000000,""};
+item10[] = {"END",1,250,-40.000000,560.000000,50.000000,610.000000,0.000000,"END"};
+item11[] = {"Units_dead",4,218,70.000000,420.000000,160.000000,470.000000,5.000000,"Units" \n "dead"};
+item12[] = {"FAIL",1,250,70.000000,560.000000,160.000000,610.000000,0.000000,"FAIL"};
+item13[] = {"",7,210,111.000000,511.000000,119.000000,519.000000,0.000000,""};
+item14[] = {"",7,210,111.000000,301.000000,119.000000,309.000000,0.000000,""};
+item15[] = {"",7,210,111.000000,161.000000,119.000000,169.000000,0.000000,""};
+item16[] = {"",7,210,111.000000,21.000000,119.000000,29.000000,0.000000,""};
+item17[] = {"",7,210,0.999997,-119.000008,9.000003,-111.000000,0.000000,""};
+item18[] = {"",7,210,110.999992,-119.000008,119.000000,-111.000000,0.000000,""};
+item19[] = {"FIA_dead",4,218,-150.000000,350.000000,-60.000000,400.000000,10.000000,"FIA" \n "dead"};
+item20[] = {"",7,210,-109.000000,301.000000,-101.000000,309.000000,0.000000,""};
+item21[] = {"Task_FAILED",2,250,-150.000000,420.000000,-60.000000,470.000000,0.000000,"Task" \n "FAILED"};
+item22[] = {"",7,210,-109.000000,511.000000,-101.000000,519.000000,0.000000,""};
+item23[] = {"",7,210,-109.000000,161.000000,-101.000000,169.000000,0.000000,""};
+item24[] = {"",7,210,-109.000000,21.000000,-101.000000,29.000000,0.000000,""};
+item25[] = {"",7,210,-109.000000,-119.000000,-101.000000,-111.000000,0.000000,""};
+item26[] = {"Timeout_10_min_1",4,218,180.000000,0.000000,270.000000,50.000000,0.000000,"Timeout" \n "10 min"};
+item27[] = {"Timeout_10_min",4,218,180.000000,280.000000,270.000000,330.000000,0.000000,"Timeout" \n "10 min"};
+item28[] = {"",7,210,331.000000,21.000000,339.000000,29.000000,0.000000,""};
+item29[] = {"",7,210,331.000000,301.000000,339.000000,309.000000,0.000000,""};
+item30[] = {"",7,210,331.000000,511.000000,339.000000,519.000000,0.000000,""};
+link0[] = {0,17};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {2,16};
+link4[] = {2,24};
+link5[] = {3,4};
+link6[] = {4,5};
+link7[] = {4,15};
+link8[] = {4,23};
+link9[] = {5,6};
+link10[] = {6,7};
+link11[] = {6,14};
+link12[] = {6,20};
+link13[] = {7,8};
+link14[] = {8,9};
+link15[] = {9,10};
+link16[] = {11,13};
+link17[] = {13,12};
+link18[] = {14,11};
+link19[] = {14,27};
+link20[] = {15,14};
+link21[] = {16,15};
+link22[] = {16,26};
+link23[] = {17,1};
+link24[] = {17,18};
+link25[] = {17,25};
+link26[] = {18,16};
+link27[] = {19,21};
+link28[] = {20,19};
+link29[] = {21,22};
+link30[] = {22,9};
+link31[] = {23,20};
+link32[] = {24,23};
+link33[] = {25,24};
+link34[] = {26,28};
+link35[] = {27,29};
+link36[] = {28,29};
+link37[] = {29,30};
+link38[] = {30,13};
+globals[] = {10.000000,1,0,0,0,640,480,1,39,6316128,1,-496.961426,707.247314,640.299194,-244.618317,1403,1031,1};
+window[] = {2,-1,-1,-1,-1,935,175,1615,175,3,1421};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "TransportReinforcements";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_t = time;" \n
+                         "" \n
+                         "BIS_TroopsTaken = false;" \n
+                         "" \n
+                         "BIS_BaseFallen = false;" \n
+                         "" \n
+                         "[""BIS_tskReinforcementsLoad"",""Current""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "{_x setMarkerAlpha 1} forEach" \n
+                         "[" \n
+                         "	""BIS_mrkInfantry""," \n
+                         "	""BIS_mrkBase""," \n
+                         "" \n
+                         "	""01""," \n
+                         "	""02""," \n
+                         "	""03""" \n
+                         "];" \n
+                         "" \n
+                         "// [""[i] Timeout for loading the INFANTRY has just begun""] call BIS_fnc_logFormat;" \n
+                         "" \n
+                         "// Add event handlers ""killed"" for reinforcements" \n
+                         "" \n
+                         "{_x addEventHandler [""Killed"", {BIS_BlueOnBlue = true}]} forEach (units BIS_grpReinforcements01);" \n
+                         "{_x addEventHandler [""Killed"", {BIS_BlueOnBlue = true}]} forEach (units BIS_grpReinforcements02);" \n
+                         "{_x addEventHandler [""Killed"", {BIS_BlueOnBlue = true}]} forEach (units BIS_grpReinforcements03);" \n
+                         "" \n
+                         "// FIA Combat" \n
+                         "{_x setBehaviour ""Combat""} forEach" \n
+                         "	[" \n
+                         "		BIS_FIA_01," \n
+                         "		BIS_FIA_02," \n
+                         "		BIS_FIA_03," \n
+                         "		BIS_FIA_04," \n
+                         "		BIS_FIA_05," \n
+                         "		BIS_FIA_06," \n
+                         "		BIS_FIA_07" \n
+                         "	];" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "WaitUntil {BIS_Heli distance getMarkerPos ""BIS_mrkBase"" < 1800};" \n
+                         "" \n
+                         "BIS_Attack = true;" \n
+                         "" \n
+                         "BIS_AAF_Sniper setPosATL [11207.5,8763.42,6.09828];" \n
+                         "" \n
+                         "{_x reveal [vehicle BIS_Player,4]} forEach " \n
+                         "	(" \n
+                         "	units BIS_grpAAF01 + " \n
+                         "	units BIS_grpAAF02 + " \n
+                         "	units BIS_grpAAF03 + " \n
+                         "	units BIS_grpAAF04 + " \n
+                         "	units BIS_grpAAF05" \n
+                         "	);" \n
+                         "" \n
+                         "{" \n
+                         "	_x hideObject false;" \n
+                         "	_x setCombatMode ""Red"";" \n
+                         "	_x stop false;" \n
+                         "	_x enableAI ""move"";" \n
+                         "	_x enableAI ""anim"";" \n
+                         "	_x enableAI ""autotarget"";" \n
+                         "	_x enableAI ""target""" \n
+                         "} forEach " \n
+                         "	(" \n
+                         "	units BIS_grpAAF01 + " \n
+                         "	units BIS_grpAAF02 + " \n
+                         "	units BIS_grpAAF03 + " \n
+                         "	units BIS_grpAAF04 + " \n
+                         "	units BIS_grpAAF05" \n
+                         "	);" \n
+                         "" \n
+                         "{_x copyWaypoints BIS_grpBaseAttackWP} forEach " \n
+                         "	[" \n
+                         "	BIS_grpAAF01, " \n
+                         "	BIS_grpAAF02, " \n
+                         "	BIS_grpAAF03, " \n
+                         "	BIS_grpAAF04," \n
+                         "	BIS_grpAAF05" \n
+                         "	];" \n
+                         "" \n
+                         "/*" \n
+                         "{_x copyWaypoints BIS_grpBaseWP01} forEach " \n
+                         "	[" \n
+                         "	group BIS_FIA_05, " \n
+                         "	group BIS_FIA_06, " \n
+                         "	group BIS_FIA_07" \n
+                         "	];" \n
+                         "*/" \n
+                         "" \n
+                         "// [""[i] AAF attack has just begun""] call BIS_fnc_logFormat;" \n
+                         "" \n
+                         "_shellType = ""SmokeShell""; " \n
+                         "_shell = _shellType createVehicle getMarkerPos ""BIS_mrkSmoke_01"";" \n
+                         "" \n
+                         "sleep 2.5;" \n
+                         "" \n
+                         "_shellType = ""SmokeShell""; " \n
+                         "_shell = _shellType createVehicle getMarkerPos ""BIS_mrkSmoke_02"";" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "// ***********************" \n
+                         "// Explosions to simulate battle" \n
+                         "// ***********************" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "WaitUntil {BIS_Heli distance getMarkerPos ""BIS_mrkExplosion_01"" < (250 + (random 450))};" \n
+                         "" \n
+                         "sleep 1 + (random 1.5);" \n
+                         "_shellType = ""R_TBG32V_F""; " \n
+                         "_shell = _shellType createVehicle getMarkerPos ""BIS_mrkExplosion_01"";" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "WaitUntil {BIS_Heli distance getMarkerPos ""BIS_mrkExplosion_02"" < (250 + (random 450))};" \n
+                         "" \n
+                         "sleep 1 + (random 1.5);" \n
+                         "_shellType = ""R_PG32V_F""; " \n
+                         "_shell = _shellType createVehicle getMarkerPos ""BIS_mrkExplosion_02"";" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "WaitUntil {BIS_Heli distance getMarkerPos ""BIS_mrkExplosion_03"" < (250 + (random 450))};" \n
+                         "" \n
+                         "sleep 1 + (random 1.5);" \n
+                         "_shellType = ""R_PG32V_F""; " \n
+                         "_shell = _shellType createVehicle getMarkerPos ""BIS_mrkExplosion_03"";" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "// *********************************" \n
+                         "// And one special just before player lands ;-)" \n
+                         "// *********************************" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "WaitUntil {BIS_Heli distance getMarkerPos ""BIS_mrkExplosion_LZ"" < 250};" \n
+                         "" \n
+                         "sleep 1 + (random 1);" \n
+                         "" \n
+                         "_shellType = ""R_PG32V_F""; " \n
+                         "_shell = _shellType createVehicle getMarkerPos ""BIS_mrkExplosion_LZ"";" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FIA_dead">*/
+                                class FIA_dead
+                                {
+                                        itemno = 19;
+                                        priority = 10.000000;
+                                        to="Task_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{alive _x} count " \n
+                                         "[" \n
+                                         "	BIS_FIA_01," \n
+                                         "	BIS_FIA_02," \n
+                                         "	BIS_FIA_03," \n
+                                         "	BIS_FIA_04," \n
+                                         "	BIS_FIA_05," \n
+                                         "	BIS_FIA_06," \n
+                                         "	BIS_FIA_07" \n
+                                         "] == 0" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Units_dead">*/
+                                class Units_dead
+                                {
+                                        itemno = 11;
+                                        priority = 5.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({alive _x} count (units BIS_grpReinforcements01 + units BIS_grpReinforcements02 + units BIS_grpReinforcements03) == 0) and" \n
+                                         "(alive BIS_Player)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_10_min">*/
+                                class Timeout_10_min
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(time > _t + 600) and" \n
+                                         "(BIS_TroopsTaken)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_10_min_1">*/
+                                class Timeout_10_min_1
+                                {
+                                        itemno = 26;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 600" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Heli_landed">*/
+                                class Heli_landed
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Get_in";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(isTouchingGround BIS_Heli) and" \n
+                                         "(BIS_Heli distance getMarkerPos ""BIS_mrkInfantry"" < 150)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Get_in">*/
+                class Get_in
+                {
+                        name = "Get_in";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"{_x assignAsCargo BIS_Heli} forEach (units BIS_grpReinforcements01);" \n
+                         "(units BIS_grpReinforcements01) orderGetIn true;" \n
+                         "BIS_grpReinforcements01 setBehaviour ""Aware"";" \n
+                         "" \n
+                         "{_x assignAsCargo BIS_Heli} forEach (units BIS_grpReinforcements02);" \n
+                         "(units BIS_grpReinforcements02) orderGetIn true;" \n
+                         "BIS_grpReinforcements02 setBehaviour ""Aware"";" \n
+                         "" \n
+                         "{_x assignAsCargo BIS_Heli} forEach (units BIS_grpReinforcements03);" \n
+                         "(units BIS_grpReinforcements03) orderGetIn true;" \n
+                         "BIS_grpReinforcements03 setBehaviour ""Aware"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FIA_dead">*/
+                                class FIA_dead
+                                {
+                                        itemno = 19;
+                                        priority = 10.000000;
+                                        to="Task_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{alive _x} count " \n
+                                         "[" \n
+                                         "	BIS_FIA_01," \n
+                                         "	BIS_FIA_02," \n
+                                         "	BIS_FIA_03," \n
+                                         "	BIS_FIA_04," \n
+                                         "	BIS_FIA_05," \n
+                                         "	BIS_FIA_06," \n
+                                         "	BIS_FIA_07" \n
+                                         "] == 0" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Units_dead">*/
+                                class Units_dead
+                                {
+                                        itemno = 11;
+                                        priority = 5.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({alive _x} count (units BIS_grpReinforcements01 + units BIS_grpReinforcements02 + units BIS_grpReinforcements03) == 0) and" \n
+                                         "(alive BIS_Player)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_10_min">*/
+                                class Timeout_10_min
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(time > _t + 600) and" \n
+                                         "(BIS_TroopsTaken)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_10_min_1">*/
+                                class Timeout_10_min_1
+                                {
+                                        itemno = 26;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _t + 600" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "All_in">*/
+                                class All_in
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Take_off";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({vehicle _x == BIS_Heli} count (units BIS_grpReinforcements01)) == ({alive _x} count (units BIS_grpReinforcements01)) and" \n
+                                         "({vehicle _x == BIS_Heli} count (units BIS_grpReinforcements02)) == ({alive _x} count (units BIS_grpReinforcements02)) and" \n
+                                         "({vehicle _x == BIS_Heli} count (units BIS_grpReinforcements03)) == ({alive _x} count (units BIS_grpReinforcements03))" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Take_off">*/
+                class Take_off
+                {
+                        name = "Take_off";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_t = time;" \n
+                         "" \n
+                         "BIS_TroopsTaken = true;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "[""BIS_tskReinforcementsLoad"",""Succeeded""] call BIS_fnc_missionTasks;" \n
+                         "[""BIS_tskReinforcementsDrop"",""Current""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         """InfantryLoaded"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "sleep 12.5;" \n
+                         "saveGame;" \n
+                         "" \n
+                         "sleep 2.5;" \n
+                         "0 fadeMusic 0;" \n
+                         "playMusic ""LeadTrack01_F_Heli"";" \n
+                         "5 fadeMusic 0.6;" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "WaitUntil {BIS_Heli distance getMarkerPos ""BIS_mrkBase"" < 1500};" \n
+                         "" \n
+                         "_shellType = ""SmokeShellGreen""; " \n
+                         "_shell = _shellType createVehicle getMarkerPos ""BIS_mrkBase"";" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "// [""[i] Timeout for dropping the INFANTRY has just begun""] call BIS_fnc_logFormat;" \n
+                         "" \n
+                         "// ****************" \n
+                         "// Hot LZ conversation" \n
+                         "// ****************" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "WaitUntil {BIS_Heli distance getMarkerPos ""BIS_mrkBase"" < 750};" \n
+                         "" \n
+                         """HotLZ"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "// Remove all event handlers from reinforcements" \n
+                         "" \n
+                         "{_x removeAllEventHandlers ""Killed""} forEach (units BIS_grpReinforcements01);" \n
+                         "{_x removeAllEventHandlers ""Killed""} forEach (units BIS_grpReinforcements02);" \n
+                         "{_x removeAllEventHandlers ""Killed""} forEach (units BIS_grpReinforcements03);" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FIA_dead">*/
+                                class FIA_dead
+                                {
+                                        itemno = 19;
+                                        priority = 10.000000;
+                                        to="Task_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{alive _x} count " \n
+                                         "[" \n
+                                         "	BIS_FIA_01," \n
+                                         "	BIS_FIA_02," \n
+                                         "	BIS_FIA_03," \n
+                                         "	BIS_FIA_04," \n
+                                         "	BIS_FIA_05," \n
+                                         "	BIS_FIA_06," \n
+                                         "	BIS_FIA_07" \n
+                                         "] == 0" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Units_dead">*/
+                                class Units_dead
+                                {
+                                        itemno = 11;
+                                        priority = 5.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({alive _x} count (units BIS_grpReinforcements01 + units BIS_grpReinforcements02 + units BIS_grpReinforcements03) == 0) and" \n
+                                         "(alive BIS_Player)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_10_min">*/
+                                class Timeout_10_min
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(time > _t + 600) and" \n
+                                         "(BIS_TroopsTaken)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Landed_at_base">*/
+                                class Landed_at_base
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Get_out";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(isTouchingGround BIS_Heli) and" \n
+                                         "(BIS_Heli distance getMarkerPos ""BIS_mrkBase"" < 250)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Get_out">*/
+                class Get_out
+                {
+                        name = "Get_out";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn {" \n
+                         "" \n
+                         "BIS_grpReinforcements01 leaveVehicle BIS_Heli;" \n
+                         "(units bis_grpReinforcements01) orderGetIn false;" \n
+                         "" \n
+                         "BIS_grpReinforcements02 leaveVehicle BIS_Heli;" \n
+                         "(units bis_grpReinforcements02) orderGetIn false;" \n
+                         "" \n
+                         "BIS_grpReinforcements03 leaveVehicle BIS_Heli;" \n
+                         "(units bis_grpReinforcements03) orderGetIn false;" \n
+                         "" \n
+                         """Landed"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FIA_dead">*/
+                                class FIA_dead
+                                {
+                                        itemno = 19;
+                                        priority = 10.000000;
+                                        to="Task_FAILED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"{alive _x} count " \n
+                                         "[" \n
+                                         "	BIS_FIA_01," \n
+                                         "	BIS_FIA_02," \n
+                                         "	BIS_FIA_03," \n
+                                         "	BIS_FIA_04," \n
+                                         "	BIS_FIA_05," \n
+                                         "	BIS_FIA_06," \n
+                                         "	BIS_FIA_07" \n
+                                         "] == 0" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Units_dead">*/
+                                class Units_dead
+                                {
+                                        itemno = 11;
+                                        priority = 5.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({alive _x} count (units BIS_grpReinforcements01 + units BIS_grpReinforcements02 + units BIS_grpReinforcements03) == 0) and" \n
+                                         "(alive BIS_Player)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Timeout_10_min">*/
+                                class Timeout_10_min
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="FAIL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(time > _t + 600) and" \n
+                                         "(BIS_TroopsTaken)" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Got_out">*/
+                                class Got_out
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Task_DONE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"({vehicle _x == _x} count (units BIS_grpReinforcements01)) == ({alive _x} count (units BIS_grpReinforcements01)) and" \n
+                                         "({vehicle _x == _x} count (units BIS_grpReinforcements02)) == ({alive _x} count (units BIS_grpReinforcements02)) and" \n
+                                         "({vehicle _x == _x} count (units BIS_grpReinforcements03)) == ({alive _x} count (units BIS_grpReinforcements03))"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Task_DONE">*/
+                class Task_DONE
+                {
+                        name = "Task_DONE";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"BIS_Player addRating 1000;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "sleep 2;" \n
+                         "[""BIS_tskReinforcementsDrop"",""Succeeded""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         """BIS_mrkInfantry"" setMarkerAlpha 0;" \n
+                         "" \n
+                         "BIS_grpReinforcements01 copyWaypoints BIS_grpBaseWP01;" \n
+                         "BIS_grpReinforcements02 copyWaypoints BIS_grpBaseWP02;" \n
+                         "BIS_grpReinforcements03 copyWaypoints BIS_grpBaseWP03;" \n
+                         "" \n
+                         "[""BIS_tskRTB"",""Current""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "sleep 2.5;" \n
+                         "" \n
+                         """InfantryDropped"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"BIS_03_TaskDone = true;" \n
+                         "" \n
+                         "// It's done even when FIA is KIA otherwise it would fail the whole mission" \n
+                         "" \n
+                         "{deleteVehicle _x} forEach" \n
+                         "[" \n
+                         "	BIS_BaseNavigator," \n
+                         "	BIS_BaseEngineer" \n
+                         "];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FAIL">*/
+                class FAIL
+                {
+                        name = "FAIL";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"BIS_Fail = true;" \n
+                         "" \n
+                         "[""BIS_tskReinforcementsDrop"",""Failed""] call BIS_fnc_missionTasks;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Task_FAILED">*/
+                class Task_FAILED
+                {
+                        name = "Task_FAILED";
+                        itemno = 21;
+                        init = /*%FSM<STATEINIT""">*/"BIS_BaseFallen = true;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "sleep 2;" \n
+                         """BaseFallen"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "[""BIS_tskReinforcementsDrop"",""Failed""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "[""BIS_tskRTB"",""Current""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "END",
+                "FAIL",
+        };
+};
+/*%FSM</COMPILE>*/

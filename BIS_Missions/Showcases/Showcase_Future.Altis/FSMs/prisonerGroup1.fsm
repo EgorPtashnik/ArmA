@@ -1,0 +1,257 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, missionFlow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,375.000000,750.000000,475.000000,800.000000,0.000000,"START"};
+item1[] = {"In_AO",4,218,375.000000,850.000000,475.000000,900.000000,0.000000,"In AO"};
+item2[] = {"Reveal_Group",2,4346,375.000000,950.000000,475.000000,1000.000000,0.000000,"Reveal Group"};
+item3[] = {"Close",4,218,375.000000,1050.000000,475.000000,1100.000000,0.000000,"Close"};
+item4[] = {"Animations",2,250,375.000000,1150.000000,475.000000,1200.000000,0.000000,"Animations"};
+item5[] = {"Away",4,218,525.000000,1150.000000,625.000000,1200.000000,0.000000,"Away"};
+item6[] = {"Animations_1",2,250,525.000000,1050.000000,625.000000,1100.000000,0.000000,"Animations"};
+item7[] = {"Left_AO",4,218,375.000000,1250.000000,475.000000,1300.000000,0.000000,"Left AO"};
+item8[] = {"DONE",1,250,375.000000,1350.000000,475.000000,1400.000000,0.000000,"DONE"};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {3,6};
+link4[] = {4,3};
+link5[] = {4,7};
+link6[] = {5,4};
+link7[] = {6,5};
+link8[] = {7,8};
+globals[] = {0.000000,0,0,0,0,640,480,1,376,6316128,1,76.611870,715.685181,1522.003906,638.775146,479,662,1};
+window[] = {0,-1,-1,-1,-1,1068,234,1199,234,1,497};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "missionFlow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"// Variables" \n
+                         "" \n
+                         "private _pow1 = BIS_prisoner1;" \n
+                         "private _pow2 = BIS_prisoner2;" \n
+                         "private _pow3 = BIS_prisoner3;" \n
+                         "private _pow4 = BIS_prisoner4;" \n
+                         "private _pow5 = BIS_prisoner5;" \n
+                         "private _pow6 = BIS_prisoner6;" \n
+                         "private _pow7 = BIS_prisoner7;" \n
+                         "private _pow8 = BIS_prisoner8;" \n
+                         "private _pow9 = BIS_prisoner9;" \n
+                         "private _pow10 = BIS_prisoner10;" \n
+                         "" \n
+                         "private _pows = [_pow1, _pow2, _pow3, _pow4, _pow5, _pow6, _pow7, _pow8, _pow9, _pow10];" \n
+                         "" \n
+                         "{" \n
+                         "" \n
+                         "	_x disableAI ""ANIM"";" \n
+                         "	_x hideObject true;" \n
+                         "	_x enableSimulation false;" \n
+                         "" \n
+                         "} forEach _pows;" \n
+                         "" \n
+                         "_pow1 setAnimSpeedCoef 0.25;" \n
+                         "" \n
+                         "_pow2 setAnimSpeedCoef 0.55;" \n
+                         "" \n
+                         "_pow3 setAnimSpeedCoef 0.35;" \n
+                         "" \n
+                         "_pow4 setAnimSpeedCoef 0.65;" \n
+                         " " \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "In_AO">*/
+                                class In_AO
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Reveal_Group";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance _pow1 < 1500"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Reveal_Group">*/
+                class Reveal_Group
+                {
+                        name = "Reveal_Group";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"{" \n
+                         "" \n
+                         "	_x hideObject false;" \n
+                         "" \n
+                         "} forEach _pows;" \n
+                         "" \n
+                         "{" \n
+                         "" \n
+                         "	_x enableSimulation true;" \n
+                         "" \n
+                         "} forEach [_pow2, _pow4, _pow5];" \n
+                         "" \n
+                         "_pow1 switchMove ""Acts_JetsMarshallingStop_in"";" \n
+                         "_pow2 switchMove ""AidlPercMstpSnonWnonDnon_G05"";" \n
+                         "_pow3 switchMove ""Acts_JetsShooterIdle_m"";" \n
+                         "_pow4 switchMove ""passenger_flatground_leanleft"";" \n
+                         "_pow5 switchMove ""Acts_CivilShocked_2"";" \n
+                         "" \n
+                         "_pow4 attachTo [BIS_prisonerAttachment1, [-0.5,0,0]]; " \n
+                         "_pow4 setDir 150;" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         " " \n
+                         "private _pow1 = BIS_prisoner1; " \n
+                         "private _pow2 = BIS_prisoner2; " \n
+                         "private _pow3 = BIS_prisoner3; " \n
+                         "private _pow4 = BIS_prisoner4; " \n
+                         "private _pow5 = BIS_prisoner5; " \n
+                         " " \n
+                         "_pow1 switchMove ""Acts_JetsMarshallingStop_in""; " \n
+                         "_pow2 switchMove ""AidlPercMstpSnonWnonDnon_G05""; " \n
+                         "_pow3 switchMove ""Acts_JetsShooterIdle_m""; " \n
+                         "_pow4 switchMove ""passenger_flatground_leanleft""; " \n
+                         "_pow5 switchMove ""Acts_CivilShocked_2""; " \n
+                         "_pow6 switchMove ""Acts_StaticDeath_Strecher"";" \n
+                         "_pow7 switchMove ""c5efe_HonzaLoop"";" \n
+                         "_pow8 switchMove ""passenger_flatground_generic02"";" \n
+                         "_pow9 switchMove ""passenger_generic02_foldhands"";" \n
+                         "_pow10 switchMove ""Patient_Van_02_Medevac_Back"";" \n
+                         " " \n
+                         "_pow4 attachTo [BIS_prisonerAttachment1, [-5.35,-5,-0.01]];  " \n
+                         "_pow4 setDir 60;" \n
+                         "" \n
+                         "_pow6 attachTo [BIS_prisonerAttachment1, [2.9,-1.55,0.015]]; " \n
+                         "_pow6 setDir 338; " \n
+                         "" \n
+                         "_pow7 attachTo [BIS_prisonerAttachment1, [4.5,0,0]]; " \n
+                         "_pow7 setDir 170;" \n
+                         "" \n
+                         "_pow8 attachTo [BIS_prisonerAttachment1, [-6.65,-2.5,0.085]]; " \n
+                         "_pow8 setDir 90;" \n
+                         "" \n
+                         "_pow9 attachTo [BIS_prisonerAttachment1, [4,-0.5,0.4]]; " \n
+                         "_pow9 setDir 330;" \n
+                         "" \n
+                         "_pow10 attachTo [BIS_prisonerAttachment1, [-5.85,-1,-0.075]]; " \n
+                         "_pow10 setDir 240;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Close">*/
+                                class Close
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Animations_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance _pow1 < 20"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Animations">*/
+                class Animations
+                {
+                        name = "Animations";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_pow1 playMove ""Acts_JetsMarshallingStop_out""; " \n
+                         "" \n
+                         "_pow3 playMove ""Acts_JetsShooterIdle_m"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Left_AO">*/
+                                class Left_AO
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="DONE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance _pow1 > 1500"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Close">*/
+                                class Close
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Animations_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance _pow1 < 20"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Animations_1">*/
+                class Animations_1
+                {
+                        name = "Animations_1";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"_pow3 enableSimulation true;" \n
+                         "_pow3 playMoveNow ""Acts_JetsShooterNavigate_in_m"";" \n
+                         "" \n
+                         "_pow1 enableMimics true;" \n
+                         "_pow1 enableSimulation true;" \n
+                         "_pow1 switchMove ""Acts_JetsMarshallingStop_in"";" \n
+                         "" \n
+                         "_animDelay = [_pow2] spawn { " \n
+                         "" \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	(_this select 0) playMove ""AmovPercMstpSnonWnonDnon_AmovPercMstpSsurWnonDnon"";" \n
+                         "" \n
+                         "};" \n
+                         "" \n
+                         "BIS_prisoners = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Away">*/
+                                class Away
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Animations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance _pow1 > 27"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DONE">*/
+                class DONE
+                {
+                        name = "DONE";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "DONE",
+        };
+};
+/*%FSM</COMPILE>*/

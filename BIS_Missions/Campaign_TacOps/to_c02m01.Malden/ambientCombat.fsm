@@ -1,0 +1,182 @@
+/*%FSM<COMPILE "C:\bis\FSMEditor\scriptedFSM.cfg, ambientCombat">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"to_low_NATO",4,218,-150.000000,-50.000000,-50.000000,0.000000,0.000000,"to low NATO"};
+item1[] = {"to_low_CSAT",4,218,50.000000,-50.000000,150.000000,0.000000,0.000000,"to low CSAT"};
+item2[] = {"spawn_NATO__sold",2,250,-150.000000,75.000000,-50.000000,125.000000,0.000000,"spawn NATO " \n "soldiers"};
+item3[] = {"spawn_CSAT__sold",2,4346,50.000000,75.000000,150.000000,125.000000,0.000000,"spawn CSAT " \n "soldiers"};
+item4[] = {"player_in_town",4,218,-325.000000,-50.000000,-225.000000,0.000000,0.000000,"player in town"};
+item5[] = {"last_spawn_and_",1,250,-325.000000,75.000000,-225.000000,125.000000,0.000000,"last spawn and" \n " END"};
+item6[] = {"Start",0,250,-150.000000,-225.000000,-50.000000,-175.000000,0.000000,"Start"};
+item7[] = {"",7,210,-4.000000,346.000000,4.000000,354.000000,0.000000,""};
+item8[] = {"",7,210,271.000000,333.500000,279.000000,341.500000,0.000000,""};
+item9[] = {"_",4,218,-150.000000,200.000000,-50.000000,250.000000,0.000000,""};
+item10[] = {"_",4,218,50.000000,200.000000,150.000000,250.000000,0.000000,""};
+item11[] = {"",7,210,271.000000,-204.000000,279.000000,-196.000000,0.000000,""};
+item12[] = {"",7,210,271.000000,346.000000,279.000000,354.000000,0.000000,""};
+link0[] = {0,2};
+link1[] = {1,3};
+link2[] = {2,9};
+link3[] = {3,10};
+link4[] = {4,5};
+link5[] = {6,0};
+link6[] = {6,1};
+link7[] = {6,4};
+link8[] = {7,12};
+link9[] = {9,7};
+link10[] = {10,7};
+link11[] = {11,6};
+link12[] = {12,11};
+globals[] = {0.000000,0,0,0,0,640,480,1,98,6316128,1,-721.843323,457.165588,643.745605,-735.887207,858,1004,1};
+window[] = {2,-1,-1,-1,-1,875,26,1466,26,3,876};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "ambientCombat";
+        class States
+        {
+                /*%FSM<STATE "spawn_NATO__sold">*/
+                class spawn_NATO__sold
+                {
+                        name = "spawn_NATO__sold";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"// first group static" \n
+                         "" \n
+                         "BIS_NATO_Attackers = [getMarkerPos ""BIS_NATO_spawn"", WEST,10] call BIS_fnc_spawnGroup;" \n
+                         "{_x allowFleeing 0} forEach units BIS_NATO_Attackers;" \n
+                         "{_x disableAI ""AUTOCOMBAT""} forEach units BIS_NATO_Attackers;" \n
+                         "{_x move getMarkerPos ""BIS_Chapoi""} forEach units BIS_NATO_Attackers;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Start";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"blufor countSide list countTrigerChapoiSpecialNATO > 9"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "spawn_CSAT__sold">*/
+                class spawn_CSAT__sold
+                {
+                        name = "spawn_CSAT__sold";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"// first group static" \n
+                         "BIS_CSAT_Defender = [getMarkerPos ""BIS_CSAT_spawn"", east, [""O_T_Soldier_AAR_F"",""O_T_Soldier_AAT_F"",""O_T_Soldier_AR_F"",""O_T_Soldier_AAR_F"",""O_T_Soldier_F"",""O_T_Soldier_F"",""O_T_Soldier_F"",""O_T_Soldier_F"",""O_T_Soldier_F"",""O_T_Soldier_F""]] call BIS_fnc_spawnGroup;" \n
+                         "{_x allowFleeing 0} forEach units BIS_CSAT_Defender;" \n
+                         "{_x disableAI ""AUTOCOMBAT""} forEach units BIS_CSAT_Defender;" \n
+                         "{_x move getMarkerPos ""BIS_Chapoi""} forEach units BIS_CSAT_Defender;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="Start";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"opfor countSide list countTrigerChapoiSpecialCSAT > 9"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "last_spawn_and_">*/
+                class last_spawn_and_
+                {
+                        name = "last_spawn_and_";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"// last spawn and end" \n
+                         "BIS_NATO_AttackersLast = [getMarkerPos ""BIS_NATO_spawn"", WEST,10] call BIS_fnc_spawnGroup;" \n
+                         "{_x allowFleeing 0} forEach units BIS_NATO_AttackersLast;" \n
+                         "{_x setBehaviour ""COMBAT""} forEach units BIS_NATO_AttackersLast;" \n
+                         "{_x disableAI ""AUTOCOMBAT""} forEach units BIS_NATO_AttackersLast;" \n
+                         "{_x move getMarkerPos ""BIS_Chapoi""} forEach units BIS_NATO_AttackersLast;" \n
+                         "" \n
+                         "BIS_CSAT_DefenderLast = [getMarkerPos ""BIS_CSAT_spawn"", east, [""O_T_Soldier_AAR_F"",""O_T_Soldier_AAT_F"",""O_T_Soldier_AR_F"",""O_T_Soldier_AAR_F"",""O_T_Soldier_F"",""O_T_Soldier_F"",""O_T_Soldier_F"",""O_T_Soldier_F"",""O_T_Soldier_F"",""O_T_Soldier_F""]] call BIS_fnc_spawnGroup;" \n
+                         "" \n
+                         "{_x allowFleeing 0} forEach units BIS_CSAT_DefenderLast;" \n
+                         "{_x setBehaviour ""COMBAT""} forEach units BIS_CSAT_DefenderLast;" \n
+                         "{_x disableAI ""AUTOCOMBAT""} forEach units BIS_CSAT_DefenderLast;" \n
+                         "{_x move getMarkerPos ""BIS_Chapoi""} forEach units BIS_CSAT_DefenderLast;" \n
+                         "" \n
+                         "" \n
+                         "//group in player direction" \n
+                         "BIS_CSAT_DefenderHouse = [getMarkerPos ""BIS_CSAT_spawn01"", EAST,4] call BIS_fnc_spawnGroup;" \n
+                         "{_x allowFleeing 0} forEach units BIS_CSAT_DefenderHouse;" \n
+                         "{_x setBehaviour ""COMBAT""} forEach units BIS_CSAT_DefenderHouse;" \n
+                         "" \n
+                         "_wpH = BIS_CSAT_DefenderHouse addwaypoint [getMarkerPos ""BIS_CSAT_spawn01"",0];" \n
+                         "_wpH setwaypointtype ""HOLD"";" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "to_low_CSAT">*/
+                                class to_low_CSAT
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="spawn_CSAT__sold";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"opfor countSide list countTrigerChapoiSpecialCSAT < 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "player_in_town">*/
+                                class player_in_town
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="last_spawn_and_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player distance getMarkerPos ""BIS_Chapoi"" < 500"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "to_low_NATO">*/
+                                class to_low_NATO
+                                {
+                                        itemno = 0;
+                                        priority = 0.000000;
+                                        to="spawn_NATO__sold";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"blufor countSide list countTrigerChapoiSpecialNATO < 5"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "last_spawn_and_",
+        };
+};
+/*%FSM</COMPILE>*/

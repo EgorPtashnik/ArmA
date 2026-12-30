@@ -1,0 +1,259 @@
+/*%FSM<COMPILE "C:\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, jukebox">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,425.000000,3100.000000,525.000000,3150.000000,0.000000,"Start"};
+item1[] = {"None",2,250,650.000000,3175.000000,750.000000,3225.000000,0.000000,"None"};
+item2[] = {"___1",4,218,525.000000,3175.000000,625.000000,3225.000000,0.000000,"0"};
+item3[] = {"",7,210,471.000000,3196.000000,479.000000,3204.000000,0.000000,""};
+item4[] = {"Done",4,218,750.000000,3100.000000,850.000000,3150.000000,0.000000,"Done"};
+item5[] = {"",7,210,796.000000,3196.000000,804.000000,3204.000000,0.000000,""};
+item6[] = {"In_Vehicle",2,250,650.000000,3325.000000,750.000000,3375.000000,0.000000,"In Vehicle"};
+item7[] = {"__1",4,218,525.000000,3325.000000,625.000000,3375.000000,0.000000,"-1"};
+item8[] = {"",7,210,471.000000,3346.000000,479.000000,3354.000000,0.000000,""};
+item9[] = {"",7,210,796.000000,3346.000000,804.000000,3354.000000,0.000000,""};
+item10[] = {"No_Vehicle",4,218,750.000000,3400.000000,850.000000,3450.000000,0.000000,"No Vehicle"};
+item11[] = {"Stop_Radio",2,250,900.000000,3400.000000,1000.000000,3450.000000,0.000000,"Stop Radio"};
+item12[] = {"",7,210,946.000061,3121.000000,954.000000,3129.000000,0.000000,""};
+item13[] = {"Cancel",4,218,425.000000,3400.000000,525.000000,3450.000000,0.000000,"Cancel"};
+item14[] = {"Terminate",1,250,425.000000,3475.000000,525.000000,3525.000000,0.000000,"Terminate"};
+item15[] = {"Intro",2,4346,650.000000,3250.000000,750.000000,3300.000000,0.000000,"Intro"};
+item16[] = {"__",4,218,525.000000,3250.000000,625.000000,3300.000000,0.000000,"1"};
+item17[] = {"",7,210,471.000000,3271.000000,479.000000,3279.000000,0.000000,""};
+item18[] = {"",7,210,796.000000,3271.000000,804.000000,3279.000000,0.000000,""};
+link0[] = {0,3};
+link1[] = {1,5};
+link2[] = {2,1};
+link3[] = {3,2};
+link4[] = {3,17};
+link5[] = {4,0};
+link6[] = {5,4};
+link7[] = {6,9};
+link8[] = {7,6};
+link9[] = {8,7};
+link10[] = {8,13};
+link11[] = {9,10};
+link12[] = {9,18};
+link13[] = {10,11};
+link14[] = {11,12};
+link15[] = {12,4};
+link16[] = {13,14};
+link17[] = {15,18};
+link18[] = {16,15};
+link19[] = {17,8};
+link20[] = {17,16};
+link21[] = {18,5};
+globals[] = {0.000000,0,0,0,0,640,480,1,63,6316128,1,238.027161,1102.486816,3746.986816,2864.944824,884,927,1};
+window[] = {2,-1,-1,-1,-1,1001,234,1448,234,3,902};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "jukebox";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"if (isNil ""jukeboxMusic"") then { jukeboxMusic = 1; };" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__">*/
+                                class __
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="Intro";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"jukeboxMusic == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="In_Vehicle";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"jukeboxMusic == -1" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "!triggerActivated t_RTB"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Cancel">*/
+                                class Cancel
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="Terminate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"jukeboxMusic == -10"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___1">*/
+                                class ___1
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="None";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"jukeboxMusic == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "None">*/
+                class None
+                {
+                        name = "None";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"play = [] spawn {" \n
+                         "	if (!isnil ""bis_fnc_music_spawn"") then {terminate bis_fnc_music_spawn};" \n
+                         "	sleep 5;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Done">*/
+                                class Done
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="Start";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone play"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "In_Vehicle">*/
+                class In_Vehicle
+                {
+                        name = "In_Vehicle";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"play = [] spawn {" \n
+                         "	if (vehicle player != player) then" \n
+                         "	{" \n
+                         "		(0 fadeMusic 0.4);" \n
+                         "		[[""RadioAmbient2"", ""RadioAmbient3"", ""RadioAmbient4"", ""RadioAmbient5"", ""RadioAmbient6"", ""RadioAmbient7"", ""RadioAmbient8"", ""RadioAmbient9"", ""RadioAmbient10"", ""RadioAmbient11"", ""RadioAmbient12"", ""RadioAmbient13"", ""RadioAmbient14"", ""RadioAmbient15"", ""RadioAmbient16"", ""RadioAmbient17"", ""RadioAmbient18"", ""RadioAmbient19"", ""RadioAmbient20"", ""RadioAmbient21"", ""RadioAmbient22"", ""RadioAmbient23"", ""RadioAmbient24"", ""RadioAmbient25"", ""RadioAmbient26"", ""RadioAmbient27"", ""RadioAmbient28"", ""RadioAmbient29"", ""RadioAmbient30""], 50] spawn BIS_fnc_music;" \n
+                         "				" \n
+                         "		sleep random 50;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Done">*/
+                                class Done
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="Start";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone play"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "No_Vehicle">*/
+                                class No_Vehicle
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="Stop_Radio";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"vehicle player == player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Stop_Radio">*/
+                class Stop_Radio
+                {
+                        name = "Stop_Radio";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/"if (!isnil ""bis_fnc_music_spawn"") then {terminate bis_fnc_music_spawn};" \n
+                         "0 fadeMusic 0;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Done">*/
+                                class Done
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="Start";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone play"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Terminate">*/
+                class Terminate
+                {
+                        name = "Terminate";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"if (!isnil ""bis_fnc_music_spawn"") then {terminate bis_fnc_music_spawn};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Intro">*/
+                class Intro
+                {
+                        name = "Intro";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"play = [] spawn {" \n
+                         "	if (!isnil ""bis_fnc_music_spawn"") then {terminate bis_fnc_music_spawn};" \n
+                         "" \n
+                         "	(2 fadeMusic 0.5);" \n
+                         "	sleep 3;" \n
+                         "" \n
+                         "	playMusic ""jingle_03_RF"";" \n
+                         "" \n
+                         "	sleep 15;" \n
+                         "" \n
+                         "	jukeboxMusic = -1;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Done">*/
+                                class Done
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="Start";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone play"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Terminate",
+        };
+};
+/*%FSM</COMPILE>*/

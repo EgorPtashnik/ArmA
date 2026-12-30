@@ -1,0 +1,66 @@
+author = $STR_LXRF_Author;
+onLoadName = $STR_LXRF_M_CIV02_TITLE;
+briefingName = $STR_LXRF_M_CIV02_TITLE;
+overviewText = $STR_LXRF_M_CIV02_OVERVIEW;
+overviewTextLocked = $STR_LXRF_M_CIV02_OVERVIEW_UNLOCK;
+overviewPicture = \lxRF\missions_rf\data\img\overview_fire_season_ca.paa;
+debriefing = 0;
+
+doneKeys[] = {"lxrf_FireSeason_done"};
+keys[] = {"lxrf_TrainingDay_done"};
+keysLimit = 1;
+
+class CfgDebriefing
+{
+	class Loser;
+	class OutOfFuel: Loser
+	{
+		subtitle = $STR_LXRF_M_CIV02_Debriefing_OutOfFuel;
+	};
+   
+	class LostBucket: Loser
+	{
+		subtitle = $STR_LXRF_M_CIV02_Debriefing_Helibucket;
+	};
+};
+
+
+class CfgSounds
+{
+	sounds[] = {};
+   #include "\lxrf\missions_rf\kb\FireSeason\cfgSounds.inc"
+};
+
+
+class CfgWorlds
+{
+	class Malden
+	{
+		author = $STR_LXRF_Author;
+		description = $STR_LXRF_M_CIV01_IntelWorld; // World name
+		pictureMap = "A3\Map_Malden\Data\pictureMap_ca.paa"; // Background map
+		pictureShot = "A3\Map_Malden\Data\ui_Malden_ca.paa"; // Default overview picture
+		loadingTexts[] = {
+         "$STR_A3_CfgWorlds_Malden_LoadingText010",
+         "$STR_A3_CfgWorlds_Malden_LoadingText020",
+         "$STR_A3_CfgWorlds_Malden_LoadingText030",
+         "$STR_A3_CfgWorlds_Malden_LoadingText040",
+         "$STR_A3_CfgWorlds_Malden_LoadingText050",
+         "$STR_A3_CfgWorlds_Malden_LoadingText060",
+         "$STR_A3_CfgWorlds_Malden_LoadingText070",
+         "$STR_A3_CfgWorlds_Malden_LoadingText080",
+         "$STR_A3_CfgWorlds_Malden_LoadingText090",
+         "$STR_A3_CfgWorlds_Malden_LoadingText100",
+         "$STR_A3_CfgWorlds_Malden_LoadingText110",
+         "$STR_A3_CfgWorlds_Malden_LoadingText120",
+         "$STR_A3_CfgWorlds_Malden_LoadingText130",
+         "$STR_A3_CfgWorlds_Malden_LoadingText140",
+         "$STR_A3_CfgWorlds_Malden_LoadingText150",
+         "$STR_A3_CfgWorlds_Malden_LoadingText160",
+         "$STR_A3_CfgWorlds_Malden_LoadingText170",
+         "$STR_A3_CfgWorlds_Malden_LoadingText180",
+         "$STR_A3_CfgWorlds_Malden_LoadingText190",
+         "$STR_A3_CfgWorlds_Malden_LoadingText200"
+      };
+	};
+};

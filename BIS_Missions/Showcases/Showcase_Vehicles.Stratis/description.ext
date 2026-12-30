@@ -1,0 +1,47 @@
+dev = "Chose";
+
+author = $STR_a3_bohemia_interactive;
+briefingName = $STR_A3_Showcase_Vehicles_briefingName;
+onLoadName = $STR_A3_Showcase_Vehicles_briefingName;
+onLoadMission = $STR_A3_Showcase_Vehicles_diary_summary_text;
+loadScreen = "\A3\Missions_F\data\img\Showcase_Vehicles_overview_CA.paa";
+
+overviewText = $STR_A3_Showcase_Vehicles_diary_summary_text;
+overviewPicture = "\a3\missions_f\data\img\Showcase_Vehicles_overview_CA.paa";
+
+doneKeys[] = {"BIS_Showcase_Vehicles.Stratis_done"};
+
+briefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+debriefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+
+class CfgDebriefing
+{
+	class Showcase_SCUBA_1
+	{
+        	title = "$STR_A3_Showcase_Vehicles_end1_title";
+        	subtitle = "";
+        	description = "$STR_A3_Showcase_Vehicles_end1_text";
+       		picture = "o_inf";
+		pictureColor[] = {0.5,0.0,0.0,1};
+	};
+	class Showcase_SCUBA_2: Showcase_SCUBA_1
+	{
+        	title = "$STR_A3_Showcase_Vehicles_end2_title";
+        	description = "$STR_A3_Showcase_Vehicles_end2_text";
+	};
+	class Showcase_SCUBA_3: Showcase_SCUBA_1
+	{
+        	title = "$STR_A3_Showcase_Vehicles_end2_title";
+        	description = "$STR_A3_Showcase_Vehicles_end3_text";
+	};
+	class Showcase_SCUBA_4: Showcase_SCUBA_1
+	{
+        	title = "$STR_A3_Showcase_Vehicles_end4_title";
+        	description = "$STR_A3_Showcase_Vehicles_end4_text";
+	};
+	class Showcase_Vehicles_1: Showcase_SCUBA_1
+	{
+        	title = "$STR_A3_Showcase_Vehicles_endLoser_title";
+        	description = "$STR_A3_Showcase_Vehicles_endLoser_text";
+	};
+};

@@ -1,0 +1,284 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1375.000000,-1600.000000,-1275.000000,-1550.000000,0.000000,"START"};
+item1[] = {"NOT_SERVER",4,218,-1550.000000,-1600.000000,-1450.000000,-1550.000000,10.000000,"NOT" \n "SERVER"};
+item2[] = {"TERMINATE",1,250,-1550.000000,-1525.000000,-1450.000000,-1475.000000,0.000000,"TERMINATE"};
+item3[] = {"DESTROYED",4,218,-1375.000000,-1375.000000,-1275.000000,-1325.000000,0.000000,"DESTROYED"};
+item4[] = {"COMPLETE_TASK",2,250,-1375.000000,-1300.000000,-1275.000000,-1250.000000,0.000000,"COMPLETE TASK"};
+item5[] = {"PLAYER_AWAY",4,218,-1375.000000,-1075.000000,-1275.000000,-1025.000000,0.000000,"PLAYER" \n "AWAY"};
+item6[] = {"END",1,250,-1375.000000,-1000.000000,-1275.000000,-950.000000,0.000000,"END"};
+item7[] = {"_",8,218,-1375.000000,-1525.000000,-1275.000000,-1475.000000,0.000000,""};
+item8[] = {"SPAWN_UNITS",2,4346,-1375.000000,-1450.000000,-1275.000000,-1400.000000,0.000000,"SPAWN" \n "UNITS"};
+item9[] = {"",7,210,-1479.000000,-1429.000000,-1471.000000,-1421.000000,0.000000,""};
+item10[] = {"FAILSAFE",4,218,-1525.000000,-1375.000000,-1425.000000,-1325.000000,0.000000,"FAILSAFE"};
+item11[] = {"CANCEL",2,250,-1525.000000,-1300.000000,-1425.000000,-1250.000000,0.000000,"CANCEL"};
+item12[] = {"_",8,218,-1525.000000,-1225.000000,-1425.000000,-1175.000000,0.000000,""};
+item13[] = {"_",8,218,-1375.000000,-1225.000000,-1275.000000,-1175.000000,0.000000,""};
+item14[] = {"_",2,250,-1375.000000,-1150.000000,-1275.000000,-1100.000000,0.000000,""};
+item15[] = {"",7,210,-1479.000000,-1129.000000,-1471.000000,-1121.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,7};
+link2[] = {1,2};
+link3[] = {3,4};
+link4[] = {4,13};
+link5[] = {5,6};
+link6[] = {7,8};
+link7[] = {8,3};
+link8[] = {8,9};
+link9[] = {9,10};
+link10[] = {10,11};
+link11[] = {11,12};
+link12[] = {12,15};
+link13[] = {13,14};
+link14[] = {14,5};
+link15[] = {15,14};
+globals[] = {0.000000,0,0,0,0,640,480,1,448,6316128,1,-1745.508789,-770.826904,-541.270508,-1667.250977,612,707,1};
+window[] = {0,-1,-1,-1,-1,931,52,1446,52,1,630};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "//[_choosedTask,_objectsToDestroy,format [""sideTask_%1"",_idc],_sideTasks_Mrks] execFSM ""DestroyStructure.FSM"";" \n
+                         "_centerLogic = _this select 0;" \n
+                         "_objectsToDestroy = _this select 1;" \n
+                         "_taskID = _this select 2;" \n
+                         "_mrkArr = _this select 3;" \n
+                         "" \n
+                         "//systemchat str _this;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "NOT_SERVER">*/
+                                class NOT_SERVER
+                                {
+                                        itemno = 1;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="SPAWN_UNITS";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "COMPLETE_TASK">*/
+                class COMPLETE_TASK
+                {
+                        name = "COMPLETE_TASK";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"[_taskID,""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "" \n
+                         "_alldefPlayers = (call bis_fnc_listPlayers) select {_x distance _centerLogic < 1000};" \n
+                         "_rewardReason = localize ""STR_LXRF_M_AC_Not_TaskReward"";" \n
+                         "_reward = 300;" \n
+                         "if !(""pilot"" in typeof player) then {_reward = 500};" \n
+                         "//--- send reward for defenders" \n
+                         "[_reward ,nil,nil,_rewardReason] remoteexec [""fn_addPlayerReward"",_alldefPlayers];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"[_centerLogic,600] spawn fn_deleteArea;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SPAWN_UNITS">*/
+                class SPAWN_UNITS
+                {
+                        name = "SPAWN_UNITS";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"[400,_centerLogic,60,4,3,true,true] spawn fn_genericSideTaskPop;" \n
+                         "" \n
+                         "//lxRF_dayTasks = lxRF_dayTasks +1;" \n
+                         "_QRFPos = [_centerLogic] call fn_createQRF_FTP;" \n
+                         "" \n
+                         "if (count _objectsToDestroy == 1) then " \n
+                         "{" \n
+                         "	if (time > lxRF_noVOtime) then {[""355_HOUSE""] remoteexec [""BIS_fnc_missionConversations"",0];};" \n
+                         "} else {" \n
+                         "	if (time > lxRF_noVOtime) then {[""360_HOUSES""] remoteexec [""BIS_fnc_missionConversations"",0];};" \n
+                         "};" \n
+                         "" \n
+                         "_FAILSAFETIMER = time + 1800;" \n
+                         "" \n
+                         "//--- create occupants of strategic buildings" \n
+                         "{" \n
+                         "	_allPoses = (_x buildingPos -1);" \n
+                         "	if (count _allPoses > 0) then " \n
+                         "	{" \n
+                         "		for ""_i"" from 0 to ((count _allPoses) min 1) do " \n
+                         "		{" \n
+                         "			_houseGrp = creategroup lxrf_enSide;" \n
+                         "			_soldier = _houseGrp createUnit [selectrandom lxrf_enUnits, [0,0,0], [], 0, ""FORM""];" \n
+                         "			_pos = selectrandom _allPoses;" \n
+                         "			_soldier setposatl _pos;" \n
+                         "			_soldier commandmove _pos;" \n
+                         "			_allPoses = _allPoses - [_pos];" \n
+                         "			(_centerLogic getvariable ""LOCATION_Defenders"") append [_soldier];" \n
+                         "			_animList = selectrandom [""WATCH"",""WATCH1"",""WATCH2"",""STAND"",""STAND_IA""];" \n
+                         "			[_soldier, _animList, ""FULL"", { behaviour _this != ""AWARE""}] call BIS_fnc_ambientAnimCombat;" \n
+                         "		};" \n
+                         "	};" \n
+                         "} foreach _objectsToDestroy;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FAILSAFE">*/
+                                class FAILSAFE
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="CANCEL";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _FAILSAFETIMER" \n
+                                         "&&" \n
+                                         "{((call BIS_fnc_listPlayers) findif {_x distance _centerLogic < 1000}) == -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DESTROYED">*/
+                                class DESTROYED
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="COMPLETE_TASK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (_objectsToDestroy select {damage _x > 0.9}) == count  _objectsToDestroy" \n
+                                         "&&" \n
+                                         "(count ((_centerLogic getvariable [""LOCATION_Defenders"",[]]) select {alive _x && (_x distance _centerLogic < 500)}) <= 5" \n
+                                         "//||" \n
+                                         "//count (_objectsToDestroy select {alive _x}) == 0" \n
+                                         ")"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "CANCEL">*/
+                class CANCEL
+                {
+                        name = "CANCEL";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/"[_taskID,""CANCELED""] call BIS_fnc_taskSetState;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 12;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"{deleteMarker _x} foreach _mrkArr;" \n
+                         "" \n
+                         "lxRF_TasksDone = lxRF_TasksDone + 1;" \n
+                         "" \n
+                         "if (count _QRFPos > 0) then " \n
+                         "{" \n
+                         "	{" \n
+                         "		lxRF_FT_Arr deleteat (lxRF_FT_Arr find _x);" \n
+                         "	} foreach _QRFPos;" \n
+                         "	PublicVariable ""lxRF_FT_Arr""" \n
+                         "};" \n
+                         "" \n
+                         "missionnamespace setvariable [""tskD"",(missionnamespace getvariable [""tskD"",0]) +1,true];" \n
+                         "" \n
+                         "[] remoteexec [""fn_BrStats"",lxRF_FriendlySide,true];	"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "PLAYER_AWAY">*/
+                                class PLAYER_AWAY
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "((call BIS_fnc_listPlayers) findif {_x distance _centerLogic < 1000}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+                "END",
+        };
+};
+/*%FSM</COMPILE>*/

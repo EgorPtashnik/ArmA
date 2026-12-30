@@ -1,0 +1,25 @@
+#include "\A3\Missions_F_Bootcamp\Campaign\Functions\cfgFunctions.hpp"
+
+dev = "Zipper";
+author = $STR_A3_Bohemia_Interactive;
+briefingName = $STR_A3_BOOT_m04_Mission_Name;
+onLoadName = $STR_A3_BOOT_m04_Mission_Name;
+onLoadMission = $STR_A3_BOOT_m04_Overview;
+overviewText = $STR_A3_BOOT_m04_Overview;
+overviewPicture = "\a3\Missions_F_Bootcamp\data\img\Boot_m04_overview_CA.paa";	//TODO: add image 
+
+briefing = 1;
+debriefing = 1;
+
+class CfgDebriefing
+{
+	class BOOT_m05_1
+	{
+		description = $STR_A3_BOOT_m04_Debriefing_BOOT_m05_1_description;
+	};
+	
+	class BOOT_m05_2
+	{
+		description = $STR_A3_BOOT_m04_Debriefing_BOOT_m05_2_description;
+	};
+};

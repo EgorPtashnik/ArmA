@@ -1,0 +1,52 @@
+dev = "Vasek";
+
+author = 		$STR_A3_Bohemia_Interactive;
+briefingName = 		$STR_A3_Showcase_SlingLoading_Mission_Name;
+onLoadName = 		$STR_A3_Showcase_SlingLoading_Mission_Name;
+onLoadMission = 	$STR_A3_SHOWCASE_SLINGLOADING_SHOWCASE_SUMMARY_TEXT;
+overviewText = 		$STR_A3_SHOWCASE_SLINGLOADING_SHOWCASE_SUMMARY_TEXT;
+overviewPicture = 	"\a3\Missions_F_Heli\data\img\Showcase_SlingLoading_overview_CA.paa";
+doneKeys[] = 		{"BIS_Showcase_SlingLoading.Altis_done"};
+
+briefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+debriefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+
+class CfgDebriefing
+{
+	class Win01
+	{
+    description = "$STR_A3_Showcase_SlingLoading_Debriefing_Win01_text";
+    subtitle = "";
+		backgroundPicture = "";
+		picture = "";
+		pictureColor[] = {0.0,0.3,0.6,1};
+	};
+
+	class Win02 : Win01
+	{
+    description = "$STR_A3_Showcase_SlingLoading_Debriefing_Win02_text";
+	};
+
+	class Win03 : Win01
+	{
+    description = "$STR_A3_Showcase_SlingLoading_Debriefing_Win03_text";
+	};
+
+	class Fail01 : Win01
+	{
+    description = "";
+    subtitle = "$STR_A3_Showcase_SlingLoading_Debriefing_Fail01_text";
+	};
+
+	class Fail02 : Win01
+	{
+    description = "";  
+    subtitle = "$STR_A3_Showcase_SlingLoading_Debriefing_Fail02_text";
+	};
+
+	class Fail03 : Win01
+	{
+    description = "";
+    subtitle = "$STR_A3_Showcase_SlingLoading_Debriefing_Fail03_text";
+	};  
+};

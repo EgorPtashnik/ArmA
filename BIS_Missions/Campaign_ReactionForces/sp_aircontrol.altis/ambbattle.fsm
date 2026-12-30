@@ -1,0 +1,603 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, AmbientBattle">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1350.000000,-1500.000000,-1250.000000,-1450.000000,0.000000,"START"};
+item1[] = {"not_server",4,218,-1350.000000,-1575.000000,-1250.000000,-1525.000000,10.000000,"not server"};
+item2[] = {"TERMINATE",1,4346,-1050.000000,-1575.000000,-950.000000,-1525.000000,0.000000,"TERMINATE"};
+item3[] = {"ATT_DEAD",4,218,-1350.000000,-1075.000000,-1250.000000,-1025.000000,0.000000,"ATT" \n "DEAD"};
+item4[] = {"COMPLETE",2,250,-1350.000000,-975.000000,-1250.000000,-925.000000,0.000000,"COMPLETE"};
+item5[] = {"players_away_",4,218,-1350.000000,-800.000000,-1250.000000,-750.000000,0.000000,"players" \n "away" \n ""};
+item6[] = {"END",1,250,-1350.000000,-675.000000,-1250.000000,-625.000000,0.000000,"END"};
+item7[] = {"players_close",4,218,-1475.000000,-1500.000000,-1375.000000,-1450.000000,0.000000,"players" \n "close"};
+item8[] = {"SPAWN_SOLDIERS",2,250,-1475.000000,-1350.000000,-1375.000000,-1300.000000,0.000000,"SPAWN" \n "SOLDIERS"};
+item9[] = {"DEF_DEAD",4,218,-1200.000000,-1075.000000,-1100.000000,-1025.000000,0.000000,"DEF" \n "DEAD"};
+item10[] = {"_",2,250,-1200.000000,-975.000000,-1100.000000,-925.000000,0.000000,""};
+item11[] = {"",7,210,-1304.000000,-1116.500000,-1296.000000,-1108.499878,0.000000,""};
+item12[] = {"",7,210,-1154.000000,-1116.500122,-1146.000000,-1108.500000,0.000000,""};
+item13[] = {"EVENT_TIMEOUT",4,218,-1475.000000,-1075.000000,-1375.000000,-1025.000000,0.000000,"EVENT" \n "TIMEOUT"};
+item14[] = {"",7,210,-1429.000000,-1116.500000,-1421.000000,-1108.499878,0.000000,""};
+item15[] = {"__1",2,250,-1477.221313,-878.373535,-1377.221313,-828.373535,0.000000,""};
+item16[] = {"timer_",4,218,-1200.000000,-1425.000000,-1100.000000,-1375.000000,0.000000,"timer" \n ""};
+item17[] = {"CHOOSE_DESTINY_",2,250,-1200.000000,-1350.000000,-1100.000000,-1300.000000,0.000000,"CHOOSE" \n "DESTINY" \n ""};
+item18[] = {"",7,210,-1154.000000,-1479.000000,-1146.000000,-1471.000000,0.000000,""};
+item19[] = {"__1",4,218,-1050.000000,-1350.000000,-950.000000,-1300.000000,0.000000,""};
+item20[] = {"_",4,218,-1350.000000,-1350.000000,-1250.000000,-1300.000000,0.000000,""};
+item21[] = {"_",4,218,-1475.000000,-1275.000000,-1375.000000,-1225.000000,0.000000,""};
+item22[] = {"__2",2,250,-1475.000000,-1200.000000,-1375.000000,-1150.000000,0.000000,""};
+item23[] = {"",7,210,-1307.582397,-1521.170410,-1299.582397,-1513.170410,0.000000,""};
+item24[] = {"",7,210,-1429.000000,-779.000000,-1421.000000,-771.000000,0.000000,""};
+item25[] = {"",7,210,-1298.960449,-868.084717,-1290.960449,-860.084717,0.000000,""};
+item26[] = {"",7,210,-1154.000000,-854.000000,-1146.000000,-846.000000,0.000000,""};
+item27[] = {"_",8,218,-1350.000000,-875.000000,-1250.000000,-825.000000,0.000000,""};
+link0[] = {0,7};
+link1[] = {0,18};
+link2[] = {0,23};
+link3[] = {1,2};
+link4[] = {3,4};
+link5[] = {4,27};
+link6[] = {5,6};
+link7[] = {7,8};
+link8[] = {8,21};
+link9[] = {9,10};
+link10[] = {10,26};
+link11[] = {11,3};
+link12[] = {11,12};
+link13[] = {12,9};
+link14[] = {13,15};
+link15[] = {14,11};
+link16[] = {14,13};
+link17[] = {15,24};
+link18[] = {16,17};
+link19[] = {17,19};
+link20[] = {17,20};
+link21[] = {18,16};
+link22[] = {19,2};
+link23[] = {20,8};
+link24[] = {21,22};
+link25[] = {22,14};
+link26[] = {23,1};
+link27[] = {24,5};
+link28[] = {26,27};
+link29[] = {27,15};
+globals[] = {0.000000,0,0,0,0,640,480,1,482,6316128,1,-1522.085693,-667.070557,-539.528320,-1587.782227,646,792,1};
+window[] = {0,-1,-1,-1,-1,990,26,1495,26,1,664};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "AmbientBattle";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"//_centerLogic = _this select 0;" \n
+                         "params [""_centerLogic"",""_frDef"",""_vehAllowed"",""_tasksAllowed""];" \n
+                         "//--- BOOL friendly as defenders" \n
+                         "//---- BOOL allow vehicles" \n
+                         "//---- BOOL allow additional task (transport, medevac)" \n
+                         "" \n
+                         "_spawnTime = time + 300;" \n
+                         "" \n
+                         "_defPool = [];" \n
+                         "_attPool = [];" \n
+                         "" \n
+                         "_mrk_Icon = createMarker [format [""mrkABIcon_%1"",time],_centerLogic];" \n
+                         "_mrk_Icon setmarkertype ""loc_radio"";//""hd_warning_noShadow"";" \n
+                         "_mrk_Icon setmarkercolor ""Color2_FD_F"";" \n
+                         "_mrk_Icon setMarkerSize [0.65, 0.65];" \n
+                         "" \n
+                         "_mrk_Area = createMarker [format [""mrkABArea_%1"",time], _centerLogic];" \n
+                         "_mrk_Area setMarkerShape ""ELLIPSE"";" \n
+                         "_mrk_Area setMarkerSize [0, 0];" \n
+                         "_mrk_Area setMarkerAlpha 0.3;" \n
+                         "_mrk_Area setmarkercolor ""ColorOpfor"";" \n
+                         "" \n
+                         "[_mrk_Icon,_mrk_Area,200,1000,_centerLogic] spawn fn_dynMrkArea;" \n
+                         "" \n
+                         "_defUnits = lxRF_friendlyUnits;" \n
+                         "_attUnits = lxRF_enSpecOpsUnits;" \n
+                         "" \n
+                         "_defGroupSide = lxRF_FriendlySide;" \n
+                         "_attGrpSide = lxRF_enSide;" \n
+                         "" \n
+                         "_defVehs = lxRF_friendlyVehs;" \n
+                         "_attVehs = lxRF_enVehs;" \n
+                         "" \n
+                         "_swapsides = selectrandom [1,2];" \n
+                         "if (!isnil ""_frDef"") then " \n
+                         "{" \n
+                         "	if (_frDef) then {_swapsides = 1} else {_swapsides =2};" \n
+                         "};" \n
+                         "" \n
+                         "if (_swapsides == 2) then " \n
+                         "{" \n
+                         "	_defUnits = lxRF_enSpecOpsUnits;" \n
+                         "	_attUnits = lxRF_friendlyUnits;" \n
+                         "" \n
+                         "	_defGroupSide = lxRF_enSide;" \n
+                         "	_attGrpSide = lxRF_FriendlySide;" \n
+                         "" \n
+                         "	_defVehs = lxRF_enVehs;" \n
+                         "	_attVehs = lxRF_friendlyVehs;" \n
+                         "};" \n
+                         "" \n
+                         "[""RadioAmbient2""] remoteexec [""playsound"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "not_server">*/
+                                class not_server
+                                {
+                                        itemno = 1;
+                                        priority = 10.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer_">*/
+                                class timer_
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="CHOOSE_DESTINY_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _spawnTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "players_close">*/
+                                class players_close
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="SPAWN_SOLDIERS";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _centerLogic < 2000}) != -1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"if (isServer) then {_centerLogic setvariable [""D_DynMrk"",true]};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "COMPLETE">*/
+                class COMPLETE
+                {
+                        name = "COMPLETE";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_allFrBases = lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true]) && (_x distance _centerLogic <3000)};" \n
+                         "" \n
+                         "if (_attGrpSide == lxRF_enSide) then " \n
+                         "{" \n
+                         "	_alldefPlayers = (call bis_fnc_listPlayers) select {_x distance _centerLogic < 600};" \n
+                         "	_rewardReason = localize ""STR_LXRF_M_AC_Not_AttReward"";" \n
+                         "	_reward = 100;" \n
+                         "	if !(""pilot"" in typeof player) then {_reward = 200};" \n
+                         "	[_reward ,nil,nil,_rewardReason] remoteexec [""fn_addPlayerReward"",_alldefPlayers];" \n
+                         "	" \n
+                         "	if (count _allFrBases > 0) then " \n
+                         "	{" \n
+                         "		{_x setvariable [""Morale"",(_x getvariable [""Morale"",0]) + 2,true]} foreach _allFrBases;" \n
+                         "	};" \n
+                         "" \n
+                         "	_generateSidetask = selectrandom [0,0,0,1]; // 001" \n
+                         "	if (!isnil ""_tasksAllowed"") then " \n
+                         "	{" \n
+                         "		if !(_tasksAllowed) then {_generateSidetask = 0};" \n
+                         "	};" \n
+                         "	if !(isnil ""lxRF_RTB"") then {_generateSidetask = 0};" \n
+                         "	if ( _generateSidetask == 1) then " \n
+                         "	{	//--- not enough survivors- no task" \n
+                         "		if (count (_defPool select {alive _x}) <3) exitwith {};" \n
+                         "" \n
+                         "		while {(count (waypoints _pinnedGroup)) > 0} do" \n
+                         "		{" \n
+                         "			deleteWaypoint ((waypoints _pinnedGroup) select 0);" \n
+                         "		};" \n
+                         "		" \n
+                         "		_wp = _pinnedGroup addWaypoint [getpos _centerLogic,0];" \n
+                         "		//---transport?" \n
+                         "		if (count (units _pinnedGroup) > 5 && count (units _pinnedGroup) <9) exitwith " \n
+                         "		{" \n
+                         "			lxRF_BL_Arr append (units _pinnedGroup);" \n
+                         "			[_centerLogic,nil,""GROUP"",_pinnedGroup] spawn fn_createTransportTask;" \n
+                         "		};" \n
+                         "		" \n
+                         "		//---medevac?" \n
+                         "		lxRF_BL_Arr append (units _pinnedGroup);" \n
+                         "		[_centerLogic,nil,""MEDEVAC"",_pinnedGroup] spawn fn_createTransportTask;" \n
+                         "	};" \n
+                         "} else {" \n
+                         "	if (count _allFrBases > 0) then " \n
+                         "	{" \n
+                         "		{_x setvariable [""Morale"",(_x getvariable [""Morale"",0]) - 4,true]} foreach _allFrBases;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"[_centerLogic,800] spawn fn_deleteArea;" \n
+                         "[] remoteexec [""fn_BrStats"",lxRF_FriendlySide,true];	" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "SPAWN_SOLDIERS">*/
+                class SPAWN_SOLDIERS
+                {
+                        name = "SPAWN_SOLDIERS";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 900;" \n
+                         "" \n
+                         "_playerCount = count (call bis_fnc_listplayers);" \n
+                         "_adddef = 0;" \n
+                         "" \n
+                         "if ( _defGroupSide == lxRF_enSide) then {_adddef = _playerCount};" \n
+                         "//---- defenders" \n
+                         "_pinnedGroup = creategroup _defGroupSide;" \n
+                         "for ""_i"" from  0 to ((selectrandom [8,9]) + _adddef) do " \n
+                         "{" \n
+                         "	_pos = _centerLogic getrelpos [_i + 1 ,5 + (random 20)];" \n
+                         "	_soldier = _pinnedGroup createUnit [selectrandom _defUnits,_pos , [], 0, ""FORM""];" \n
+                         "	_defPool append [_soldier]; " \n
+                         "};" \n
+                         "_pinnedGroup setbehaviour ""COMBAT"";" \n
+                         "_pinnedGroup deleteGroupWhenEmpty true;" \n
+                         "" \n
+                         "for ""_i"" from 0 to 3 do" \n
+                         "{" \n
+                         "	_wpPos = [_centerLogic, 1, 200, 3, 0, 20, 0,[],getpos _centerLogic] call BIS_fnc_findSafePos;" \n
+                         "	_wp = _pinnedGroup addWaypoint [_wpPos,_i];" \n
+                         "	if (_i == 3) then {_wp setWaypointType ""CYCLE""};" \n
+                         "};" \n
+                         "if ( _defGroupSide == lxRF_FriendlySide) then {_pinnedGroup enableIRLasers true;};" \n
+                         "" \n
+                         "{" \n
+                         "	if (side group _x != lxRF_FriendlySide) exitwith {};	" \n
+                         "	private _ran = selectrandom [1,2];" \n
+                         "   if (_ran == 2) then {_x enableGunLights ""forceon""};" \n
+                         "} foreach (units _pinnedGroup);" \n
+                         "" \n
+                         "if (sunormoon == 0) then " \n
+                         "{" \n
+                         "	_FlareType = """";" \n
+                         "	switch (side (leader _pinnedGroup)) do" \n
+                         "	{" \n
+                         "		case lxRF_FriendlySide:" \n
+                         "  		{" \n
+                         "  			_FlareType = ""F_40mm_Green"";" \n
+                         "  		};" \n
+                         "		case lxrf_enSide:" \n
+                         "		{" \n
+                         "			_FlareType = ""F_40mm_Red"";" \n
+                         "		};" \n
+                         "  		default {_FlareType = ""F_40mm_Red""};" \n
+                         "	};" \n
+                         "" \n
+                         "	_flareType = ""F_40mm_Red""; " \n
+                         "	_flare = _flareType createVehicle [getPos _centerLogic select 0, getPos _centerLogic select 1,180];" \n
+                         "	_flare setVelocity [0,0,-10];" \n
+                         "};" \n
+                         "" \n
+                         "//--- ran Friendly vehicles" \n
+                         "_ranFrVeh = selectrandom [0,0,0,1,1,2];" \n
+                         "if (!isnil ""_vehAllowed"") then " \n
+                         "{" \n
+                         "	if !(_vehAllowed) then {_ranFrVeh = 0};" \n
+                         "};" \n
+                         "_ranMortar = selectrandom [0,0,0,1,1,2];" \n
+                         "if (_ranMortar == 1) then " \n
+                         "{" \n
+                         "	[getpos _centerLogic, ""Sh_82mm_AMOS"", 300, 3, (3 + (random 4)), {false}, 20, 250, 150] spawn BIS_fnc_fireSupportVirtual;" \n
+                         "};" \n
+                         "" \n
+                         "if ( _ranFrVeh > 0) then " \n
+                         "{" \n
+                         "	for ""_i"" from 1 to _ranFrVeh do " \n
+                         "	{" \n
+                         "   	_pos = [_centerLogic, 0, 150, 8, 0, 0.2, 0] call BIS_fnc_findSafePos;" \n
+                         "   	_veh = [_pos, 0, selectrandom _defVehs , _defGroupSide] call BIS_fnc_spawnVehicle;" \n
+                         "   	_defPool append (units (_veh select 2));" \n
+                         "   	[(_veh select 2), _pinnedGroup,50,200,{false},getpos _centerLogic] spawn BIS_fnc_stalk;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "_waves = [1,2,3];" \n
+                         "_allAttGrps = [];" \n
+                         "if ( _attGrpSide == lxRF_FriendlySide ) then {_playerCount = 1;_waves = [1,2];};" \n
+                         "//---spawn attackers" \n
+                         "{" \n
+                         "	_ATTStartPos = [_centerLogic, 150,250, 5, 0, 0.4, 0] call BIS_fnc_findSafePos;" \n
+                         "" \n
+                         "	_grp = creategroup _attGrpSide;" \n
+                         "	_allAttGrps append [_grp];" \n
+                         "	for ""_i"" from 0 to (((_playerCount*2) + 2) min 11) do " \n
+                         "	{" \n
+                         "		_solier = _grp createUnit [selectrandom _attUnits,_ATTStartPos , [], 0, ""FORM""];" \n
+                         "		_pos = [_ATTStartPos, 1, 5, 1, 0, 0.4, 0] call BIS_fnc_findSafePos;" \n
+                         "		_solier setpos _pos;" \n
+                         "		if ( _attGrpSide == lxRF_FriendlySide) then {_solier enableGunLights ""forceon"";};" \n
+                         "		_attPool append [_solier];" \n
+                         "	};" \n
+                         "	if ( _attGrpSide == lxRF_FriendlySide) then {_grp enableIRLasers true};" \n
+                         "	" \n
+                         "	[_grp, _pinnedGroup,nil,50,{false},getpos _centerLogic] spawn BIS_fnc_stalk;" \n
+                         "} foreach _waves;" \n
+                         "" \n
+                         "//--- ran en vehicles" \n
+                         "_ranEnVeh = selectrandom [0,0,0,1,1,2];" \n
+                         "if (!isnil ""_vehAllowed"") then " \n
+                         "{" \n
+                         "	if !(_vehAllowed) then {_ranEnVeh = 0};" \n
+                         "};" \n
+                         "" \n
+                         "if ( _ranEnVeh > 0) then " \n
+                         "{" \n
+                         "	for ""_i"" from 1 to _ranEnVeh do " \n
+                         "	{" \n
+                         "   	_pos = [_centerLogic, 150, 400, 8, 0, 0.2, 0] call BIS_fnc_findSafePos;" \n
+                         "   	_veh = [_pos, 0, selectrandom _attVehs , _attGrpSide] call BIS_fnc_spawnVehicle;" \n
+                         "   	_attPool append (units (_veh select 2));" \n
+                         "   	[(_veh select 2), _pinnedGroup,50,200,{false},getpos _centerLogic] spawn BIS_fnc_stalk;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "_timer = time + 5;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"_allFrBases = lxRF_bases select {!(_x getvariable [""lxRF_Hostile"",true]) && (_x distance _centerLogic <3000)};" \n
+                         "if (_defGroupSide == lxRF_enSide) then " \n
+                         "{" \n
+                         "	_alldefPlayers = (call bis_fnc_listPlayers) select {_x distance _centerLogic < 600};" \n
+                         "	_rewardReason = localize ""STR_LXRF_M_AC_Not_AttReward"";" \n
+                         "	_reward = 100;" \n
+                         "	if !(""pilot"" in typeof player) then {_reward = 200};" \n
+                         "	[_reward ,nil,nil,_rewardReason] remoteexec [""fn_addPlayerReward"",_alldefPlayers];" \n
+                         "" \n
+                         "	if (count _allFrBases > 0) then " \n
+                         "	{" \n
+                         "		{_x setvariable [""Morale"",(_x getvariable [""Morale"",0]) + 2,true]} foreach _allFrBases;" \n
+                         "	};" \n
+                         "" \n
+                         "	_generateSidetask = selectrandom [0,0,0,1]; // 001" \n
+                         "	if (!isnil ""_tasksAllowed"") then " \n
+                         "	{" \n
+                         "		if !(_tasksAllowed) then {_generateSidetask = 0};" \n
+                         "	};" \n
+                         "	if !(isnil ""lxRF_RTB"") then {_generateSidetask = 0};" \n
+                         "" \n
+                         "	if ( _generateSidetask == 1) then " \n
+                         "	{	//--- not enough survivors- no task" \n
+                         "		if (count (_attPool select {alive _x}) <3) exitwith {};" \n
+                         "" \n
+                         "		_newGrp = creategroup lxrf_friendlySide;" \n
+                         "" \n
+                         "		{" \n
+                         "			(units group _x) joinsilent _newGrp;" \n
+                         "		} foreach _allAttGrps; " \n
+                         "" \n
+                         "		while {(count (waypoints _newGrp)) > 0} do" \n
+                         "		{" \n
+                         "			deleteWaypoint ((waypoints _newGrp) select 0);" \n
+                         "		};" \n
+                         "		" \n
+                         "		_wp = _newGrp addWaypoint [getpos _centerLogic,0];" \n
+                         "" \n
+                         "		if (count (units _newGrp) > 5 && count (units _newGrp) <9) exitwith " \n
+                         "		{" \n
+                         "			lxRF_BL_Arr append (units _newGrp);" \n
+                         "			[_centerLogic,nil,""GROUP"",_newGrp] spawn fn_createTransportTask;" \n
+                         "		};" \n
+                         "		lxRF_BL_Arr append (units _pinnedGroup);" \n
+                         "		[_centerLogic,nil,""MEDEVAC"",_newGrp] spawn fn_createTransportTask;" \n
+                         "" \n
+                         "	};" \n
+                         "} else {" \n
+                         "	if (count _allFrBases > 0) then " \n
+                         "	{" \n
+                         "		{_x setvariable [""Morale"",(_x getvariable [""Morale"",0]) - 4,true]} foreach _allFrBases;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"//deletemarker" \n
+                         "_centerLogic setvariable [""D_DynMrk"",true]"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_away_">*/
+                                class players_away_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"" \n
+                                         "((call BIS_fnc_listPlayers) findif {_x distance _centerLogic < 1000}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "CHOOSE_DESTINY_">*/
+                class CHOOSE_DESTINY_
+                {
+                        name = "CHOOSE_DESTINY_";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"_ranDestiny = selectrandom [1,1,2];" \n
+                         "" \n
+                         "if (!isnil ""_tasksAllowed"") then " \n
+                         "{" \n
+                         "	if !(_tasksAllowed) then {_ranDestiny = 1};" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="SPAWN_SOLDIERS";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_ranDestiny == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_ranDestiny == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "ATT_DEAD">*/
+                                class ATT_DEAD
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="COMPLETE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (_attPool select {alive _x}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DEF_DEAD">*/
+                                class DEF_DEAD
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"count (_defPool select {alive _x}) == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "EVENT_TIMEOUT">*/
+                                class EVENT_TIMEOUT
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+                "END",
+        };
+};
+/*%FSM</COMPILE>*/

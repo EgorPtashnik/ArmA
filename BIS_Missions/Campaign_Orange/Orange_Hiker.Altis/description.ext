@@ -1,0 +1,20 @@
+#define SCENARIO Orange_Hiker
+#define SCENARIO_ID	0
+__EXEC(\
+	_overviewLines = [\
+		["STR_dn_woman","str_a3_orange_hiker_002_oc_intro_journalist_0"]\
+	];\
+)
+
+#include "\A3\Missions_F_Orange\Campaign\description.inc"
+
+orangeSimpleMap = 1;
+
+class CfgTaskDescriptions
+{
+	class BIS_church
+	{
+		title = $STR_A3_Orange_Hiker_CfgTaskDescriptions_BIS_church_title;
+		description = $STR_A3_Orange_Hiker_CfgTaskDescriptions_BIS_church_description;
+	};
+};

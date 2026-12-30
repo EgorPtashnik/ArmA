@@ -1,0 +1,84 @@
+#define SENTENCE(a)  class a { text = ""; speech[] = {\lxRF\dubbing_rf\FireSeason\a.ogg}; class Arguments {}; }
+
+class Sentences
+{ 
+   SENTENCE(GenTalk_01);
+   SENTENCE(GenTalk_02);
+   SENTENCE(GenTalk_03);
+   SENTENCE(GenTalk_04);
+   SENTENCE(GenTalk_05);
+
+   SENTENCE(Equipment_01);
+   SENTENCE(Equipment_02);
+   SENTENCE(Equipment_03);
+   SENTENCE(Equipment_04);
+   SENTENCE(Equipment_05);
+   SENTENCE(Equipment_06);
+   SENTENCE(Equipment_07);
+
+   SENTENCE(EquipmentDone_01);
+   SENTENCE(EquipmentDone_02);
+   SENTENCE(EquipmentDone_03);
+   SENTENCE(WildfireA_02);
+   SENTENCE(WildfireA_03);
+   SENTENCE(WildfireA_04);
+
+   SENTENCE(EquipmentFailed_01);
+   SENTENCE(EquipmentFailed_02);
+   SENTENCE(EquipmentFailed_03);
+   SENTENCE(EquipmentFailed_04);
+   SENTENCE(EquipmentFailed_05);
+
+   SENTENCE(ApproachingWildfireA_01);
+   SENTENCE(ApproachingWildfireA_02);
+   SENTENCE(ApproachingWildfireA_03);
+   SENTENCE(ApproachingWildfireA_04);
+
+   SENTENCE(WildfireAProgress_01);
+   SENTENCE(WildfireAProgress_02);
+   SENTENCE(WildfireAProgress_03);
+   SENTENCE(WildfireAProgress_04);
+   SENTENCE(WildfireAProgress_05);
+
+   SENTENCE(WildfireADone_01);
+   SENTENCE(WildfireADone_02);
+   SENTENCE(WildfireADone_03);
+   SENTENCE(WildfireADone_04);
+
+   SENTENCE(WildfireB_01);
+   SENTENCE(WildfireB_02);
+   SENTENCE(WildfireB_03);
+
+   SENTENCE(WildfireBDone_01);
+   SENTENCE(WildfireBDone_02);
+   SENTENCE(WildfireBDone_03);
+   SENTENCE(WildfireBDone_04);
+   SENTENCE(WildfireBDone_05);
+
+   SENTENCE(LoadParamedics_01);
+   SENTENCE(LoadParamedics_02);
+   SENTENCE(LoadParamedics_03);
+   SENTENCE(LoadParamedics_04);
+
+   SENTENCE(ParamedicsDone_01);
+   SENTENCE(ParamedicsDone_02);
+
+   SENTENCE(ParamedicsUnloaded_01);
+   SENTENCE(ParamedicsUnloaded_02);
+   SENTENCE(ParamedicsUnloaded_03);
+
+   SENTENCE(Transport_01);
+   SENTENCE(Transport_02);
+
+   SENTENCE(RTB_01);
+   SENTENCE(RTB_02);
+   SENTENCE(RTB_03);
+
+   SENTENCE(LowFuel_01);
+   SENTENCE(LowFuel_02);
+};
+
+class Arguments{};
+class Special{};
+startWithVocal[] = {hour};
+startWithConsonant[] = {europe, university};

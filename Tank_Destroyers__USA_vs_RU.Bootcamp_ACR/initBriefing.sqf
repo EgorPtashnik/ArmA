@@ -1,3 +1,7 @@
+{_x setMarkerAlpha 0} forEach ["EP_Gamma", "EP_OpforAttack"];
+
+{_x call BIS_fnc_missionTasks} forEach ["Task_Belma", "Task_Nebratka"];
+
 // Вкладка "Боевая задача"
 player createDiaryRecord [
     "Diary",

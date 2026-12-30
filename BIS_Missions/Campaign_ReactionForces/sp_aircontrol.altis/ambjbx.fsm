@@ -1,0 +1,675 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, AmbJBX">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START_",0,250,-2550.000000,-1900.000000,-2460.000000,-1850.000000,0.000000,"START" \n ""};
+item1[] = {"_",8,218,-2100.000000,-1700.000000,-2000.000000,-1650.000000,0.000000,""};
+item2[] = {"PlayMusic___Set",2,250,-2100.000000,-1575.000000,-2000.000000,-1525.000000,0.000000,"PlayMusic" \n "&" \n "Set Timer"};
+item3[] = {"PLAYING_TIMER",4,218,-1900.000000,-1575.000000,-1800.000000,-1525.000000,0.000000,"PLAYING" \n "TIMER"};
+item4[] = {"FORCED_MUSIC",4,218,-2450.000000,-1500.000000,-2350.000000,-1450.000000,0.000000,"FORCED" \n "MUSIC"};
+item5[] = {"FADE",2,250,-1600.000000,-1575.000000,-1500.000000,-1525.000000,0.000000,"FADE"};
+item6[] = {"MUSIC_BREAK_",4,218,-1800.000000,-1250.000000,-1700.000000,-1200.000000,0.000000,"MUSIC" \n "BREAK" \n ""};
+item7[] = {"",7,210,-2404.000000,-1554.000000,-2396.000000,-1546.000000,0.000000,""};
+item8[] = {"_",2,250,-1800.000000,-1175.000000,-1700.000000,-1125.000000,0.000000,""};
+item9[] = {"FADE_",2,250,-2450.000000,-1425.000000,-2350.000000,-1375.000000,0.000000,"FADE" \n ""};
+item10[] = {"RTB_",4,218,-2275.000000,-1500.000000,-2175.000000,-1450.000000,0.000000,"RTB" \n ""};
+item11[] = {"",7,210,-2229.000000,-1554.000000,-2221.000000,-1546.000000,0.000000,""};
+item12[] = {"",7,210,-2104.000000,-1279.000000,-2096.000000,-1271.000000,0.000000,""};
+item13[] = {"OUTRO",4,218,-2575.000000,-1500.000000,-2475.000000,-1450.000000,0.000000,"OUTRO"};
+item14[] = {"",7,210,-2529.000000,-1554.000000,-2521.000000,-1546.000000,0.000000,""};
+item15[] = {"__1",1,250,-2575.000000,-1425.000000,-2475.000000,-1375.000000,0.000000,""};
+item16[] = {"TIMER",4,218,-2450.000000,-1350.000000,-2350.000000,-1300.000000,0.000000,"TIMER"};
+item17[] = {"PLAY_FORCED",2,4346,-2450.000000,-1250.000000,-2350.000000,-1200.000000,0.000000,"PLAY" \n "FORCED"};
+item18[] = {"",7,210,-2629.000000,-1154.000000,-2621.000000,-1146.000000,0.000000,""};
+item19[] = {"",7,210,-2629.000000,-1554.000000,-2621.000000,-1546.000000,0.000000,""};
+item20[] = {"",7,210,-2529.000000,-1616.500000,-2521.000000,-1608.500000,0.000000,""};
+item21[] = {"",7,210,-2404.000000,-1679.000000,-2396.000000,-1671.000000,0.000000,""};
+item22[] = {"",7,210,-2229.000000,-1679.000000,-2221.000000,-1671.000000,0.000000,""};
+item23[] = {"fadeTimer",4,218,-1600.000000,-1500.000000,-1500.000000,-1450.000000,0.000000,"fadeTimer"};
+item24[] = {"START_BREAK",2,250,-1600.000000,-1400.000000,-1500.000000,-1350.000000,0.000000,"START BREAK"};
+item25[] = {"",7,210,-1679.000000,-1229.000000,-1671.000000,-1221.000000,0.000000,""};
+item26[] = {"",7,210,-1679.000000,-1379.000000,-1671.000000,-1371.000000,0.000000,""};
+item27[] = {"fadetimer",4,218,-2275.000000,-1350.000000,-2175.000000,-1300.000000,0.000000,"fadetimer"};
+item28[] = {"",7,210,-2141.500000,-1379.000000,-2133.500000,-1371.000000,0.000000,""};
+item29[] = {"__2",2,250,-2275.000000,-1425.000000,-2175.000000,-1375.000000,0.000000,""};
+item30[] = {"RANDOM__TIMER_",2,250,-2150.000000,-1350.000000,-2050.000000,-1300.000000,0.000000,"RANDOM " \n "TIMER" \n ""};
+item31[] = {"",7,210,-2316.500000,-1279.000000,-2308.500000,-1271.000000,0.000000,""};
+item32[] = {"",7,210,-2316.500000,-1479.000000,-2308.500000,-1471.000000,0.000000,""};
+item33[] = {"",7,210,-2316.500000,-1554.000000,-2308.500000,-1546.000000,0.000000,""};
+item34[] = {"",7,210,-1754.000000,-1329.000000,-1746.000122,-1321.000000,0.000000,""};
+item35[] = {"",7,210,-2404.000000,-1554.000000,-2396.000000,-1546.000000,0.000000,""};
+item36[] = {"PLAYING_TIMER",4,218,-2325.000000,-1250.000000,-2225.000000,-1200.000000,0.000000,"PLAYING" \n "TIMER"};
+item37[] = {"FADE_1",2,250,-2200.000000,-1250.000000,-2100.000000,-1200.000000,0.000000,"FADE"};
+item38[] = {"",7,210,-2141.500000,-1554.000000,-2133.500000,-1546.000000,0.000000,""};
+item39[] = {"_",4,218,-2100.000000,-1900.000000,-2000.000000,-1850.000000,0.000000,""};
+item40[] = {"__3",2,250,-2100.000000,-1800.000000,-2000.000000,-1750.000000,0.000000,""};
+item41[] = {"",7,210,-2229.000000,-1879.000000,-2221.000000,-1871.000000,0.000000,""};
+item42[] = {"fadeTimer",4,218,-2075.000000,-1250.000000,-1975.000000,-1200.000000,0.000000,"fadeTimer"};
+item43[] = {"START_BREAK_1",2,250,-1925.000000,-1250.000000,-1825.000000,-1200.000000,0.000000,"START BREAK"};
+item44[] = {"",7,210,-2404.000000,-1729.000000,-2396.000000,-1721.000000,0.000000,""};
+item45[] = {"",7,210,-2050.596680,-1730.125977,-2042.596802,-1722.125977,0.000000,""};
+item46[] = {"",7,210,-2054.000244,-1629.000000,-2045.999756,-1621.000000,0.000000,""};
+link0[] = {0,41};
+link1[] = {1,46};
+link2[] = {2,3};
+link3[] = {2,38};
+link4[] = {3,5};
+link5[] = {4,9};
+link6[] = {5,23};
+link7[] = {6,8};
+link8[] = {7,4};
+link9[] = {7,14};
+link10[] = {8,18};
+link11[] = {9,16};
+link12[] = {10,29};
+link13[] = {11,10};
+link14[] = {11,33};
+link15[] = {12,31};
+link16[] = {13,15};
+link17[] = {14,13};
+link18[] = {16,17};
+link19[] = {17,36};
+link20[] = {18,19};
+link21[] = {19,20};
+link22[] = {20,14};
+link23[] = {20,21};
+link24[] = {21,22};
+link25[] = {21,35};
+link26[] = {21,44};
+link27[] = {22,11};
+link28[] = {23,24};
+link29[] = {24,26};
+link30[] = {25,6};
+link31[] = {26,25};
+link32[] = {26,28};
+link33[] = {27,30};
+link34[] = {28,38};
+link35[] = {29,27};
+link36[] = {30,12};
+link37[] = {30,34};
+link38[] = {31,32};
+link39[] = {32,33};
+link40[] = {33,7};
+link41[] = {34,6};
+link42[] = {36,37};
+link43[] = {37,42};
+link44[] = {38,11};
+link45[] = {39,40};
+link46[] = {40,45};
+link47[] = {41,22};
+link48[] = {41,39};
+link49[] = {42,43};
+link50[] = {43,6};
+link51[] = {44,45};
+link52[] = {45,1};
+link53[] = {46,2};
+globals[] = {0.000000,0,0,0,0,640,480,1,622,6316128,1,-2671.196289,-1408.851563,-802.892090,-2073.754639,741,746,1};
+window[] = {0,-1,-1,-1,-1,1048,130,1729,130,1,759};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "AmbJBX";
+        class States
+        {
+                /*%FSM<STATE "START_">*/
+                class START_
+                {
+                        name = "START_";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_startTime = time + 5;" \n
+                         "" \n
+                         "_aset = [""music_calm_full_RF""];" \n
+                         "_dSet = [""music_night_full_RF""];" \n
+                         "" \n
+                         "_infCombatA = [""music_atmospheric_full_RF""];" \n
+                         "_infCombatB = [""OST_04_RF""];" \n
+                         "" \n
+                         "_bSet = [""music_combat_full_RF""];" \n
+                         "_cSet = [""music_darkaction_full_RF""];" \n
+                         "_eSet = [""music_hero_full_RF""];" \n
+                         "_fSet = [""music_epic_full_RF""];" \n
+                         "" \n
+                         "/*music_atmospheric_full_RF" \n
+                         "music_calm_full_RF" \n
+                         "music_combat_full_RF" \n
+                         "music_darkaction_full_RF" \n
+                         "music_hero_full_RF" \n
+                         "music_night_full_RF*/"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "RTB_">*/
+                                class RTB_
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Fade_ambJBX"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FORCED_MUSIC">*/
+                                class FORCED_MUSIC
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="FADE_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player getvariable [""jbxForced"",""""] != """""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "OUTRO">*/
+                                class OUTRO
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""lxrf_Outro"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 39;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _startTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "PlayMusic___Set">*/
+                class PlayMusic___Set
+                {
+                        name = "PlayMusic___Set";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"0 fademusic 0;" \n
+                         "//--- default music set (will be change according situation - if nothing works one of these sets will be selected)" \n
+                         "_fnl = selectrandom [_bSet,_cSet,_eSet,_fSet];" \n
+                         "" \n
+                         "//--- PLAYER ON FOOT" \n
+                         "if (vehicle player == player) then" \n
+                         "{" \n
+                         "	//--- player is in UAV" \n
+                         "	if (cameraOn != player) exitwith {_fnl = selectrandom [_cSet,_bSet,_eSet,_fSet]};" \n
+                         "	//--- player is around base which is underattack" \n
+                         "	if (lxRF_bases findif {_x distance player < 500 && _x getvariable [""lxRF_UnderAttack"",false]} != -1) exitwith" \n
+                         "	{" \n
+                         "		_fnl = (selectrandom [_infCombatA,_infCombatB,_fSet]);" \n
+                         "	};" \n
+                         "	//--- play calm ambient" \n
+                         "	if (sunOrMoon == 0) then {_fnl = selectrandom [_dSet,_dSet,_aset]} else {_fnl = selectrandom [_aset];};" \n
+                         "} else {" \n
+                         "	//PLAYER HAS VEHICLE" \n
+                         "	//--- player is around base which is underattack - play vehicle set DAY" \n
+                         "	if (lxRF_bases findif {_x distance player < 500 && _x getvariable [""lxRF_UnderAttack"",false]} != -1) exitwith" \n
+                         "	{" \n
+                         "		if (sunOrMoon == 0) then {_fnl = selectrandom [_cSet,_cSet,_bSet,_fSet]} else {_fnl = selectrandom [_bSet,_bSet,_cSet]};" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "//--- player is at fob" \n
+                         "if ((lxrf_FOBs findif {_x distance player < 500}) != -1) then" \n
+                         "{" \n
+                         "	if (sunOrMoon == 0) then {[_dSet,_dSet,_aset]} else {_fnl = selectrandom [_aset,_aset,_dSet];};" \n
+                         "	//--- air asset- flying" \n
+                         "	if ((getpos vehicle player)#2 > 20) then" \n
+                         "	{" \n
+                         "		if (sunOrMoon == 0) then {_fnl = selectrandom [_cSet,_cSet,_eSet]} else {_fnl = selectrandom [_bSet,_bSet,_eSet,_fSet]};" \n
+                         "	};" \n
+                         "	//-- sitting at FOB but connected to UAV" \n
+                         "	if (cameraOn != player) exitwith {_fnl = selectrandom [_cSet,_bSet,_eSet,_fSet]};" \n
+                         "};" \n
+                         "" \n
+                         "_startTime = selectrandom [0,0,10,20,30,30,60,90,120,150,180,210,240,270,300,330,360,390,420];" \n
+                         "_finalMusic = _fnl select 0;" \n
+                         "if (_finalMusic in _infCombatB) then {_startTime = selectrandom [0,0,20,40,60]};" \n
+                         "playMusic [_finalMusic,_startTime];" \n
+                         "_fade = 0.8;" \n
+                         "if (vehicle player == player) then {_fade = 0.4;};" \n
+                         "20 fademusic _fade;" \n
+                         "" \n
+                         "JKBX_PLAYING = TRUE;" \n
+                         "" \n
+                         "missionnamespace setvariable [""Music"",""PM&SetTimer""];" \n
+                         "" \n
+                         "_playingTime = 150 + (selectrandom [20,40,60]);" \n
+                         "if (_finalMusic in _infCombatB) then {_playingTime = 150};" \n
+                         "_timerNormal = time + _playingTime;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "RTB_">*/
+                                class RTB_
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Fade_ambJBX"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FORCED_MUSIC">*/
+                                class FORCED_MUSIC
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="FADE_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player getvariable [""jbxForced"",""""] != """""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "OUTRO">*/
+                                class OUTRO
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""lxrf_Outro"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "PLAYING_TIMER">*/
+                                class PLAYING_TIMER
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="FADE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timerNormal"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FADE">*/
+                class FADE
+                {
+                        name = "FADE";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"_fadeTimer = time + 11;" \n
+                         "10 fademusic 0;" \n
+                         "10 fadesound 1;" \n
+                         "" \n
+                         "missionnamespace setvariable [""Music"",""FADE_A""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "fadeTimer">*/
+                                class fadeTimer
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="START_BREAK";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _fadeTimer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"missionnamespace setvariable [""Music"",""TOTAL EMPTY""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "RTB_">*/
+                                class RTB_
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Fade_ambJBX"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FORCED_MUSIC">*/
+                                class FORCED_MUSIC
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="FADE_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player getvariable [""jbxForced"",""""] != """""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="PlayMusic___Set";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"TIME > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "OUTRO">*/
+                                class OUTRO
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""lxrf_Outro"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FADE_">*/
+                class FADE_
+                {
+                        name = "FADE_";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"5 FadeMusic 0;" \n
+                         "_timer = time + 6;" \n
+                         "" \n
+                         "missionnamespace setvariable [""Music"",""FADE_C""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "TIMER">*/
+                                class TIMER
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="PLAY_FORCED";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _timer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"Playmusic """";" \n
+                         "" \n
+                         "missionnamespace setvariable [""Music"",""OUTRO""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "PLAY_FORCED">*/
+                class PLAY_FORCED
+                {
+                        name = "PLAY_FORCED";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"PlayMusic """";" \n
+                         "_music = player getvariable [""jbxForced"",""""];" \n
+                         "_ranTime = selectrandom [0,0,20,40,60,80,100,120,140];" \n
+                         "PlayMusic [_music,0];" \n
+                         "10 fademusic 0.7;" \n
+                         "//10 fadesound 0.7;" \n
+                         "" \n
+                         "_PlayingTime = time + (250 + (selectrandom [20,40,60]));" \n
+                         "missionnamespace setvariable [""Music"",""PLAY FORCED""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "PLAYING_TIMER">*/
+                                class PLAYING_TIMER
+                                {
+                                        itemno = 36;
+                                        priority = 0.000000;
+                                        to="FADE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >  _PlayingTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "START_BREAK">*/
+                class START_BREAK
+                {
+                        name = "START_BREAK";
+                        itemno = 24;
+                        init = /*%FSM<STATEINIT""">*/"Playmusic """";" \n
+                         "_breakTimer = time + 200;" \n
+                         "//10 fademusic 1;" \n
+                         "" \n
+                         "missionnamespace setvariable [""Music"",""START BREAK B""];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "RTB_">*/
+                                class RTB_
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""Fade_ambJBX"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FORCED_MUSIC">*/
+                                class FORCED_MUSIC
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="FADE_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player getvariable [""jbxForced"",""""] != """""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "OUTRO">*/
+                                class OUTRO
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""lxrf_Outro"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MUSIC_BREAK_">*/
+                                class MUSIC_BREAK_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _breakTimer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 29;
+                        init = /*%FSM<STATEINIT""">*/"10 FadeMusic 0;" \n
+                         "//_timerRTB = time + 11;" \n
+                         "" \n
+                         "missionnamespace setvariable [""Music"",""RTB""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "fadetimer">*/
+                                class fadetimer
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="RANDOM__TIMER_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnil ""Fade_ambJBX"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "RANDOM__TIMER_">*/
+                class RANDOM__TIMER_
+                {
+                        name = "RANDOM__TIMER_";
+                        itemno = 30;
+                        init = /*%FSM<STATEINIT""">*/"PlayMusic """";" \n
+                         "5 fademusic 1;" \n
+                         "" \n
+                         "" \n
+                         "_ranTime = selectrandom [20,40,60,80];" \n
+                         "_breakTimer = time + _ranTime;" \n
+                         "" \n
+                         "missionnamespace setvariable [""Music"",""RANDOM TIMER""];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "OUTRO">*/
+                                class OUTRO
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""lxrf_Outro"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MUSIC_BREAK_">*/
+                                class MUSIC_BREAK_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _breakTimer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "FORCED_MUSIC">*/
+                                class FORCED_MUSIC
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="FADE_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"player getvariable [""jbxForced"",""""] != """""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "FADE_1">*/
+                class FADE_1
+                {
+                        name = "FADE_1";
+                        itemno = 37;
+                        init = /*%FSM<STATEINIT""">*/"_fadeTimer2 = time + 11;" \n
+                         "10 fademusic 0;" \n
+                         "10 fadesound 1;" \n
+                         "missionnamespace setvariable [""Music"",""FADE_B""];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "fadeTimer">*/
+                                class fadeTimer
+                                {
+                                        itemno = 42;
+                                        priority = 0.000000;
+                                        to="START_BREAK_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _fadeTimer2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 40;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="PlayMusic___Set";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"TIME > 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "START_BREAK_1">*/
+                class START_BREAK_1
+                {
+                        name = "START_BREAK_1";
+                        itemno = 43;
+                        init = /*%FSM<STATEINIT""">*/"_breakTimer = time + 200;" \n
+                         "player setvariable [""jbxForced"",""""];" \n
+                         "playmusic """";" \n
+                         "" \n
+                         "missionnamespace setvariable [""Music"",""START BREAK""];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "MUSIC_BREAK_">*/
+                                class MUSIC_BREAK_
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _breakTimer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START_";
+        finalStates[] =
+        {
+                "__1",
+        };
+};
+/*%FSM</COMPILE>*/

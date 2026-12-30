@@ -1,0 +1,94 @@
+#define SENTENCE(a)  class a { text = ""; speech[] = {\lxRF\dubbing_rf\TrainingDay\a.ogg}; class Arguments {}; }
+
+class Sentences
+{ 
+	SENTENCE(inHeli_00);
+	SENTENCE(inHeli_01);
+   SENTENCE(inHeli_02);
+   SENTENCE(inHeli_03);
+   SENTENCE(inHeli_04);
+   SENTENCE(inHeli_05);
+   
+   SENTENCE(InHeliTooLate_00);
+   
+   SENTENCE(HasBucket_00);
+   
+   SENTENCE(WetDrop_00);
+   
+   SENTENCE(WetDropFailed_00);
+   
+   SENTENCE(WetDropCompleted_00);
+   SENTENCE(WetDropCompleted_01);
+   
+   SENTENCE(SpotDrop_00);
+   SENTENCE(SpotDrop_01);
+   
+   SENTENCE(SpotDropCompleted_00);
+   SENTENCE(SpotDropCompleted_01);
+   SENTENCE(SpotDropCompleted_02);
+   
+   SENTENCE(StitchDrop_00);
+   SENTENCE(StitchDrop_01);
+   SENTENCE(StitchDrop_02);
+   
+   SENTENCE(StitchDropCompleted_00);
+   SENTENCE(StitchDropCompleted_01);
+   SENTENCE(StitchDropCompleted_02);
+   SENTENCE(StitchDropCompleted_03);
+   SENTENCE(StitchDropCompleted_04);
+   SENTENCE(StitchDropCompleted_05);
+   SENTENCE(StitchDropCompleted_06);
+   SENTENCE(StitchDropCompleted_07);
+   
+   SENTENCE(StitchDropRepeat_00);
+   SENTENCE(StitchDropRepeat_01);
+   SENTENCE(StitchDropRepeat_02);
+   
+   SENTENCE(StitchDropRestart_00);
+   
+   SENTENCE(RTB_00);
+   
+   SENTENCE(BucketDestroyed_00);
+   SENTENCE(BucketDestroyed_00A);
+   SENTENCE(BucketDestroyed_01);
+   SENTENCE(BucketDestroyed_01A);
+   SENTENCE(BucketDestroyed_02);
+   SENTENCE(BucketDestroyed_02A);
+   SENTENCE(BucketDestroyed_03);
+   SENTENCE(BucketDestroyed_03A);
+   SENTENCE(BucketDestroyed_04);
+   
+   SENTENCE(GenericConv1_00);
+   SENTENCE(GenericConv1_01);
+   SENTENCE(GenericConv1_02);
+   SENTENCE(GenericConv1_03);
+   
+   SENTENCE(GenericConv2_00);
+   SENTENCE(GenericConv2_01);
+   SENTENCE(GenericConv2_02);
+   SENTENCE(GenericConv2_03);
+   SENTENCE(GenericConv2_04);
+   
+   SENTENCE(GenericConv3_00);
+   SENTENCE(GenericConv3_01);
+   SENTENCE(GenericConv3_02);
+   SENTENCE(GenericConv3_03);
+   SENTENCE(GenericConv3_04);
+   SENTENCE(GenericConv3_05);
+   
+   SENTENCE(FlotationBags_00);
+   SENTENCE(FlotationBags_01);
+   SENTENCE(FlotationBags_02);
+   SENTENCE(FlotationBags_03);
+   
+   SENTENCE(Reckless_00);
+   SENTENCE(Reckless_01);
+   
+   SENTENCE(MissionEnd_00);
+   SENTENCE(MissionEnd_01);
+};
+
+class Arguments{};
+class Special{};
+startWithVocal[] = {hour};
+startWithConsonant[] = {europe, university};

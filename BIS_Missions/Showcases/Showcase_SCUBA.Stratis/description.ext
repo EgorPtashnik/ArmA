@@ -1,0 +1,31 @@
+dev = "Chose";
+author = $STR_A3_bohemia_interactive;
+briefingName = $STR_A3_Showcase_SCUBA_briefingName;
+onLoadName = $STR_A3_Showcase_SCUBA_briefingName;
+onLoadMission = $STR_A3_Showcase_SCUBA_diary_summary_text;
+loadScreen = "\A3\Missions_F\data\img\Showcase_SCUBA_overview_CA.paa";
+
+overviewText = $STR_A3_Showcase_SCUBA_diary_summary_text;
+overviewPicture = "\a3\missions_f\data\img\Showcase_SCUBA_overview_CA.paa";
+
+doneKeys[] = {"BIS_Showcase_SCUBA.Stratis_done"};
+
+briefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+debriefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+
+class CfgDebriefing
+{
+	class End1
+	{
+        	title = "$STR_A3_Showcase_SCUBA_end1_title";
+        	subtitle = "";
+        	description = "$STR_A3_Showcase_SCUBA_end1_text";
+       		picture = "b_inf";
+		pictureColor[] = {0.0,0.3,0.6,1};
+	};
+	class Loser: End1
+	{
+        	title = "$STR_A3_Showcase_SCUBA_endLoser_title";
+        	description = "$STR_A3_Showcase_SCUBA_endLoser_text";
+	};
+};

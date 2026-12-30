@@ -1,0 +1,515 @@
+/*%FSM<COMPILE "C:\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, scene_ending">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,4346,-1075.000000,-2250.000000,-975.000000,-2200.000000,0.000000,"Start"};
+item1[] = {"TERMINATE",1,250,-1075.000000,-1375.000000,-975.000000,-1325.000000,0.000000,"TERMINATE"};
+item2[] = {"SUCCESS",4,218,-1225.000000,-2150.000000,-1125.000000,-2100.000000,0.000000,"SUCCESS"};
+item3[] = {"FAILURE",4,218,-900.000000,-2150.000000,-800.000000,-2100.000000,0.000000,"FAILURE"};
+item4[] = {"",7,210,-1029.000122,-2179.000000,-1020.999878,-2171.000000,0.000000,""};
+item5[] = {"",7,210,-1179.000000,-2179.000000,-1171.000000,-2171.000000,0.000000,""};
+item6[] = {"",7,210,-854.000000,-2179.000000,-846.000000,-2171.000000,0.000000,""};
+item7[] = {"_",2,250,-1225.000000,-2075.000000,-1125.000000,-2025.000000,0.000000,""};
+item8[] = {"__1",2,250,-900.000000,-2075.000000,-800.000000,-2025.000000,0.000000,""};
+item9[] = {"Casualties__Yes",4,218,-1225.000000,-1975.000000,-1125.000000,-1925.000000,0.000000,"Casualties?" \n "Yes"};
+item10[] = {"Casualties__No",4,218,-1375.000000,-1975.000000,-1275.000000,-1925.000000,0.000000,"Casualties?" \n "No"};
+item11[] = {"",7,210,-1179.000000,-2004.000000,-1171.000000,-1996.000000,0.000000,""};
+item12[] = {"",7,210,-704.000000,-2004.000000,-696.000000,-1996.000000,0.000000,""};
+item13[] = {"",7,210,-1329.000000,-2004.000000,-1321.000000,-1996.000122,0.000000,""};
+item14[] = {"__2",2,250,-1225.000000,-1900.000000,-1125.000000,-1850.000000,0.000000,""};
+item15[] = {"__3",2,250,-1375.000000,-1900.000000,-1275.000000,-1850.000000,0.000000,""};
+item16[] = {"CIV",4,218,-1200.000000,-1775.000000,-1100.000000,-1725.000000,0.000000,"CIV"};
+item17[] = {"MIL",4,218,-1075.000000,-1775.000000,-975.000000,-1725.000000,0.000000,"MIL"};
+item18[] = {"BOTH",4,218,-950.000000,-1775.000000,-850.000000,-1725.000000,99.000000,"BOTH"};
+item19[] = {"",7,210,-1029.000000,-1804.000000,-1021.000000,-1796.000000,0.000000,""};
+item20[] = {"",7,210,-1154.000122,-1804.000000,-1145.999878,-1796.000000,0.000000,""};
+item21[] = {"",7,210,-904.000061,-1804.000000,-895.999939,-1796.000000,0.000000,""};
+item22[] = {"__4",2,250,-1200.000000,-1700.000000,-1100.000000,-1650.000000,0.000000,""};
+item23[] = {"__5",2,250,-1075.000000,-1700.000000,-975.000000,-1650.000000,0.000000,""};
+item24[] = {"__6",2,250,-950.000000,-1700.000000,-850.000000,-1650.000000,0.000000,""};
+item25[] = {"true",8,218,-1075.000000,-1450.000000,-975.000000,-1400.000000,0.000000,"true"};
+item26[] = {"",7,210,-1154.000122,-1629.000000,-1145.999878,-1621.000000,0.000000,""};
+item27[] = {"",7,210,-1029.000000,-1629.000000,-1021.000000,-1621.000000,0.000000,""};
+item28[] = {"",7,210,-904.000061,-1629.000000,-895.999939,-1621.000000,0.000000,""};
+item29[] = {"",7,210,-1328.999878,-1429.000000,-1321.000122,-1421.000000,0.000000,""};
+item30[] = {"true",8,218,-1375.000000,-1825.000000,-1275.000000,-1775.000000,0.000000,"true"};
+item31[] = {"__7",2,250,-1375.000000,-1750.000000,-1275.000000,-1700.000000,0.000000,""};
+item32[] = {"Casualties__No",4,218,-750.000000,-1975.000000,-650.000000,-1925.000000,0.000000,"Casualties?" \n "No"};
+item33[] = {"__8",2,250,-750.000000,-1900.000000,-650.000000,-1850.000000,0.000000,""};
+item34[] = {"true",8,218,-750.000000,-1825.000000,-650.000000,-1775.000000,0.000000,"true"};
+item35[] = {"__9",2,250,-750.000000,-1750.000000,-650.000000,-1700.000000,0.000000,""};
+item36[] = {"",7,210,-853.999939,-2004.000000,-846.000061,-1996.000000,0.000000,""};
+item37[] = {"Casualties__Yes",4,218,-900.000000,-1975.000000,-800.000000,-1925.000000,0.000000,"Casualties?" \n "Yes"};
+item38[] = {"",7,210,-1029.000000,-1879.000000,-1021.000000,-1871.000000,0.000000,""};
+item39[] = {"__10",2,250,-900.000000,-1900.000000,-800.000000,-1850.000000,0.000000,""};
+item40[] = {"",7,210,-703.999878,-1429.000000,-696.000122,-1421.000000,0.000000,""};
+item41[] = {"true",8,218,-1075.000000,-1600.000000,-975.000000,-1550.000000,0.000000,"true"};
+item42[] = {"__11",2,250,-1075.000000,-1525.000000,-975.000000,-1475.000000,0.000000,""};
+link0[] = {0,4};
+link1[] = {2,7};
+link2[] = {3,8};
+link3[] = {4,5};
+link4[] = {4,6};
+link5[] = {5,2};
+link6[] = {6,3};
+link7[] = {7,11};
+link8[] = {8,36};
+link9[] = {9,14};
+link10[] = {10,15};
+link11[] = {11,9};
+link12[] = {11,13};
+link13[] = {12,32};
+link14[] = {13,10};
+link15[] = {14,38};
+link16[] = {15,30};
+link17[] = {16,22};
+link18[] = {17,23};
+link19[] = {18,24};
+link20[] = {19,17};
+link21[] = {19,20};
+link22[] = {19,21};
+link23[] = {20,16};
+link24[] = {21,18};
+link25[] = {22,26};
+link26[] = {23,27};
+link27[] = {24,28};
+link28[] = {25,1};
+link29[] = {26,27};
+link30[] = {27,41};
+link31[] = {28,27};
+link32[] = {29,25};
+link33[] = {30,31};
+link34[] = {31,29};
+link35[] = {32,33};
+link36[] = {33,34};
+link37[] = {34,35};
+link38[] = {35,40};
+link39[] = {36,12};
+link40[] = {36,37};
+link41[] = {37,39};
+link42[] = {38,19};
+link43[] = {39,38};
+link44[] = {40,25};
+link45[] = {41,42};
+link46[] = {42,25};
+globals[] = {0.000000,0,0,0,0,640,480,1,633,6316128,1,-1642.314697,-455.047668,-1219.486084,-2318.984131,1001,927,1};
+window[] = {2,-1,-1,-1,-1,1009,130,1524,130,3,1019};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "scene_ending";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = """";" \n
+                         "" \n
+                         "" \n
+                         "/*" \n
+                         "" \n
+                         "	UNUSED !!! Just for reference now" \n
+                         "" \n
+                         "*/"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "FAILURE">*/
+                                class FAILURE
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_Ghost_Wins == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "SUCCESS">*/
+                                class SUCCESS
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_Ghost_Wins == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"private _beginText = format [localize ""STR_LXRF_AC_Outro_01A_01"", lxRF_CampaignDays];" \n
+                         "lxRF_EndgameSlides = ""'"" + _beginText + ""'"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Casualties__No">*/
+                                class Casualties__No
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_NATO_Casualties == 0 && lxRF_CIV_Casualties == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Casualties__Yes">*/
+                                class Casualties__Yes
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_NATO_Casualties == 1 || lxRF_CIV_Casualties == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"private _beginText = format [localize ""STR_LXRF_AC_Outro_01C_01"", lxRF_CampaignDays];" \n
+                         "lxRF_EndgameSlides = ""'"" + _beginText + ""'"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Casualties__No">*/
+                                class Casualties__No
+                                {
+                                        itemno = 32;
+                                        priority = 0.000000;
+                                        to="__8";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_NATO_Casualties == 0 && lxRF_CIV_Casualties == 0"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Casualties__Yes">*/
+                                class Casualties__Yes
+                                {
+                                        itemno = 37;
+                                        priority = 0.000000;
+                                        to="__10";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_NATO_Casualties == 1 || lxRF_CIV_Casualties == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_02B_01"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "BOTH">*/
+                                class BOTH
+                                {
+                                        itemno = 18;
+                                        priority = 99.000000;
+                                        to="__6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_NATO_Casualties == 1 && lxRF_CIV_Casualties == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CIV">*/
+                                class CIV
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_CIV_Casualties == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MIL">*/
+                                class MIL
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="__5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_NATO_Casualties == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_02C_01"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "true">*/
+                                class true
+                                {
+                                        itemno = 30;
+                                        priority = 0.000000;
+                                        to="__7";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__4">*/
+                class __4
+                {
+                        name = "__4";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_03B_01"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "true">*/
+                                class true
+                                {
+                                        itemno = 41;
+                                        priority = 0.000000;
+                                        to="__11";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__5">*/
+                class __5
+                {
+                        name = "__5";
+                        itemno = 23;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_03A_01"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "true">*/
+                                class true
+                                {
+                                        itemno = 41;
+                                        priority = 0.000000;
+                                        to="__11";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__6">*/
+                class __6
+                {
+                        name = "__6";
+                        itemno = 24;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_03C_01"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "true">*/
+                                class true
+                                {
+                                        itemno = 41;
+                                        priority = 0.000000;
+                                        to="__11";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__7">*/
+                class __7
+                {
+                        name = "__7";
+                        itemno = 31;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_02C_02"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "true">*/
+                                class true
+                                {
+                                        itemno = 25;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__8">*/
+                class __8
+                {
+                        name = "__8";
+                        itemno = 33;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_02A_01"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "true">*/
+                                class true
+                                {
+                                        itemno = 34;
+                                        priority = 0.000000;
+                                        to="__9";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__9">*/
+                class __9
+                {
+                        name = "__9";
+                        itemno = 35;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_02A_02"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "true">*/
+                                class true
+                                {
+                                        itemno = 25;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__10">*/
+                class __10
+                {
+                        name = "__10";
+                        itemno = 39;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_02D_01"") + ""'"";" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "BOTH">*/
+                                class BOTH
+                                {
+                                        itemno = 18;
+                                        priority = 99.000000;
+                                        to="__6";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_NATO_Casualties == 1 && lxRF_CIV_Casualties == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "CIV">*/
+                                class CIV
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_CIV_Casualties == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "MIL">*/
+                                class MIL
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="__5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"lxRF_NATO_Casualties == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__11">*/
+                class __11
+                {
+                        name = "__11";
+                        itemno = 42;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_EndgameSlides = lxRF_EndgameSlides + "",'"" + (localize ""STR_LXRF_AC_Outro_04A_01"") + ""'"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "true">*/
+                                class true
+                                {
+                                        itemno = 25;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"true"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "TERMINATE",
+        };
+};
+/*%FSM</COMPILE>*/

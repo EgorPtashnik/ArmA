@@ -1,0 +1,95 @@
+#define SCENARIO Orange_AirDrop
+#define SCENARIO_ID	1
+__EXEC(\
+	_overviewLines = [\
+		["STR_A3_Orange_Campaign_CfgIdentities_EOD_nameShort","str_a3_orange_airdrop_003_hbo_hub_intro_eod_1"]\
+	];\
+)
+
+#include "\A3\Missions_F_Orange\Campaign\description.inc"
+
+class CfgTaskDescriptions
+{
+	class BIS_drop
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_drop_title;
+		description[] = {
+			"%1<br /><br />%4%4%4%4<br /><br /><font color='#99ffffff'><font size='18'>%2</font><br />%3</font>",
+			$STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_drop_description1,
+			$STR_map_notes,
+			$STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_drop_description2,
+			"<img width='32' height='32' image='\a3\UI_F_Orange\Data\CfgTaskTypes\airdrop_ca.paa' />"
+		};
+	};
+	class BIS_mark
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_mark_title;
+		description[] = {
+			"%1 (%4).<br /><br /><font color='#99ffffff'><font size='18'>%2</font><br />%3</font>",
+			$STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_mark_description1,
+			$STR_map_notes,
+			$STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_mark_description2,
+			"<execute expression=""['Tactics','Supports'] call bis_fnc_openFieldManual;"">0-8</execute>",
+		};
+	};
+	class BIS_smoke
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_smoke_title;
+		description[] = {
+			"%1%2",
+			OPTIONAL_TASK,
+			$STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_smoke_description
+		};
+	};
+	class BIS_wait
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_wait_title;
+		description = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_wait_description;
+	};
+	class BIS_find
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_find_title;
+		description = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_find_description;
+	};
+	class BIS_cargo_1
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_cargo_1_title;
+		description = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_cargo_1_description;
+	};
+	class BIS_cargo_2
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_cargo_2_title;
+		description = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_cargo_2_description;
+	};
+	class BIS_cargo_3
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_cargo_3_title;
+		description = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_cargo_3_description;
+	};
+	class BIS_cargo_4
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_cargo_4_title;
+		description = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_cargo_4_description;
+	};
+	class BIS_defend
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_defend_title;
+		description = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_defend_description;
+	};
+	class BIS_flare
+	{
+		title = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_flare_title;
+		description = $STR_A3_Orange_AirDrop_CfgTaskDescriptions_BIS_flare_description;
+	};
+};
+class CfgCommunicationMenu
+{
+	class Support_Request_Drop
+	{
+		text = $STR_A3_mdl_supp_disp_drop;
+		icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\supplydrop_ca.paa";
+		cursor = "";
+		enable = "1";
+		expression = "player setVariable ['BIS_SUPP_request', ['Drop', _pos]]";	
+	};
+};

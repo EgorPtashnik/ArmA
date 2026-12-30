@@ -1,0 +1,422 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start_",0,250,-1375.000000,-1700.000000,-1275.000000,-1650.000000,0.000000,"Start" \n ""};
+item1[] = {"near___dropPoint",4,218,-1375.000000,-1625.000000,-1275.000000,-1575.000000,5.000000,"near  " \n "dropPoint" \n ""};
+item2[] = {"create_Navigator",2,4346,-1375.000000,-1200.000000,-1275.000000,-1150.000000,0.000000,"create Navigator"};
+item3[] = {"faraway_",4,218,-1625.000000,-1200.000000,-1525.000000,-1150.000000,0.000000,"faraway" \n ""};
+item4[] = {"despawn",2,250,-1625.000000,-1625.000000,-1525.000000,-1575.000000,0.000000,"despawn"};
+item5[] = {"dropped_",4,218,-1375.000000,-1125.000000,-1275.000000,-1075.000000,0.000000,"dropped" \n ""};
+item6[] = {"Change_anim",2,250,-1375.000000,-1050.000000,-1275.000000,-1000.000000,0.000000,"Change anim"};
+item7[] = {"faraway",4,218,-1375.000000,-950.000000,-1275.000000,-900.000000,0.000000,"faraway"};
+item8[] = {"End_Despawn",1,250,-1550.000000,-950.000000,-1450.000000,-900.000000,0.000000,"End" \n "Despawn"};
+item9[] = {"dead",4,218,-1100.000000,-950.000000,-1000.000000,-900.000000,0.000000,"dead"};
+item10[] = {"_",2,250,-1225.000000,-950.000000,-1125.000000,-900.000000,0.000000,""};
+item11[] = {"",7,210,-1054.000000,-1029.000366,-1046.000000,-1020.999817,0.000000,""};
+item12[] = {"___isServer_",4,218,-1375.000000,-1775.000000,-1275.000000,-1725.000000,10.000000,"!" \n "isServer" \n ""};
+item13[] = {"END",1,250,-1525.000000,-1775.000000,-1425.000000,-1725.000000,0.000000,"END"};
+item14[] = {"navigator__exist",4,218,-1200.000000,-1425.000000,-1100.000000,-1375.000000,8.000000,"navigator " \n "exists"};
+item15[] = {"__1",2,250,-1375.000000,-1350.000000,-1275.000000,-1300.000000,0.000000,""};
+item16[] = {"_",4,218,-1375.000000,-1275.000000,-1275.000000,-1225.000000,0.000000,""};
+item17[] = {"",7,210,-1003.999878,-1404.000000,-996.000000,-1396.000000,0.000000,""};
+item18[] = {"",7,210,-1054.000000,-1179.000000,-1046.000000,-1171.000000,0.000000,""};
+item19[] = {"__2",2,250,-1375.000000,-1550.000000,-1275.000000,-1500.000000,0.000000,""};
+item20[] = {"_",4,218,-1375.000000,-1450.000000,-1275.000000,-1400.000000,0.000000,""};
+item21[] = {"NO__DROP_POINT",4,218,-1200.000000,-1350.000000,-1100.000000,-1300.000000,5.000000,"NO " \n "DROP POINT"};
+item22[] = {"",7,210,-1229.000000,-1254.000000,-1221.000000,-1246.000000,0.000000,""};
+item23[] = {"",7,210,-1229.000000,-1329.000000,-1221.000000,-1321.000000,0.000000,""};
+item24[] = {"",7,210,-1229.000000,-1404.000000,-1221.000000,-1396.000000,0.000000,""};
+item25[] = {"NO_BASE",4,218,-1200.000000,-1275.000000,-1100.000000,-1225.000000,7.000000,"NO" \n "BASE"};
+item26[] = {"__3",1,250,-1050.000000,-1350.000000,-950.000000,-1300.000000,0.000000,""};
+item27[] = {"",7,210,-1004.000000,-1254.000000,-996.000000,-1246.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,12};
+link2[] = {1,19};
+link3[] = {2,3};
+link4[] = {2,5};
+link5[] = {2,18};
+link6[] = {3,4};
+link7[] = {4,1};
+link8[] = {5,6};
+link9[] = {6,7};
+link10[] = {6,11};
+link11[] = {7,8};
+link12[] = {9,10};
+link13[] = {10,7};
+link14[] = {11,9};
+link15[] = {12,13};
+link16[] = {14,17};
+link17[] = {15,16};
+link18[] = {15,23};
+link19[] = {16,2};
+link20[] = {17,26};
+link21[] = {18,11};
+link22[] = {19,20};
+link23[] = {20,15};
+link24[] = {21,26};
+link25[] = {22,25};
+link26[] = {23,21};
+link27[] = {23,22};
+link28[] = {23,24};
+link29[] = {24,14};
+link30[] = {25,27};
+link31[] = {27,26};
+globals[] = {0.000000,0,0,0,0,640,480,1,480,6316128,1,-1795.659912,-909.883972,-840.168945,-1704.436035,906,884,1};
+window[] = {2,-1,-1,-1,-1,957,78,1472,78,3,924};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "Start_">*/
+                class Start_
+                {
+                        name = "Start_";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_box = _this select 0;" \n
+                         "_vehicle = _this select 0;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "___isServer_">*/
+                                class ___isServer_
+                                {
+                                        itemno = 12;
+                                        priority = 10.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "near___dropPoint">*/
+                                class near___dropPoint
+                                {
+                                        itemno = 1;
+                                        priority = 5.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_bases findif {(_box distance _x < 500) && !(_x getvariable [""lxRF_Hostile"",true])}) != -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "create_Navigator">*/
+                class create_Navigator
+                {
+                        name = "create_Navigator";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_dropPoint setvariable [""Navigator"",true];" \n
+                         "" \n
+                         "_navGrp = createGroup lxRF_FriendlySide;" \n
+                         "_navigator = _navGrp createUnit [selectRandom lxRF_friendlyUnits, getpos _dropPoint, [], 0, ""FORM""];" \n
+                         "_posNav = [_dropPoint, 10, 12, 3, 0, 2, 0] call BIS_fnc_findSafePos;" \n
+                         "_navigator setpos _posNav;" \n
+                         "_rotation = [_navigator,_dropPoint] call BIS_fnc_relativeDirTo;" \n
+                         "_navigator setdir _rotation;" \n
+                         "//_navigator dowatch _box;" \n
+                         "//_navigator lookAt _box;" \n
+                         "//_navigator dotarget _box;" \n
+                         "//_navigator glanceAt (getpos _box);" \n
+                         "_navigator disableai ""anim"";" \n
+                         "_navigator setvariable [""Navig"",true];" \n
+                         "[_navigator,""Acts_JetsMarshallingStraight_loop""] remoteExec [""switchmove"", 0, false];" \n
+                         "" \n
+                         "_irType = """";" \n
+                         " switch (side (_navigator)) do" \n
+                         " {" \n
+                         " case lxRF_FriendlySide:" \n
+                         " {" \n
+                         "   _irType = ""Chemlight_blue"";" \n
+                         " };" \n
+                         " default {_irType = ""Chemlight_blue""};" \n
+                         " };" \n
+                         "_ir = _irType createVehicle (getpos _base);" \n
+                         "_ir attachto [_navigator,[0,0,0],""lefthand""];" \n
+                         "" \n
+                         "_time = time + 3;" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "dropped_">*/
+                                class dropped_
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Change_anim";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_box getvariable [""Delivered"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "dead">*/
+                                class dead
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _navigator"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "faraway_">*/
+                                class faraway_
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="despawn";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time " \n
+                                         "&&" \n
+                                         "{((call BIS_fnc_listPlayers) findif {_x distance _base < 600}) == -1}" \n
+                                         " " \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "despawn">*/
+                class despawn
+                {
+                        name = "despawn";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"deletevehicle _navigator;" \n
+                         "deletevehicle _ir;" \n
+                         "" \n
+                         "_dropPoint setvariable [""Navigator"",false];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "near___dropPoint">*/
+                                class near___dropPoint
+                                {
+                                        itemno = 1;
+                                        priority = 5.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_bases findif {(_box distance _x < 500) && !(_x getvariable [""lxRF_Hostile"",true])}) != -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Change_anim">*/
+                class Change_anim
+                {
+                        name = "Change_anim";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"[_navigator,""Acts_JetsMarshallingStraight_out""] remoteExec [""switchmove"", 0, false];" \n
+                         "_navigator enableAI ""anim"";" \n
+                         "(group _navigator) addwaypoint [getpos _base,0];" \n
+                         "detach _ir;" \n
+                         "_dropPoint setvariable [""Navigator"",true];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "dead">*/
+                                class dead
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!alive _navigator"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "faraway">*/
+                                class faraway
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="End_Despawn";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _base < 500}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "End_Despawn">*/
+                class End_Despawn
+                {
+                        name = "End_Despawn";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"deletevehicle _navigator;" \n
+                         "deletevehicle _ir;" \n
+                         "" \n
+                         "if !(isnull _dropPoint) then {_dropPoint setvariable [""Navigator"",false]};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "faraway">*/
+                                class faraway
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="End_Despawn";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _base < 500}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 13;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"_base = objnull;" \n
+                         "_baseID = lxRF_bases findif {(_box distance _x < 500) && !(_x getvariable [""lxRF_Hostile"",true])};" \n
+                         "" \n
+                         "if (_baseID != -1) then " \n
+                         "{" \n
+                         "	_base = (lxRF_bases select _baseID);" \n
+                         "};" \n
+                         "" \n
+                         "_point = ""DropPoint"";" \n
+                         "if (_box iskindof ""Box_Cargo_Medical_RF"") then {_point = ""Lazaret""};" \n
+                         "_dropPoint = objnull;" \n
+                         "_dp = (synchronizedobjects _base) select {_x getvariable [_point,false]};" \n
+                         "if (count _dp > 0) then " \n
+                         "{" \n
+                         "	_dropPoint = _dp select 0;" \n
+                         "};" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "navigator__exist">*/
+                                class navigator__exist
+                                {
+                                        itemno = 14;
+                                        priority = 8.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_dropPoint getvariable [""Navigator"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "NO_BASE">*/
+                                class NO_BASE
+                                {
+                                        itemno = 25;
+                                        priority = 7.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnull _base"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "NO__DROP_POINT">*/
+                                class NO__DROP_POINT
+                                {
+                                        itemno = 21;
+                                        priority = 5.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isnull _dropPoint"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="create_Navigator";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"//_dropPoint != objNull" \n
+                                         "!isnull _dropPoint"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 19;
+                        init = /*%FSM<STATEINIT""">*/"_ranTimer = time + (random 2);"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _ranTimer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start_";
+        finalStates[] =
+        {
+                "End_Despawn",
+                "END",
+                "__3",
+        };
+};
+/*%FSM</COMPILE>*/

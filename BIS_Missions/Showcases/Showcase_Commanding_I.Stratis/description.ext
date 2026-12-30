@@ -1,0 +1,60 @@
+dev = "Vasek";
+author = $STR_A3_Bohemia_Interactive;
+briefingName = $STR_A3_Showcase_Commanding_I_Mission_Name;
+onLoadName = $STR_A3_Showcase_Commanding_I_Mission_Name;
+onLoadMission = "$STR_A3_Showcase_Commanding_I_Showcase_Summary_text";
+
+overviewText = "$STR_A3_Showcase_commanding_I_Showcase_Summary_text";
+overviewPicture = "\a3\Missions_F_Beta\data\img\showcase_commanding_I_overview_ca.paa";
+
+doneKeys[] = {"BIS_Showcase_Commanding_I.Stratis_done"};
+
+briefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+debriefing = "[1,0] select ([] call (uinamespace getvariable 'bis_fnc_isCampaign'))";
+
+class CfgDebriefing
+{
+	class Showcase_Infantry_1
+	{
+		title = $STR_A3_Mission_Completed_Title;
+		subtitle = "";
+		description = $STR_A3_Showcase_Commanding_I_Debriefing_END1;
+		picture = "b_inf";
+			pictureColor[] = {0.0,0.3,0.6,1};
+	};
+	class Showcase_Infantry_2: Showcase_Infantry_1
+	{
+		title = $STR_A3_Mission_Completed_Title;
+		description = $STR_A3_Showcase_Commanding_I_Debriefing_END2;
+	};
+	class Showcase_Infantry_3: Showcase_Infantry_1
+	{
+		title = $STR_A3_Mission_Completed_Title;
+		description = $STR_A3_Showcase_Commanding_I_Debriefing_END0;
+	};
+	class Showcase_Commanding_I_1: Showcase_Infantry_1
+	{
+		title = $STR_A3_Mission_Failed_Title;
+		description = $STR_A3_Showcase_Commanding_I_Debriefing_END3;
+	};
+	class Showcase_Commanding_I_2: Showcase_Infantry_1
+	{
+		title = $STR_A3_Mission_Failed_Title;
+		description = $STR_A3_Showcase_Commanding_I_Debriefing_END4;
+	};
+	class Showcase_Commanding_I_3: Showcase_Infantry_1
+	{
+		title = $STR_A3_Mission_Failed_Title;
+		description = $STR_A3_Mission_Failed_Friendly_Fire;
+	};
+};
+
+class CfgCommunicationMenu
+{
+	class SITREP
+	{
+		text = "$STR_A3_Showcase_Commanding_I_radioSitrep";
+		expression = "BIS_reported = true";
+		icon = "\A3\Ui_f\data\GUI\Cfg\CommunicationMenu\defend_ca.paa";
+	};
+};

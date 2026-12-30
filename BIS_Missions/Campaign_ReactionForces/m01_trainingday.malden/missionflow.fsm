@@ -1,0 +1,1670 @@
+/*%FSM<COMPILE "C:\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, missionFlow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,1050.000000,3025.000000,1150.000000,3075.000000,0.000000,"Start"};
+item1[] = {"Mission_Started",4,218,1050.000000,3100.000000,1150.000000,3150.000000,0.000000,"Mission Started"};
+item2[] = {"EventHandler_and",2,250,1025.000000,3175.000000,1175.000000,3275.000000,0.000000,"EventHandler" \n "and" \n "Stuff"};
+item3[] = {"Let_s_go_",2,250,1050.000000,3375.000000,1150.000000,3425.000000,0.000000,"Let's go!"};
+item4[] = {"in_Heli",4,218,1050.000000,3450.000000,1150.000000,3500.000000,0.000000,"in Heli"};
+item5[] = {"Get_Bucket",2,250,1050.000000,3525.000000,1150.000000,3575.000000,0.000000,"Get Bucket"};
+item6[] = {"Intro_Done",4,218,1050.000000,3300.000000,1150.000000,3350.000000,0.000000,"Intro Done"};
+item7[] = {"Bucket_Attached",4,218,1050.000000,3600.000000,1150.000000,3650.000000,0.000000,"Bucket" \n "Attached"};
+item8[] = {"Get_Water",2,250,1050.000000,3675.000000,1150.000000,3725.000000,0.000000,"Get Water"};
+item9[] = {"Bucket_Full",4,218,1050.000000,3750.000000,1150.000000,3800.000000,0.000000,"Bucket" \n "Full"};
+item10[] = {"Lost_Water",4,218,1200.000000,3825.000000,1300.000000,3875.000000,0.000000,"Lost" \n "Water"};
+item11[] = {"Get_water_again",2,250,1325.000000,3825.000000,1425.000000,3875.000000,0.000000,"Get water" \n "again...."};
+item12[] = {"Spot_Drop",2,250,1050.000000,4125.000000,1150.000000,4175.000000,0.000000,"Spot Drop"};
+item13[] = {"Fire__1_Extingui",4,218,1050.000000,4200.000000,1150.000000,4250.000000,0.000000,"Fire #1" \n "Extinguished"};
+item14[] = {"Get_More_Water",2,250,1050.000000,4275.000000,1150.000000,4325.000000,0.000000,"Get" \n "More Water"};
+item15[] = {"Bucket_Full",4,218,1050.000000,4350.000000,1150.000000,4400.000000,0.000000,"Bucket" \n "Full"};
+item16[] = {"Sticht_Drop",2,250,1050.000000,4425.000000,1150.000000,4475.000000,0.000000,"Sticht Drop"};
+item17[] = {"Fire__2_Extingui",4,218,1050.000000,4600.000000,1150.000000,4650.000000,0.000000,"Fire #2" \n "Extinguished"};
+item18[] = {"RTB",2,250,1050.000000,4675.000000,1150.000000,4725.000000,0.000000,"RTB"};
+item19[] = {"Landed",4,218,1050.000000,4750.000000,1150.000000,4800.000000,0.000000,"Landed"};
+item20[] = {"Repeat_Big_Fire",-1,250,800.000000,4650.000000,1000.000000,4675.000000,0.000000,"Repeat Big Fire Task"};
+item21[] = {"Refilled_bucket",4,218,850.000000,4675.000000,950.000000,4725.000000,0.000000,"Refilled bucket" \n "to repeat fire line"};
+item22[] = {"End",1,250,1050.000000,4825.000000,1150.000000,4875.000000,0.000000,"End"};
+item23[] = {"Completed",4,218,1050.000000,3900.000000,1150.000000,3950.000000,99.000000,"Completed"};
+item24[] = {"Wet_Drop",2,250,1050.000000,3825.000000,1150.000000,3875.000000,0.000000,"Wet Drop"};
+item25[] = {"Bucket_Full",4,218,1050.000000,4050.000000,1150.000000,4100.000000,0.000000,"Bucket" \n "Full"};
+item26[] = {"Repeat_refill_and",2,250,1050.000000,3975.000000,1150.000000,4025.000000,0.000000,"Repeat refill" \n "and move on"};
+item27[] = {"Restart_Fire",2,4346,850.000000,4750.000000,950.000000,4800.000000,0.000000,"Restart" \n "Fire"};
+item28[] = {"Fire__2_Extingui",4,218,850.000000,4825.000000,950.000000,4875.000000,0.000000,"Fire #2" \n "Extinguished"};
+item29[] = {"Completed",2,250,850.000000,4900.000000,950.000000,4950.000000,0.000000,"Completed"};
+item30[] = {"",7,210,996.000000,4921.000000,1004.000000,4929.000000,0.000000,""};
+item31[] = {"",7,210,996.000000,4770.999512,1004.000000,4779.000000,0.000000,""};
+item32[] = {"",7,210,796.000000,4921.000000,804.000000,4929.000000,0.000000,""};
+item33[] = {"",7,210,796.000000,4696.000000,804.000000,4704.000000,0.000000,""};
+item34[] = {"cheat1",4,218,900.000000,3675.000000,1000.000000,3725.000000,99.000000,"cheat1"};
+item35[] = {"",7,210,946.000000,4446.000000,954.000000,4454.000488,0.000000,""};
+item36[] = {"___3",4,218,1225.000000,4475.000000,1325.000000,4525.000000,66.000000,"1"};
+item37[] = {"___2",4,218,1350.000000,4475.000000,1450.000000,4525.000000,77.000000,"2"};
+item38[] = {"___1",4,218,1475.000000,4475.000000,1575.000000,4525.000000,88.000000,"3"};
+item39[] = {"__",4,218,1600.000000,4475.000000,1700.000000,4525.000000,99.000000,"4"};
+item40[] = {"Conversation",2,250,1225.000000,4550.000000,1325.000000,4600.000000,0.000000,"Conversation"};
+item41[] = {"Conversation_1",2,250,1350.000000,4550.000000,1450.000000,4600.000000,0.000000,"Conversation"};
+item42[] = {"Conversation_2",2,250,1475.000000,4550.000000,1575.000000,4600.000000,0.000000,"Conversation"};
+item43[] = {"Conversation_3",2,250,1600.000000,4550.000000,1700.000000,4600.000000,0.000000,"Conversation"};
+item44[] = {"",7,210,1646.000000,4621.000000,1654.000000,4629.000488,0.000000,""};
+item45[] = {"",7,210,1521.000000,4621.000000,1529.000000,4629.000000,0.000000,""};
+item46[] = {"",7,210,1396.000000,4621.000000,1404.000000,4629.000000,0.000000,""};
+item47[] = {"",7,210,1271.000000,4621.000000,1279.000000,4629.000000,0.000000,""};
+item48[] = {"",7,210,1271.000000,4446.000000,1279.000000,4454.000000,0.000000,""};
+item49[] = {"",7,210,1396.000000,4446.000000,1404.000000,4454.000488,0.000000,""};
+item50[] = {"",7,210,1521.000000,4446.000000,1529.000000,4454.000000,0.000000,""};
+item51[] = {"",7,210,1646.000000,4446.000000,1654.000000,4454.000000,0.000000,""};
+item52[] = {"",7,210,1196.000000,4620.999512,1204.000000,4629.000000,0.000000,""};
+item53[] = {"",7,210,1196.000000,4446.000000,1204.000000,4454.000000,0.000000,""};
+item54[] = {"",7,210,1371.000000,3771.000000,1379.000000,3779.000000,0.000000,""};
+item55[] = {"Too_low",4,218,1200.000000,3900.000000,1300.000000,3950.000000,0.000000,"Too" \n "low"};
+item56[] = {"repeat_",2,250,1325.000000,3900.000000,1425.000000,3950.000000,0.000000,"repeat!"};
+item57[] = {"",7,210,1446.000000,3921.000000,1454.000000,3929.000000,0.000000,""};
+item58[] = {"",7,210,1446.000000,3771.000000,1454.000000,3779.000000,0.000000,""};
+version=1;
+class LayoutItems
+{
+	class Item20
+	{
+		class ItemInfo
+		{
+			FontFace="Arial";
+			FontHeight=10;
+			lStyle=6;
+			lWidth=2;
+		};
+		BgColor=8454016;
+	};
+};
+link0[] = {0,1};
+link1[] = {1,2};
+link2[] = {2,6};
+link3[] = {3,4};
+link4[] = {4,5};
+link5[] = {5,7};
+link6[] = {6,3};
+link7[] = {7,8};
+link8[] = {8,9};
+link9[] = {8,34};
+link10[] = {9,24};
+link11[] = {10,11};
+link12[] = {11,54};
+link13[] = {12,13};
+link14[] = {13,14};
+link15[] = {14,15};
+link16[] = {15,16};
+link17[] = {16,17};
+link18[] = {16,53};
+link19[] = {17,18};
+link20[] = {18,19};
+link21[] = {18,21};
+link22[] = {19,22};
+link23[] = {21,27};
+link24[] = {23,26};
+link25[] = {24,10};
+link26[] = {24,23};
+link27[] = {24,55};
+link28[] = {25,12};
+link29[] = {26,25};
+link30[] = {27,28};
+link31[] = {27,31};
+link32[] = {28,29};
+link33[] = {29,30};
+link34[] = {29,32};
+link35[] = {30,31};
+link36[] = {31,19};
+link37[] = {32,33};
+link38[] = {33,21};
+link39[] = {34,35};
+link40[] = {35,16};
+link41[] = {36,40};
+link42[] = {37,41};
+link43[] = {38,42};
+link44[] = {39,43};
+link45[] = {40,47};
+link46[] = {41,46};
+link47[] = {42,45};
+link48[] = {43,44};
+link49[] = {44,45};
+link50[] = {45,46};
+link51[] = {46,47};
+link52[] = {47,52};
+link53[] = {48,36};
+link54[] = {48,49};
+link55[] = {49,37};
+link56[] = {49,50};
+link57[] = {50,38};
+link58[] = {50,51};
+link59[] = {51,39};
+link60[] = {52,17};
+link61[] = {52,53};
+link62[] = {53,48};
+link63[] = {54,9};
+link64[] = {55,56};
+link65[] = {56,57};
+link66[] = {57,58};
+link67[] = {58,54};
+globals[] = {0.000000,0,0,0,0,640,480,1,714,6316128,1,359.046204,1755.925537,5308.687012,4154.579590,1122,927,1};
+window[] = {2,-1,-1,-1,-1,871,104,1184,104,3,1140};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "missionFlow";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"private [""_repeat"", ""_RTB""];" \n
+                         "" \n
+                         "execFSM ""jukebox.fsm"";" \n
+                         "" \n
+                         "//--- Start the game black:" \n
+                         "player enableSimulation false;" \n
+                         "cutText ["""", ""BLACK FADED"", 1024];" \n
+                         "" \n
+                         "//[0,0,true, true] spawn BIS_fnc_cinemaBorder;" \n
+                         "" \n
+                         "0 fadeSound 0;" \n
+                         "enableSentences false;" \n
+                         "" \n
+                         "//private _introScene = [] execvm ""intro.sqf"";" \n
+                         "" \n
+                         "[] spawn fn_ambientHeli;" \n
+                         "" \n
+                         "private _introScene = [] spawn{" \n
+                         "" \n
+                         "	//sleep 4;" \n
+                         "" \n
+                         "	" \n
+                         "};" \n
+                         "" \n
+                         "lxRF_Fireline = [" \n
+                         "	MODULE_FIRE_02A," \n
+                         "	MODULE_FIRE_02B," \n
+                         "	MODULE_FIRE_02C," \n
+                         "	MODULE_FIRE_02D," \n
+                         "	MODULE_FIRE_02E];" \n
+                         "" \n
+                         "HELI lock true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Mission_Started">*/
+                                class Mission_Started
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="EventHandler_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > 1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "EventHandler_and">*/
+                class EventHandler_and
+                {
+                        name = "EventHandler_and";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "// Check slingload winch state" \n
+                         "[] spawn {" \n
+                         "	waitUntil { sleep 1; ((HELI getHitPointDamage ""HitWinch"") >= 1) };" \n
+                         "   if (lxRF_hook_needed == true) then {" \n
+                         "		jukeboxMusic = -10;" \n
+                         "" \n
+                         "      //hint ""hook broken! mission failed!"";" \n
+                         "		sleep 6;" \n
+                         "" \n
+                         "		if (canMove HELI) then " \n
+                         "		{" \n
+                         "			[""HookBroken"", false] call BIS_fnc_endMission;" \n
+                         "		};" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "// Check helicopter state" \n
+                         "[] spawn {" \n
+                         "	waitUntil { sleep 1; (!(canMove HELI) && ((isTouchingGround HELI) || ((getPosASLW Heli select 2) < 0))) };" \n
+                         "	jukeboxMusic = -10;" \n
+                         "" \n
+                         "	//hint ""helicopter broken! mission failed!"";" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	if (alive HELI) then" \n
+                         "	{" \n
+                         "		[""HeliBroken"", false] call BIS_fnc_endMission;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "// Check if anyone got hit by water" \n
+                         "[missionNamespace, ""lxRF_water_droppedOnUnit"", {" \n
+                         "	if isNil ""lxRF_Reckless"" then " \n
+                         "	{" \n
+                         "		lxRF_Reckless = true;" \n
+                         "		[] spawn {" \n
+                         "			jukeboxMusic = -10;" \n
+                         "" \n
+                         "			private _dialog = [""SceneReckless""] spawn BIS_fnc_missionConversations;" \n
+                         "			waitUntil { scriptDone _dialog };" \n
+                         "			[""Reckless"", false] call BIS_fnc_endMission;" \n
+                         "		};" \n
+                         "	};" \n
+                         "}] call BIS_fnc_addScriptedEventHandler;" \n
+                         "" \n
+                         "// Player triggered flotation bags" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "	waitUntil { sleep 1; (HELI animationSourcePhase 'hide_floats' == 0)}; " \n
+                         "	sleep 1;" \n
+                         "	private _dialog = [""SceneFlotationBags""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Intro_Done">*/
+                                class Intro_Done
+                                {
+                                        itemno = 6;
+                                        priority = 0.000000;
+                                        to="Let_s_go_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _introScene"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Let_s_go_">*/
+                class Let_s_go_
+                {
+                        name = "Let_s_go_";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"jukeboxMusic = 1;" \n
+                         "[] spawn {" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	[" \n
+                         "		[ localize ""STR_LXRF_M_CIV01_Intel01"" ]," \n
+                         "		//[ (str(date select 1) + ""-"" + str(date select 2) + ""-"" + str(date select 0)), 1, 2 ]," \n
+                         "		[ localize ""STR_LXRF_M_CIV01_Intel02"" , 1, 2 ]," \n
+                         "		[ localize ""STR_LXRF_M_CIV01_Intel03"", 1, 1, 4 ]" \n
+                         "	] spawn BIS_fnc_EXP_camp_SITREP;" \n
+                         "" \n
+                         "	8 fadeSound 1;" \n
+                         "" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	player enableSimulation true;" \n
+                         "" \n
+                         "	cutText ["""", ""BLACK IN"", 8];" \n
+                         "" \n
+                         "	sleep 9;" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskBoard"", ""ASSIGNED""] call BIS_fnc_taskSetState; " \n
+                         "	HELI lock false;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "in_Heli">*/
+                                class in_Heli
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="Get_Bucket";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"driver HELI == player"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Get_Bucket">*/
+                class Get_Bucket
+                {
+                        name = "Get_Bucket";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"HELI lock true;" \n
+                         "enableEnvironment false;" \n
+                         "" \n
+                         "HELI animateDoor [""door_pilot"", 0];" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskBoard"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	private _dialog = [""SceneInHeli""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	[[""Slingloading"", ""SlingLoad""], nil, nil, 45, nil, nil, false] spawn BIS_fnc_advHint;" \n
+                         "	INSTRUCTOR doTarget OBJ_BUCKET;" \n
+                         "" \n
+                         "	//--- New task: Get Bucket!" \n
+                         "	[player, localize ""STR_LXRF_M_CIV01_TaskGetBucket"", " \n
+                         "	[" \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskGetBucket_Text"", " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskGetBucket"", " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskGetBucket""], position OBJ_BUCKET, 1, 1, true, ""slingload_RF""" \n
+                         "	] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "	waitUntil { (getPos HELI select 2) > 2 };" \n
+                         "" \n
+                         "	[[""Slingloading"", ""SlingLoadManager""], nil, nil, 30, nil, nil, false] spawn BIS_fnc_advHint;" \n
+                         "" \n
+                         "	HELI lockCameraTo [OBJ_BUCKET, [0], false];" \n
+                         "" \n
+                         "	// Player hasn't attached a bucket yet? Give another hint..." \n
+                         "	/*" \n
+                         "   _t = time;" \n
+                         "	waitUntil { (time > _t + 45) }; " \n
+                         "" \n
+                         "	if !((getSlingLoad HELI) isKindOf ""WaterBucket_Base_RF"") then" \n
+                         "	{" \n
+                         "      if (slingLoadAssistantShown) then" \n
+                         "      {" \n
+                         "         _null = [[""Slingloading"", ""CargoHook""], nil, nil, 1e4, ""(getSlingLoad HELI) isKindOf 'WaterBucket_Base_RF')"", nil, FALSE] spawn BIS_fnc_advHint;" \n
+                         "      }" \n
+                         "      else" \n
+                         "      {" \n
+                         "         _null = [[""Slingloading"", ""CargoHook""], nil, nil, 1e4, ""(getSlingLoad HELI) isKindOf 'WaterBucket_Base_RF')"", nil, TRUE] spawn BIS_fnc_advHint;" \n
+                         "      };" \n
+                         "	};" \n
+                         "   */" \n
+                         "};" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bucket_Attached">*/
+                                class Bucket_Attached
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Get_Water";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(getSlingLoad HELI) isKindOf ""WaterBucket_Base_RF"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Get_Water">*/
+                class Get_Water
+                {
+                        name = "Get_Water";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"execFSM ""bucket_logic.fsm"";" \n
+                         "" \n
+                         "//hint ""great, now get some wotah!"";" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	HELI lockCameraTo [ObjNull, [0], false];" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskGetBucket"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "	" \n
+                         "	INSTRUCTOR doTarget ObjNull;" \n
+                         "" \n
+                         "	private _dialog = [""SceneHasBucket""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	//--- New task: Get Water!" \n
+                         "	[player, localize ""STR_LXRF_M_CIV01_TaskFillBucket"", " \n
+                         "	[" \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskFillBucket_Text"", " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskFillBucket"", " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskFillBucket""], getMarkerPos ""m_water"", 1, 1, true, ""Move""" \n
+                         "	] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "	//sleep 25;" \n
+                         "	//private _dialog = [""SceneGenericConv1""] spawn BIS_fnc_missionConversations;" \n
+                         "	//waitUntil { scriptDone _dialog };" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "cheat1">*/
+                                class cheat1
+                                {
+                                        itemno = 34;
+                                        priority = 99.000000;
+                                        to="Sticht_Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"cheat1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Bucket_Full">*/
+                                class Bucket_Full
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Wet_Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(getSlingLoad HELI) getVariable ""lxRF_WaterFill"" >= 1" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPosASL (getSlingLoad HELI) select 2) > 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Get_water_again">*/
+                class Get_water_again
+                {
+                        name = "Get_water_again";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/"//hint ""wtf, get more water"";" \n
+                         "" \n
+                         "private _dialog = [] spawn {" \n
+                         "	sleep 4;" \n
+                         "" \n
+                         "	private _dialog = [""SceneWetDropFailed""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bucket_Full">*/
+                                class Bucket_Full
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Wet_Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(getSlingLoad HELI) getVariable ""lxRF_WaterFill"" >= 1" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPosASL (getSlingLoad HELI) select 2) > 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Spot_Drop">*/
+                class Spot_Drop
+                {
+                        name = "Spot_Drop";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"[] spawn {" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskFillBucket"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	lxRF_FireSpotEnabled = true;" \n
+                         "" \n
+                         "	private _dialog = [""SceneSpotDrop""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	HELI lockCameraTo [MODULE_FIRE_01, [0], false];" \n
+                         "" \n
+                         "	sleep 10;" \n
+                         "	private _dialog = [""SceneGenericConv2""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	sleep 5;" \n
+                         "	[[""Slingloading"", ""SlingLoadCamera""], nil, nil, 30, nil, nil, false] spawn BIS_fnc_advHint;" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Fire__1_Extingui">*/
+                                class Fire__1_Extingui
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="Get_More_Water";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(MODULE_FIRE_01 getVariable ""lxRF_fireIntensity"") <= 0" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Get_More_Water">*/
+                class Get_More_Water
+                {
+                        name = "Get_More_Water";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_FireSpotCompleted = true;" \n
+                         "" \n
+                         "// Cleanup" \n
+                         "deleteVehicle MODULE_FIRE_01;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	private _dialog = [""SceneSpotDropCompleted""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	HELI lockCameraTo [ObjNull, [0], false];" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskKillFire1"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	//--- New task: Get Water!" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskFillBucket"", ""ASSIGNED""] call BIS_fnc_taskSetState; " \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskFillBucket"", objNull] call BIS_fnc_taskSetDestination;" \n
+                         "" \n
+                         "	sleep 10;" \n
+                         "" \n
+                         "	savegame;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bucket_Full">*/
+                                class Bucket_Full
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="Sticht_Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(getSlingLoad HELI) getVariable ""lxRF_WaterFill"" >= 1" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPosASL (getSlingLoad HELI) select 2) > 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Sticht_Drop">*/
+                class Sticht_Drop
+                {
+                        name = "Sticht_Drop";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/"_startFireLine = [] spawn {" \n
+                         "	//--- Task completed:" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskFillBucket"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	lxRF_FireLineEnabled = true;" \n
+                         "" \n
+                         "	private _dialog = [""SceneStitchDrop""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	HELI lockCameraTo [getMarkerPos ""m_fire2"", [0], false];" \n
+                         "" \n
+                         "	//--- New task: Kill big fire!" \n
+                         "   private _count = "" ("" + str(count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") <= 0.06})) + ""/"" + str(count lxRF_Fireline) + "")"";" \n
+                         "	[player, ""task_StitchDrop"", " \n
+                         "	[" \n
+                         "		format [localize ""STR_LXRF_M_CIV01_TaskKillFire2_Text""," \n
+                         "         ""<br/><br/><img image = 'lxRF\missions_rf\data\img\briefing\wildfire_StitchDrop_ca.paa' width = '360' align='center'/>""], " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskKillFire2""  + _count, " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskKillFire2""], getMarkerPos ""m_fire2"", 1, 1, true, ""Target""" \n
+                         "	] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__">*/
+                                class __
+                                {
+                                        itemno = 39;
+                                        priority = 99.000000;
+                                        to="Conversation_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk4""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___1">*/
+                                class ___1
+                                {
+                                        itemno = 38;
+                                        priority = 88.000000;
+                                        to="Conversation_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk3""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2">*/
+                                class ___2
+                                {
+                                        itemno = 37;
+                                        priority = 77.000000;
+                                        to="Conversation_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk2""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___3">*/
+                                class ___3
+                                {
+                                        itemno = 36;
+                                        priority = 66.000000;
+                                        to="Conversation";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk1""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Fire__2_Extingui">*/
+                                class Fire__2_Extingui
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "{count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 5}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "RTB">*/
+                class RTB
+                {
+                        name = "RTB";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_FireLineCompleted = true;" \n
+                         "lxRF_hook_needed = false;" \n
+                         "" \n
+                         "_RTB = [] spawn {" \n
+                         "	" \n
+                         "	// Failsafe to set the task title to 5/5" \n
+                         "   [] spawn lxRF_UpdateStichDropTask;" \n
+                         "" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	// Cleanup" \n
+                         "	{ deleteVehicle _x; } forEach lxRF_Fireline;" \n
+                         "" \n
+                         "	private _dialog = [""SceneStitchDropCompleted""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	HELI lockCameraTo [objNull, [0], false];" \n
+                         "" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[""task_StitchDrop"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	_dialog = [""SceneStitchDropRepeat""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	//--- New task: Repeat!" \n
+                         "	[player, localize ""STR_LXRF_M_CIV01_TaskRepeat"", " \n
+                         "	[" \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskRepeat_Text"", " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskRepeat"", " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskRepeat""], ObjNull, 0, 1, true, ""Move""" \n
+                         "	] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "	_dialog = [""SceneRTB""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	//--- New task: RTB!" \n
+                         "	[player, localize ""STR_LXRF_M_CIV01_TaskRTB"", " \n
+                         "	[" \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskRTB_Text"", " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskRTB"", " \n
+                         "		localize ""STR_LXRF_M_CIV01_TaskRTB""], position t_RTB, 1, 1, true, ""land""" \n
+                         "	] call BIS_fnc_taskCreate;" \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	lxRF_MissionPhase = 5;" \n
+                         "" \n
+                         "	HELI lockCameraTo [position t_RTB, [0], false];" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Refilled_bucket">*/
+                                class Refilled_bucket
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="Restart_Fire";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _RTB" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getSlingLoad HELI) getVariable ""lxRF_WaterFill"" >= 1" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPosASL (getSlingLoad HELI) select 2) > 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Landed">*/
+                                class Landed
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_MissionPhase >= 5) && isTouchingGround HELI"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "End">*/
+                class End
+                {
+                        name = "End";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/"activateKey ""lxrf_TrainingDay_done"";" \n
+                         "" \n
+                         "lxRF_MissionPhase = 10;" \n
+                         "" \n
+                         "[] spawn {" \n
+                         "	jukeboxMusic = -10;" \n
+                         "" \n
+                         "	sleep 4;" \n
+                         "" \n
+                         "	private _taskState = [localize ""STR_LXRF_M_CIV01_TaskRepeat""] call BIS_fnc_taskState;" \n
+                         "	if (_taskState != ""SUCCEEDED"") then" \n
+                         "	{" \n
+                         "		[localize ""STR_LXRF_M_CIV01_TaskRepeat"", ""CANCELED""] call BIS_fnc_taskSetState; " \n
+                         "	};" \n
+                         "" \n
+                         "	_taskState = [""task_StitchDrop""] call BIS_fnc_taskState;" \n
+                         "	if (_taskState != ""SUCCEEDED"") then" \n
+                         "	{" \n
+                         "		[localize ""STR_LXRF_M_CIV01_TaskRepeat"", ""CANCELED""] call BIS_fnc_taskSetState; " \n
+                         "	};" \n
+                         "" \n
+                         "	_taskState = [""STR_LXRF_M_CIV01_TaskGetBucket""] call BIS_fnc_taskState;" \n
+                         "	if (_taskState != ""SUCCEEDED"") then" \n
+                         "	{" \n
+                         "		[localize ""STR_LXRF_M_CIV01_TaskGetBucket"", ""CANCELED""] call BIS_fnc_taskSetState; " \n
+                         "	};" \n
+                         "" \n
+                         "	private _dialog = [""SceneMissionEnd""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	HELI lock false;" \n
+                         "" \n
+                         "	sleep 1;" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskRTB"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	sleep 5;" \n
+                         "	//""End1"" call BIS_fnc_endMission;" \n
+                         "	[""End1"", nil, nil, nil, true] call BIS_fnc_endMission" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Wet_Drop">*/
+                class Wet_Drop
+                {
+                        name = "Wet_Drop";
+                        itemno = 24;
+                        init = /*%FSM<STATEINIT""">*/"private _wetDrop = [] spawn {" \n
+                         "" \n
+                         "	private _taskState = [localize ""STR_LXRF_M_CIV01_TaskReleaseWater""] call BIS_fnc_taskExists;" \n
+                         "	if (_taskState == false) then" \n
+                         "	{" \n
+                         "      //--- Task completed:" \n
+                         "      [localize ""STR_LXRF_M_CIV01_TaskFillBucket"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "		private _dialog = [""SceneWetDrop""] spawn BIS_fnc_missionConversations;" \n
+                         "		waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "      //--- New task: Release water!" \n
+                         "      private _key = actionKeysNames [""reloadMagazine"",4,""Keyboard""];" \n
+                         "      private _color = ([""GUI"", ""BCG_RGB""] call BIS_fnc_displayColorGet) call BIS_fnc_colorRGBtoHTML;" \n
+                         "      [player, localize ""STR_LXRF_M_CIV01_TaskReleaseWater"", " \n
+                         "      [" \n
+                         "      format [localize ""STR_LXRF_M_CIV01_TaskReleaseWater_Text""," \n
+                         "      ""<font color='"" + _color + ""'>"" + _key + ""</font color>""]," \n
+                         "         localize ""STR_LXRF_M_CIV01_TaskReleaseWater"", " \n
+                         "         localize ""STR_LXRF_M_CIV01_TaskReleaseWater""], ObjNull, 1, 1, true, ""Target""" \n
+                         "      ] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "		// Helibucket hint" \n
+                         "    	[[""Slingloading"", ""HeliBucket_RF""], nil, nil, 30, nil, nil, false] spawn BIS_fnc_advHint;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Completed">*/
+                                class Completed
+                                {
+                                        itemno = 23;
+                                        priority = 99.000000;
+                                        to="Repeat_refill_and";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _wetDrop" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "!(isNil ""lxRF_WaterReleased"")" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPos HELI select 2) >= 50" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Too_low">*/
+                                class Too_low
+                                {
+                                        itemno = 55;
+                                        priority = 0.000000;
+                                        to="repeat_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(isNil ""lxRF_WaterReleased"")" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPos HELI select 2) < 50" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Lost_Water">*/
+                                class Lost_Water
+                                {
+                                        itemno = 10;
+                                        priority = 0.000000;
+                                        to="Get_water_again";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _wetDrop" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getSlingLoad HELI) getVariable ""lxRF_WaterFill"" < 1" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPosASL (getSlingLoad HELI) select 2) > 2" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Repeat_refill_and">*/
+                class Repeat_refill_and
+                {
+                        name = "Repeat_refill_and";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_WaterReleased = nil;" \n
+                         "" \n
+                         "private _repeatRefill = [] spawn {" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskReleaseWater"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	private _dialog = [""SceneWetDropCompleted""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	//--- New task: Get Water!" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskFillBucket"", ""ASSIGNED""] call BIS_fnc_taskSetState; " \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskFillBucket"", objNull] call BIS_fnc_taskSetDestination;" \n
+                         "" \n
+                         "	sleep 1;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bucket_Full">*/
+                                class Bucket_Full
+                                {
+                                        itemno = 25;
+                                        priority = 0.000000;
+                                        to="Spot_Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _repeatRefill" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "{ (getSlingLoad HELI) getVariable ""lxRF_WaterFill"" >= 1 }" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "{ (getPosASL (getSlingLoad HELI) select 2) > 2 }"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Restart_Fire">*/
+                class Restart_Fire
+                {
+                        name = "Restart_Fire";
+                        itemno = 27;
+                        init = /*%FSM<STATEINIT""">*/"_repeat = [] spawn {" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskRepeat"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	private _dialog = [""SceneStitchDropRestart""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	MODULE_FIRE_02A = [CAR_1,""fireCreate"",[0.25,4,"""",""if (_this#2 < 0.1) then { [] spawn lxRF_UpdateStichDropTask; };""], false] call lxRF_fnc_wildFire;" \n
+                         "  sleep 0.1;" \n
+                         "	MODULE_FIRE_02B = [CAR_2,""fireCreate"",[0.25,4,"""",""if (_this#2 < 0.1) then { [] spawn lxRF_UpdateStichDropTask; };""], false] call lxRF_fnc_wildFire;" \n
+                         "	sleep 0.1;" \n
+                         "	MODULE_FIRE_02C = [CAR_3,""fireCreate"",[0.25,4,"""",""if (_this#2 < 0.1) then { [] spawn lxRF_UpdateStichDropTask; };""], false] call lxRF_fnc_wildFire;" \n
+                         "	sleep 0.1;" \n
+                         "	MODULE_FIRE_02D = [CAR_4,""fireCreate"",[0.25,4,"""",""if (_this#2 < 0.1) then { [] spawn lxRF_UpdateStichDropTask; };""], false] call lxRF_fnc_wildFire;" \n
+                         "	sleep 0.1;" \n
+                         "	MODULE_FIRE_02E = [CAR_5,""fireCreate"",[0.25,4,"""",""if (_this#2 < 0.1) then { [] spawn lxRF_UpdateStichDropTask; };""], false] call lxRF_fnc_wildFire;" \n
+                         "" \n
+                         "	// Recreate array" \n
+                         "	lxRF_Fireline = [" \n
+                         "		MODULE_FIRE_02A," \n
+                         "		MODULE_FIRE_02B," \n
+                         "		MODULE_FIRE_02C," \n
+                         "		MODULE_FIRE_02D," \n
+                         "		MODULE_FIRE_02E];" \n
+                         "" \n
+                         "	//--- New task: Kill fire!" \n
+                         "	// Failsafe to set the task title to 0/5" \n
+                         "   private _task = [] spawn lxRF_UpdateStichDropTask;" \n
+                         "	waitUntil { scriptDone _task };" \n
+                         "" \n
+                         "	[""task_StitchDrop"", ""ASSIGNED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	HELI lockCameraTo [getMarkerPos ""m_fire2"", [0], false];" \n
+                         "" \n
+                         "	sleep 25;" \n
+                         "	if (lxRF_GenConv == 0) then {" \n
+                         "		lxRF_GenConv = lxRF_GenConv + 1;" \n
+                         "		private _dialog = [""SceneGenericConv1""] spawn BIS_fnc_missionConversations;" \n
+                         "		waitUntil { scriptDone _dialog };" \n
+                         "	}" \n
+                         "	else {" \n
+                         "      if (lxRF_GenConv == 1) then {" \n
+                         "         lxRF_GenConv = lxRF_GenConv + 1;" \n
+                         "         private _dialog = [""SceneGenericConv3""] spawn BIS_fnc_missionConversations;" \n
+                         "         waitUntil { scriptDone _dialog };" \n
+                         "      }" \n
+                         "   };" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Landed">*/
+                                class Landed
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_MissionPhase >= 5) && isTouchingGround HELI"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Fire__2_Extingui">*/
+                                class Fire__2_Extingui
+                                {
+                                        itemno = 28;
+                                        priority = 0.000000;
+                                        to="Completed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _repeat" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "{ (MODULE_FIRE_02A getVariable ""lxRF_fireIntensity"") < 0.1 }" \n
+                                         "" \n
+                                         "&&" \n
+                                         "{ (MODULE_FIRE_02B getVariable ""lxRF_fireIntensity"") < 0.1 }" \n
+                                         "" \n
+                                         "&&" \n
+                                         "{ (MODULE_FIRE_02C getVariable ""lxRF_fireIntensity"") < 0.1 }" \n
+                                         "" \n
+                                         "&&" \n
+                                         "{ (MODULE_FIRE_02D getVariable ""lxRF_fireIntensity"") < 0.1 }" \n
+                                         "" \n
+                                         "&&" \n
+                                         "{ (MODULE_FIRE_02E getVariable ""lxRF_fireIntensity"") < 0.1 }" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Completed">*/
+                class Completed
+                {
+                        name = "Completed";
+                        itemno = 29;
+                        init = /*%FSM<STATEINIT""">*/"_RTB = [] spawn {" \n
+                         "" \n
+                         "	//--- Task completed:" \n
+                         "	[] spawn lxRF_UpdateStichDropTask;" \n
+                         "" \n
+                         "	sleep 4;" \n
+                         "" \n
+                         "	[""task_StitchDrop"", ""SUCCEEDED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	private _dialog = [""SceneStitchDropCompletedAgain""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	//--- New task: RTB now!" \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskRTB"", ""ASSIGNED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	_dialog = [""SceneStitchDropRepeatAgain""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "	// or repeat again..." \n
+                         "	[localize ""STR_LXRF_M_CIV01_TaskRepeat"", ""CREATED""] call BIS_fnc_taskSetState; " \n
+                         "" \n
+                         "	// Cleanup" \n
+                         "	{ deleteVehicle _x; } forEach lxRF_Fireline;" \n
+                         "" \n
+                         "	HELI lockCameraTo [ObjNull, [0], false];" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Refilled_bucket">*/
+                                class Refilled_bucket
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="Restart_Fire";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _RTB" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getSlingLoad HELI) getVariable ""lxRF_WaterFill"" >= 1" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPosASL (getSlingLoad HELI) select 2) > 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Landed">*/
+                                class Landed
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="End";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_MissionPhase >= 5) && isTouchingGround HELI"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Conversation">*/
+                class Conversation
+                {
+                        name = "Conversation";
+                        itemno = 40;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_StichTalk1 = true;" \n
+                         "" \n
+                         "private _dialog = [] spawn {" \n
+                         "" \n
+                         "	private _dialog = [""SceneStitchDrop1""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "   [] spawn lxRF_UpdateStichDropTask;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__">*/
+                                class __
+                                {
+                                        itemno = 39;
+                                        priority = 99.000000;
+                                        to="Conversation_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk4""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___1">*/
+                                class ___1
+                                {
+                                        itemno = 38;
+                                        priority = 88.000000;
+                                        to="Conversation_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk3""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2">*/
+                                class ___2
+                                {
+                                        itemno = 37;
+                                        priority = 77.000000;
+                                        to="Conversation_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk2""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___3">*/
+                                class ___3
+                                {
+                                        itemno = 36;
+                                        priority = 66.000000;
+                                        to="Conversation";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk1""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Fire__2_Extingui">*/
+                                class Fire__2_Extingui
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "{count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 5}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Conversation_1">*/
+                class Conversation_1
+                {
+                        name = "Conversation_1";
+                        itemno = 41;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_StichTalk2 = true;" \n
+                         "" \n
+                         "private _dialog = [] spawn {" \n
+                         "" \n
+                         "	private _dialog = [""SceneStitchDrop2""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "   [] spawn lxRF_UpdateStichDropTask;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__">*/
+                                class __
+                                {
+                                        itemno = 39;
+                                        priority = 99.000000;
+                                        to="Conversation_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk4""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___1">*/
+                                class ___1
+                                {
+                                        itemno = 38;
+                                        priority = 88.000000;
+                                        to="Conversation_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk3""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2">*/
+                                class ___2
+                                {
+                                        itemno = 37;
+                                        priority = 77.000000;
+                                        to="Conversation_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk2""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___3">*/
+                                class ___3
+                                {
+                                        itemno = 36;
+                                        priority = 66.000000;
+                                        to="Conversation";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk1""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Fire__2_Extingui">*/
+                                class Fire__2_Extingui
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "{count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 5}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Conversation_2">*/
+                class Conversation_2
+                {
+                        name = "Conversation_2";
+                        itemno = 42;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_StichTalk3 = true;" \n
+                         "" \n
+                         "private _dialog = [] spawn {" \n
+                         "" \n
+                         "	private _dialog = [""SceneStitchDrop3""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "   [] spawn lxRF_UpdateStichDropTask;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__">*/
+                                class __
+                                {
+                                        itemno = 39;
+                                        priority = 99.000000;
+                                        to="Conversation_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk4""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___1">*/
+                                class ___1
+                                {
+                                        itemno = 38;
+                                        priority = 88.000000;
+                                        to="Conversation_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk3""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2">*/
+                                class ___2
+                                {
+                                        itemno = 37;
+                                        priority = 77.000000;
+                                        to="Conversation_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk2""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___3">*/
+                                class ___3
+                                {
+                                        itemno = 36;
+                                        priority = 66.000000;
+                                        to="Conversation";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk1""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Fire__2_Extingui">*/
+                                class Fire__2_Extingui
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "{count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 5}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Conversation_3">*/
+                class Conversation_3
+                {
+                        name = "Conversation_3";
+                        itemno = 43;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_StichTalk4 = true;" \n
+                         "" \n
+                         "private _dialog = [] spawn {" \n
+                         "" \n
+                         "	private _dialog = [""SceneStitchDrop4""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "   [] spawn lxRF_UpdateStichDropTask;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__">*/
+                                class __
+                                {
+                                        itemno = 39;
+                                        priority = 99.000000;
+                                        to="Conversation_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk4""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 4"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___1">*/
+                                class ___1
+                                {
+                                        itemno = 38;
+                                        priority = 88.000000;
+                                        to="Conversation_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk3""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 3"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___2">*/
+                                class ___2
+                                {
+                                        itemno = 37;
+                                        priority = 77.000000;
+                                        to="Conversation_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk2""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "___3">*/
+                                class ___3
+                                {
+                                        itemno = 36;
+                                        priority = 66.000000;
+                                        to="Conversation";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "isNil ""lxRF_StichTalk1""" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Fire__2_Extingui">*/
+                                class Fire__2_Extingui
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="RTB";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone _startFireLine" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "{count (lxRF_Fireline select {(_x getvariable ""lxRF_FireIntensity"") < 0.1}) == 5}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "repeat_">*/
+                class repeat_
+                {
+                        name = "repeat_";
+                        itemno = 56;
+                        init = /*%FSM<STATEINIT""">*/"lxRF_WaterReleased = nil;" \n
+                         "" \n
+                         "private _dialog = [] spawn {" \n
+                         "	sleep 4;" \n
+                         "" \n
+                         "	private _dialog = [""SceneWetDropFailed""] spawn BIS_fnc_missionConversations;" \n
+                         "	waitUntil { scriptDone _dialog };" \n
+                         "" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bucket_Full">*/
+                                class Bucket_Full
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Wet_Drop";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(getSlingLoad HELI) getVariable ""lxRF_WaterFill"" >= 1" \n
+                                         "" \n
+                                         "&&" \n
+                                         "" \n
+                                         "(getPosASL (getSlingLoad HELI) select 2) > 2"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "End",
+        };
+};
+/*%FSM</COMPILE>*/

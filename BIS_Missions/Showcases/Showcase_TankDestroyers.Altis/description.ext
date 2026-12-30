@@ -1,0 +1,192 @@
+dev = "Sarge";
+author = $STR_A3_Bohemia_Interactive;
+briefingName = $STR_A3_TA_Showcase_TankDestroyers_missionName;
+onLoadName = $STR_A3_TA_Showcase_TankDestroyers_missionName;
+onLoadMission = $STR_A3_TA_Showcase_TankDestroyers_overwiev;
+overviewText = $STR_A3_TA_Showcase_TankDestroyers_overwiev;
+overviewPicture = "A3\Missions_F_Tank\data\img\Showcase_TankDestroyers.paa";
+overviewPictureUnowned = "A3\Missions_F_Tank\data\img\Showcase_TankDestroyers_unowned.paa";
+doneKeys[] =        {"BIS_Showcase_TankDestroyers.Altis_done"};
+
+class CfgDebriefing
+{
+
+    class End1
+    {
+        title = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd1_title";
+        subtitle = "";
+        description = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd1_description";
+        pictureBackground = "";
+        pictureColor[] = {0.8,0.3,0.6,1};
+    };
+    class End2: End1
+    {
+        title = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd2_title";
+        description = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd2_description";
+    };
+    class End3: End1
+    {
+        title = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd3_title";
+        description = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd3_description";
+    };
+    class End4: End1
+    {
+        title = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd4_title";
+        description = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd4_description";
+    };
+    class End5: End1
+    {
+        title = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd5_title";
+        description = "$STR_A3_TA_Showcase_TankDestroyers_MissionEnd5_description";
+    };
+    class WarCrime: End1 // war crime civilians killed
+    {
+        title = "$STR_A3_mission_failed_title";
+        description = "$STR_A3_TO_C01_War_Crime";
+
+    };
+};
+
+class CfgSounds
+{
+    class repair
+    {
+        name = "sound of repairing";
+        sound[] = {"@a3\Sounds_F\sfx\UI\vehicles\Vehicle_Repair", 0.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio02
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio2", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio05
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio5", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio06
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio6", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio08
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio8", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio09
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio9", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio10
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio10", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio11
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio11", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio12
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio12", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio13
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio13", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio14
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio14", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio15
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio15", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio16
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio16", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio17
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio17", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio18
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio18", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class ambientRadio20
+    {
+        name = "";
+        sound[] = {"@a3\Sounds_F\sfx\radio\ambient_radio20", 1.5, 1};
+        titles[] = {0,""};
+    };
+    class powerGenerator01
+    {
+        name = "";
+        sound[] = {"@a3\Missions_F_Tank\data\sounds\powerGenerator.wss", 1, 1};
+        titles[] = {0,""};
+    };
+    class powerGenerator02
+    {
+        name = "";
+        sound[] = {"@a3\Missions_F_Tank\data\sounds\powerGenerator2.wss", 1, 1};
+        titles[] = {0,""};
+    };
+    class engineerWork
+    {
+        name = "";
+        sound[] = {"@a3\Missions_F_Tank\data\sounds\EngineerWork.wss", 1, 1};
+        titles[] = {0,""};
+    };
+    class enginStartFail01
+    {
+        name = "";
+        sound[] = {"@a3\Missions_F_Tank\data\sounds\EngineFail01.wss", 3, 1};
+        titles[] = {0,""};
+    };
+    class enginStartFail02
+    {
+        name = "";
+        sound[] = {"@a3\Missions_F_Tank\data\sounds\EngineFail02.wss", 3, 1};
+        titles[] = {0,""};
+    };
+    class enginStartFail03
+    {
+        name = "";
+        sound[] = {"@a3\Missions_F_Tank\data\sounds\EngineFail03.wss", 3, 1};
+        titles[] = {0,""};
+    };
+    class enginStartFail04
+    {
+        name = "";
+        sound[] = {"@a3\Missions_F_Tank\data\sounds\EngineFail04.wss", 3, 1};
+        titles[] = {0,""};
+    };
+};
+
+#include "\a3\Missions_F_Tank\kb\ta_showcase_tank_destroyers\cfgSounds.inc"

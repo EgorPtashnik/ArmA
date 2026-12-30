@@ -1,0 +1,46 @@
+#include "cfgIdentities.inc"
+#include "cfgCommunicationMenu.inc"
+
+dev = "Kydoimos";
+author = $STR_A3_Bohemia_Interactive;
+onLoadName = $STR_A3_Showcase_Future_Mission_Name;
+briefingName = $STR_A3_Showcase_Future_Mission_Name;
+onLoadMission = $STR_A3_Showcase_Future_Mission_Desc;
+overviewText = $STR_A3_Showcase_Future_Mission_Desc;
+overviewPicture = "a3\missions_f_aow\data\img\Showcase_future_overview_ca.paa";
+overviewPictureUnowned = "a3\missions_f_aow\data\img\showcase_future_overview_unowned_ca.paa";
+
+doneKeys[] = {"BIS_Showcase_Future.Altis_done"};
+
+class CfgDebriefing
+{
+	
+	class nonCombatants
+	{
+        title = $STR_A3_mission_failed_title;
+        description = $STR_A3_Showcase_Future_Debriefing_Fail_FriendlyFire_Desc;
+		picture = ""; 
+	};
+	
+	class culturalProperty
+	{
+        title = $STR_A3_mission_failed_title;
+        description = $STR_A3_Showcase_Future_Debriefing_Fail_Van_Desc;
+		picture = ""; 
+	};
+
+	class leftAO
+	{
+        title = $STR_A3_mission_failed_title;
+        description = $STR_A3_C_Intro1_CfgDebriefing_ZORA;
+		picture = "";
+	};
+	
+	class missionComplete
+	{
+        title = $STR_A3_mission_completed_title;
+        description = $STR_A3_Showcase_Future_Debriefing_Desc;
+		picture = "";
+	};
+};
+

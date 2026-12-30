@@ -1,0 +1,380 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mortarsTarget">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-500.000000,-1050.000000,-400.000000,-1000.000000,0.000000,"START"};
+item1[] = {"",7,210,-529.000000,-1029.000000,-521.000061,-1021.000000,0.000000,""};
+item2[] = {"Agios",4,218,-650.000000,-975.000000,-550.000000,-925.000000,0.000000,"Agios"};
+item3[] = {"Player",4,218,-650.000000,-900.000000,-550.000000,-850.000000,0.000000,"Player"};
+item4[] = {"Friendlies",4,4314,-650.000000,-825.000000,-550.000000,-775.000000,0.000000,"Friendlies"};
+item5[] = {"",7,210,-841.500000,-1029.000000,-833.500000,-1021.000000,0.000000,""};
+item6[] = {"",7,210,-529.000000,-954.000000,-521.000000,-946.000000,0.000000,""};
+item7[] = {"",7,210,-529.000000,-879.000000,-521.000000,-871.000000,0.000000,""};
+item8[] = {"",7,210,-529.000000,-804.000000,-521.000000,-796.000000,0.000000,""};
+item9[] = {"_",2,250,-800.000000,-975.000000,-700.000000,-925.000000,0.000000,""};
+item10[] = {"__1",2,250,-800.000000,-900.000000,-700.000000,-850.000000,0.000000,""};
+item11[] = {"__2",2,250,-800.000000,-825.000000,-700.000000,-775.000000,0.000000,""};
+item12[] = {"",7,210,-841.500000,-954.000000,-833.500061,-946.000000,0.000000,""};
+item13[] = {"",7,210,-841.500000,-879.000000,-833.500061,-871.000000,0.000000,""};
+item14[] = {"",7,210,-841.500000,-804.000000,-833.500000,-796.000000,0.000000,""};
+item15[] = {"timer",4,218,-800.000000,-1050.000000,-700.000000,-1000.000000,0.000000,"timer"};
+item16[] = {"__3",2,250,-650.000000,-1050.000000,-550.000000,-1000.000000,0.000000,""};
+item17[] = {"ELIMINATED",4,218,-500.000000,-825.000000,-400.000000,-775.000000,0.000000,"ELIMINATED"};
+item18[] = {"END",1,250,-375.000000,-825.000000,-275.000000,-775.000000,0.000000,"END"};
+item19[] = {"APCs_Player",4,218,-650.000000,-750.000000,-550.000000,-700.000000,0.000000,"APCs" \n "Player"};
+item20[] = {"__4",2,250,-800.000000,-750.000000,-700.000000,-700.000000,0.000000,""};
+item21[] = {"",7,210,-529.000000,-729.000000,-521.000000,-721.000000,0.000000,""};
+item22[] = {"",7,210,-841.500000,-729.000000,-833.500000,-721.000000,0.000000,""};
+item23[] = {"Retreat",4,218,-650.000000,-675.000000,-550.000000,-625.000000,0.000000,"Retreat"};
+item24[] = {"__5",2,250,-800.000000,-675.000000,-700.000000,-625.000000,0.000000,""};
+item25[] = {"",7,210,-529.000000,-654.000000,-521.000000,-646.000000,0.000000,""};
+item26[] = {"",7,210,-841.500000,-654.000000,-833.500000,-646.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {1,6};
+link2[] = {2,9};
+link3[] = {3,10};
+link4[] = {4,11};
+link5[] = {5,15};
+link6[] = {6,2};
+link7[] = {6,7};
+link8[] = {7,3};
+link9[] = {7,8};
+link10[] = {8,4};
+link11[] = {8,17};
+link12[] = {8,21};
+link13[] = {9,12};
+link14[] = {10,13};
+link15[] = {11,14};
+link16[] = {12,5};
+link17[] = {13,12};
+link18[] = {14,13};
+link19[] = {15,16};
+link20[] = {16,1};
+link21[] = {17,18};
+link22[] = {19,20};
+link23[] = {20,22};
+link24[] = {21,19};
+link25[] = {21,25};
+link26[] = {22,14};
+link27[] = {23,24};
+link28[] = {24,26};
+link29[] = {25,23};
+link30[] = {26,22};
+globals[] = {0.000000,0,0,0,0,640,480,1,492,6316128,1,-963.343445,-138.641357,-64.119019,-1154.140869,746,761,1};
+window[] = {0,-1,-1,-1,-1,1089,156,1538,156,1,764};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mortarsTarget";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Player">*/
+                                class Player
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_WEST_DISTRACTED && " \n
+                                         "{!armored_attack &&" \n
+                                         "!isnil ""Mortars_firstShot""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Friendlies">*/
+                                class Friendlies
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_JolieReady""  &&" \n
+                                         "{!isnil ""Mortars_firstShot""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ELIMINATED">*/
+                                class ELIMINATED
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_MORTARS_SECURED"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APCs_Player">*/
+                                class APCs_Player
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_ORINO_SECURED"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Retreat">*/
+                                class Retreat
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="__5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_retreat"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Agios">*/
+                                class Agios
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(BIS_WEST_DISTRACTED|| armored_attack) && {isnil ""Mortars_firstShot""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"Mortars_firstShot = TRUE;" \n
+                         "[BIS_Agios,100,25,8] spawn fnc_MortarFire;" \n
+                         "private _time = time + 120;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"[player,150,25,5] spawn fnc_MortarFire;" \n
+                         "private _time = time + 180;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 11;
+                        init = /*%FSM<STATEINIT""">*/"if (count (units BIS_grp_Jolie select {alive _x}) != 0) then " \n
+                         "{" \n
+                         "	[leader BIS_grp_Jolie,150,50,5] spawn fnc_MortarFire;" \n
+                         "} else {" \n
+                         "	[leader BIS_grp_Angelina,150,50,5] spawn fnc_MortarFire;" \n
+                         "};" \n
+                         "private _time = time + 180;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__3">*/
+                class __3
+                {
+                        name = "__3";
+                        itemno = 16;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Player">*/
+                                class Player
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_WEST_DISTRACTED && " \n
+                                         "{!armored_attack &&" \n
+                                         "!isnil ""Mortars_firstShot""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Friendlies">*/
+                                class Friendlies
+                                {
+                                        itemno = 4;
+                                        priority = 0.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_JolieReady""  &&" \n
+                                         "{!isnil ""Mortars_firstShot""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "ELIMINATED">*/
+                                class ELIMINATED
+                                {
+                                        itemno = 17;
+                                        priority = 0.000000;
+                                        to="END";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_MORTARS_SECURED"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "APCs_Player">*/
+                                class APCs_Player
+                                {
+                                        itemno = 19;
+                                        priority = 0.000000;
+                                        to="__4";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"BIS_ORINO_SECURED"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Retreat">*/
+                                class Retreat
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="__5";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""BIS_retreat"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Agios">*/
+                                class Agios
+                                {
+                                        itemno = 2;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(BIS_WEST_DISTRACTED|| armored_attack) && {isnil ""Mortars_firstShot""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "END">*/
+                class END
+                {
+                        name = "END";
+                        itemno = 18;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__4">*/
+                class __4
+                {
+                        name = "__4";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/"[player,150,50,5] spawn fnc_MortarFire;" \n
+                         "" \n
+                         "private _time = time + 180;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__5">*/
+                class __5
+                {
+                        name = "__5";
+                        itemno = 24;
+                        init = /*%FSM<STATEINIT""">*/"[player,100,50,5] spawn fnc_MortarFire;" \n
+                         "" \n
+                         "private _time = time + 90;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 15;
+                                        priority = 0.000000;
+                                        to="__3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "END",
+        };
+};
+/*%FSM</COMPILE>*/

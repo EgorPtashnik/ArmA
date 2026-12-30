@@ -1,0 +1,89 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1350.000000,-1800.000000,-1250.000000,-1750.000000,0.000000,"" \n "START"};
+item1[] = {"AllPlayer_at_EVAC",4,4314,-1350.000000,-1700.000000,-1250.000000,-1650.000000,0.000000,"AllPlayer" \n "at EVAC" \n ""};
+item2[] = {"MISSION_ENDS_",1,250,-1350.000000,-1600.000000,-1250.000000,-1550.000000,0.000000,"MISSION" \n "ENDS" \n ""};
+item3[] = {"NOT_SERVER",4,218,-1500.000000,-1800.000000,-1400.000000,-1750.000000,4110.000000,"NOT SERVER"};
+item4[] = {"_",1,250,-1500.000000,-1900.000000,-1400.000000,-1850.000000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,3};
+link2[] = {1,2};
+link3[] = {3,4};
+globals[] = {0.000000,0,0,0,0,640,480,1,433,6316128,1,-1609.189087,-824.051575,-1192.381836,-2057.011475,642,707,1};
+window[] = {0,-1,-1,-1,-1,957,78,1472,78,1,660};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 10;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "NOT_SERVER">*/
+                                class NOT_SERVER
+                                {
+                                        itemno = 3;
+                                        priority = 4110.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AllPlayer_at_EVAC">*/
+                                class AllPlayer_at_EVAC
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="MISSION_ENDS_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "MISSION_ENDS_">*/
+                class MISSION_ENDS_
+                {
+                        name = "MISSION_ENDS_";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"[] remoteexec [""fn_outro"",0];" \n
+                         "" \n
+                         "//[[""END_WIN"", TRUE, true,true], ""BIS_fnc_endMission"", true, true] call BIS_fnc_MP;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "MISSION_ENDS_",
+                "_",
+        };
+};
+/*%FSM</COMPILE>*/

@@ -1,0 +1,1573 @@
+/*%FSM<COMPILE "C:\Program Files (x86)\Steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, mainflow">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"START",0,250,-1025.000000,-1400.000000,-925.000000,-1350.000000,0.000000,"START"};
+item1[] = {"timer",4,218,-1025.000000,-1200.000000,-925.000000,-1150.000000,1.000000,"timer"};
+item2[] = {"Create_box_",2,4346,-1400.000000,-1200.000000,-1300.000000,-1150.000000,0.000000,"Create box" \n ""};
+item3[] = {"supplies_loaded",4,218,-1400.000000,-1125.000000,-1300.000000,-1075.000000,0.000000,"supplies" \n "loaded"};
+item4[] = {"add_reward_",2,250,-1400.000000,-1050.000000,-1300.000000,-1000.000000,0.000000,"add reward" \n ""};
+item5[] = {"supplies_destroy",4,218,-1600.000000,-1000.000000,-1500.000000,-950.000000,0.000000,"supplies" \n "destroyed"};
+item6[] = {"TERMINATE",1,250,-1750.000000,-1000.000000,-1650.000000,-950.000000,0.000000,"TERMINATE"};
+item7[] = {"unloaded_at__DP",4,218,-1175.000000,-1125.000000,-1075.000000,-1075.000000,5.000000,"unloaded" \n "at " \n "DP"};
+item8[] = {"Artillery_DP_",4,218,-1175.000000,-1050.000000,-1075.000000,-1000.000000,5.000000,"Artillery" \n "DP" \n ""};
+item9[] = {"Medic_DP_",4,218,-1175.000000,-975.000000,-1075.000000,-925.000000,5.000000,"Medic" \n "DP" \n ""};
+item10[] = {"",7,210,-1229.000000,-1104.000000,-1221.000000,-1096.000000,0.000000,""};
+item11[] = {"",7,210,-1229.000000,-1029.000000,-1221.000000,-1021.000000,0.000000,""};
+item12[] = {"",7,210,-1229.000000,-954.000000,-1221.000000,-946.000000,0.000000,""};
+item13[] = {"artillery_reward",2,250,-1050.000000,-1050.000000,-950.000000,-1000.000000,0.000000,"artillery" \n "reward"};
+item14[] = {"medic__reward",2,250,-1050.000000,-975.000000,-950.000000,-925.000000,0.000000,"medic " \n "reward"};
+item15[] = {"add__exp_morale",2,250,-1050.000000,-1125.000000,-950.000000,-1075.000000,0.000000,"add " \n "exp,morale," \n "supplies"};
+item16[] = {"_",8,218,-925.000000,-750.000000,-825.000000,-700.000000,0.000000,""};
+item17[] = {"",7,210,-879.000000,-954.000000,-871.000000,-946.000000,0.000000,""};
+item18[] = {"",7,210,-879.000000,-1104.000000,-871.000000,-1096.000000,0.000000,""};
+item19[] = {"",7,210,-879.000000,-1029.000000,-871.000061,-1021.000000,0.000000,""};
+item20[] = {"task_completed",2,250,-1050.000000,-750.000000,-950.000000,-700.000000,0.000000,"task completed"};
+item21[] = {"timer",4,218,-1175.000000,-750.000000,-1075.000000,-700.000000,0.000000,"timer"};
+item22[] = {"remove_task",2,250,-1325.000000,-750.000000,-1225.000000,-700.000000,0.000000,"remove task"};
+item23[] = {"players_away",4,218,-1725.000000,-650.000000,-1625.000000,-600.000000,10.000000,"players" \n "away"};
+item24[] = {"DELETE_BOX",1,250,-1725.000000,-750.000000,-1625.000000,-700.000000,0.000000,"DELETE BOX"};
+item25[] = {"__server_",4,218,-1200.000000,-1475.000000,-1100.000000,-1425.000000,10.000000,"!server" \n ""};
+item26[] = {"TERMINATE_1",1,250,-1200.000000,-1400.000000,-1100.000000,-1350.000000,0.000000,"TERMINATE"};
+item27[] = {"timer_loop",4,218,-1325.000000,-650.000000,-1225.000000,-600.000000,0.000000,"timer loop"};
+item28[] = {"_",2,250,-1600.000000,-650.000000,-1500.000000,-600.000000,0.000000,""};
+item29[] = {"_",8,218,-1600.000000,-550.000000,-1500.000000,-500.000000,0.000000,""};
+item30[] = {"__1",2,250,-1325.000000,-550.000000,-1225.000000,-500.000000,0.000000,""};
+item31[] = {"too_many_Supplie",4,218,-1325.000000,-1475.000000,-1225.000000,-1425.000000,5.000000,"too many" \n "Supplies"};
+item32[] = {"player_requested",2,250,-1400.000000,-1400.000000,-1300.000000,-1350.000000,0.000000,"player requested " \n "another one"};
+item33[] = {"sacred",4,218,-1725.000000,-1200.000000,-1625.000000,-1150.000000,0.000000,"sacred"};
+item34[] = {"_",8,218,-1400.000000,-1300.000000,-1300.000000,-1250.000000,0.000000,""};
+item35[] = {"DELETE_BOX_1",1,250,-1725.000000,-1300.000000,-1625.000000,-1250.000000,0.000000,"DELETE BOX"};
+item36[] = {"",7,210,-978.999939,-1504.000000,-971.000000,-1496.000000,0.000000,""};
+item37[] = {"",7,210,-1154.000000,-1504.000000,-1146.000000,-1496.000000,0.000000,""};
+item38[] = {"",7,210,-1279.000000,-1504.000000,-1271.000000,-1496.000000,0.000000,""};
+item39[] = {"",7,210,-1729.000000,-1504.000000,-1721.000000,-1496.000000,0.000000,""};
+item40[] = {"RTB_task_created",4,218,-1775.000000,-1475.000000,-1675.000000,-1425.000000,4.000000,"RTB task created"};
+item41[] = {"TERMINATE_2",1,250,-1775.000000,-1400.000000,-1675.000000,-1350.000000,0.000000,"TERMINATE"};
+item42[] = {"",7,210,-1579.000000,-1504.000000,-1571.000000,-1496.000000,0.000000,""};
+item43[] = {"_",4,218,-1625.000000,-1475.000000,-1525.000000,-1425.000000,2.000000,""};
+item44[] = {"TERMINATE_3",1,250,-1625.000000,-1400.000000,-1525.000000,-1350.000000,0.000000,"TERMINATE"};
+item45[] = {"",7,210,-1591.500000,-1179.000000,-1583.500000,-1171.000000,0.000000,""};
+item46[] = {"",7,210,-1591.500000,-1104.000000,-1583.500000,-1096.000000,0.000000,""};
+item47[] = {"DAY_ENDED_",4,218,-1925.000000,-1125.000000,-1825.000000,-1075.000000,0.000000,"DAY" \n "ENDED" \n ""};
+item48[] = {"DELETE_BOX_2",1,250,-1925.000000,-1300.000000,-1825.000000,-1250.000000,0.000000,"DELETE BOX"};
+item49[] = {"",7,210,-1229.000000,-879.000000,-1221.000000,-871.000000,0.000000,""};
+item50[] = {"vehicle_box_DP",4,218,-1175.000000,-900.000000,-1075.000000,-850.000000,5.000000,"vehicle/box" \n "DP"};
+item51[] = {"__2",2,250,-1050.000000,-900.000000,-950.000000,-850.000000,0.000000,""};
+item52[] = {"",7,210,-878.999939,-879.000000,-871.000061,-871.000000,0.000000,""};
+item53[] = {"",7,210,-879.000000,-804.000000,-871.000000,-796.000000,0.000000,""};
+item54[] = {"",7,210,-1554.000000,-1066.500000,-1546.000000,-1058.500000,0.000000,""};
+item55[] = {"",7,210,-1766.500000,-1066.500000,-1758.500000,-1058.500000,0.000000,""};
+item56[] = {"",7,210,-1766.500000,-879.000000,-1758.500000,-871.000000,0.000000,""};
+item57[] = {"",7,210,-1554.000000,-1179.000000,-1546.000000,-1171.000000,0.000000,""};
+item58[] = {"",7,210,-1354.000000,-979.000000,-1346.000000,-971.000000,0.000000,""};
+item59[] = {"",7,210,-1554.000000,-1104.000000,-1546.000000,-1096.000000,0.000000,""};
+item60[] = {"",7,210,-1429.000000,-1504.000000,-1421.000000,-1496.000000,0.000000,""};
+item61[] = {"__1",4,218,-1475.000000,-1475.000000,-1375.000000,-1425.000000,0.000000,""};
+item62[] = {"",7,210,-1429.000000,-1379.000000,-1421.000000,-1371.000000,0.000000,""};
+item63[] = {"unloaded",4,218,-1525.000000,-1050.000000,-1425.000000,-1000.000000,0.000000,"unloaded"};
+item64[] = {"refresh_",2,250,-1525.000000,-1125.000000,-1425.000000,-1075.000000,0.000000,"refresh" \n ""};
+item65[] = {"",7,210,-1279.000000,-1379.000000,-1271.000000,-1371.000000,0.000000,""};
+item66[] = {"",7,210,-1279.000000,-879.000000,-1271.000000,-871.000000,0.000000,""};
+item67[] = {"",7,210,-1279.000000,-954.000000,-1271.000000,-946.000000,0.000000,""};
+item68[] = {"",7,210,-1279.000000,-1029.000000,-1271.000000,-1021.000000,0.000000,""};
+item69[] = {"",7,210,-1279.000000,-1104.000000,-1271.000000,-1096.000000,0.000000,""};
+item70[] = {"",7,210,-1354.000000,-816.500000,-1346.000000,-808.500000,0.000000,""};
+item71[] = {"",7,210,-1879.000000,-816.500000,-1871.000122,-808.500000,0.000000,""};
+link0[] = {0,1};
+link1[] = {0,36};
+link2[] = {1,2};
+link3[] = {2,3};
+link4[] = {2,57};
+link5[] = {3,4};
+link6[] = {4,58};
+link7[] = {4,63};
+link8[] = {4,68};
+link9[] = {5,6};
+link10[] = {7,15};
+link11[] = {8,13};
+link12[] = {9,14};
+link13[] = {10,7};
+link14[] = {11,8};
+link15[] = {11,10};
+link16[] = {11,12};
+link17[] = {12,9};
+link18[] = {12,49};
+link19[] = {13,19};
+link20[] = {14,17};
+link21[] = {15,18};
+link22[] = {16,20};
+link23[] = {17,19};
+link24[] = {18,52};
+link25[] = {19,18};
+link26[] = {20,21};
+link27[] = {21,22};
+link28[] = {22,27};
+link29[] = {23,24};
+link30[] = {25,26};
+link31[] = {27,28};
+link32[] = {28,5};
+link33[] = {28,23};
+link34[] = {28,29};
+link35[] = {29,30};
+link36[] = {30,27};
+link37[] = {31,65};
+link38[] = {32,34};
+link39[] = {33,35};
+link40[] = {34,2};
+link41[] = {36,37};
+link42[] = {37,25};
+link43[] = {37,38};
+link44[] = {38,31};
+link45[] = {38,60};
+link46[] = {39,40};
+link47[] = {40,41};
+link48[] = {42,39};
+link49[] = {42,43};
+link50[] = {43,44};
+link51[] = {45,33};
+link52[] = {45,46};
+link53[] = {46,47};
+link54[] = {47,48};
+link55[] = {49,50};
+link56[] = {50,51};
+link57[] = {51,52};
+link58[] = {52,53};
+link59[] = {53,16};
+link60[] = {54,5};
+link61[] = {54,55};
+link62[] = {55,56};
+link63[] = {56,66};
+link64[] = {57,45};
+link65[] = {57,59};
+link66[] = {58,5};
+link67[] = {58,70};
+link68[] = {59,46};
+link69[] = {59,54};
+link70[] = {60,42};
+link71[] = {60,61};
+link72[] = {61,62};
+link73[] = {62,32};
+link74[] = {63,64};
+link75[] = {64,3};
+link76[] = {64,59};
+link77[] = {65,32};
+link78[] = {66,49};
+link79[] = {66,67};
+link80[] = {67,12};
+link81[] = {67,68};
+link82[] = {68,11};
+link83[] = {68,69};
+link84[] = {69,10};
+link85[] = {70,71};
+link86[] = {71,47};
+globals[] = {0.000000,0,0,0,0,640,480,1,493,6316128,1,-1709.791382,-726.075806,-251.638794,-1574.189697,630,847,1};
+window[] = {0,-1,-1,-1,-1,1038,141,1728,19,1,648};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "mainflow";
+        class States
+        {
+                /*%FSM<STATE "START">*/
+                class START
+                {
+                        name = "START";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"_depot = _this select 0;" \n
+                         "_SupplyType = _this select 1;" \n
+                         "_dropPoint = _this select 2;" \n
+                         "_requestor = _this select 3;" \n
+                         "_storybox = _this select 4;" \n
+                         "" \n
+                         "///// optional _story = _this select 4;" \n
+                         "" \n
+                         "//_storyBox = false;" \n
+                         "//if (count _this >= 4) then {_storyBox = true};" \n
+                         "if (isnil ""_storybox"") then {_storybox = false};" \n
+                         "" \n
+                         "_supplyCap = 4;" \n
+                         "if (ismultiplayer) then {_supplyCap = 8;};" \n
+                         "" \n
+                         "/*" \n
+                         "B_Slingload_01_Ammo_F" \n
+                         "B_Slingload_01_Fuel_F" \n
+                         "B_Slingload_01_Medevac_F" \n
+                         "B_Slingload_01_Repair_F*/"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__server_">*/
+                                class __server_
+                                {
+                                        itemno = 25;
+                                        priority = 10.000000;
+                                        to="TERMINATE_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!IsServer"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "too_many_Supplie">*/
+                                class too_many_Supplie
+                                {
+                                        itemno = 31;
+                                        priority = 5.000000;
+                                        to="player_requested";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_boexesArr = [];" \n
+                                         "{" \n
+                                         "	_boxes =  (_x nearObjects 70) select {_x getvariable ['viv',false] && ((isVehicleCargo _x) isEqualTo objnull)}; " \n
+                                         "	_boexesArr append _boxes;" \n
+                                         "} foreach lxRF_SupplyPoints;" \n
+                                         "" \n
+                                         "" \n
+                                         "(missionnamespace getvariable [""lxRF_CurSupplies"",0]) <= _supplyCap && !([""lxRF_RTB""] call BIS_fnc_taskExists) && (isnil ""_depot"") && (count _boexesArr >0)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "RTB_task_created">*/
+                                class RTB_task_created
+                                {
+                                        itemno = 40;
+                                        priority = 4.000000;
+                                        to="TERMINATE_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"false//([""lxRF_RTB""] call BIS_fnc_taskExists)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 43;
+                                        priority = 2.000000;
+                                        to="TERMINATE_3";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(missionnamespace getvariable [""lxRF_CurSupplies"",0]) == _supplyCap" \n
+                                         "&&" \n
+                                         "!_storybox"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 1;
+                                        priority = 1.000000;
+                                        to="Create_box_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_depot"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "__1">*/
+                                class __1
+                                {
+                                        itemno = 61;
+                                        priority = 0.000000;
+                                        to="player_requested";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(((missionnamespace getvariable [""lxRF_CurSupplies"",0]) < _supplyCap) || _storybox)" \n
+                                         "&&" \n
+                                         "(isnil ""_depot"") " \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Create_box_">*/
+                class Create_box_
+                {
+                        name = "Create_box_";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_type = """";" \n
+                         "if (isnil ""_SupplyType"") then " \n
+                         "{" \n
+                         "	_type = selectrandom [""Box_Cargo_Green_RF"",""CargoNet_01_box_RF"",""CargoNet_01_barrels_RF""]; " \n
+                         "} else {" \n
+                         "	_type = _SupplyType;" \n
+                         "};" \n
+                         "" \n
+                         "if (isnil ""_depot"") then " \n
+                         "{" \n
+                         "	if (_type == ""Box_Cargo_Medical_RF"" || _type == ""B_Slingload_01_Medevac_F"") then " \n
+                         "	{" \n
+                         "		_depot = selectrandom lxRF_MedicPoints;" \n
+                         "	} else {" \n
+                         "		_depot = selectrandom lxRF_SupplyDrops;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "if ((_depot getvariable [""Type"",""""] == ""MEDICAL"")) then " \n
+                         "{" \n
+                         "	if (_type != ""B_Slingload_01_Medevac_F"") then {_type= selectrandom [""Box_Cargo_Medical_RF""]};" \n
+                         "};" \n
+                         "" \n
+                         "_vehicle = objnull;" \n
+                         "" \n
+                         "missionnamespace setvariable [""lxRF_CurSupplies"",(missionnamespace getvariable [""lxRF_CurSupplies"",0])+1,true];" \n
+                         "" \n
+                         "_supplyBox = _type createVehicle getpos _depot;" \n
+                         "if (!_storybox && !(""Slingload"" in typeof _supplyBox)) then " \n
+                         "{" \n
+                         "	lxRF_curSup append [_supplyBox];" \n
+                         "	PublicVariable ""lxRF_curSup"";" \n
+                         "};" \n
+                         "" \n
+                         "" \n
+                         "if (""UGV"" in _type) then {_supplyBox setmass 3000};" \n
+                         "//--- teleport it into suply depo where players can take it" \n
+                         "_newPos = [_depot, 0.5, 8, 3.5, 0, 5, 0] call BIS_fnc_findSafePos;" \n
+                         "_supplyBox setpos _newpos;" \n
+                         "_supplyBox setVehicleVarName (format [""box_%1"",_supplyBox]);" \n
+                         "_supplyBox setvariable [""ViV"",true,true];" \n
+                         "" \n
+                         "_boxMkrs = [];" \n
+                         "" \n
+                         "_time = time + 1;" \n
+                         "_ranID = floor random 200;" \n
+                         "" \n
+                         "" \n
+                         "if !(isnil ""_dropPoint"") then " \n
+                         "{" \n
+                         "	_LZname = _dropPoint getvariable [""name"",localize ""STR_LXRF_M_AC_mrk_DropZone""];" \n
+                         "	_mrkDrop = createMarker [format [""mrk_drop_%1%2"",_time,_ranID],_dropPoint];" \n
+                         "   _mrkDrop setMarkerShape ""ELLIPSE"";" \n
+                         "   _mrkDrop setmarkerbrush ""Border"";" \n
+                         "   _mrkDrop setMarkerColor ""ColorKhaki"";" \n
+                         "   _mrkDrop setMarkerSize [200, 200];" \n
+                         "" \n
+                         "	_boxMkrs append [_mrkDrop];" \n
+                         "" \n
+                         "	_mrkDropText = createMarker [format [""mrk_DPoint_%1%2"",_time,_ranID], [(getposasl _dropPoint select 0) +  100,(getposasl _dropPoint select 1) + 100]];" \n
+                         "   _mrkDropText setmarkertype ""mil_end_noShadow"";" \n
+                         "   _mrkDropText setmarkertext _LZname;" \n
+                         "   _mrkDropText setMarkerSize[0.5, 0.5];" \n
+                         "   _mrkDropText setMarkerColor ""ColorWhite"";" \n
+                         "" \n
+                         "	_boxMkrs append [_mrkDropText];" \n
+                         "};" \n
+                         "" \n
+                         "//--- create task icon according supply box" \n
+                         "_icon = """";" \n
+                         "_text = """";" \n
+                         "_taskDescription = """";" \n
+                         "_convo = ""260_SUPPLY_REQ"";" \n
+                         "switch (_type) do" \n
+                         "{" \n
+                         "//lxrf\data_rf\img\ui\map\artillery_ca.paa" \n
+                         "//\a3\ui_f\data\igui\cfg\simpletasks\types\rearm_ca.paa" \n
+                         "	case ""Box_Cargo_Green_RF"":" \n
+                         "   {" \n
+                         "      _icon = ""rearm"";" \n
+                         "      _text = localize ""STR_LXRF_M_AC_TaskTitle_AmmoBox""; " \n
+                         "		_convo = ""260_SUPPLY_REQ"";" \n
+                         "		if (isnil ""_dropPoint"") then " \n
+                         "		{" \n
+                         "			_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_AmmoBox_Free""," \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>""," \n
+                         "			""<img image='lxrf\data_rf\img\ui\map\artillery_ca.paa' width='17' height='17'/>""])" \n
+                         "			+ ""<br/>"" + ""<br/>"" +" \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Supplies"" + localize ""STR_LXRF_M_AC_Trans_Benifit_High"" +  ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Morale"" + localize ""STR_LXRF_M_AC_Trans_Benefit_Low""+ ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Vehicles"" +  ""<br/>"" +" \n
+                         "			""<img image='lxrf\data_rf\img\ui\map\artillery_ca.paa' width='17' height='17'/>""+  ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_ArtilleryAmmo"" +  ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_ArtilleryCover"";" \n
+                         "		} else {" \n
+                         "			_taskDescription = format [localize ""STR_LXRF_M_AC_TaskDescription_AmmoBox_ExactPos"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "   };" \n
+                         "   case ""CargoNet_01_barrels_RF"":" \n
+                         "   {" \n
+                         "      _icon = ""refuel"";" \n
+                         "      _text = localize ""STR_LXRF_M_AC_TaskTitle_Fuel""; " \n
+                         "		_convo = ""260_SUPPLY_REQ"";" \n
+                         "		if (isnil ""_dropPoint"") then " \n
+                         "		{" \n
+                         "			_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_Fuel""," \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>""]) " \n
+                         "			+""<br/>"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Morale""  + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Supplies"" " \n
+                         "		} else {" \n
+                         "			_taskDescription = format [localize ""STR_LXRF_M_AC_TaskDescription_Fuel_Exact"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "   };" \n
+                         "   case ""Box_Cargo_Medical_RF"":" \n
+                         "   {" \n
+                         "      _icon = ""heal"";" \n
+                         "      _text = localize ""STR_LXRF_M_AC_TaskTitle_Meds""; " \n
+                         "		_convo = ""265_MED_REQ"";" \n
+                         "		if (isnil ""_dropPoint"") then " \n
+                         "		{" \n
+                         "			_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_Meds""," \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\heal_ca.paa' width='17' height='17'/>""])" \n
+                         "			+""<br/>"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Meds"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Wounded"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Prevent_Morale_Drop"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Prevent_MEDEVAC""" \n
+                         "		} else {" \n
+                         "			_taskDescription = format [Localize ""STR_LXRF_M_AC_TaskDescription_Meds_Exact"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "   };" \n
+                         "	case ""CargoNet_01_box_RF"":" \n
+                         "	{" \n
+                         "   	_icon = ""box"";" \n
+                         "      _text = localize ""STR_LXRF_M_AC_TaskTitle_Equip""; " \n
+                         "		_convo = ""260_SUPPLY_REQ"";" \n
+                         "		if (isnil ""_dropPoint"") then " \n
+                         "		{" \n
+                         " 			_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_Equip""," \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>""])" \n
+                         "			+""<br/>"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Morale"" + localize ""STR_LXRF_M_AC_Trans_Benifit_High""+ ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Supplies"" " \n
+                         "		} else {" \n
+                         "			_taskDescription = format [Localize ""STR_LXRF_M_AC_TaskDescription_Equip_Exact"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "	};" \n
+                         "	//-- containers" \n
+                         "	case ""B_Slingload_01_Cargo_F"":" \n
+                         "	{" \n
+                         "   	_icon = ""box"";" \n
+                         "      _text = localize ""STR_LXRF_M_AC_TaskTitle_Equip""; " \n
+                         "		_convo = ""260_SUPPLY_REQ"";" \n
+                         "		if (isnil ""_dropPoint"") then " \n
+                         "		{" \n
+                         " 			_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_Equip""," \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>""])" \n
+                         "			+""<br/>"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Morale"" + localize ""STR_LXRF_M_AC_Trans_Benifit_High""+ ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Supplies"" " \n
+                         "		} else {" \n
+                         "			_taskDescription = format [Localize ""STR_LXRF_M_AC_TaskDescription_Equip_Exact"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "	};" \n
+                         "	case ""B_Slingload_01_Ammo_F"":" \n
+                         "   {" \n
+                         "      _icon = ""rearm"";" \n
+                         "      _text = localize ""STR_LXRF_M_AC_TaskTitle_AmmoBox""; " \n
+                         "		_convo = ""260_SUPPLY_REQ"";" \n
+                         "		if (isnil ""_dropPoint"") then " \n
+                         "		{" \n
+                         "			_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_AmmoBox_Free""," \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>""," \n
+                         "			""<img image='lxrf\data_rf\img\ui\map\artillery_ca.paa' width='17' height='17'/>""])" \n
+                         "			+ ""<br/>"" + ""<br/>"" +" \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Supplies"" + localize ""STR_LXRF_M_AC_Trans_Benifit_High"" +  ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Morale"" + localize ""STR_LXRF_M_AC_Trans_Benefit_Low""+ ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Vehicles"" +  ""<br/>"" +" \n
+                         "			""<img image='lxrf\data_rf\img\ui\map\artillery_ca.paa' width='17' height='17'/>""+  ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_ArtilleryAmmo"" +  ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_ArtilleryCover"";" \n
+                         "		} else {" \n
+                         "			_taskDescription = format [localize ""STR_LXRF_M_AC_TaskDescription_AmmoBox_ExactPos"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "   };" \n
+                         "   case ""B_Slingload_01_Fuel_F"":" \n
+                         "   {" \n
+                         "      _icon = ""refuel"";" \n
+                         "      _text = localize ""STR_LXRF_M_AC_TaskTitle_Fuel""; " \n
+                         "		_convo = ""260_SUPPLY_REQ"";" \n
+                         "		if (isnil ""_dropPoint"") then " \n
+                         "		{" \n
+                         "			_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_Fuel""," \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>""]) " \n
+                         "			+""<br/>"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Morale""  + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Supplies"" " \n
+                         "		} else {" \n
+                         "			_taskDescription = format [localize ""STR_LXRF_M_AC_TaskDescription_Fuel_Exact"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "   };" \n
+                         "   case ""B_Slingload_01_Medevac_F"":" \n
+                         "   {" \n
+                         "      _icon = ""heal"";" \n
+                         "      _text = localize ""STR_LXRF_M_AC_TaskTitle_Meds""; " \n
+                         "		_convo = ""265_MED_REQ"";" \n
+                         "		if (isnil ""_dropPoint"") then " \n
+                         "		{" \n
+                         "			_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_Meds""," \n
+                         "			""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\heal_ca.paa' width='17' height='17'/>""])" \n
+                         "			+""<br/>"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Meds"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Wounded"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Prevent_Morale_Drop"" + ""<br/>"" +" \n
+                         "			localize ""STR_LXRF_M_AC_Trans_Pros_Prevent_MEDEVAC""" \n
+                         "		} else {" \n
+                         "			_taskDescription = format [Localize ""STR_LXRF_M_AC_TaskDescription_Meds_Exact"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "   };" \n
+                         "   default" \n
+                         "   {" \n
+                         "		if (""Pickup"" in _type || ""Offroad"" in _type || ""LSV"" in _type || ""Quadbike"" in _type || ""UGV"" IN _type) then " \n
+                         "		{	//--- car" \n
+                         "			_icon = ""car"";" \n
+                         "			_text = localize ""STR_LXRF_M_AC_TaskTitle_Vehicle"";" \n
+                         "			_convo = ""270_CAR_REQ"";" \n
+                         "			if (isnil ""_dropPoint"") then " \n
+                         "			{	" \n
+                         "				//--- no droppoint assigned - choose random base" \n
+                         "				_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_Vehicle""," \n
+                         "				""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>""])" \n
+                         "			} " \n
+                         "				else " \n
+                         "			{" \n
+                         "				_taskDescription = format [localize ""STR_LXRF_M_AC_TaskDescription_Vehicle_Exact"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "			};" \n
+                         "		} else {" \n
+                         "			//--equip" \n
+                         "	 	   _icon = ""box"";" \n
+                         "      	_text = localize ""STR_LXRF_M_AC_TaskTitle_Equip"";" \n
+                         "			if (isnil ""_dropPoint"") then " \n
+                         "			{" \n
+                         " 				_taskDescription = (format [localize ""STR_LXRF_M_AC_TaskDescription_Equip""," \n
+                         "				""<img image='\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa' width='17' height='17'/>""])" \n
+                         "		} else {" \n
+                         "			_taskDescription = format [Localize ""STR_LXRF_M_AC_TaskDescription_Equip_Exact"",format [""<marker name = 'mrk_DPoint_%1%2'>"",_time,_ranID],""</marker>""];" \n
+                         "		};" \n
+                         "	};" \n
+                         "	};" \n
+                         "};" \n
+                         "if (_storyBox) then {_icon = ""ghosts_RF""}; " \n
+                         "//--- create task to pick it up" \n
+                         "[lxRF_FriendlySide, [format [""supplies_%1"",vehicleVarName _supplyBox],""LxRF_Deliver_TaskList""]," \n
+                         "[" \n
+                         "   _taskDescription," \n
+                         "   _text," \n
+                         "   nil" \n
+                         "], _supplyBox ,false, -1, false,_icon,true] call BIS_fnc_taskCreate;" \n
+                         "" \n
+                         "lxRF_dayTasks = lxRF_dayTasks + 1;" \n
+                         "//systemchat str format [""BOX: day task increased (%1)"",lxRF_dayTasks];" \n
+                         "if (time > lxRF_noVOtime) then {[_convo] remoteexec [""BIS_fnc_missionConversations"",0];};" \n
+                         "" \n
+                         "if !(_requestor isequalto objnull) then " \n
+                         "{" \n
+                         "	_exp = lxrf_supLowPrice;" \n
+                         "	if " \n
+                         "	(" \n
+                         "		_supplyBox iskindof ""B_Slingload_01_Cargo_F""" \n
+                         "		||" \n
+                         "		_supplyBox iskindof ""B_Slingload_01_Ammo_F""" \n
+                         "		||" \n
+                         "		_supplyBox iskindof ""B_Slingload_01_Fuel_F""" \n
+                         "		||" \n
+                         "		_supplyBox iskindof ""B_Slingload_01_Medevac_F""" \n
+                         "	) then {_exp = lxrf_supHighPrice};" \n
+                         "	//_requestor = ((call bis_fnc_listplayers) select {_x getvariable [""Requestor"",false]}) select 0;" \n
+                         "	_requestor setvariable ['Exp',(_requestor getvariable ['Exp',0]) - _exp,true];" \n
+                         "	_supplyBox setvariable ['rq',true];" \n
+                         "};" \n
+                         "" \n
+                         "missionnamespace setvariable [""reqbx"",(missionnamespace getvariable [""reqbx"",0]) +1,true];" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Medic_DP_">*/
+                                class Medic_DP_
+                                {
+                                        itemno = 9;
+                                        priority = 5.000000;
+                                        to="medic__reward";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_supplybox iskindof ""Box_Cargo_Medical_RF"" || _supplybox iskindof ""B_Slingload_01_Medevac_F"")" \n
+                                         "&&" \n
+                                         "lxRF_bases findif {(_supplyBox distance (((synchronizedObjects _x) select {_x getvariable [""Lazaret"",false]}) select 0) <= 50 )} != -1" \n
+                                         "&&" \n
+                                         "(velocity _supplyBox)#2 == 0" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "unloaded_at__DP">*/
+                                class unloaded_at__DP
+                                {
+                                        itemno = 7;
+                                        priority = 5.000000;
+                                        to="add__exp_morale";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_bases findif" \n
+                                         "{" \n
+                                         "	(_supplyBox distance _x < 600) && !(_x getvariable [""lxRF_Hostile"",true])" \n
+                                         "	&&" \n
+                                         "	(_supplyBox distance (((synchronizedObjects _x) select {_x getvariable [""DropPoint"",false]}) select 0) <= 50 )" \n
+                                         "} != -1)" \n
+                                         "&&" \n
+                                         "{((velocity _supplyBox)#2 == 0 && !(_supplybox iskindof ""Box_Cargo_Medical_RF"") && !(_supplybox iskindof ""B_Slingload_01_Medevac_F"")) && isnil ""_dropPoint""}" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "vehicle_box_DP">*/
+                                class vehicle_box_DP
+                                {
+                                        itemno = 50;
+                                        priority = 5.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_dropPoint""" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	_supplyBox distance _dropPoint < 200" \n
+                                         "	&&" \n
+                                         "	(velocity _supplyBox)#0 == 0" \n
+                                         "	&& " \n
+                                         "	(call bis_fnc_listplayers) findif {_x in (crew _supplyBox)} == -1" \n
+                                         "	&&" \n
+                                         "	(getPosATL  _supplyBox)#2 < 2" \n
+                                         "	&&" \n
+                                         "	_supplyBox getvariable [""viv"",false]" \n
+                                         "}" \n
+                                         "" \n
+                                         "//count (crew _supplyBox) == 0" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Artillery_DP_">*/
+                                class Artillery_DP_
+                                {
+                                        itemno = 8;
+                                        priority = 5.000000;
+                                        to="artillery_reward";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_supplybox iskindof ""Box_Cargo_Green_RF"" || _supplybox iskindof ""B_Slingload_01_Ammo_F"")" \n
+                                         "&&" \n
+                                         "lxRF_ArtilleryBases findif {_supplyBox distance _x <= 50} != -1" \n
+                                         "&&" \n
+                                         "(velocity _supplyBox)#2 == 0" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]" \n
+                                         "" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "supplies_destroy">*/
+                                class supplies_destroy
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(alive _supplyBox)" \n
+                                         "||" \n
+                                         "!(canmove _supplybox)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DAY_ENDED_">*/
+                                class DAY_ENDED_
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="DELETE_BOX_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"""lxRF_RTB"" call BIS_fnc_taskCompleted"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "sacred">*/
+                                class sacred
+                                {
+                                        itemno = 33;
+                                        priority = 0.000000;
+                                        to="DELETE_BOX_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_supplyBox getvariable [""Sacred"",false];"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "supplies_loaded">*/
+                                class supplies_loaded
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="add_reward_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_players = (call BIS_fnc_listPlayers);" \n
+                                         "" \n
+                                         "_players findif {_supplyBox in ropeAttachedObjects (vehicle _x) " \n
+                                         "||" \n
+                                         "_supplyBox in (getVehicleCargo (vehicle _x))} != -1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "add_reward_">*/
+                class add_reward_
+                {
+                        name = "add_reward_";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_plID = _players findif {_supplyBox in ropeAttachedObjects (vehicle _x) || _supplyBox in (getVehicleCargo (vehicle _x))};" \n
+                         "_vehicle = vehicle (_players select _plID);" \n
+                         "" \n
+                         "if !(_supplybox getvariable [""rwr"",false]) then " \n
+                         "{	//--- reward already set" \n
+                         "	[25,nil] remoteexec [""fn_addPlayerReward"",_players select _plID];" \n
+                         "};" \n
+                         "" \n
+                         "if !(_vehicle getvariable [""SuppliesLoaded"",false]) then " \n
+                         "{" \n
+                         "	_vehicle setvariable [""SuppliesLoaded"",true];" \n
+                         "	[_supplyBox,_vehicle] execFSM ""DropZoneNavigator.fsm"";" \n
+                         "};" \n
+                         "//--- set false only if loaded in truck" \n
+                         "if !(_supplyBox in ropeAttachedObjects _vehicle) then " \n
+                         "{" \n
+                         "	_supplyBox  setvariable [""viv"",false,true];" \n
+                         "};" \n
+                         "_supplyBox setvariable [""rwr"",true,true];" \n
+                         "//--- add EH to truck where it set true variable to box when unloaded" \n
+                         "if (_supplyBox in (getVehicleCargo _vehicle) && (_vehicle getvariable [""ViVEH"",true])) then " \n
+                         "{" \n
+                         "	_vehicle setvariable [""ViVEH"",false,true];" \n
+                         "	ehID_unl = _vehicle addEventHandler [""CargoUnloaded"", " \n
+                         "	{ " \n
+                         " 		params [""_parentVehicle"", ""_cargoVehicle""];" \n
+                         "		//hint ""aa"";" \n
+                         "		_safeSpot = [_parentVehicle, 6, 17, 2, 0, 0.4, 0] call BIS_fnc_findSafePos;" \n
+                         "		_cargoVehicle setpos _safeSpot;" \n
+                         "		_cargoVehicle setvariable [""viv"",true,true];" \n
+                         "	}];" \n
+                         "};" \n
+                         "" \n
+                         "lxRF_curSup = lxRF_curSup - [_supplyBox];" \n
+                         "PublicVariable ""lxRF_curSup"";" \n
+                         "" \n
+                         "if (_storyBox) then " \n
+                         "{" \n
+                         "	if !(isnil ""_dropPoint"") then " \n
+                         "	{" \n
+                         "		[format [""supplies_%1"",vehicleVarName _supplyBox], _dropPoint] call BIS_fnc_taskSetDestination;" \n
+                         "	};" \n
+                         "} else {" \n
+                         "	if !(isnil ""_dropPoint"") then " \n
+                         "	{" \n
+                         "		[format [""supplies_%1"",vehicleVarName _supplyBox],""land""] call BIS_fnc_taskSetType;" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Medic_DP_">*/
+                                class Medic_DP_
+                                {
+                                        itemno = 9;
+                                        priority = 5.000000;
+                                        to="medic__reward";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_supplybox iskindof ""Box_Cargo_Medical_RF"" || _supplybox iskindof ""B_Slingload_01_Medevac_F"")" \n
+                                         "&&" \n
+                                         "lxRF_bases findif {(_supplyBox distance (((synchronizedObjects _x) select {_x getvariable [""Lazaret"",false]}) select 0) <= 50 )} != -1" \n
+                                         "&&" \n
+                                         "(velocity _supplyBox)#2 == 0" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Artillery_DP_">*/
+                                class Artillery_DP_
+                                {
+                                        itemno = 8;
+                                        priority = 5.000000;
+                                        to="artillery_reward";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_supplybox iskindof ""Box_Cargo_Green_RF"" || _supplybox iskindof ""B_Slingload_01_Ammo_F"")" \n
+                                         "&&" \n
+                                         "lxRF_ArtilleryBases findif {_supplyBox distance _x <= 50} != -1" \n
+                                         "&&" \n
+                                         "(velocity _supplyBox)#2 == 0" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]" \n
+                                         "" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "unloaded_at__DP">*/
+                                class unloaded_at__DP
+                                {
+                                        itemno = 7;
+                                        priority = 5.000000;
+                                        to="add__exp_morale";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_bases findif" \n
+                                         "{" \n
+                                         "	(_supplyBox distance _x < 600) && !(_x getvariable [""lxRF_Hostile"",true])" \n
+                                         "	&&" \n
+                                         "	(_supplyBox distance (((synchronizedObjects _x) select {_x getvariable [""DropPoint"",false]}) select 0) <= 50 )" \n
+                                         "} != -1)" \n
+                                         "&&" \n
+                                         "{((velocity _supplyBox)#2 == 0 && !(_supplybox iskindof ""Box_Cargo_Medical_RF"") && !(_supplybox iskindof ""B_Slingload_01_Medevac_F"")) && isnil ""_dropPoint""}" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "vehicle_box_DP">*/
+                                class vehicle_box_DP
+                                {
+                                        itemno = 50;
+                                        priority = 5.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_dropPoint""" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	_supplyBox distance _dropPoint < 200" \n
+                                         "	&&" \n
+                                         "	(velocity _supplyBox)#0 == 0" \n
+                                         "	&& " \n
+                                         "	(call bis_fnc_listplayers) findif {_x in (crew _supplyBox)} == -1" \n
+                                         "	&&" \n
+                                         "	(getPosATL  _supplyBox)#2 < 2" \n
+                                         "	&&" \n
+                                         "	_supplyBox getvariable [""viv"",false]" \n
+                                         "}" \n
+                                         "" \n
+                                         "//count (crew _supplyBox) == 0" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DAY_ENDED_">*/
+                                class DAY_ENDED_
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="DELETE_BOX_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"""lxRF_RTB"" call BIS_fnc_taskCompleted"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "supplies_destroy">*/
+                                class supplies_destroy
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(alive _supplyBox)" \n
+                                         "||" \n
+                                         "!(canmove _supplybox)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "unloaded">*/
+                                class unloaded
+                                {
+                                        itemno = 63;
+                                        priority = 0.000000;
+                                        to="refresh_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_supplyBox in ropeAttachedObjects _vehicle)" \n
+                                         "&&" \n
+                                         "!(_supplyBox in (getVehicleCargo _vehicle))"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE">*/
+                class TERMINATE
+                {
+                        name = "TERMINATE";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"[format [""supplies_%1"",vehicleVarName _supplyBox],""FAILED""] call BIS_fnc_taskSetState;" \n
+                         "missionnamespace setvariable [""lxRF_CurSupplies"",(missionnamespace getvariable [""lxRF_CurSupplies"",0])-1,true];" \n
+                         "" \n
+                         "deletevehicle _supplyBox;" \n
+                         "lxRF_TasksDone = lxRF_TasksDone + 1;" \n
+                         "lxRF_curSup = lxRF_curSup - [_supplyBox];" \n
+                         "PublicVariable ""lxRF_curSup"";" \n
+                         "" \n
+                         "_vehicle Setvariable [""SuppliesLoaded"",false];" \n
+                         "" \n
+                         "if (count _boxMkrs > 0) then " \n
+                         "{" \n
+                         "	 {_x setmarkeralpha 0} foreach _boxMkrs;" \n
+                         "};" \n
+                         "" \n
+                         "if (_storybox) then {missionnamespace setvariable [""4_Gtask"",""FAILED"",true]};" \n
+                         "" \n
+                         "missionnamespace setvariable [""bxDst"",(missionnamespace getvariable [""bxDst"",0]) +1,true];" \n
+                         "missionnamespace setvariable [""tskF"",(missionnamespace getvariable [""tskF"",0]) +1,true];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "artillery_reward">*/
+                class artillery_reward
+                {
+                        name = "artillery_reward";
+                        itemno = 13;
+                        init = /*%FSM<STATEINIT""">*/"_artiLogic = ((nearestObjects [_supplyBox, [""logic""],100]) select {_x getvariable [""Artillery"",false]}) select 0;" \n
+                         "" \n
+                         "_rwrd = 200;" \n
+                         "_ammoValue = 35;" \n
+                         "if (ismultiplayer) then {_ammoValue = 20};" \n
+                         "if (_supplyBox iskindof ""B_Slingload_01_Ammo_F"") then " \n
+                         "{" \n
+                         "	_ammoValue = 70;" \n
+                         "	if (ismultiplayer) then {_ammoValue = 50;};" \n
+                         "	_rwrd = 800;" \n
+                         "};" \n
+                         "_artiLogic setvariable [""Ammo"",(_artiLogic getvariable [""Ammo"",0]) + _ammoValue,true];" \n
+                         "" \n
+                         "" \n
+                         "_pl = ((call bis_fnc_listplayers) select {_supplybox distance _x < 100});" \n
+                         "if (count  _pl > 0)  then " \n
+                         "{" \n
+                         "	_rwrd = (floor (_rwrd/ count _pl) max 50);" \n
+                         "	[_rwrd,nil] remoteexec [""fn_addPlayerReward"",_pl]; " \n
+                         "};" \n
+                         "" \n
+                         "if (!isnil ""_plID"") then {(vehicle (_players select _plID)) setVehicleCargo objnull;};" \n
+                         "" \n
+                         "missionnamespace setvariable [""bxART"",(missionnamespace getvariable [""bxART"",0]) + _ammoValue,true];" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="task_completed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "medic__reward">*/
+                class medic__reward
+                {
+                        name = "medic__reward";
+                        itemno = 14;
+                        init = /*%FSM<STATEINIT""">*/"_MedicLogic = ((nearestObjects [_supplyBox, [""logic""],100]) select {_x getvariable [""Lazaret"",false]}) select 0;" \n
+                         "//_MedicLogic setvariable [""MedicSup"",(_MedicLogic getvariable [""MedicSup"",0]) + 20,true];" \n
+                         "_base = ((synchronizedobjects _MedicLogic) select {!(_x getvariable [""lxRF_Hostile"",true])}) select 0;" \n
+                         "_medValue = 40;" \n
+                         "_rwrd = 200;" \n
+                         "" \n
+                         "if (isMultiplayer) then {_medValue = 25};" \n
+                         "if (_supplyBox iskindof ""B_Slingload_01_Medevac_F"") then " \n
+                         "{" \n
+                         "	_medValue = 80;" \n
+                         "	if (ismultiplayer) then {_medValue = 55;};" \n
+                         "	_rwrd = 800;" \n
+                         "};" \n
+                         "_base setvariable [""MedicSup"",(_base getvariable [""MedicSup"",0]) + _medValue,true];" \n
+                         "" \n
+                         "" \n
+                         "_pl = ((call bis_fnc_listplayers) select {_supplybox distance _x < 100});" \n
+                         "if (count  _pl > 0)  then " \n
+                         "{" \n
+                         "	_rwrd = (floor (_rwrd/ count _pl) max 50);" \n
+                         "	[_rwrd,nil] remoteexec [""fn_addPlayerReward"",_pl];" \n
+                         "};" \n
+                         "" \n
+                         "if (!isnil ""_plID"") then {(vehicle (_players select _plID)) setVehicleCargo objnull;};" \n
+                         "" \n
+                         "missionnamespace setvariable [""bxMED"",(missionnamespace getvariable [""bxMED"",0]) +1,true];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="task_completed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "add__exp_morale">*/
+                class add__exp_morale
+                {
+                        name = "add__exp_morale";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"//--- Find nearest base where player put supplies" \n
+                         "_baseID = lxRF_bases findif {(_supplyBox distance _x < 500) && !(_x getvariable [""lxRF_Hostile"",true])};" \n
+                         "" \n
+                         "_mltp = 0;" \n
+                         "if !(ismultiplayer) then {_mltp = 10};" \n
+                         "" \n
+                         "_moralPts = 15;" \n
+                         "_suppPts = (25 + _mltp);" \n
+                         "_rwrd = 200;" \n
+                         "" \n
+                         "if (_supplyBox iskindof ""CargoNet_01_box_RF"") then {_moralPts = 35;_suppPts = (15 + _mltp)};" \n
+                         "if (_supplyBox iskindof ""CargoNet_01_barrels_RF"") then {_moralPts = 20;_suppPts = (25 + _mltp)};" \n
+                         "if (_supplyBox iskindof ""B_Slingload_01_Cargo_F"") then {_moralPts = 35;_suppPts = (110 + _mltp);_rwrd = 800;};" \n
+                         "if (_supplyBox iskindof ""B_Slingload_01_Ammo_F"") then {_moralPts = 35;_suppPts = (100 + _mltp);_rwrd = 800;};" \n
+                         "if (_supplyBox iskindof ""B_Slingload_01_Fuel_F"") then {_moralPts = 40;_suppPts = (80 + _mltp);_rwrd = 800;};" \n
+                         "" \n
+                         "//--- add 50 point of supplies" \n
+                         "(lxRF_bases select _baseID) setvariable [""supplies"",((lxRF_bases select _baseID) getVariable [""supplies"",0]) + _suppPts,true];" \n
+                         "(lxRF_bases select _baseID) setvariable [""Morale"",((lxRF_bases select _baseID) getVariable [""Morale"",0]) + _moralPts,true];" \n
+                         "//--- add EXP to players for drop" \n
+                         "_baseName = text nearestLocation [getPos (lxRF_bases select _baseID), [""NameCityCapital"",""NameCity"",""NameVillage""]];" \n
+                         "_pl = ((call bis_fnc_listplayers) select {_supplybox distance _x < 100});" \n
+                         "" \n
+                         "if (count  _pl > 0)  then " \n
+                         "{" \n
+                         "	_rwrd = (floor (_rwrd/ count _pl) max 50);" \n
+                         "	[_rwrd,nil,_baseName,localize ""STR_LXRF_M_AC_Atb_Supplies"",_suppPts,localize ""STR_LXRF_M_AC_Atb_Morale"",_moralPts] remoteexec [""fn_addPlayerReward"",_pl];" \n
+                         "};" \n
+                         "" \n
+                         "if (!isnil ""_plID"") then {(vehicle (_players select _plID)) setVehicleCargo objnull;};" \n
+                         "" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="task_completed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "task_completed">*/
+                class task_completed
+                {
+                        name = "task_completed";
+                        itemno = 20;
+                        init = /*%FSM<STATEINIT""">*/"_supplyBox setvariable [""Delivered"",true,true];" \n
+                         "missionnamespace setvariable [""lxRF_CurSupplies"",(missionnamespace getvariable [""lxRF_CurSupplies"",0])-1,true];" \n
+                         "[format [""supplies_%1"",vehicleVarName _supplyBox],""SUCCEEDED""] call BIS_fnc_taskSetState;" \n
+                         "" \n
+                         "lxRF_TasksDone = lxRF_TasksDone + 1;" \n
+                         "" \n
+                         "lxRF_curSup = lxRF_curSup - [_supplyBox];" \n
+                         "PublicVariable ""lxRF_curSup"";" \n
+                         "" \n
+                         "_vehicle setvariable [""SuppliesLoaded"",false];" \n
+                         "_vehicle setSlingLoad objNull;" \n
+                         "" \n
+                         "if !(_supplyBox iskindof ""CAR"") then " \n
+                         "{" \n
+                         "	_supplyBox allowdamage false;" \n
+                         "};" \n
+                         "//_supplyBox enableRopeAttach false;" \n
+                         "_supplyBox setvariable [""ViV"",false,true];" \n
+                         "" \n
+                         "if !(isnil ""_dropPoint"") then {_dropPoint setvariable [""supply"",typeof _supplyBox, true];};" \n
+                         " " \n
+                         "_time = time + 5;" \n
+                         "" \n
+                         "if (count _boxMkrs > 0) then " \n
+                         "{" \n
+                         "	 {_x setmarkeralpha 0} foreach _boxMkrs;" \n
+                         "};" \n
+                         "" \n
+                         "if (count (getVehicleCargo _vehicle) == 0) then " \n
+                         "{" \n
+                         "	//---remove cargo EH" \n
+                         "	_vehicle setvariable [""ViVEH"",true,true];" \n
+                         "	if !(isnil ""ehID_unl"") then " \n
+                         "	{" \n
+                         "		_vehicle removeEventHandler [""CargoUnloaded"", ehID_unl];" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "missionnamespace setvariable [""bxDlv"",(missionnamespace getvariable [""bxDlv"",0]) +1,true];" \n
+                         "missionnamespace setvariable [""tskD"",(missionnamespace getvariable [""tskD"",0]) +1,true];" \n
+                         "" \n
+                         "[] remoteexec [""fn_BrStats"",lxRF_FriendlySide,true];	"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer">*/
+                                class timer
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="remove_task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "remove_task">*/
+                class remove_task
+                {
+                        name = "remove_task";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/"//[format [""supplies_%1"",vehicleVarName _supplyBox],lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "_time = time + 3;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer_loop">*/
+                                class timer_loop
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DELETE_BOX">*/
+                class DELETE_BOX
+                {
+                        name = "DELETE_BOX";
+                        itemno = 24;
+                        init = /*%FSM<STATEINIT""">*/"deleteVehicle _supplyBox;" \n
+                         "" \n
+                         "//systemchat ""delete box"";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE_1">*/
+                class TERMINATE_1
+                {
+                        name = "TERMINATE_1";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "_">*/
+                class _
+                {
+                        name = "_";
+                        itemno = 28;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "players_away">*/
+                                class players_away
+                                {
+                                        itemno = 23;
+                                        priority = 10.000000;
+                                        to="DELETE_BOX";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"((call BIS_fnc_listPlayers) findif {_x distance _supplyBox < 1000}) == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="__1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "supplies_destroy">*/
+                                class supplies_destroy
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(alive _supplyBox)" \n
+                                         "||" \n
+                                         "!(canmove _supplybox)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__1">*/
+                class __1
+                {
+                        name = "__1";
+                        itemno = 30;
+                        init = /*%FSM<STATEINIT""">*/"_time = time + 3;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "timer_loop">*/
+                                class timer_loop
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "player_requested">*/
+                class player_requested
+                {
+                        name = "player_requested";
+                        itemno = 32;
+                        init = /*%FSM<STATEINIT""">*/"" \n
+                         "//--- there can be a case that there will be already 3 supply box spawned by random, but for example, medical supplies will be missing" \n
+                         "//--- player can request medical supplies - new medical will replace one of the existing supplies box in supply depot" \n
+                         "_boexesArr = [];" \n
+                         "{" \n
+                         "	_boxes =  (_x nearObjects 70) select {_x getvariable ['viv',false] && (isVehicleCargo _x) isEqualTo objnull }; " \n
+                         "	_boexesArr append _boxes;" \n
+                         "} foreach lxRF_SupplyPoints;" \n
+                         "" \n
+                         "if (count _boexesArr > 0 && ((missionnamespace getvariable [""lxRF_CurSupplies"",0]) == _supplyCap))  then " \n
+                         "{" \n
+                         "	_sacredBox = selectrandom _boexesArr;" \n
+                         "	_sacredBox setvariable [""Sacred"",true];" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 34;
+                                        priority = 0.000000;
+                                        to="Create_box_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DELETE_BOX_1">*/
+                class DELETE_BOX_1
+                {
+                        name = "DELETE_BOX_1";
+                        itemno = 35;
+                        init = /*%FSM<STATEINIT""">*/"[format [""supplies_%1"",vehicleVarName _supplyBox],lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "missionnamespace setvariable [""lxRF_CurSupplies"",(missionnamespace getvariable [""lxRF_CurSupplies"",0])-1,true];" \n
+                         "" \n
+                         "deletevehicle _supplyBox;" \n
+                         "lxRF_curSup = lxRF_curSup - [_supplyBox];" \n
+                         "PublicVariable ""lxRF_curSup"";" \n
+                         "" \n
+                         "lxRF_dayTasks = lxRF_dayTasks - 1;" \n
+                         "" \n
+                         "" \n
+                         "if (count _boxMkrs > 0) then " \n
+                         "{" \n
+                         "	 {_x setmarkeralpha 0} foreach _boxMkrs;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE_2">*/
+                class TERMINATE_2
+                {
+                        name = "TERMINATE_2";
+                        itemno = 41;
+                        init = /*%FSM<STATEINIT""">*/"[localize ""STR_LXRF_M_AC_Not_NoSupplies""] remoteexec [""systemchat"",west];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "TERMINATE_3">*/
+                class TERMINATE_3
+                {
+                        name = "TERMINATE_3";
+                        itemno = 44;
+                        init = /*%FSM<STATEINIT""">*/"[localize ""STR_LXRF_M_AC_Not_DeliverMore""] remoteexec [""systemchat"",0];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "DELETE_BOX_2">*/
+                class DELETE_BOX_2
+                {
+                        name = "DELETE_BOX_2";
+                        itemno = 48;
+                        init = /*%FSM<STATEINIT""">*/"[format [""supplies_%1"",vehicleVarName _supplyBox],lxRF_FriendlySide,true] call BIS_fnc_deleteTask;" \n
+                         "" \n
+                         "deletevehicle _supplyBox;" \n
+                         "" \n
+                         "if (count _boxMkrs > 0) then " \n
+                         "{" \n
+                         "	 {_x setmarkeralpha 0} foreach _boxMkrs;" \n
+                         "};" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "__2">*/
+                class __2
+                {
+                        name = "__2";
+                        itemno = 51;
+                        init = /*%FSM<STATEINIT""">*/"_rwrd = 200;" \n
+                         "" \n
+                         "_pl = ((call bis_fnc_listplayers) select {_supplybox distance _x < 100});" \n
+                         "if (count  _pl > 0)  then " \n
+                         "{" \n
+                         "	_rwrd = (floor (_rwrd/ count _pl) max 50);" \n
+                         "" \n
+                         "	if (count _pl >0) then " \n
+                         "	{" \n
+                         "		[_rwrd,nil,nil,localize ""STR_LXRF_M_AC_Rwrd_Deliver""] remoteexec [""fn_addPlayerReward"",_pl];" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "if ((vehicles findif {_supplybox in (getVehicleCargo _x)}) != -1) then " \n
+                         "{" \n
+                         "	_vehicle setVehicleCargo objnull;" \n
+                         "	_safeSpot = [_vehicle, 3, 15, 2, 0, 0.4, 0] call BIS_fnc_findSafePos;" \n
+                         "	_supplyBox setpos _safeSpot;" \n
+                         "};" \n
+                         "" \n
+                         "if (isUAVConnected _supplybox) then " \n
+                         "{" \n
+                         "	{deletevehicle _x} foreach (crew _supplybox);" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="task_completed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "refresh_">*/
+                class refresh_
+                {
+                        name = "refresh_";
+                        itemno = 64;
+                        init = /*%FSM<STATEINIT""">*/"//refresh task pos" \n
+                         "if (_storyBox) then " \n
+                         "{" \n
+                         "	[format [""supplies_%1"",vehicleVarName _supplyBox], _supplyBox] call BIS_fnc_taskSetDestination;" \n
+                         "} " \n
+                         "	else " \n
+                         "{" \n
+                         "	if !(""Slingload"" in typeof _supplyBox) then " \n
+                         "	{" \n
+                         "		lxRF_curSup append [_supplyBox];" \n
+                         "		PublicVariable ""lxRF_curSup"";" \n
+                         "	};" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "unloaded_at__DP">*/
+                                class unloaded_at__DP
+                                {
+                                        itemno = 7;
+                                        priority = 5.000000;
+                                        to="add__exp_morale";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(lxRF_bases findif" \n
+                                         "{" \n
+                                         "	(_supplyBox distance _x < 600) && !(_x getvariable [""lxRF_Hostile"",true])" \n
+                                         "	&&" \n
+                                         "	(_supplyBox distance (((synchronizedObjects _x) select {_x getvariable [""DropPoint"",false]}) select 0) <= 50 )" \n
+                                         "} != -1)" \n
+                                         "&&" \n
+                                         "{((velocity _supplyBox)#2 == 0 && !(_supplybox iskindof ""Box_Cargo_Medical_RF"") && !(_supplybox iskindof ""B_Slingload_01_Medevac_F"")) && isnil ""_dropPoint""}" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Medic_DP_">*/
+                                class Medic_DP_
+                                {
+                                        itemno = 9;
+                                        priority = 5.000000;
+                                        to="medic__reward";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_supplybox iskindof ""Box_Cargo_Medical_RF"" || _supplybox iskindof ""B_Slingload_01_Medevac_F"")" \n
+                                         "&&" \n
+                                         "lxRF_bases findif {(_supplyBox distance (((synchronizedObjects _x) select {_x getvariable [""Lazaret"",false]}) select 0) <= 50 )} != -1" \n
+                                         "&&" \n
+                                         "(velocity _supplyBox)#2 == 0" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "vehicle_box_DP">*/
+                                class vehicle_box_DP
+                                {
+                                        itemno = 50;
+                                        priority = 5.000000;
+                                        to="__2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isnil ""_dropPoint""" \n
+                                         "&&" \n
+                                         "{" \n
+                                         "	_supplyBox distance _dropPoint < 200" \n
+                                         "	&&" \n
+                                         "	(velocity _supplyBox)#0 == 0" \n
+                                         "	&& " \n
+                                         "	(call bis_fnc_listplayers) findif {_x in (crew _supplyBox)} == -1" \n
+                                         "	&&" \n
+                                         "	(getPosATL  _supplyBox)#2 < 2" \n
+                                         "	&&" \n
+                                         "	_supplyBox getvariable [""viv"",false]" \n
+                                         "}" \n
+                                         "" \n
+                                         "//count (crew _supplyBox) == 0" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Artillery_DP_">*/
+                                class Artillery_DP_
+                                {
+                                        itemno = 8;
+                                        priority = 5.000000;
+                                        to="artillery_reward";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_supplybox iskindof ""Box_Cargo_Green_RF"" || _supplybox iskindof ""B_Slingload_01_Ammo_F"")" \n
+                                         "&&" \n
+                                         "lxRF_ArtilleryBases findif {_supplyBox distance _x <= 50} != -1" \n
+                                         "&&" \n
+                                         "(velocity _supplyBox)#2 == 0" \n
+                                         "&&" \n
+                                         "_supplyBox getvariable [""viv"",false]" \n
+                                         "" \n
+                                         "" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "supplies_destroy">*/
+                                class supplies_destroy
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="TERMINATE";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(alive _supplyBox)" \n
+                                         "||" \n
+                                         "!(canmove _supplybox)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "DAY_ENDED_">*/
+                                class DAY_ENDED_
+                                {
+                                        itemno = 47;
+                                        priority = 0.000000;
+                                        to="DELETE_BOX_2";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"""lxRF_RTB"" call BIS_fnc_taskCompleted"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "supplies_loaded">*/
+                                class supplies_loaded
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="add_reward_";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_players = (call BIS_fnc_listPlayers);" \n
+                                         "" \n
+                                         "_players findif {_supplyBox in ropeAttachedObjects (vehicle _x) " \n
+                                         "||" \n
+                                         "_supplyBox in (getVehicleCargo (vehicle _x))} != -1" \n
+                                         ""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="START";
+        finalStates[] =
+        {
+                "TERMINATE",
+                "DELETE_BOX",
+                "TERMINATE_1",
+                "DELETE_BOX_1",
+                "TERMINATE_2",
+                "TERMINATE_3",
+                "DELETE_BOX_2",
+        };
+};
+/*%FSM</COMPILE>*/
