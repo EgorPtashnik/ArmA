@@ -1,0 +1,31 @@
+/*%FSM<COMPILE "D:\steam\steamapps\common\Arma 3 Tools\FSMEditor\scriptedFSM.cfg, Tank_Destroyers">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,-75.000000,-425.000000,25.000000,-375.000000,0.000000,"Start"};
+globals[] = {0.000000,0,0,0,0,640,480,1,200,6316128,1,-1732.204956,1625.388794,1539.839233,-1735.520508,1919,1872,1};
+window[] = {2,-1,-1,-1,-1,888,38,1478,38,3,1946};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "Tank_Destroyers";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+        };
+};
+/*%FSM</COMPILE>*/

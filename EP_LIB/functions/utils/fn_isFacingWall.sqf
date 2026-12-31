@@ -24,7 +24,7 @@ params [
 	"_dir",
 	["_dis", 15],
 	["_height", 0]
-]
+];
 
 private _pos = getPos _object;
 private _posASL = if (_object isKindOf "CAMANBASE") then [{eyePos _object}, {getPosASL _object}];
