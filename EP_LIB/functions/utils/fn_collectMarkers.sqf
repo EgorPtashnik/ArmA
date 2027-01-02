@@ -28,7 +28,7 @@ Author:
 ------------------------------------------------------------------------------------------*/
 params [
 	"_markersPrefixes",
-	["_reversed", false]
+	["_reversed", false],
 	["_markersPositions", false]
 ];
 
