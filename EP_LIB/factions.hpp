@@ -3,13 +3,13 @@ class AddGis_BLU_G_D_F {
     displayName = "[NATO] German Army (Desert)";
 };
 class AddGis_IND_AM_F {
-    displayName = "[IND] African Popular Front";
+    displayName = "[OPFOR] African Popular Front";
 };
 class AddGis_IND_I_A_F {
     displayName = "[IND] Israeli Army (Arid)";
 };
 class AddGis_IND_M_F {
-    displayName = "[IND] Irregular Militia";
+    displayName = "[OPFOR] Irregular Militia";
 };
 class AddGis_OPF_SE_F {
     displayName = "[IND] Serbian Army";
@@ -131,16 +131,16 @@ class BLU_F {
     displayName = "[NATO] US Army (Arid)";
 };
 class BLU_G_F {
-    displayName = "[IND] Altis Partisans (BLUFOR)";
+    displayName = "[OPFOR] Altis Partisans (BLUFOR)";
 };
 class BLU_GEN_F {
     displayName = "[IND] Horizon Islands Gendarmerie (BLUFOR)";
 };
 class BLU_ION_F {
-    displayName = "[IND] ION Services (Aegis)";
+    displayName = "[OPFOR] ION Services (Aegis)";
 };
 class BLU_ION_lxWS {
-    displayName = "[IND] ION Services (Western Sahara)";
+    displayName = "[OPFOR] ION Services (Western Sahara)";
 };
 class BLU_NATO_lxWS {
     displayName = "[NATO] US Army (Desert)";
@@ -149,7 +149,7 @@ class BLU_T_F {
     displayName = "[NATO] US Army (Pacific)";
 };
 class BLU_TURA_lxWS {
-    displayName = "[IND] Tura Insurgents (BLUFOR)";
+    displayName = "[OPFOR] Tura Insurgents (BLUFOR)";
 };
 class BLU_UN_lxWS {
     displayName = "[IND] United Assistance Mission in Argana";
@@ -184,7 +184,7 @@ class FA_UAF {
 
 // --- Vanilla / Aegis Independent ---
 class IND_C_F {
-    displayName = "[IND] Syndikat Cartel";
+    displayName = "[OPFOR] Syndikat Cartel";
 };
 class IND_E_ard_F {
     displayName = "[NATO] Livonian Army (Arid / Independent)";
@@ -196,19 +196,19 @@ class IND_F {
     displayName = "[IND] Altis Army";
 };
 class IND_G_F {
-    displayName = "[IND] Altis Partisans (Independent)";
+    displayName = "[OPFOR] Altis Partisans (Independent)";
 };
 class IND_L_F {
-    displayName = "[IND] Looters";
+    displayName = "[OPFOR] Looters";
 };
 class IND_Raven_F {
-    displayName = "[IND] Raven Security (Independent)";
+    displayName = "[OPFOR] Raven Security (Independent)";
 };
 class IND_SFIA_lxWS {
-    displayName = "[IND] Sefrawi Army (Independent)";
+    displayName = "[OPFOR] Sefrawi Militia (Independent)";
 };
 class IND_TURA_lxWS {
-    displayName = "[IND] Tura Insurgents (Independent)";
+    displayName = "[OPFOR] Tura Insurgents (Independent)";
 };
 
 // --- Vanilla / Aegis / Opfor Expanded OPFOR ---
@@ -216,7 +216,7 @@ class OPF_A_F {
     displayName = "[CSAT] Argana Army";
 };
 class Opf_BLU_P_F {
-    displayName = "[IND] Partisans";
+    displayName = "[OPFOR] Partisans";
 };
 class OPF_CD_F {
     displayName = "[CSAT] Chinese Army (Desert)";
@@ -225,34 +225,34 @@ class OPF_F {
     displayName = "[CSAT] Iranian Army";
 };
 class OPF_G_F {
-    displayName = "[IND] Altis Partisans (OPFOR)";
+    displayName = "[OPFOR] Altis Partisans (OPFOR)";
 };
 class OPF_GEN_F {
     displayName = "[IND] Horizon Islands Gendarmerie (OPFOR)";
 };
 class Opf_IND_I_F {
-    displayName = "[IND] Insurgents (Independent)";
+    displayName = "[OPFOR] Insurgents (Independent)";
 };
 class Opf_IND_P_F {
-    displayName = "[IND] Preppers";
+    displayName = "[OPFOR] Preppers";
 };
 class Opf_IND_R_F {
-    displayName = "[IND] Raven PMC (Independent)";
+    displayName = "[OPFOR] Raven PMC (Independent)";
 };
 class Opf_OPF_I_F {
-    displayName = "[IND] Insurgents (OPFOR)";
+    displayName = "[OPFOR] Insurgents (OPFOR)";
 };
 class Opf_OPF_L_F {
-    displayName = "[IND] Rebels";
+    displayName = "[OPFOR] Rebels";
 };
 class Opf_OPF_P_F {
-    displayName = "[IND] Paramilitary Forces";
+    displayName = "[OPFOR] Paramilitary Forces";
 };
 class Opf_OPF_R_F {
-    displayName = "[IND] Raven PMC (OPFOR)";
+    displayName = "[OPFOR] Raven PMC (OPFOR)";
 };
 class Opf_OPF_S_F {
-    displayName = "[IND] Separatists";
+    displayName = "[OPFOR] Separatists";
 };
 class OPF_R_ard_F {
     displayName = "[IND] Russian Army (Arid)";
@@ -261,16 +261,16 @@ class OPF_R_F {
     displayName = "[IND] Russian Army (Woodland)";
 };
 class OPF_Raven_F {
-    displayName = "[IND] Raven Security (OPFOR)";
+    displayName = "[OPFOR] Raven Security (OPFOR)";
 };
 class OPF_SFIA_lxWS {
-    displayName = "[IND] Sefrawi Army (OPFOR)";
+    displayName = "[OPFOR] Sefrawi Militia (OPFOR)";
 };
 class OPF_T_F {
     displayName = "[CSAT] Chinese Army (Pacific)";
 };
 class OPF_TURA_lxWS {
-    displayName = "[IND] Tura Insurgents (OPFOR)";
+    displayName = "[OPFOR] Tura Insurgents (OPFOR)";
 };
 class OPF_V_F {
     displayName = "[CSAT] Viper (Arid)";
@@ -298,7 +298,7 @@ class Revolucion_BLU_CTRG_F {
     displayName = "[NATO] CTRG Special Forces (Group 9)";
 };
 class Revolucion_BLU_FRR_F {
-    displayName = "[IND] Republican Restoration Front (BLUFOR)";
+    displayName = "[OPFOR] Republican Restoration Front (BLUFOR)";
 };
 class Revolucion_BLU_PNB_F {
     displayName = "[IND] Baracan National Police (BLUFOR)";
@@ -307,16 +307,16 @@ class Revolucion_CIV_F {
     displayName = "Civilians (Baracas)";
 };
 class Revolucion_IND_CDB_F {
-    displayName = "[IND] Cartel of Baracas";
+    displayName = "[OPFOR] Cartel of Baracas";
 };
 class Revolucion_IND_FRR_F {
-    displayName = "[IND] Republican Restoration Front (Independent)";
+    displayName = "[OPFOR] Republican Restoration Front (Independent)";
 };
 class Revolucion_OPF_FASR_F {
-    displayName = "[IND] Socialist Revolutionary Army (Baracas)";
+    displayName = "[OPFOR] Socialist Revolutionary Army (Baracas)";
 };
 class Revolucion_OPF_FRR_F {
-    displayName = "[IND] Republican Restoration Front (OPFOR)";
+    displayName = "[OPFOR] Republican Restoration Front (OPFOR)";
 };
 class Revolucion_OPF_PNB_F {
     displayName = "[IND] Baracan National Police (OPFOR)";
@@ -333,11 +333,13 @@ class vtf_kf_B_KFL {
     displayName = "[IND] Korsac Foreign Legion";
 };
 class vtf_kf_I_KAL {
-    displayName = "[IND] Korsac Armed Locals";
+    displayName = "[OPFOR] Korsac Armed Locals";
 };
 class vtf_kf_O_KS {
-    displayName = "[IND] Korsac Separatists";
+    displayName = "[OPFOR] Korsac Separatists";
 };
+
+// --- Global Ops Terrains (Arctic) ---
 class GO_Winter_B {
     displayName = "[NATO] US Army (Arctic)";
 };
