@@ -2,8 +2,104 @@
 /*%FSM<HEAD>*/
 /*
 item0[] = {"Start",0,250,-75.000000,-425.000000,25.000000,-375.000000,0.000000,"Start"};
-globals[] = {0.000000,0,0,0,0,640,480,1,200,6316128,1,-1732.204956,1625.388794,1539.839233,-1735.520508,1919,1872,1};
-window[] = {2,-1,-1,-1,-1,888,38,1478,38,3,1946};
+item1[] = {"_",8,218,-200.000000,-350.000000,-100.000000,-300.000000,0.000000,""};
+item2[] = {"Init_Mission",2,250,-75.000000,-350.000000,25.000000,-300.000000,0.000000,"Init" \n "Mission"};
+item3[] = {"Intro_Done",4,218,-75.000000,-275.000000,25.000000,-225.000000,0.000000,"Intro Done"};
+item4[] = {"Walk_through_the",2,250,-75.000000,-200.000000,25.000000,-150.000000,0.000000,"Walk through" \n "the village;" \n "Send Krokodil"};
+item5[] = {"Krokodil_Landed",4,218,-75.000000,-125.000000,25.000000,-75.000000,0.000000,"Krokodil" \n "Landed"};
+item6[] = {"Get_in_Krokodil",2,250,-75.000000,-50.000000,25.000000,0.000000,0.000000,"Get in" \n "Krokodil"};
+item7[] = {"In_Krokodil",4,218,-75.000000,25.000000,25.000000,75.000000,0.000000,"In Krokodil"};
+item8[] = {"Move_in_Team",2,250,-75.000000,100.000000,25.000000,150.000000,0.000000,"Move in" \n "Team"};
+item9[] = {"Out_of_Krokodil",4,218,-75.000000,175.000000,25.000000,225.000000,0.000000,"Out of Krokodil"};
+item10[] = {"Go_to_Kamaz",2,250,-75.000000,250.000000,25.000000,300.000000,0.000000,"Go to Kamaz"};
+item11[] = {"CHEAT",4,218,150.000000,-350.000000,250.000000,-300.000000,99.000000,"CHEAT"};
+item12[] = {"Cheat",2,250,150.000000,1225.000000,250.000000,1275.000000,0.000000,"Cheat"};
+item13[] = {"In_Kamaz",4,218,-75.000000,325.000000,25.000000,375.000000,0.000000,"In Kamaz"};
+item14[] = {"_",8,218,150.000000,1300.000000,250.000000,1350.000000,0.000000,""};
+item15[] = {"Move_in_Team_1",2,250,-75.000000,400.000000,25.000000,450.000000,0.000000,"Move in" \n "Team"};
+item16[] = {"Out_of_Kamaz",4,218,-75.000000,475.000000,25.000000,525.000000,0.000000,"Out of Kamaz"};
+item17[] = {"Go_to_Overwatch",2,250,-75.000000,550.000000,25.000000,600.000000,0.000000,"Go to Overwatch"};
+item18[] = {"At_Overwatch_Pos",4,218,-75.000000,625.000000,25.000000,675.000000,0.000000,"At Overwatch" \n "Pos"};
+item19[] = {"Scout",2,250,-75.000000,700.000000,25.000000,750.000000,0.000000,"Scout"};
+item20[] = {"Binoclulars_ON",4,218,-75.000000,775.000000,25.000000,825.000000,0.000000,"Binoclulars" \n "ON"};
+item21[] = {"",7,210,-154.000000,-404.000000,-146.000000,-396.000000,0.000000,""};
+item22[] = {"Conversations",2,250,-75.000000,850.000000,25.000000,900.000000,0.000000,"Conversations"};
+item23[] = {"Conversations_Do",4,218,-75.000000,925.000000,25.000000,975.000000,0.000000,"Conversations" \n "Done"};
+item24[] = {"Return_to_Kamaz",2,250,-75.000000,1000.000000,25.000000,1050.000000,0.000000,"Return to Kamaz"};
+item25[] = {"In_Kamaz",4,218,-75.000000,1075.000000,25.000000,1125.000000,0.000000,"In Kamaz"};
+item26[] = {"Kamaz_Insertion",2,250,-75.000000,1150.000000,25.000000,1200.000000,0.000000,"Kamaz" \n "Insertion"};
+item27[] = {"Inserted",4,218,-75.000000,1225.000000,25.000000,1275.000000,0.000000,"Inserted"};
+item28[] = {"Assault",2,250,-75.000000,1300.000000,25.000000,1350.000000,0.000000,"Assault"};
+item29[] = {"Bandits_in_comba",4,218,-225.000000,1450.000000,-125.000000,1500.000000,0.000000,"Bandits" \n "in combat"};
+item30[] = {"",7,210,-28.999992,1396.000000,-21.000008,1404.000000,0.000000,""};
+item31[] = {"Bandits_KIA",4,218,-75.000000,1450.000000,25.000000,1500.000000,0.000000,"Bandits" \n "KIA"};
+item32[] = {"Combat",2,250,-225.000000,1525.000000,-125.000000,1575.000000,0.000000,"Combat"};
+item33[] = {"Complete_Mission",1,4346,-75.000000,1625.000000,25.000000,1675.000000,0.000000,"Complete" \n "Mission"};
+item34[] = {"",7,210,-179.000000,1396.000000,-171.000015,1404.000000,0.000000,""};
+item35[] = {"",7,210,-179.000000,1596.000000,-171.000000,1604.000000,0.000000,""};
+item36[] = {"",7,210,-504.000000,1596.000000,-496.000000,1604.000000,0.000000,""};
+item37[] = {"",7,210,-504.000000,1371.000000,-496.000000,1379.000000,0.000000,""};
+item38[] = {"",7,210,-29.000000,1371.000000,-21.000000,1379.000000,0.000000,""};
+item39[] = {"Found_Captive",4,218,-350.000000,1450.000000,-250.000000,1500.000000,0.000000,"Found" \n "Captive"};
+item40[] = {"",7,210,-304.000000,1396.000000,-296.000031,1404.000000,0.000000,""};
+item41[] = {"Report___Task",2,250,-350.000000,1525.000000,-250.000000,1575.000000,0.000000,"Report +" \n "Task"};
+item42[] = {"",7,210,-304.000000,1596.000000,-296.000000,1604.000000,0.000000,""};
+item43[] = {"Captives_Saved",4,218,-475.000000,1450.000000,-375.000000,1500.000000,0.000000,"Captives" \n "Saved"};
+item44[] = {"",7,210,-429.000000,1396.000000,-421.000000,1404.000000,0.000000,""};
+item45[] = {"Complete_Task",2,250,-475.000000,1525.000000,-375.000000,1575.000000,0.000000,"Complete" \n "Task"};
+item46[] = {"",7,210,-429.000000,1596.000000,-421.000000,1604.000000,0.000000,""};
+link0[] = {0,21};
+link1[] = {1,2};
+link2[] = {2,3};
+link3[] = {2,11};
+link4[] = {3,4};
+link5[] = {4,5};
+link6[] = {5,6};
+link7[] = {6,7};
+link8[] = {7,8};
+link9[] = {8,9};
+link10[] = {9,10};
+link11[] = {10,13};
+link12[] = {11,12};
+link13[] = {12,14};
+link14[] = {13,15};
+link15[] = {14,28};
+link16[] = {15,16};
+link17[] = {16,17};
+link18[] = {17,18};
+link19[] = {18,19};
+link20[] = {19,20};
+link21[] = {20,22};
+link22[] = {21,1};
+link23[] = {22,23};
+link24[] = {23,24};
+link25[] = {24,25};
+link26[] = {25,26};
+link27[] = {26,27};
+link28[] = {27,28};
+link29[] = {28,38};
+link30[] = {29,32};
+link31[] = {30,31};
+link32[] = {30,34};
+link33[] = {31,33};
+link34[] = {32,35};
+link35[] = {34,29};
+link36[] = {34,40};
+link37[] = {35,42};
+link38[] = {36,37};
+link39[] = {37,38};
+link40[] = {38,30};
+link41[] = {39,41};
+link42[] = {40,39};
+link43[] = {40,44};
+link44[] = {41,42};
+link45[] = {42,46};
+link46[] = {43,45};
+link47[] = {44,43};
+link48[] = {45,46};
+link49[] = {46,36};
+globals[] = {0.000000,0,0,0,0,640,480,1,256,6316128,1,-743.631409,503.968262,2213.383545,998.239746,1922,1872,1};
+window[] = {2,-1,-1,-1,-1,1002,152,1592,152,3,1949};
 *//*%FSM</HEAD>*/
 class FSM
 {
@@ -19,6 +115,899 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 1;
+                                        priority = 0.000000;
+                                        to="Init_Mission";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Init_Mission">*/
+                class Init_Mission
+                {
+                        name = "Init_Mission";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"INDEPENDENT setFriend [OPFOR, 0];" \n
+                         "OPFOR setFriend [INDEPENDENT, 0];" \n
+                         "" \n
+                         "// Prevent player from being leader" \n
+                         "private _grp = group EP_Player;" \n
+                         "_grp addEventHandler [""LeaderChanged"", {" \n
+                         "    params [""_group"", ""_newLeader""];" \n
+                         "" \n
+                         "    // If the engine just made the player the squad leader" \n
+                         "    if (_newLeader isEqualTo player) then {" \n
+                         "        private _aiMembers = (units _group) select {alive _x && {_x != player}};" \n
+                         "" \n
+                         "        if (count _aiMembers > 0) then {" \n
+                         "            // Pass command to the next surviving AI soldier" \n
+                         "            _group selectLeader (_aiMembers select 0);" \n
+                         "        };" \n
+                         "    };" \n
+                         "}];" \n
+                         "" \n
+                         "// Civilian casualties" \n
+                         "private _civs = allUnits select {side _x == CIVILIAN};" \n
+                         "{" \n
+                         "	_x addEventHandler [""Killed"", {" \n
+                         "		spawn {" \n
+                         "			sleep 1;" \n
+                         "			[""Civilians"", ""FAILED""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "			sleep 5;" \n
+                         "" \n
+                         "			[""Civilians"", false] call BIS_fnc_endMission;" \n
+                         "		};" \n
+                         "	}];" \n
+                         "} forEach _civs;" \n
+                         "" \n
+                         "" \n
+                         "private _bandits = units EP_Bandits01 + units EP_Bandits02 + units EP_Bandits03 + units EP_Bandits04;" \n
+                         "{_x enableSimulation false; _x setCaptive true} forEach _bandits;" \n
+                         "" \n
+                         "{_x allowFleeing 0} forEach allUnits;" \n
+                         "" \n
+                         "// TRUE when bandits are in COMBAT" \n
+                         "EP_Combat = false;" \n
+                         "" \n
+                         "// TRUE when in AO" \n
+                         "EP_InArea = false;" \n
+                         "" \n
+                         "//********************" \n
+                         "// Update group marker and area restriction each 5 seconds" \n
+                         "//********************" \n
+                         "spawn {" \n
+                         "	waitUntil {time > 0};" \n
+                         "	""mrk_Spartan01"" setMarkerAlpha 1;" \n
+                         "    while {true} do {" \n
+                         "		sleep 5;" \n
+                         "		Trg_AreaRestriction setPos getPos leader EP_Player;" \n
+                         "		""mrk_Spartan01"" setMarkerPos getPos leader EP_Player;" \n
+                         "	};" \n
+                         "};" \n
+                         "" \n
+                         "//******************" \n
+                         "// Disable simulation for wrecks" \n
+                         "//********************" \n
+                         "spawn {sleep 1; {_x enableSimulation false} forEach getMissionLayerEntities ""WreckYard"" # 0};" \n
+                         "" \n
+                         "" \n
+                         "//********************" \n
+                         "// Intro" \n
+                         "//********************" \n
+                         "enableSentences false;" \n
+                         "" \n
+                         "0 fadeSound 0;" \n
+                         "0 fadeSpeech 0;" \n
+                         "0 fadeMusic 0;" \n
+                         "" \n
+                         "spawn {" \n
+                         "	[""EP_BlackScreen"", false] call BIS_fnc_blackOut;" \n
+                         "" \n
+                         "	sleep 3;" \n
+                         "" \n
+                         "	[""EP_BlackScreen"", true, 3] call BIS_fnc_blackIn;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "	10 fadeMusic 1;" \n
+                         "	10 fadeSound 1;" \n
+                         "	10 fadeSpeech 1;" \n
+                         "	playMusic ""jukebox_d3_lxWS"";" \n
+                         "" \n
+                         "	sleep 10;" \n
+                         "" \n
+                         "	EP_IntroDone = true;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "CHEAT">*/
+                                class CHEAT
+                                {
+                                        itemno = 11;
+                                        priority = 99.000000;
+                                        to="Cheat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"false"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Intro_Done">*/
+                                class Intro_Done
+                                {
+                                        itemno = 3;
+                                        priority = 0.000000;
+                                        to="Walk_through_the";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isNil ""EP_IntroDone"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Walk_through_the">*/
+                class Walk_through_the
+                {
+                        name = "Walk_through_the";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"{" \n
+                         "	if (_x != EP_Player) then {" \n
+                         "		[_x, ""AnimExit""] call EF_fnc_ambientAnim;" \n
+                         "	};" \n
+                         "} forEach units _grp;" \n
+                         "" \n
+                         "private _wp = _grp addWaypoint [markerPos ""wp_Start01"", 0];" \n
+                         "_wp setWaypointBehaviour ""SAFE"";" \n
+                         "_wp setWaypointFormation ""FILE"";" \n
+                         "_wp setWaypointVisible false;" \n
+                         "" \n
+                         "_wp = group EP_Krokodil addWaypoint [EP_HeliPad01, 0];" \n
+                         "_wp waypointAttachVehicle EP_HeliPad01;" \n
+                         "_wp setWaypointStatements [toString {true}, toString {EP_Krokodil land ""GET IN""}];" \n
+                         "" \n
+                         """Start"" spawn BIS_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Krokodil_Landed">*/
+                                class Krokodil_Landed
+                                {
+                                        itemno = 5;
+                                        priority = 0.000000;
+                                        to="Get_in_Krokodil";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isTouchingGround EP_Krokodil"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Get_in_Krokodil">*/
+                class Get_in_Krokodil
+                {
+                        name = "Get_in_Krokodil";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"private _wp = _grp addWaypoint [EP_Krokodil, 0];" \n
+                         "_wp setWaypointType ""GETIN"";" \n
+                         "_wp setWaypointSpeed ""NORMAL"";" \n
+                         "_wp waypointAttachVehicle EP_Krokodil;" \n
+                         "_wp setWaypointVisible false;" \n
+                         "" \n
+                         "_grp spawn {" \n
+                         "	""HeloLanded"" call BIS_fnc_missionConversations;" \n
+                         "	_this setBehaviour ""AWARE"";" \n
+                         "	""Heli"" call BIS_fnc_missionTasks;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "In_Krokodil">*/
+                                class In_Krokodil
+                                {
+                                        itemno = 7;
+                                        priority = 0.000000;
+                                        to="Move_in_Team";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_Player in EP_Krokodil"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Move_in_Team">*/
+                class Move_in_Team
+                {
+                        name = "Move_in_Team";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"{_x moveInCargo EP_Krokodil} forEach units _grp;" \n
+                         "" \n
+                         "EP_Krokodil lock true;" \n
+                         "" \n
+                         "private _wp = group EP_Krokodil addWaypoint [EP_HeliPad02, 0];" \n
+                         "_wp setWaypointType ""TR UNLOAD"";" \n
+                         "_wp waypointAttachVehicle EP_HeliPad02;" \n
+                         "_wp setWaypointStatements [toString {true}, toString {EP_Krokodil land ""GET OUT""}];" \n
+                         "" \n
+                         "[""Heli"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "spawn {" \n
+                         "	sleep random [60, 60, 90];" \n
+                         "" \n
+                         "	""PegasusReport"" call BIS_fnc_missionConversations;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Out_of_Krokodil">*/
+                                class Out_of_Krokodil
+                                {
+                                        itemno = 9;
+                                        priority = 0.000000;
+                                        to="Go_to_Kamaz";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"units _grp findIf {_x in EP_Krokodil} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Go_to_Kamaz">*/
+                class Go_to_Kamaz
+                {
+                        name = "Go_to_Kamaz";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"playMusic ""AmbientTrack04_lxWS"";" \n
+                         "" \n
+                         "private _wp = _grp addWaypoint [EP_Kamaz, 0];" \n
+                         "_wp waypointAttachVehicle EP_Kamaz;" \n
+                         "_wp setWaypointType ""GETIN"";" \n
+                         "_wp setWaypointSpeed ""FULL"";" \n
+                         "_wp setWaypointVisible false;" \n
+                         "" \n
+                         "// Send Krokodil back" \n
+                         "_wp = group EP_Krokodil addWaypoint [EP_HeliPad01, 0];" \n
+                         "_wp setWaypointStatements [toString {true}, toString {" \n
+                         "	{deleteVehicle _x} forEach crew EP_Krokodil;" \n
+                         "	deleteVehicle EP_Krokodil;" \n
+                         "}];" \n
+                         "" \n
+                         "// Cleanup Start Base" \n
+                         "{deleteVehicle _x} forEach getMissionLayerEntities ""StartBase"" # 0;" \n
+                         "" \n
+                         "EP_InArea = true;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "In_Kamaz">*/
+                                class In_Kamaz
+                                {
+                                        itemno = 13;
+                                        priority = 0.000000;
+                                        to="Move_in_Team_1";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_Player in EP_Kamaz"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Cheat">*/
+                class Cheat
+                {
+                        name = "Cheat";
+                        itemno = 12;
+                        init = /*%FSM<STATEINIT""">*/"private _grp = group EP_Player;" \n
+                         "{[_x, ""AnimExit""] call EF_fnc_ambientAnim} forEach units _grp;" \n
+                         "_grp setBehaviour ""AWARE"";" \n
+                         "" \n
+                         "" \n
+                         "_wp = group EP_Krokodil addWaypoint [EP_HeliPad01, 0];" \n
+                         "_wp setWaypointStatements [toString {true}, toString {" \n
+                         "	{deleteVehicle _x} forEach crew EP_Krokodil;" \n
+                         "	deleteVehicle EP_Krokodil;" \n
+                         "}];" \n
+                         "" \n
+                         "// Cleanup Start and Second" \n
+                         "{deleteVehicle _x} forEach getMissionLayerEntities ""StartBase"" # 0;" \n
+                         "{deleteVehicle _x} forEach getMissionLayerEntities ""SecondBase"" # 0;" \n
+                         "" \n
+                         "" \n
+                         "" \n
+                         "{_x setPos markerPos ""wp_KamazUnload_2""} forEach units group player;" \n
+                         "_grp call CBA_fnc_clearWaypoints;" \n
+                         "" \n
+                         "{_x enableSimulation true} forEach _bandits;" \n
+                         "EP_Kamaz setPos getPos EP_KamazPos01;" \n
+                         "EP_Kamaz setDir getDir EP_KamazPos01;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "_">*/
+                                class _
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="Assault";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Move_in_Team_1">*/
+                class Move_in_Team_1
+                {
+                        name = "Move_in_Team_1";
+                        itemno = 15;
+                        init = /*%FSM<STATEINIT""">*/"{_x moveInCargo EP_Kamaz} forEach units _grp;" \n
+                         "" \n
+                         "EP_Kamaz lock true;" \n
+                         "EP_Kamaz engineOn true;" \n
+                         "driver EP_Kamaz setBehaviourStrong ""CARELESS"";" \n
+                         "" \n
+                         "// Kamaz waypoints" \n
+                         "private _wp = group driver EP_Kamaz addWaypoint [markerPos ""wp_KamazUnload"", 0];" \n
+                         "_wp setWaypointType ""TR UNLOAD"";" \n
+                         "" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Out_of_Kamaz">*/
+                                class Out_of_Kamaz
+                                {
+                                        itemno = 16;
+                                        priority = 0.000000;
+                                        to="Go_to_Overwatch";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"units _grp findIf {_x in EP_Kamaz} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Go_to_Overwatch">*/
+                class Go_to_Overwatch
+                {
+                        name = "Go_to_Overwatch";
+                        itemno = 17;
+                        init = /*%FSM<STATEINIT""">*/"EP_ReadyToScout = false;" \n
+                         "EP_AtOverwatch = false;" \n
+                         "" \n
+                         "spawn {" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	savegame;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	private _grp = group EP_Player;" \n
+                         "" \n
+                         "	private [""_wp""];" \n
+                         "	{" \n
+                         "		_wp = _grp addWaypoint [markerPos _x, -1];" \n
+                         "		_wp setWaypointBehaviour ""SAFE"";" \n
+                         "		_wp setWaypointSpeed ""LIMITED"";" \n
+                         "		_wp setWaypointFormation ""FILE"";" \n
+                         "		_wp setWaypointVisible false;" \n
+                         "	} forEach [""wp_Scout01"", ""wp_Scout02""];" \n
+                         "" \n
+                         "	_wp setWaypointStatements [""true"", ""EP_ReadyToScout = true""];" \n
+                         "" \n
+                         "	waitUntil {EP_ReadyToScout};" \n
+                         "" \n
+                         "	// Go scout with leader" \n
+                         "	private _tempGrp = createGroup OPFOR;" \n
+                         "	_tempGrp deleteGroupWhenEmpty true;" \n
+                         "	[leader EP_Player , EP_Player] joinSilent _tempGrp;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "	" \n
+                         "	private _pos = markerPos ""wp_Scout03"";" \n
+                         "	_wp = _tempGrp addWaypoint [_pos, 0];" \n
+                         "	_wp setWaypointBehaviour ""SAFE"";" \n
+                         "	_wp setWaypointSpeed ""LIMITED"";" \n
+                         "	_wp setWaypointFormation ""FILE"";" \n
+                         "	_wp setWaypointVisible false;" \n
+                         "	_wp setWaypointStatements [""binocular player != ''"", """"];" \n
+                         "" \n
+                         "	waitUntil {leader EP_Player distance2D _pos < 20};" \n
+                         "" \n
+                         "	""TakeBino"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	waitUntil {binocular player != """"};" \n
+                         "" \n
+                         "	""Scout"" call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "	_wp = _tempGrp addWaypoint [markerPos ""wp_Scout04"", 0];" \n
+                         "	_wp setWaypointBehaviour ""SAFE"";" \n
+                         "	_wp setWaypointSpeed ""LIMITED"";" \n
+                         "	_wp setWaypointVisible false;" \n
+                         "	_wp setWaypointStatements [""true"", ""EP_AtOverwatch = true""];" \n
+                         "	" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "At_Overwatch_Pos">*/
+                                class At_Overwatch_Pos
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="Scout";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_AtOverwatch &&" \n
+                                         "{EP_Player distance2D markerPos ""wp_Scout04"" < 10}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Scout">*/
+                class Scout
+                {
+                        name = "Scout";
+                        itemno = 19;
+                        init = /*%FSM<STATEINIT""">*/"// Set Kamaz to ready position" \n
+                         "EP_Kamaz setPos getPos EP_KamazPos01;" \n
+                         "EP_Kamaz setDir getDir EP_KamazPos01;" \n
+                         "" \n
+                         "// Set Leader Pos" \n
+                         "private _lead = leader EP_Player;" \n
+                         "_lead setPos getPos EP_LeaderOverwatchPos;" \n
+                         "_lead setDir getDir EP_LeaderOverwatchPos;" \n
+                         "doStop _lead;" \n
+                         "" \n
+                         "group EP_Player setCombatMode ""BLUE"";" \n
+                         "" \n
+                         "{_x enableSimulation true} forEach _bandits;" \n
+                         "" \n
+                         "_time = time;" \n
+                         "" \n
+                         """Scout"" spawn BIS_fnc_missionConversations;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Binoclulars_ON">*/
+                                class Binoclulars_ON
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="Conversations";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _time + 10 &&" \n
+                                         "{currentWeapon EP_Player isEqualTo (binocular EP_Player) && {cameraView == ""GUNNER""}}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Conversations">*/
+                class Conversations
+                {
+                        name = "Conversations";
+                        itemno = 22;
+                        init = /*%FSM<STATEINIT""">*/"SCRIPT = spawn {" \n
+                         "	playMusic ""jukebox_c2_lxWS"";" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	""Scouting"" call BIS_fnc_missionConversations;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Conversations_Do">*/
+                                class Conversations_Do
+                                {
+                                        itemno = 23;
+                                        priority = 0.000000;
+                                        to="Return_to_Kamaz";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"scriptDone SCRIPT &&" \n
+                                         "{cameraView != ""GUNNER""}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Return_to_Kamaz">*/
+                class Return_to_Kamaz
+                {
+                        name = "Return_to_Kamaz";
+                        itemno = 24;
+                        init = /*%FSM<STATEINIT""">*/"[""Scout"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "private _lead = leader EP_Player;" \n
+                         "EP_Kamaz lock false;" \n
+                         "" \n
+                         "[_lead, EP_Player] joinSilent _grp;" \n
+                         "_grp selectLeader _lead;" \n
+                         "_grp setBehaviour ""AWARE"";" \n
+                         "_grp setCombatMode ""YELLOW"";" \n
+                         "" \n
+                         "private _wp = _grp addWaypoint [EP_Kamaz, 0];" \n
+                         "_wp setWaypointType ""GETIN"";" \n
+                         "_wp waypointAttachVehicle EP_Kamaz;" \n
+                         "_wp setWaypointSpeed ""FULL"";" \n
+                         "_wp setWaypointVisible false;" \n
+                         ""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "In_Kamaz">*/
+                                class In_Kamaz
+                                {
+                                        itemno = 25;
+                                        priority = 0.000000;
+                                        to="Kamaz_Insertion";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"EP_Player in EP_Kamaz"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Kamaz_Insertion">*/
+                class Kamaz_Insertion
+                {
+                        name = "Kamaz_Insertion";
+                        itemno = 26;
+                        init = /*%FSM<STATEINIT""">*/"playMusic ""jukebox_e2_lxWS"";" \n
+                         "" \n
+                         "{_x moveInCargo EP_Kamaz} forEach units _grp;" \n
+                         "EP_Kamaz setCaptive true;" \n
+                         "EP_Kamaz engineOn true;" \n
+                         "" \n
+                         "private _wp = group EP_Kamaz addWaypoint [markerPos ""wp_KamazUnload_1"", 0];" \n
+                         "" \n
+                         "_wp = group EP_Kamaz addWaypoint [markerPos ""wp_KamazUnload_2"", 0];" \n
+                         "_wp setWaypointType ""TR UNLOAD"";" \n
+                         "" \n
+                         "{_x setCaptive true} forEach units _grp;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Inserted">*/
+                                class Inserted
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="Assault";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"units _grp findIf {_x in EP_Kamaz} == -1"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Assault">*/
+                class Assault
+                {
+                        name = "Assault";
+                        itemno = 28;
+                        init = /*%FSM<STATEINIT""">*/"// Cleanup Second Base and Scouts" \n
+                         "{deleteVehicle _x} forEach getMissionLayerEntities ""SecondBase"" # 0;" \n
+                         "{deleteVehicle _x} forEach units EP_Scouts;" \n
+                         "" \n
+                         "SCRIPT = spawn {" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	savegame;" \n
+                         "" \n
+                         "	sleep 3;" \n
+                         "" \n
+                         "	[""Main"", ""ASSIGNED""] call BIS_fnc_missionTasks;" \n
+                         "	private _grp = group EP_Player;" \n
+                         "	private _waypoints = [""wp_Assault_1"", ""wp_Assault_2"", ""wp_Assault_3"", ""wp_Assault_4"", ""wp_Assault_5""];" \n
+                         "	{" \n
+                         "		private _wp = _grp addWaypoint [markerPos _x, 0];" \n
+                         "		_wp setWaypointSpeed ""FULL"";" \n
+                         "		_wp setWaypointFormation ""WEDGE"";" \n
+                         "		_wp setWaypointVisible false;" \n
+                         "	} forEach _waypoints;" \n
+                         "" \n
+                         "	sleep 2;" \n
+                         "" \n
+                         "	playMusic ""CUP_A2OA_Concrete_Cell"";" \n
+                         "	private _bandits = units EP_Bandits01 + units EP_Bandits02 + units EP_Bandits03 + units EP_Bandits04;" \n
+                         "	{_x setCaptive false} forEach _bandits;" \n
+                         "" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	""BeforeAssault"" call BIS_fnc_missionConversations;" \n
+                         "	{_x setCaptive false} forEach units _grp;" \n
+                         "};" \n
+                         "" \n
+                         "EP_FoundCaptive = false;" \n
+                         "EP_SavedCaptives = false;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bandits_in_comba">*/
+                                class Bandits_in_comba
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="Combat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_Combat &&" \n
+                                         "{_bandits findIf {behaviour _x == ""COMBAT""} != -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Found_Captive">*/
+                                class Found_Captive
+                                {
+                                        itemno = 39;
+                                        priority = 0.000000;
+                                        to="Report___Task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_FoundCaptive &&" \n
+                                         "{cursorTarget in (units EP_Captives) && {EP_Player distance2D cursorTarget < 10}}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Captives_Saved">*/
+                                class Captives_Saved
+                                {
+                                        itemno = 43;
+                                        priority = 0.000000;
+                                        to="Complete_Task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_SavedCaptives &&" \n
+                                         "{units EP_Captives findIf {unitPos _x != ""DOWN""} == -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Bandits_KIA">*/
+                                class Bandits_KIA
+                                {
+                                        itemno = 31;
+                                        priority = 0.000000;
+                                        to="Complete_Mission";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_bandits findIf {alive _x} == -1 &&" \n
+                                         "{EP_SavedCaptives}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Combat">*/
+                class Combat
+                {
+                        name = "Combat";
+                        itemno = 32;
+                        init = /*%FSM<STATEINIT""">*/"EP_Combat = true;" \n
+                         "" \n
+                         "{[_x, ""AnimExit""] call EF_fnc_ambientAnim} forEach units EP_Bandits01;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bandits_in_comba">*/
+                                class Bandits_in_comba
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="Combat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_Combat &&" \n
+                                         "{_bandits findIf {behaviour _x == ""COMBAT""} != -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Found_Captive">*/
+                                class Found_Captive
+                                {
+                                        itemno = 39;
+                                        priority = 0.000000;
+                                        to="Report___Task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_FoundCaptive &&" \n
+                                         "{cursorTarget in (units EP_Captives) && {EP_Player distance2D cursorTarget < 10}}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Captives_Saved">*/
+                                class Captives_Saved
+                                {
+                                        itemno = 43;
+                                        priority = 0.000000;
+                                        to="Complete_Task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_SavedCaptives &&" \n
+                                         "{units EP_Captives findIf {unitPos _x != ""DOWN""} == -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Bandits_KIA">*/
+                                class Bandits_KIA
+                                {
+                                        itemno = 31;
+                                        priority = 0.000000;
+                                        to="Complete_Mission";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_bandits findIf {alive _x} == -1 &&" \n
+                                         "{EP_SavedCaptives}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Complete_Mission">*/
+                class Complete_Mission
+                {
+                        name = "Complete_Mission";
+                        itemno = 33;
+                        init = /*%FSM<STATEINIT""">*/"// Change markers" \n
+                         """mrk_NovaArea"" setMarkerColor ""ColorEast"";" \n
+                         """mrk_Nova"" setMarkerColor ""ColorEast"";" \n
+                         """mrk_Nova"" setMarkerType ""hd_flag"";" \n
+                         "" \n
+                         "spawn {" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	[""Main"", ""SUCCEEDED""] call BIS_fnc_missionTasks;" \n
+                         "" \n
+                         "	sleep 5;" \n
+                         "" \n
+                         "	playMusic ""CUP_A1QG_Mission_05_outro"";" \n
+                         "	""MainCompleted"" call BIS_fnc_missionConversations;" \n
+                         "" \n
+                         "	[""Win"", true, 10] call BIS_fnc_endMission;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Report___Task">*/
+                class Report___Task
+                {
+                        name = "Report___Task";
+                        itemno = 41;
+                        init = /*%FSM<STATEINIT""">*/"EP_FoundCaptive = true;" \n
+                         "" \n
+                         "spawn {" \n
+                         "	""FoundCaptive"" call BIS_fnc_missionConversations;" \n
+                         "	""Captives"" call BIS_fnc_missionTasks;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bandits_in_comba">*/
+                                class Bandits_in_comba
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="Combat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_Combat &&" \n
+                                         "{_bandits findIf {behaviour _x == ""COMBAT""} != -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Found_Captive">*/
+                                class Found_Captive
+                                {
+                                        itemno = 39;
+                                        priority = 0.000000;
+                                        to="Report___Task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_FoundCaptive &&" \n
+                                         "{cursorTarget in (units EP_Captives) && {EP_Player distance2D cursorTarget < 10}}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Captives_Saved">*/
+                                class Captives_Saved
+                                {
+                                        itemno = 43;
+                                        priority = 0.000000;
+                                        to="Complete_Task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_SavedCaptives &&" \n
+                                         "{units EP_Captives findIf {unitPos _x != ""DOWN""} == -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Bandits_KIA">*/
+                                class Bandits_KIA
+                                {
+                                        itemno = 31;
+                                        priority = 0.000000;
+                                        to="Complete_Mission";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_bandits findIf {alive _x} == -1 &&" \n
+                                         "{EP_SavedCaptives}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Complete_Task">*/
+                class Complete_Task
+                {
+                        name = "Complete_Task";
+                        itemno = 45;
+                        init = /*%FSM<STATEINIT""">*/"EP_SavedCaptives = true;" \n
+                         "" \n
+                         "[""Captives"", ""SUCCEEDED""] call BIS_fnc_missionTasks;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Bandits_in_comba">*/
+                                class Bandits_in_comba
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="Combat";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_Combat &&" \n
+                                         "{_bandits findIf {behaviour _x == ""COMBAT""} != -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Found_Captive">*/
+                                class Found_Captive
+                                {
+                                        itemno = 39;
+                                        priority = 0.000000;
+                                        to="Report___Task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_FoundCaptive &&" \n
+                                         "{cursorTarget in (units EP_Captives) && {EP_Player distance2D cursorTarget < 10}}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Captives_Saved">*/
+                                class Captives_Saved
+                                {
+                                        itemno = 43;
+                                        priority = 0.000000;
+                                        to="Complete_Task";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!EP_SavedCaptives &&" \n
+                                         "{units EP_Captives findIf {unitPos _x != ""DOWN""} == -1}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Bandits_KIA">*/
+                                class Bandits_KIA
+                                {
+                                        itemno = 31;
+                                        priority = 0.000000;
+                                        to="Complete_Mission";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_bandits findIf {alive _x} == -1 &&" \n
+                                         "{EP_SavedCaptives}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
                         };
                 };
                 /*%FSM</STATE>*/
@@ -26,6 +1015,7 @@ class FSM
         initState="Start";
         finalStates[] =
         {
+                "Complete_Mission",
         };
 };
 /*%FSM</COMPILE>*/

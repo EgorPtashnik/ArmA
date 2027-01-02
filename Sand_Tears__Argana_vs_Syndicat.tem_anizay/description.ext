@@ -1,11 +1,11 @@
 
 // ----- General mission metadata ---------------------------------------------
 author = "EP";
-onLoadName = "Истребители Танков";
-briefingName = "Истребители Танков";
-onLoadMission = "Спецотряд «Коготь» прибыл в зону боевых действий...";
-overviewText = "Примите командование спецотрядом «Коготь» в операции по уничтожению вражеской бронетехники.<br/>Доберитесь до позиции противника, совершите стремительный удар и скройтесь до того, как войска РФ успеют отреагировать.";
-overviewPicture = "";
+onLoadName = "Песочные Слезы";
+briefingName = "Песочные Слезы";
+onLoadMission = "Военная сила Арганы готовится к штурму...";
+overviewText = "Аргана собирается устроить операцию по ликвидации одного из крупных убежищ местных пиратов.";
+overviewPicture = "overview.jpg";
 
 // ----- Debriefing ----------------------------------------------------------
 class CfgDebriefing {
@@ -14,8 +14,17 @@ class CfgDebriefing {
         subtitle          = "";
         description       = "";
         pictureBackground = "";
-        picture           = "";
-        pictureColor[]    = { 0.0, 0.3, 0.6, 1 };
+        picture           = "\A3\ui_f\data\map\markers\nato\o_inf.paa";
+        pictureColor[]    = { 0.5, 0, 0, 1 };
+    };
+
+    class Civilians {
+        title             = "Миссия провалена";
+        subtitle          = "Пострадали гражданские";
+        description       = "";
+        pictureBackground = "";
+        picture           = "\A3\ui_f\data\map\markers\nato\o_unknown.paa";
+        pictureColor[]    = { 0.4, 0, 0.5, 1};
     };
 };
 
@@ -24,10 +33,10 @@ class CfgIdentities
 {
 	class PlayerIdentity
 	{
-		face = "WhiteHead_33";
+		face = "TanoanHead_A3_08";
 		glasses = "";
-		pitch = 1;
-		name = "Сергей Чеванцев";
-		speaker = "Male01RUS";
+		pitch = 0.9;
+		name = "Арху Ва-Банду";
+		speaker = "Male03PER";
 	};
 };
