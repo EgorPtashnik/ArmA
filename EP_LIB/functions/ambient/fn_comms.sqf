@@ -3,14 +3,18 @@
 
 	Last parameter of speaker array is delay before next line will start
 
-	false at then end is whether is is radio transmission or simple dialog between people
+	false at then end is whether it is radio transmission or simple dialog between people
+
+	Examples:
+	[[
+		[unit1, "SUBTITLES", 4],
+		[unit2, "SUBTITLES", 4]
+	], false] spawn EP_fnc_comms;
 
 	[[
-		["SPEAKER 1", "SUBTITLES", 4],
-		["SPEAKER 2", "SUBTITLES", 4]
-	], false] call EP_fnc_comms;
-
-
+		[unit1, "RADIO CALLOUT", 4],
+		["OVERLORD", "STRING FALLBACK STILL WORKS", 4]
+	], true] spawn EP_fnc_comms;
 */
 
 params [
@@ -28,7 +32,6 @@ missionNamespace setVariable ["EP_commsRunning", true];
 //Check default variables
 if (isNil "EP_commsSoundIn") then {EP_commsSoundIn = ["epin1", "epin1b", "epin1c"]};
 if (isNil "EP_commsSoundOut") then {EP_commsSoundOut = ["epout1", "epout2", "epout3"]};
-if (isNil "EP_commsColor") then {EP_commsColor = 0};
 
 private _display = (uiNamespace getVariable "EP_Subtitles");
 if (isNil "_display") then {
@@ -37,47 +40,46 @@ if (isNil "_display") then {
 };
 private _ctrl = _display displayCtrl 101;
 
-//Example colors: #0000cc - синий, #FF0000 – красный, #ffff00 – жёлтый цвет, #ffffff – белый, #00FF00 - зелёный
-private _colorMap = [
-	"#FFFFFF", 	//WHITE 		0
-	"#3399FF", 	//BLUE			1
-	"#33FF33", 	//GREEN			2
-	"#FFFF0000", 	//RED			3
-	"#EEEE00",  	//YELLOW		4
-	"#FF004C99", 	//BLUFOR 		5
-	"#FF800000", 	//OPFOR			6
-	"#FF008000", 	//Independent	7
-	"#FF660080" 	//Civilian		8
-];
-
 //Show subtitles
 _ctrl ctrlSetFade 0;
 _ctrl ctrlCommit 0.2;
 
 //Loop through lines
 private _log = [];
-private ["_colorValue", "_char", "_characters", "_charArray", "_subtitles"];
+private ["_char", "_characters", "_charArray", "_subtitles"];
 {
 	//Extract variables
 	_x params [
 		"_speaker",
 		"_text",
 		["_pause", 2],
-		["_color", EP_commsColor],
 		["_soundIn", EP_commsSoundIn],
 		["_soundOut", EP_commsSoundOut]
 	];
+
 	private _unitSpeaking = objNull;
-	if (_speaker isEqualType []) then {
-		_unitSpeaking = _speaker # 1;
-		_speaker = _speaker # 0;
+	private _speakerTitle = "";
+
+	// Resolve speaker object vs string
+	if (_speaker isEqualType objNull) then {
+		_unitSpeaking = _speaker;
+		_speakerTitle = name _unitSpeaking;
+	} else {
+		if (_speaker isEqualType []) then {
+			_unitSpeaking = _speaker # 1;
+			_speakerTitle = _speaker # 0;
+		} else {
+			_speakerTitle = _speaker;
+		};
 	};
 
-	//Handle color
-	if (_color isEqualType 0) then {
-		_colorValue = (_colorMap # _color);
-	} else {
-		_colorValue = _color;
+	// Format title based on _isRadio when a valid unit object is provided
+	if !(isNull _unitSpeaking) then {
+		if (_isRadio) then {
+			_speakerTitle = format ["%1-%2", groupId (group _unitSpeaking), groupId _unitSpeaking];
+		} else {
+			_speakerTitle = name _unitSpeaking;
+		};
 	};
 
 	if (_isRadio) then {
@@ -86,14 +88,13 @@ private ["_colorValue", "_char", "_characters", "_charArray", "_subtitles"];
 		EP_commsNoiseScript = ["noise5_1", "noise5_2", "noise5_3"] spawn {
 			while {true} do {EP_commsNoise = playSoundUI [(selectRandom _this)]; sleep 5};
 		};
-		// spawn {sleep 0.4; EP_commsTyping = playSoundUI ["morseCode", 1, 1, false, random 0.9]};
 	} else {
 		playSoundUI [_notRadioSound];
 	};
 
 	_subtitles = parseText format [
-		"<t color='%1' font='RobotoCondensedBold'>%2:<br/></t> <t font='RobotoCondensedBold' color='#FFFFFF'>%3</t>",
-		_colorValue, _speaker, ""
+		"<t color='#FFFFFF' font='RobotoCondensedBold'>%1:<br/></t> <t font='RobotoCondensedBold' color='#FFFFFF'>%2</t>",
+		_speakerTitle, ""
 	];
 
 	_ctrl ctrlSetStructuredText _subtitles;
@@ -114,8 +115,8 @@ private ["_colorValue", "_char", "_characters", "_charArray", "_subtitles"];
 		playSoundUI ["typeSound", 0.8];
 		
 		_subtitles = parseText format [
-			"<t color='%1' font='RobotoCondensedBold'>%2:<br/></t> <t font='RobotoCondensedBold' color='#FFFFFF'>%3</t>",
-			_colorValue, _speaker, _characters
+			"<t color='#FFFFFF' font='RobotoCondensedBold'>%1:<br/></t> <t font='RobotoCondensedBold' color='#FFFFFF'>%2</t>",
+			_speakerTitle, _characters
 		];
 		_ctrl ctrlSetStructuredText _subtitles;
 
@@ -141,7 +142,6 @@ private ["_colorValue", "_char", "_characters", "_charArray", "_subtitles"];
 	if (_isRadio) then {
 		terminate EP_commsNoiseScript;
 		stopSound EP_commsNoise;
-		// stopSound EP_commsTyping;
 		playSoundUI [selectRandom _soundOut];
 	};
 
@@ -150,8 +150,8 @@ private ["_colorValue", "_char", "_characters", "_charArray", "_subtitles"];
 	};
 
 	_log pushBack format [
-		"<t color='%1' font='RobotoCondensedBold'>%2:<br/></t><t font='RobotoCondensedBold' color='#D0D0D0'>%3</t><br/><br/>",
-		_colorValue, toUpper _speaker, _characters
+		"<t color='#FFFFFF' font='RobotoCondensedBold'>%1:<br/></t><t font='RobotoCondensedBold' color='#D0D0D0'>%2</t><br/><br/>",
+		toUpper _speakerTitle, _characters
 	];
 	sleep _pause;
 
