@@ -60,7 +60,7 @@ class Atlas_BLU_H_F {
     displayName = "[NATO] Horizon Islands Army";
 };
 class Atlas_BLU_I_F {
-    displayName = "[IND] Israeli Army (BLUFOR)";
+    displayName = "[IND] Israeli Army";
 };
 class Atlas_BLU_K_F {
     displayName = "[IND] Karzeghistan Army";
@@ -78,7 +78,7 @@ class Atlas_IND_C_F {
     displayName = "[IND] Chernarussian Army";
 };
 class Atlas_IND_I_F {
-    displayName = "[IND] Israeli Army (Independent)";
+    displayName = "[IND] Israeli Army";
 };
 class Atlas_IND_R_F {
     displayName = "[IND] Sahrani Army (RACS)";
@@ -131,10 +131,10 @@ class BLU_F {
     displayName = "[NATO] US Army (Arid)";
 };
 class BLU_G_F {
-    displayName = "[OPFOR] Altis Partisans (BLUFOR)";
+    displayName = "[OPFOR] Altis Partisans";
 };
 class BLU_GEN_F {
-    displayName = "[IND] Horizon Islands Gendarmerie (BLUFOR)";
+    displayName = "[IND] Horizon Islands Gendarmerie";
 };
 class BLU_ION_F {
     displayName = "[OPFOR] ION Services (Aegis)";
@@ -149,7 +149,7 @@ class BLU_T_F {
     displayName = "[NATO] US Army (Pacific)";
 };
 class BLU_TURA_lxWS {
-    displayName = "[OPFOR] Tura Insurgents (BLUFOR)";
+    displayName = "[OPFOR] Tura Insurgents";
 };
 class BLU_UN_lxWS {
     displayName = "[IND] United Assistance Mission in Argana";
@@ -187,28 +187,28 @@ class IND_C_F {
     displayName = "[OPFOR] Syndikat Cartel";
 };
 class IND_E_ard_F {
-    displayName = "[NATO] Livonian Army (Arid / Independent)";
+    displayName = "[NATO] Livonian Army (Arid)";
 };
 class IND_E_F {
-    displayName = "[NATO] Livonian Army (Woodland / Independent)";
+    displayName = "[NATO] Livonian Army (Woodland)";
 };
 class IND_F {
     displayName = "[IND] Altis Army";
 };
 class IND_G_F {
-    displayName = "[OPFOR] Altis Partisans (Independent)";
+    displayName = "[OPFOR] Altis Partisans";
 };
 class IND_L_F {
     displayName = "[OPFOR] Looters";
 };
 class IND_Raven_F {
-    displayName = "[OPFOR] Raven Security (Independent)";
+    displayName = "[OPFOR] Raven Security";
 };
 class IND_SFIA_lxWS {
-    displayName = "[OPFOR] Sefrawi Militia (Independent)";
+    displayName = "[OPFOR] Sefrawi Militia";
 };
 class IND_TURA_lxWS {
-    displayName = "[OPFOR] Tura Insurgents (Independent)";
+    displayName = "[OPFOR] Tura Insurgents";
 };
 
 // --- Vanilla / Aegis / Opfor Expanded OPFOR ---
@@ -225,22 +225,22 @@ class OPF_F {
     displayName = "[CSAT] Iranian Army";
 };
 class OPF_G_F {
-    displayName = "[OPFOR] Altis Partisans (OPFOR)";
+    displayName = "[OPFOR] Altis Partisans";
 };
 class OPF_GEN_F {
-    displayName = "[IND] Horizon Islands Gendarmerie (OPFOR)";
+    displayName = "[IND] Horizon Islands Gendarmerie";
 };
 class Opf_IND_I_F {
-    displayName = "[OPFOR] Insurgents (Independent)";
+    displayName = "[OPFOR] Insurgents";
 };
 class Opf_IND_P_F {
     displayName = "[OPFOR] Preppers";
 };
 class Opf_IND_R_F {
-    displayName = "[OPFOR] Raven PMC (Independent)";
+    displayName = "[OPFOR] Raven PMC";
 };
 class Opf_OPF_I_F {
-    displayName = "[OPFOR] Insurgents (OPFOR)";
+    displayName = "[OPFOR] Insurgents";
 };
 class Opf_OPF_L_F {
     displayName = "[OPFOR] Rebels";
@@ -249,7 +249,7 @@ class Opf_OPF_P_F {
     displayName = "[OPFOR] Paramilitary Forces";
 };
 class Opf_OPF_R_F {
-    displayName = "[OPFOR] Raven PMC (OPFOR)";
+    displayName = "[OPFOR] Raven PMC";
 };
 class Opf_OPF_S_F {
     displayName = "[OPFOR] Separatists";
@@ -261,16 +261,16 @@ class OPF_R_F {
     displayName = "[IND] Russian Army (Woodland)";
 };
 class OPF_Raven_F {
-    displayName = "[OPFOR] Raven Security (OPFOR)";
+    displayName = "[OPFOR] Raven Security";
 };
 class OPF_SFIA_lxWS {
-    displayName = "[OPFOR] Sefrawi Militia (OPFOR)";
+    displayName = "[OPFOR] Sefrawi Militia";
 };
 class OPF_T_F {
     displayName = "[CSAT] Chinese Army (Pacific)";
 };
 class OPF_TURA_lxWS {
-    displayName = "[OPFOR] Tura Insurgents (OPFOR)";
+    displayName = "[OPFOR] Tura Insurgents";
 };
 class OPF_V_F {
     displayName = "[CSAT] Viper (Arid)";
@@ -298,10 +298,10 @@ class Revolucion_BLU_CTRG_F {
     displayName = "[NATO] CTRG Special Forces (Group 9)";
 };
 class Revolucion_BLU_FRR_F {
-    displayName = "[OPFOR] Republican Restoration Front (BLUFOR)";
+    displayName = "[OPFOR] Republican Restoration Front";
 };
 class Revolucion_BLU_PNB_F {
-    displayName = "[IND] Baracan National Police (BLUFOR)";
+    displayName = "[IND] Baracan National Police";
 };
 class Revolucion_CIV_F {
     displayName = "Civilians (Baracas)";
@@ -310,16 +310,16 @@ class Revolucion_IND_CDB_F {
     displayName = "[OPFOR] Cartel of Baracas";
 };
 class Revolucion_IND_FRR_F {
-    displayName = "[OPFOR] Republican Restoration Front (Independent)";
+    displayName = "[OPFOR] Republican Restoration Front";
 };
 class Revolucion_OPF_FASR_F {
     displayName = "[OPFOR] Socialist Revolutionary Army (Baracas)";
 };
 class Revolucion_OPF_FRR_F {
-    displayName = "[OPFOR] Republican Restoration Front (OPFOR)";
+    displayName = "[OPFOR] Republican Restoration Front";
 };
 class Revolucion_OPF_PNB_F {
-    displayName = "[IND] Baracan National Police (OPFOR)";
+    displayName = "[IND] Baracan National Police";
 };
 class Revolucion_OPF_VZ_F {
     displayName = "[CSAT] Venezuelan Army (Jaguar Regiment)";
