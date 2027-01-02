@@ -25,7 +25,7 @@ class EP_Subtitles
 			class Attributes {
 				align = "center";
 				valign="top";
-			}
+			};
 		};  
 	};	
 };

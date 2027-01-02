@@ -5,7 +5,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.00;
-        requiredAddons[] = {"A3_Functions_F"};
+        requiredAddons[] = {"A3_Functions_F", "A3_Data_F", "A3_Characters_F", "A3_AddGis_Data_F_AddGis", "A3_athena_Data_F_athena", "A3_Atlas_Data_F_Atlas", "A3_Aegis_Data_F_Aegis", "data_f_lxWS", "EF_Data", "FA_UAF_Core", "ace_nametags", "A3_Data_F_Enoch", "A3_Opf_Data_F_Opf", "A3_Police_Data_F_Police", "qav_core", "QAV_T54", "vve_core", "A3_Revolucion_Data_F_Revolucion", "vtf_kf_main"};
     };
 };
 
@@ -35,6 +35,10 @@ class CfgFunctions {
             class isFacingWall {};
         };
     };
+};
+
+class CfgFactionClasses {
+    #include "factions.hpp"
 };
 
 class RscTitles {
